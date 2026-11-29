@@ -1,5 +1,44 @@
 # Changelog
 
+## 2026-11-29 — Phase 2: homepage and menu pass
+
+- **Hero.** The three decorative avatar bubbles behind "Made for Chiefs" are
+  gone: they looked like fabricated user proof. The line now states something
+  true (fan-made, no account needed to browse) and the hero copy no longer
+  calls every base link "real" when no base link is link-verified in the data.
+- **Feature banner.** Dots are plain buttons with `aria-current` instead of
+  fake tabs with no tab panels, and the carousel has a visible Pause/Play
+  control, so it can be stopped without hovering. Pausing still survives
+  hovering, keyboard focus and tab switches; `prefers-reduced-motion` starts it
+  paused.
+- **Pick of the day.** The section no longer claims a "verified archive" (the
+  skin data has no verified records). The card button now names its real
+  destination — skin gallery, scenery gallery or pets tab — instead of always
+  saying "Open the Encyclopedia".
+- **Quick tiles and copy.** The Base Library badge reads "TH9–18 · 18 layouts"
+  and its copy says Town Hall 9 to 18; the data holds 18 links across those
+  ten Town Halls, not 1–19. "Real in-game Copy Base link" became "Copy Base
+  link on file". Tile captions are shorter, so at 360 px "Copy Base links"
+  and "Builders, boosts & queues" no longer wrap to three lines.
+- **Drawer labels.** On the homepage, `body.home-page a { color: inherit }`
+  overrode the drawer link colour, so every menu label was pale gold on cream.
+  The drawer link rule now has the specificity to win.
+- **Attack section.** The "AI attack analysis" label is removed from the
+  homepage and from `attacks.js`: the score is a deterministic fit formula, and
+  the dial now reads "FIT SCORE". The README no longer describes the academy
+  as AI.
+- **Event news.** `events.json` no longer says the Attack Planner is "on the
+  way"; it now announces the live planner and links to `planner.html`. The
+  no-JavaScript seasonal card no longer contains filler about "PekkaDex
+  developers" and links to seasonal cosmetics.
+- **Menu.** The 13 destinations are grouped into Play, Archive and Your
+  village, and the ☰ button is now present at every width, so desktop visitors
+  can finally reach the Attack Planner, Troops, Memes, Profile and the rest.
+  The header "Attack" link now goes to the Army Library (`armies.html`), the
+  same destination as the bottom "Attack" tab, instead of `attack-guides.html`.
+- Service-worker cache is `pekkadex-v30`; stylesheet/script cache-busters were
+  restamped.
+
 ## 2026-11-29 — Phase 1: one header, visible focus, chrome cache-busting
 
 - The header is no longer copied into ten HTML files. Each page keeps an empty

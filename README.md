@@ -2,7 +2,7 @@
 
 https://beluga-meow.github.io/ClashDex/
 
-A fan-made Clash of Clans companion: player lookup, base library, AI attack
+A fan-made Clash of Clans companion: player lookup, base library, attack
 academy, the Clash Heroes Encyclopedia and a game-verified profile.
 
 Unofficial. Not affiliated with, endorsed, sponsored or specifically approved

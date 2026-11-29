@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "note": "PekkaDex news only. In-game dates are never guessed here: Supercell owns that schedule, and the recurring event countdown on the homepage is a separate, clearly-labelled best-effort reminder.",
   "events": [
     {
@@ -24,14 +24,14 @@
       "linkLabel": "Browse cosmetics"
     },
     {
-      "id": "planner-roadmap",
-      "date": "2026-11-24",
-      "kind": "roadmap",
-      "badge": "In development",
-      "title": "Attack Planner preview",
-      "body": "A manual planner is on the way: place the defences you can see, then read which of the ranked armies fits the base. It is not live yet, and the teaser says so.",
-      "link": "#planner",
-      "linkLabel": "See what is planned"
+      "id": "planner-live",
+      "date": "2026-11-29",
+      "kind": "update",
+      "badge": "Planner live",
+      "title": "The Attack Planner is open",
+      "body": "Mark the defences you can see on a 12×12 grid, set the enemy Town Hall, and the planner ranks the armies on file by fit. It does not read screenshots, levels or walls.",
+      "link": "./planner.html",
+      "linkLabel": "Open the Attack Planner"
     },
     {
       "id": "official-news",

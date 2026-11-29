@@ -14,22 +14,38 @@
 
   const SPRITE = "./assets/icons/icons.svg";
 
-  /* The full 13-destination menu. Every href points at a page or section that
-     exists in this repo, so the drawer never contains a dead link. */
-  const MENU = [
-    { href: "./index.html", icon: "home", label: "Home", note: "The kingdom overview" },
-    { href: "./index.html#player-finder", icon: "search", label: "Players", note: "Find a player or clan" },
-    { href: "./bases.html", icon: "bases", label: "Base Library", note: "Layouts with copy links" },
-    { href: "./armies.html", icon: "attack", label: "Attack Academy", note: "Armies and attack plans" },
-    { href: "./attack-guides.html", icon: "spark", label: "Attack Guides", note: "Queen Walk and attack school" },
-    { href: "./planner.html", icon: "bases", label: "Attack Planner", note: "Draw the base, read the plan" },
-    { href: "./heroes.html", icon: "heroes", label: "Encyclopedia", note: "Heroes, gear, skins, pets" },
-    { href: "./heroes.html#heroes", icon: "heroes", label: "Heroes", note: "The six-hero roster" },
-    { href: "./heroes.html#equipment", icon: "gear", label: "Equipment", note: "Gear, levels and loadouts" },
-    { href: "./troops.html", icon: "attack", label: "Troops", note: "Troops and Super Troops" },
-    { href: "./memes.html", icon: "palette", label: "Memes & Emotes", note: "The community gallery" },
-    { href: "./upgrades.html", icon: "gear", label: "Village Tools", note: "Time to max and tracker" },
-    { href: "./profile.html", icon: "user", label: "Profile", note: "Your saved player tag" },
+  /* The full 13-destination menu, grouped so the drawer reads as three short
+     lists instead of one 13-item wall. Every href points at a page or section
+     that exists in this repo, so the drawer never contains a dead link. */
+  const MENU_GROUPS = [
+    {
+      title: "Play",
+      items: [
+        { href: "./index.html", icon: "home", label: "Home", note: "The kingdom overview" },
+        { href: "./index.html#player-finder", icon: "search", label: "Players", note: "Find a player or clan" },
+        { href: "./bases.html", icon: "bases", label: "Base Library", note: "Layouts with copy links" },
+        { href: "./armies.html", icon: "attack", label: "Attack Academy", note: "Armies and attack plans" },
+        { href: "./attack-guides.html", icon: "spark", label: "Attack Guides", note: "Queen Walk and attack school" },
+        { href: "./planner.html", icon: "bases", label: "Attack Planner", note: "Draw the base, read the plan" },
+      ],
+    },
+    {
+      title: "Archive",
+      items: [
+        { href: "./heroes.html", icon: "heroes", label: "Encyclopedia", note: "Heroes, gear, skins, pets" },
+        { href: "./heroes.html#heroes", icon: "heroes", label: "Heroes", note: "The six-hero roster" },
+        { href: "./heroes.html#equipment", icon: "gear", label: "Equipment", note: "Gear, levels and loadouts" },
+        { href: "./troops.html", icon: "attack", label: "Troops", note: "Troops and Super Troops" },
+        { href: "./memes.html", icon: "palette", label: "Memes & Emotes", note: "The community gallery" },
+      ],
+    },
+    {
+      title: "Your village",
+      items: [
+        { href: "./upgrades.html", icon: "gear", label: "Village Tools", note: "Time to max and tracker" },
+        { href: "./profile.html", icon: "user", label: "Profile", note: "Your saved player tag" },
+      ],
+    },
   ];
 
   const TABS = [
@@ -45,7 +61,7 @@
     { href: "./index.html", icon: "nav-home", label: "Home", pages: ["home"] },
     { href: "./index.html#player-finder", icon: "nav-players", label: "Players", pages: [] },
     { href: "./bases.html", icon: "nav-bases", label: "Bases", pages: ["bases"] },
-    { href: "./attack-guides.html", icon: "nav-attack", label: "Attack", pages: ["attacks", "guides"] },
+    { href: "./armies.html", icon: "nav-attack", label: "Attack", pages: ["attacks"] },
     { href: "./heroes.html", icon: "nav-heroes", label: "Heroes", pages: ["heroes"] },
     { href: "./upgrades.html", sprite: "gear", label: "Tools", pages: ["tools"] },
   ];
@@ -107,7 +123,7 @@
         <span>PEKKA<span class="brand-accent">DEX</span><small>${subtitle}</small></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">${links}</nav>
-      <button class="mobile-menu" id="pdxMenuBtn" type="button" aria-label="Open the full menu" aria-expanded="false" aria-controls="pdxDrawer">☰</button>
+      <button class="menu-btn" id="pdxMenuBtn" type="button" aria-label="Open the full menu" aria-expanded="false" aria-controls="pdxDrawer">☰</button>
       <div class="header-actions">
         <button class="nav-app" id="installApp" type="button" hidden>
           ${icon("gear", 22)}Install
@@ -135,16 +151,22 @@
           ${icon("close")}
         </button>
       </div>
-      <ul class="pdx-drawer__list">
-        ${MENU.map(item => `
-          <li>
-            <a class="pdx-drawer__link" href="${item.href}"
-               ${isCurrent(item.href, page) ? 'aria-current="page"' : ""}>
-              ${icon(item.icon)}
-              <span>${item.label}<small>${item.note}</small></span>
-            </a>
-          </li>`).join("")}
-      </ul>`;
+      <div class="pdx-drawer__scroll">
+        ${MENU_GROUPS.map(group => `
+          <section class="pdx-drawer__group">
+            <h3 class="pdx-drawer__group-title">${group.title}</h3>
+            <ul class="pdx-drawer__list">
+              ${group.items.map(item => `
+                <li>
+                  <a class="pdx-drawer__link" href="${item.href}"
+                     ${isCurrent(item.href, page) ? 'aria-current="page"' : ""}>
+                    ${icon(item.icon)}
+                    <span>${item.label}<small>${item.note}</small></span>
+                  </a>
+                </li>`).join("")}
+            </ul>
+          </section>`).join("")}
+      </div>`;
     document.body.appendChild(drawer);
     return drawer;
   }

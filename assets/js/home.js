@@ -44,9 +44,8 @@
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "banner__dot";
-      dot.setAttribute("role", "tab");
       dot.setAttribute("aria-label", "Show slide " + (i + 1) + " of " + slides.length + ": " + labelOf(slide));
-      dot.setAttribute("aria-selected", i === 0 ? "true" : "false");
+      dot.setAttribute("aria-current", i === 0 ? "true" : "false");
       dot.addEventListener("click", () => { show(i, true); restart(); });
       dotsBox.append(dot);
       return dot;
@@ -61,16 +60,28 @@
         slide.classList.toggle("is-active", active);
         slide.setAttribute("aria-hidden", active ? "false" : "true");
       });
-      dots.forEach((dot, i) => dot.setAttribute("aria-selected", i === index ? "true" : "false"));
+      dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index ? "true" : "false"));
       if (announce && status) status.textContent = "Slide " + (index + 1) + " of " + slides.length + ": " + labelOf(slides[index]);
     }
 
+    const pauseButton = $("[data-banner-pause]", banner);
+    let paused = reduceMotion();
     const stop = () => { if (timer) { clearInterval(timer); timer = 0; } };
     const start = () => {
-      if (timer || reduceMotion() || document.hidden) return;
+      if (timer || paused || document.hidden) return;
       timer = window.setInterval(() => show(index + 1), 7000);
     };
     const restart = () => { stop(); start(); };
+    function setPaused(value) {
+      paused = value;
+      if (paused) stop(); else start();
+      if (pauseButton) {
+        pauseButton.textContent = paused ? "Play" : "Pause";
+        pauseButton.setAttribute("aria-pressed", paused ? "true" : "false");
+        pauseButton.setAttribute("aria-label", paused ? "Play the highlights" : "Pause the highlights");
+      }
+    }
+    if (pauseButton) pauseButton.addEventListener("click", () => setPaused(!paused));
 
     banner.addEventListener("pointerenter", stop);
     banner.addEventListener("pointerleave", restart);
@@ -89,7 +100,7 @@
     document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
 
     show(0);
-    start();
+    setPaused(paused);
   }
 
   /* ------------------------------------------------------------- events */
@@ -175,9 +186,13 @@
         ? "A hero pet from the PekkaDex archive. Open the Pets tab for the full list and pairings."
         : "A " + (HERO_NAMES[item.hero] || "hero") + " skin from the PekkaDex archive. Open the cosmetics tab for the full set.";
     if (link) {
-      link.href = item.kind === "pet" ? "./heroes.html#pets"
-        : item.kind === "scenery" ? "./heroes.html#cosmetics/sceneries"
-          : "./heroes.html#cosmetics/skins";
+      const target = item.kind === "pet"
+        ? { href: "./heroes.html#pets", label: "Open the pets tab" }
+        : item.kind === "scenery"
+          ? { href: "./heroes.html#cosmetics/sceneries", label: "Open the scenery gallery" }
+          : { href: "./heroes.html#cosmetics/skins", label: "Open the skin gallery" };
+      link.href = target.href;
+      link.textContent = target.label;
     }
   }
 

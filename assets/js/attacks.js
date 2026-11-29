@@ -292,7 +292,7 @@
             : null)).join("");
 
       $("#atkAnalysis").innerHTML = `
-        <div class="atk-dial" style="--p:${result.score}%"><span>${result.score}</span><small>AI SCORE</small></div>
+        <div class="atk-dial" style="--p:${result.score}%"><span>${result.score}</span><small>FIT SCORE</small></div>
         <div class="atk-verdict">
           <b>${esc(analysisTarget.name)} · Grade ${result.grade}</b>
           <p>${esc(result.verdict)}</p>
@@ -342,7 +342,7 @@
     });
     sec.appendChild(box);
     const sub = $(".section-subtitle", sec);
-    if (sub) sub.textContent = "AI attack analysis and the best, hottest and most recommended attacks for every Town Hall.";
+    if (sub) sub.textContent = "Score each attack by Town Hall fit and base style, then read the ranked picks.";
 
     box.addEventListener("click", event => {
       const button = event.target.closest("[data-th]");

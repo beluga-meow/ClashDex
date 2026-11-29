@@ -14,9 +14,9 @@
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
   <link rel="stylesheet" href="./assets/css/components.css?v=9ecb750d">
-  <link rel="stylesheet" href="./assets/css/chrome.css?v=db7f23fc">
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=ca403a71">
   <script src="./assets/js/media.js" defer></script>
-  <link rel="stylesheet" href="./assets/css/home.css?v=df6472b1">
+  <link rel="stylesheet" href="./assets/css/home.css?v=49fb5606">
   <link rel="stylesheet" href="./assets/css/villager.css?v=acd85999">
 </head>
 <body class="home-page" data-guide="home" data-page="home">
@@ -31,25 +31,21 @@
   <header class="site-header" data-chrome-header>
     <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
   </header>
-  <script src="./assets/js/chrome.js?v=ccbd4464"></script>
+  <script src="./assets/js/chrome.js?v=da6b8722"></script>
 
   <main id="home">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> The ultimate Clash companion</p>
         <h1>Your village.<br><span>Your strategy.</span><br>Your legacy.</h1>
-        <p class="hero-text">Look up players and clans, browse real base links, plan attacks and explore every hero, skin and scenery.</p>
+        <p class="hero-text">Look up players and clans, browse base layouts, plan attacks and explore every hero, skin and scenery.</p>
         <div class="hero-buttons">
           <a class="button button-gold" href="#player-finder">Search a player <span aria-hidden="true">→</span></a>
           <a class="button button-ghost" href="./bases.html">Browse base layouts</a>
         </div>
         <div class="hero-proof">
-          <div class="proof-avatars" aria-hidden="true">
-            <span><svg class="pdx-ico" width="18" height="18" focusable="false"><use href="./assets/icons/icons.svg#i-heroes"></use></svg></span>
-            <span><svg class="pdx-ico" width="18" height="18" focusable="false"><use href="./assets/icons/icons.svg#i-user"></use></svg></span>
-            <span><svg class="pdx-ico" width="18" height="18" focusable="false"><use href="./assets/icons/icons.svg#i-attack"></use></svg></span>
-          </div>
-          <div><strong>Made for Chiefs</strong><small>One place for your Clash journey</small></div>
+          <span class="hero-proof__badge" aria-hidden="true"><svg class="pdx-ico" width="18" height="18" focusable="false"><use href="./assets/icons/icons.svg#i-spark"></use></svg></span>
+          <div><strong>Fan-made &amp; free</strong><small>Browse the archive without an account</small></div>
         </div>
       </div>
       <div class="hero-art" role="img" aria-label="A cartoon stone castle on a green hill under a sunny sky">
@@ -110,8 +106,9 @@
       </div>
       <div class="banner__nav" data-banner-nav hidden>
         <button class="banner__arrow" type="button" data-banner-prev aria-label="Previous highlight">‹</button>
-        <div class="banner__dots" data-banner-dots role="tablist" aria-label="Choose a highlight"></div>
+        <div class="banner__dots" data-banner-dots role="group" aria-label="Choose a highlight"></div>
         <button class="banner__arrow" type="button" data-banner-next aria-label="Next highlight">›</button>
+        <button class="banner__pause" type="button" data-banner-pause aria-label="Pause the highlights" aria-pressed="false">Pause</button>
       </div>
       <p class="banner__status" data-banner-status role="status" aria-live="polite"></p>
     </section>
@@ -119,19 +116,19 @@
     <section class="quick-tiles" aria-label="Quick actions">
       <a class="quick-tile" href="./upgrades.html#tracker">
         <span class="quick-tile__ico" aria-hidden="true"><svg class="pdx-ico" width="24" height="24" focusable="false"><use href="./assets/icons/icons.svg#i-gear"></use></svg></span>
-        <span class="quick-tile__body"><strong>Upgrade tracker</strong><small>Builders, boosts &amp; queues</small></span>
+        <span class="quick-tile__body"><strong>Upgrade tracker</strong><small>Builders &amp; queues</small></span>
       </a>
       <a class="quick-tile" href="#planner">
         <span class="quick-tile__ico" aria-hidden="true"><svg class="pdx-ico" width="24" height="24" focusable="false"><use href="./assets/icons/icons.svg#i-attack"></use></svg></span>
-        <span class="quick-tile__body"><strong>Attack planner</strong><small>Place a base, read the fit</small></span>
+        <span class="quick-tile__body"><strong>Attack planner</strong><small>Read the base fit</small></span>
       </a>
       <a class="quick-tile" href="./bases.html">
         <span class="quick-tile__ico" aria-hidden="true"><svg class="pdx-ico" width="24" height="24" focusable="false"><use href="./assets/icons/icons.svg#i-bases"></use></svg></span>
-        <span class="quick-tile__body"><strong>Base library</strong><small>Copy Base links</small></span>
+        <span class="quick-tile__body"><strong>Base library</strong><small>Copy links</small></span>
       </a>
       <a class="quick-tile" href="#player-finder">
         <span class="quick-tile__ico" aria-hidden="true"><svg class="pdx-ico" width="24" height="24" focusable="false"><use href="./assets/icons/icons.svg#i-search"></use></svg></span>
-        <span class="quick-tile__body"><strong>Player finder</strong><small>Tag or name lookup</small></span>
+        <span class="quick-tile__body"><strong>Player finder</strong><small>Tag or name</small></span>
       </a>
     </section>
 
@@ -140,7 +137,7 @@
         <div>
           <p class="eyebrow">Fresh from the archive</p>
           <h2>Pick <span>of the day</span></h2>
-          <p class="section-subtitle">One item from the verified archive, chosen by the date. No sponsorship, no promoted placement.</p>
+          <p class="section-subtitle">One item from the archive, chosen by the date. No sponsorship, no promoted placement.</p>
         </div>
         <span class="section-badge">Rotates daily</span>
       </div>
@@ -254,14 +251,14 @@
         <div>
           <p class="eyebrow">Designed to defend</p>
           <h2>Base <span>Library</span></h2>
-          <p class="section-subtitle">Layouts with a real in-game Copy Base link — nothing invented.</p>
+          <p class="section-subtitle">Layouts with a Copy Base link on file — nothing invented.</p>
         </div>
-        <span class="section-badge">Town Hall 1–19</span>
+        <span class="section-badge">TH9–18 · 18 layouts</span>
       </div>
       <div class="pdx-panel home-cta">
         <div>
           <h3>Every layout lives in the Base Library</h3>
-          <p class="pdx-note">The library lists only bases whose Copy Base link is on file, Town Hall 1 to 19, with War, Trophy, Hybrid and Farming filters. Town Halls without a link show an honest empty state instead of a placeholder.</p>
+          <p class="pdx-note">The library lists only bases whose Copy Base link is on file — Town Hall 9 to 18 today, with War, Trophy, Hybrid and Farming filters. Town Halls without a link show an honest empty state instead of a placeholder.</p>
         </div>
         <div class="home-cta__actions">
           <a class="pdx-btn" href="./bases.html">Open the Base Library</a>
@@ -330,7 +327,7 @@
         <div>
           <p class="eyebrow">Master the battlefield</p>
           <h2>Attack <span>Academy</span></h2>
-          <p class="section-subtitle">AI attack analysis and the best attacks for every Town Hall.</p>
+          <p class="section-subtitle">Rate each attack by Town Hall fit, then read the ranked picks.</p>
         </div>
         <div class="section-heading__links">
           <a class="text-link" href="./attack-guides.html">Attack Guides &amp; Queen Walk <span aria-hidden="true">→</span></a>
@@ -382,9 +379,10 @@
         <article class="event-card">
           <div class="event-symbol" aria-hidden="true"><svg class="pdx-ico" width="26" height="26" focusable="false"><use href="./assets/icons/icons.svg#i-spark"></use></svg></div>
           <div>
-            <span class="event-kicker">Seasonal spotlight</span>
-            <h3>Seasonal celebrations</h3>
-            <p>Seasonal themes and featured content are managed and published by PekkaDex developers.</p>
+            <span class="event-kicker">Seasonal cosmetics</span>
+            <h3>Seasonal skins &amp; sceneries</h3>
+            <p>Seasonal skins and sceneries sit in the archive with their season listed whenever the data has one.</p>
+            <a class="small-action" href="./heroes.html#cosmetics/skins">Browse seasonal cosmetics</a>
           </div>
         </article>
         <article class="event-card">
@@ -434,10 +432,10 @@
   <script src="./assets/js/install.js?v=719608c8"></script>
   <script src="./assets/js/timers.js?v=921383de"></script>
   <script src="./assets/js/app.js?v=1aaa99aa"></script>
-  <script src="./assets/js/attacks.js?v=9a6657c5"></script>
+  <script src="./assets/js/attacks.js?v=38369464"></script>
   <script src="./assets/js/profile-nav.js?v=08a83389"></script>
   <script src="./assets/js/auth.js?v=d96030e2"></script>
   <script src="./assets/js/villager.js?v=897be543"></script>
-  <script src="./assets/js/home.js?v=c45eb605" defer></script>
+  <script src="./assets/js/home.js?v=3a9d8eca" defer></script>
 </body>
 </html>

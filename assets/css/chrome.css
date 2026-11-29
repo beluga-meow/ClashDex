@@ -114,8 +114,9 @@
 @media (max-width: 620px) { .header-actions .nav-app { display: none; } }
 .header-cta:hover { background: var(--c-paper-100); }
 .header-cta:focus-visible { outline: var(--focus); outline-offset: 2px; }
-.mobile-menu {
-  display: none;
+.menu-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   min-width: var(--tap);
@@ -129,11 +130,11 @@
   cursor: pointer;
   box-shadow: 0 3px 0 var(--c-gold-700);
 }
-.mobile-menu:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.menu-btn:focus-visible { outline: var(--focus); outline-offset: 2px; }
 
 @media (max-width: 1060px) {
   .main-nav { display: none; }
-  .mobile-menu { display: inline-flex; margin-left: auto; }
+  .menu-btn { margin-left: auto; }
   .brand small { display: none; }
 }
 @media (max-width: 420px) {
@@ -169,18 +170,32 @@
   font: 400 var(--fs-lg) var(--font-display);
   text-shadow: 0 2px 0 var(--c-wood-900);
 }
-.pdx-drawer__list {
-  margin: 0;
-  padding: var(--s-3) var(--s-3) calc(var(--s-8) + env(safe-area-inset-bottom, 0px));
-  list-style: none;
+.pdx-drawer__scroll {
   overflow: auto;
   overscroll-behavior: contain;
+  padding: var(--s-3) var(--s-3) calc(var(--s-8) + env(safe-area-inset-bottom, 0px));
+}
+.pdx-drawer__group + .pdx-drawer__group { margin-top: var(--s-4); }
+.pdx-drawer__group-title {
+  margin: 0 0 var(--s-2);
+  color: #ffe778;
+  font: 400 var(--fs-sm) var(--font-display);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 var(--c-wood-900);
+}
+.pdx-drawer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: var(--s-2);
   align-content: start;
 }
-.pdx-drawer__link {
+/* Two classes so the dark label wins over page rules such as
+   `body.home-page a { color: inherit }`. */
+.pdx-drawer .pdx-drawer__link {
   display: flex;
   align-items: center;
   gap: var(--s-2);
