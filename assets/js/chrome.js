@@ -1,11 +1,10 @@
 /* PekkaDex — shared page chrome.
 
-   Every page carries the same static header markup (.site-header); this script
-   adds the one full-screen menu drawer and one bottom tab bar, then keeps the
-   current page marked. It replaces the two older menus (the homepage's
-   .main-nav dropdown and the per-page .cx-tabbar copy in each HTML file), so
-   there is a single navigation to maintain and no link that points at a page
-   that has not been built yet.
+   One script owns the whole chrome: the sticky header (.site-header), the one
+   full-screen menu drawer, the one bottom tab bar and the service-worker
+   registration. Pages carry only `<header class="site-header"
+   data-chrome-header></header>`; the brand, the six main-nav links and the
+   profile button are rendered here, once, so no page can drift from another.
 
    No data is fetched here. */
 (() => {
@@ -41,8 +40,40 @@
     { href: "./heroes.html", icon: "heroes", label: "Heroes", page: "heroes" },
   ];
 
+  /* The six header links, and which pages mark them current. */
+  const NAV = [
+    { href: "./index.html", icon: "nav-home", label: "Home", pages: ["home"] },
+    { href: "./index.html#player-finder", icon: "nav-players", label: "Players", pages: [] },
+    { href: "./bases.html", icon: "nav-bases", label: "Bases", pages: ["bases"] },
+    { href: "./attack-guides.html", icon: "nav-attack", label: "Attack", pages: ["attacks", "guides"] },
+    { href: "./heroes.html", icon: "nav-heroes", label: "Heroes", pages: ["heroes"] },
+    { href: "./upgrades.html", sprite: "gear", label: "Tools", pages: ["tools"] },
+  ];
+
+  /* Brand subtitle per page — the only part of the header that changes. */
+  const SUBTITLES = {
+    index: "YOUR KINGDOM COMPANION",
+    heroes: "CLASH HEROES ENCYCLOPEDIA",
+    bases: "BASE LIBRARY",
+    armies: "ARMY LIBRARY",
+    "attack-guides": "ATTACK GUIDES",
+    planner: "ATTACK PLANNER",
+    upgrades: "VILLAGE TOOLS",
+    troops: "TROOP LIBRARY",
+    memes: "MEMES &amp; EMOTES",
+    profile: "YOUR PROFILE",
+  };
+
+  /* Brand mark per page, matching the icon each page used before. */
+  const BRAND_MARKS = { planner: "bases", memes: "palette" };
+
   const $ = (selector, root = document) => root.querySelector(selector);
-  const icon = name => `<svg class="pdx-ico" aria-hidden="true" focusable="false"><use href="${SPRITE}#i-${name}"></use></svg>`;
+  const icon = (name, size) => `<svg class="pdx-ico"${size ? ` width="${size}" height="${size}"` : ""} aria-hidden="true" focusable="false"><use href="${SPRITE}#i-${name}"></use></svg>`;
+
+  /* The page's file name without .html — "index", "bases", "attack-guides". */
+  function fileKey() {
+    return (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+  }
 
   /* Which tab is "on": the page's own data-page wins, otherwise the file name. */
   function currentPage() {
@@ -54,6 +85,37 @@
     if (file === "heroes") return "heroes";
     if (file === "upgrades") return "tools";
     return file === "index" ? "home" : file;
+  }
+
+  /* ------------------------------------------------------------- header */
+  function renderHeader() {
+    const host = $("[data-chrome-header]");
+    if (!host) return;
+    const page = currentPage();
+    const key = fileKey();
+    const subtitle = SUBTITLES[key] || SUBTITLES.index;
+    const links = NAV.map(item => {
+      const current = item.pages.includes(page) ? ' aria-current="page"' : "";
+      const mark = item.sprite
+        ? icon(item.sprite, 22)
+        : `<img class="nav-ico" src="./assets/icons/${item.icon}.png" alt="" width="24" height="24" decoding="async">`;
+      return `<a href="${item.href}"${current}>${mark}${item.label}</a>`;
+    }).join("");
+    host.innerHTML = `
+      <a class="brand" href="./index.html" aria-label="PekkaDex home">
+        <span class="brand-mark" aria-hidden="true">${icon(BRAND_MARKS[key] || "attack", 22)}</span>
+        <span>PEKKA<span class="brand-accent">DEX</span><small>${subtitle}</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">${links}</nav>
+      <button class="mobile-menu" id="pdxMenuBtn" type="button" aria-label="Open the full menu" aria-expanded="false" aria-controls="pdxDrawer">☰</button>
+      <div class="header-actions">
+        <button class="nav-app" id="installApp" type="button" hidden>
+          ${icon("gear", 22)}Install
+        </button>
+        <a class="header-cta" href="./profile.html" data-profile-link aria-label="Open your profile" title="Your profile">
+          ${icon("user", 22)}
+        </a>
+      </div>`;
   }
 
   /* ------------------------------------------------------------- drawer */
@@ -189,11 +251,26 @@
     });
   }
 
-  function start() {
-    buildTabbar();
-    wire();
+  /* ------------------------------------------------- service worker */
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("./service-worker.js?v=21").then(r => r.update()).catch(() => {});
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!window.__r) { window.__r = 1; location.reload(); }
+    });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
-  else start();
+  function boot() {
+    renderHeader();
+    const after = () => { buildTabbar(); wire(); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", after, { once: true });
+    else after();
+    registerServiceWorker();
+  }
+
+  /* The header stub is directly above this script, so the header renders while
+     the page is still parsing and never flashes empty. If an older page loads
+     the script in <head>, boot waits for the body. */
+  if (document.body) boot();
+  else document.addEventListener("DOMContentLoaded", boot, { once: true });
 })();

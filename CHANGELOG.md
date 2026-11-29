@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-11-29 — Phase 1: one header, visible focus, chrome cache-busting
+
+- The header is no longer copied into ten HTML files. Each page keeps an empty
+  `<header class="site-header" data-chrome-header>` and `chrome.js` renders the
+  brand, the six main-nav links and the profile button from one table, choosing
+  the subtitle and brand mark from the page name. The script now sits directly
+  under that shell, so the bar is drawn while the page parses and never flashes
+  empty. A `<noscript>` list keeps the main destinations reachable with
+  JavaScript off.
+- Keyboard focus is visible again on the cream paper panels: the ring is a 3px
+  gold outline with a 2px ink edge outside it, which reads on the wood chrome,
+  the sky-blue page and the paper panels alike. The old single white ring
+  disappeared on paper. Text fields keep their dark ring.
+- `chrome.css` is cache-busted with the same content hash as every other
+  stylesheet (`node tools/stamp-versions.mjs`).
+- The service worker now registers from `chrome.js`, so it is registered on all
+  ten pages instead of the homepage only. Cache is `pekkadex-v29`.
+- `heroes.html` asked for the Lilita One stylesheet twice (a `preload` plus a
+  `stylesheet`); the redundant preload is gone.
+- The homepage quick tile for the Attack Planner no longer says "Soon": the
+  planner is live and the tile has always linked to it. Its unused
+  `.quick-tile__soon` rule is removed.
+
 ## 2026-11-28 — Troop usage accuracy and dead code removal
 
 - `troops.js` no longer substring-matches the whole army record. "Seen in"

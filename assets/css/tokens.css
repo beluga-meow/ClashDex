@@ -77,5 +77,8 @@
   --line-thin: 2px solid var(--c-wood-500);
   --tap: 44px;
   --page-max: 1120px;
-  --focus: 3px solid #fff;
+  /* Focus rings. The gold ring reads on the wood header and the sky-blue page;
+     components.css pairs it with a 1px ink edge for the cream paper panels,
+     where a white ring used to disappear. */
+  --focus: 3px solid var(--c-gold-300);
 }

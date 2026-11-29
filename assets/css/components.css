@@ -18,6 +18,21 @@
 }
 .pdx-skip:focus { top: var(--s-2); }
 
+/* One focus indicator for links and buttons. The gold outer ring reads on the
+   wood chrome and the sky-blue page; the 2px ink edge just outside the control
+   reads on the cream paper panels, where the old white ring vanished. These two
+   layers are marked important because cards and chips paint their own
+   decorative box-shadow, and losing the ring would make keyboard focus
+   invisible again. Text fields keep their own dark rings below. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--c-gold-300) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--c-ink) !important;
+}
+
 .pdx-ico {
   width: 1.35em;
   height: 1.35em;
@@ -151,6 +166,10 @@ button.pdx-card { cursor: pointer; font: inherit; padding: 0; }
 .pdx-btn:active { transform: translateY(2px); box-shadow: var(--sh-1); }
 .pdx-btn:focus-visible { outline: var(--focus); outline-offset: 2px; }
 .pdx-btn--wood { background: linear-gradient(var(--c-wood-400), var(--c-wood-500)); color: #ffeab8; text-shadow: 0 2px 0 var(--c-wood-800); }
+/* Wood close buttons sit on wood bars, so their ring stays gold rather than ink. */
+.pdx-drawer .pdx-btn:focus-visible,
+.pdx-sheet__bar .pdx-btn:focus-visible,
+.pdx-lightbox__bar .pdx-btn:focus-visible { outline-color: var(--c-gold-300); }
 .pdx-btn--sky { background: linear-gradient(#6fb6f0, var(--c-blue-500) 55%, #2468b0); color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
 .pdx-btn--danger { background: linear-gradient(#ff8068, var(--c-danger) 60%, #b3281d); color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
 .pdx-btn--sm { min-height: 38px; padding: var(--s-1) var(--s-3); font-size: var(--fs-sm); box-shadow: var(--sh-1); }

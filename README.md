@@ -56,7 +56,8 @@ assets/
     troops.js                  Troop Library ("seen in" parsed from army compositions only)
     planner.js                 Attack Planner grid, vision board and fit score
     memes.js                   Memes & Emotes gallery and viewer
-    chrome.js                  one header drawer (13 destinations) + bottom tabs
+    chrome.js                  the page chrome: header, 13-destination drawer, bottom
+                               tabs and the service-worker registration (every page)
     media.js                   global image-error silhouette fallback
     home.js                    homepage slider, events, daily pick, reveal
     install.js                 "Install app" menu entry (PWA install help)
@@ -148,10 +149,23 @@ duplicate id, an unknown hero/category reference or a base row without a real
 Copy Base link. Run `node tools/stamp-versions.mjs` after editing any CSS/JS
 that a page loads with `?v=`.
 
+## Shared chrome
+
+Every page carries only the empty shell `<header class="site-header"
+data-chrome-header>` plus `<script src="./assets/js/chrome.js">` directly below
+it. `chrome.js` renders the brand, the six main-nav links and the profile
+button from one table, picks the brand subtitle and mark from the page's file
+name, adds the drawer and bottom tab bar, and registers `service-worker.js` — so
+the nav cannot drift between pages and the PWA installs from any page, not just
+the homepage. A `<noscript>` list of the five main destinations stays in the
+shell for visitors without JavaScript.
+
 ## Design system
 
 Every page that opts in loads `tokens.css` then `components.css`. Nothing in
-them paints a page-specific layout, and there is no `!important`.
+them paints a page-specific layout. The one `!important` pair is the focus ring
+in `components.css`: it has to survive the decorative `box-shadow` on cards and
+chips, or keyboard focus becomes invisible again.
 
 - Spacing: `--s-1` 4px … `--s-8` 48px (8-point scale, 4px half step).
 - Type: Lilita One for display, the system UI stack for body copy. One web font.

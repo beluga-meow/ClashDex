@@ -12,12 +12,11 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
-  <link rel="stylesheet" href="./assets/css/tokens.css?v=db87c23f">
-  <link rel="stylesheet" href="./assets/css/components.css?v=8df6c753">
-  <link rel="stylesheet" href="./assets/css/chrome.css">
-  <script src="./assets/js/chrome.js"></script>
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
+  <link rel="stylesheet" href="./assets/css/components.css?v=9ecb750d">
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=db7f23fc">
   <script src="./assets/js/media.js" defer></script>
-  <link rel="stylesheet" href="./assets/css/home.css?v=da6b9d93">
+  <link rel="stylesheet" href="./assets/css/home.css?v=df6472b1">
   <link rel="stylesheet" href="./assets/css/villager.css?v=acd85999">
 </head>
 <body class="home-page" data-guide="home" data-page="home">
@@ -29,29 +28,10 @@
     <button class="announcement-close" id="closeAnnouncement" type="button" aria-label="Dismiss announcement">×</button>
   </div>
 
-  <header class="site-header">
-    <a class="brand" href="./index.html" aria-label="PekkaDex home">
-      <span class="brand-mark" aria-hidden="true"><svg class="pdx-ico" width="22" height="22" focusable="false"><use href="./assets/icons/icons.svg#i-attack"></use></svg></span>
-      <span>PEKKA<span class="brand-accent">DEX</span><small>YOUR KINGDOM COMPANION</small></span>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="./index.html" aria-current="page"><img class="nav-ico" src="./assets/icons/nav-home.png" alt="" width="24" height="24" decoding="async">Home</a>
-      <a href="./index.html#player-finder"><img class="nav-ico" src="./assets/icons/nav-players.png" alt="" width="24" height="24" decoding="async">Players</a>
-      <a href="./bases.html"><img class="nav-ico" src="./assets/icons/nav-bases.png" alt="" width="24" height="24" decoding="async">Bases</a>
-      <a href="./attack-guides.html"><img class="nav-ico" src="./assets/icons/nav-attack.png" alt="" width="24" height="24" decoding="async">Attack</a>
-      <a href="./heroes.html"><img class="nav-ico" src="./assets/icons/nav-heroes.png" alt="" width="24" height="24" decoding="async">Heroes</a>
-      <a href="./upgrades.html"><svg class="pdx-ico" width="22" height="22" aria-hidden="true" focusable="false"><use href="./assets/icons/icons.svg#i-gear"></use></svg>Tools</a>
-    </nav>
-    <button class="mobile-menu" id="pdxMenuBtn" type="button" aria-label="Open the full menu" aria-expanded="false" aria-controls="pdxDrawer">☰</button>
-    <div class="header-actions">
-      <button class="nav-app" id="installApp" type="button" hidden>
-        <svg class="pdx-ico" width="22" height="22" aria-hidden="true" focusable="false"><use href="./assets/icons/icons.svg#i-gear"></use></svg>Install
-      </button>
-      <a class="header-cta" href="./profile.html" data-profile-link aria-label="Open your profile" title="Your profile">
-        <svg class="pdx-ico" width="22" height="22" aria-hidden="true" focusable="false"><use href="./assets/icons/icons.svg#i-user"></use></svg>
-      </a>
-    </div>
+  <header class="site-header" data-chrome-header>
+    <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
   </header>
+  <script src="./assets/js/chrome.js?v=ccbd4464"></script>
 
   <main id="home">
     <section class="hero">
@@ -144,7 +124,6 @@
       <a class="quick-tile" href="#planner">
         <span class="quick-tile__ico" aria-hidden="true"><svg class="pdx-ico" width="24" height="24" focusable="false"><use href="./assets/icons/icons.svg#i-attack"></use></svg></span>
         <span class="quick-tile__body"><strong>Attack planner</strong><small>Place a base, read the fit</small></span>
-        <span class="quick-tile__soon">Soon</span>
       </a>
       <a class="quick-tile" href="./bases.html">
         <span class="quick-tile__ico" aria-hidden="true"><svg class="pdx-ico" width="24" height="24" focusable="false"><use href="./assets/icons/icons.svg#i-bases"></use></svg></span>
@@ -460,8 +439,5 @@
   <script src="./assets/js/auth.js?v=d96030e2"></script>
   <script src="./assets/js/villager.js?v=897be543"></script>
   <script src="./assets/js/home.js?v=c45eb605" defer></script>
-  <script>
-  if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=21").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!window.__r){window.__r=1;location.reload()}})}
-  </script>
 </body>
 </html>
