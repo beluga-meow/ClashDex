@@ -123,6 +123,15 @@ guides. Troop lists, spells and step plans are read from `armies.json` by the
 and unlock order only) and `guides.json` (supercharge, squads, Blacksmith).
 Unconfirmed records carry `"verified": false` and render an **Unverified** chip.
 
+`tools/rebuild-art-paths.mjs` is the single place that decides which picture an
+entry uses, and it writes `art` (the large view) and, for sceneries, `thumb`
+(the card). A scenery card prefers its own icon artwork while the lightbox
+keeps the in-game screenshot; a file already paired with one scenery is never
+reused for another, and when there is no icon the screenshot becomes both. The
+cosmetics gallery also shows how much art is on file (70 of 173 skins, 50 of 73
+sceneries today) and offers an **Only entries with art** filter, so placeholders
+are visible and avoidable rather than hidden.
+
 `tools/upscale-art.py` resamples small art with alpha bleed, a light denoise,
 Lanczos scaling, two unsharp passes and a re-thresholded alpha edge. It only
 ships an upscale where the UI really shows the art large: the skin sheet

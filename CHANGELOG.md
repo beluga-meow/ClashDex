@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-11-29 — Phase 3: skins and sceneries
+
+- **Scenery cards now show the scenery.** `tools/rebuild-art-paths.mjs` asked
+  for an icon thumbnail but still applied its default penalty against files
+  named "icon", so the icon never won and every card showed the 4:3 in-game
+  screenshot — the one where the diamond village grid takes up the middle.
+  The penalty is off for the card lookup, 31 sceneries gained their own
+  artwork, and a uniqueness guard stops one icon standing in for two entries
+  (Magic and Epic Magic); the screenshot stays as the fallback there.
+- **The lightbox keeps the large original.** The card is the artwork, the
+  full-screen view is still `Scenery_Ingame_*`, and a small "Card artwork"
+  thumbnail in the details shows the two are a pair. No `art` path changed and
+  no image file was modified or deleted.
+- Camera-style cropping no longer cuts portrait artwork: scenery card media
+  letterboxes instead of `object-fit: cover`, and the 16:10 card does not
+  stretch the portrait icons.
+- Cards say what they have — "Artwork + in-game view", "Artwork", "In-game
+  view" or "No art on file" — instead of always promising "View scenery".
+- The gallery states its art coverage (70 of 173 skins, 50 of 73 sceneries) and
+  adds an **Only entries with art** filter for both tabs, so the 103 skin
+  placeholders do not have to fill the grid. Nothing was removed: with the
+  filter off, every entry is still listed.
+- The scenery grid drops to two columns on phones instead of one oversized
+  card per row.
+- Service-worker cache is `pekkadex-v31`.
+
 ## 2026-11-29 — Phase 2: homepage and menu pass
 
 - **Hero.** The three decorative avatar bubbles behind "Made for Chiefs" are

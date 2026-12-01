@@ -295,8 +295,23 @@
 .skin-card .pdx-card__media { background: radial-gradient(circle at 50% 32%, rgba(255, 255, 255, .28), transparent 62%), linear-gradient(160deg, #6d4bd0, #2a1a5c); }
 .skin-card .pdx-card__media img { padding: var(--s-1); }
 .scenery-grid { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+@media (max-width: 620px) {
+  .scenery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+}
 .scenery-card .pdx-card__media { aspect-ratio: 16 / 10; border-bottom: var(--line); }
-.scenery-card .pdx-card__media img { object-fit: cover; }
+/* Some cards now show the scenery's portrait artwork instead of the 4:3
+   in-game screenshot, so the media must letterbox rather than crop either. */
+.scenery-card .pdx-card__media img { object-fit: contain; padding: var(--s-1); }
+.scenery-detail__art { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
+.scenery-detail__art img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border: 2px solid #2b3852;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, .06);
+}
+.scenery-detail__art figcaption { color: #b9c7de; font-size: var(--fs-xs); font-weight: 700; }
 .gallery-note { margin: 0; color: var(--c-ink-2); font-size: var(--fs-xs); }
 
 /* ---------- footer + disclaimer ---------- */
@@ -366,6 +381,16 @@
 .filter-bar .pdx-field { min-width: 0; }
 .filter-bar .pdx-select,
 .filter-bar .pdx-input { min-height: var(--tap); text-overflow: ellipsis; }
+.filter-bar .pdx-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  color: var(--c-ink);
+  font: 700 var(--fs-sm) var(--font-body);
+  cursor: pointer;
+}
+.filter-bar .pdx-check input { width: 22px; height: 22px; flex: 0 0 22px; accent-color: var(--c-green-500); }
 
 /* ---------- Phase 3: encyclopedia hero hall and filters ---------- */
 .hero-hall {

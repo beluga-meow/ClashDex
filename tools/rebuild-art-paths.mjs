@@ -286,14 +286,26 @@ write(skinsFile, skins);
 /* ------------------------------------------------------------ sceneries */
 const sceneriesFile = "assets/data/sceneries.json";
 const sceneries = read(sceneriesFile);
+const usedThumbs = new Set();
 for (const scenery of sceneries.sceneries) {
   const pool = sceneryPool.length ? sceneryPool : images;
-  const thumb = find(scenery.name, { pool, prefer: ["icon"], keepRenderWords: true });
+  /* The thumbnail is the scenery's own card artwork. `find` avoids icon files
+     by default because they are too small for a lightbox, but a card is
+     exactly what they are for, so the penalty has to be switched off here.
+     One icon must not stand in for two different sceneries, so a file already
+     paired with another entry is dropped and the screenshot thumbnail stays. */
+  let thumb = find(scenery.name, { pool, prefer: ["icon"], avoid: [], keepRenderWords: true });
+  if (thumb && usedThumbs.has(thumb.toLowerCase())) {
+    thumb = find(scenery.name, { pool, prefer: ["ingame", "screenshot"], keepRenderWords: true });
+  } else if (thumb) {
+    usedThumbs.add(thumb.toLowerCase());
+  }
   /* Full art prefers the in-game screenshot; the icon is only a fallback,
      because an icon blown up to a lightbox looks broken even when it loads. */
   const full = find(scenery.name, { pool, prefer: ["ingame", "screenshot"], avoid: [], keepRenderWords: true });
   const fullIsIcon = full && /icon/i.test(full.split("/").pop() || "");
   assign("scenery", scenery, full && !fullIsIcon ? full : (thumb || full));
+  if (thumb && thumb !== scenery.thumb) changes.push(`scenery thumb: ${scenery.name} -> ${thumb}`);
   scenery.thumb = thumb;
   report.sceneries[scenery.art ? 0 : 1]++;
 }

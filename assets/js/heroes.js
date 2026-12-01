@@ -30,7 +30,7 @@
     query: "",
     heroQuery: "",
     heroTarget: "all",
-    filters: { hero: "all", source: "all", season: "all", rarity: "all" },
+    filters: { hero: "all", source: "all", season: "all", rarity: "all", artOnly: false },
     loadout: {},
   };
 
@@ -576,6 +576,7 @@
     const root = $("#skinFilters");
     if (!root) return;
     const options = filterOptions(list);
+    const withArt = list.filter(item => item.thumb).length;
     root.innerHTML = `
       <div class="filter-bar__row">
         <label class="pdx-field"><span>Search</span>
@@ -589,10 +590,11 @@
         ${state.cosmetic === "skins" ? selectMarkup("filterRarity", "Rarity", "All", options.rarity) : ""}
       </div>
       <div class="filter-bar__row">
+        <label class="pdx-check"><input type="checkbox" id="filterArtOnly" ${state.filters.artOnly ? "checked" : ""}> Only entries with art</label>
         <button class="pdx-btn pdx-btn--wood filter-clear" type="button" data-filter-reset>Clear filters</button>
-        <p class="gallery-note">${options.source.length || options.season.length
+        <p class="gallery-note">${withArt} of ${list.length} have art on file; the rest keep a labelled silhouette. ${options.source.length || options.season.length
           ? "Filters apply as you type."
-          : "Season, source and rarity are not confirmed for these entries yet, so only the name and hero filters do anything."}</p>
+          : `Season, source and rarity are not confirmed for these entries yet, so only the name${state.cosmetic === "skins" ? ", hero" : ""} and art filters do anything.`}</p>
       </div>`;
 
     const map = { filterHero: "hero", filterSource: "source", filterSeason: "season", filterRarity: "rarity" };
@@ -612,6 +614,7 @@
 
   function filteredSkins() {
     return state.data.skins.filter(skin =>
+      (!state.filters.artOnly || Boolean(skin.thumb)) &&
       (state.filters.hero === "all" || skin.hero === state.filters.hero) &&
       (state.filters.source === "all" || skin.source === state.filters.source) &&
       (state.filters.season === "all" || skin.season === state.filters.season) &&
@@ -621,6 +624,7 @@
 
   function filteredSceneries() {
     return state.data.sceneries.filter(scenery =>
+      (!state.filters.artOnly || Boolean(scenery.thumb)) &&
       (state.filters.source === "all" || scenery.source === state.filters.source) &&
       (state.filters.season === "all" || scenery.season === state.filters.season) &&
       matchesQuery(scenery));
@@ -640,13 +644,21 @@
   }
 
   function sceneryCard(scenery) {
+    /* The card uses the scenery's own artwork; the in-game screenshot is the
+       large view in the lightbox. Entries that only have one of the two say so
+       instead of promising a view that is not there. */
+    const thumbIsArtwork = scenery.thumb && /icon/i.test(scenery.thumb.split("/").pop());
+    const meta = !scenery.thumb ? "No art on file"
+      : thumbIsArtwork && scenery.art && scenery.art !== scenery.thumb ? "Artwork + in-game view"
+        : thumbIsArtwork ? "Artwork"
+          : "In-game view";
     return `<button class="pdx-card scenery-card" type="button" data-scenery="${esc(scenery.id)}">
       <span class="pdx-card__media">
         ${artMarkup(scenery.thumb, `${scenery.name} scenery`, 320, 200)}
       </span>
       <span class="pdx-card__body">
         <span class="pdx-card__title">${esc(scenery.name)}</span>
-        <span class="pdx-card__meta">View scenery</span>
+        <span class="pdx-card__meta">${meta}</span>
       </span>
     </button>`;
   }
@@ -742,7 +754,14 @@
     if (!scenery) return;
     $("#sceneryTitle").textContent = scenery.name;
     $("#sceneryArt").innerHTML = artMarkup(scenery.art, `${scenery.name} full preview`, 1200, 800);
+    const cardArt = scenery.thumb && scenery.art && scenery.thumb !== scenery.art
+      ? `<figure class="scenery-detail__art">
+          <img src="${esc(scenery.thumb)}" alt="${esc(scenery.name)} card artwork" width="96" height="96" loading="lazy" decoding="async">
+          <figcaption>Card artwork</figcaption>
+        </figure>`
+      : "";
     $("#sceneryDetails").innerHTML = `
+      ${cardArt}
       <p><b>Release date:</b> ${esc(scenery.released || "Not on file yet")} · <b>Season:</b> ${esc(scenery.season || "Not listed yet")}</p>
       <p><b>Price:</b> ${esc(scenery.priceTier || "Not verified yet")} · <b>Source:</b> ${esc(scenery.source || "Not listed yet")}</p>
       <p>In-game price varies by region, and sceneries rotate in and out of the shop.</p>
@@ -815,7 +834,7 @@
 
       if (target.closest("[data-filter-reset]")) {
         state.query = "";
-        state.filters = { hero: "all", source: "all", season: "all", rarity: "all" };
+        state.filters = { hero: "all", source: "all", season: "all", rarity: "all", artOnly: false };
         renderCosmetics();
         return;
       }
@@ -846,6 +865,11 @@
 
     document.addEventListener("change", event => {
       const select = event.target;
+      if (select instanceof HTMLInputElement && select.id === "filterArtOnly") {
+        state.filters.artOnly = select.checked;
+        renderGalleryOnly();
+        return;
+      }
       if (!(select instanceof HTMLSelectElement)) return;
       const map = { filterHero: "hero", filterSource: "source", filterSeason: "season", filterRarity: "rarity" };
       const key = map[select.id];

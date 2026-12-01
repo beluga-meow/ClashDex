@@ -47,7 +47,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_9th_Clashiversary.webp",
-      "thumb": "./Scenery_Ingame_9th_Clashiversary.webp",
+      "thumb": "./Scenery_Icon_9th_Clashiversary.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -155,7 +155,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Chess.webp",
-      "thumb": "./Scenery_Ingame_Chess.webp",
+      "thumb": "./Scenery_Icon_Chess.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -191,7 +191,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Clash_Fest.webp",
-      "thumb": "./Scenery_Ingame_Clash_Fest.webp",
+      "thumb": "./Scenery_Icon_Clash_Fest.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -263,7 +263,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Clashy_Constructs.webp",
-      "thumb": "./Scenery_Ingame_Clashy_Constructs.webp",
+      "thumb": "./Scenery_Icon_Clashy_Constructs.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -353,7 +353,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Classic.webp",
-      "thumb": "./Scenery_Ingame_Classic.webp",
+      "thumb": "./Scenery_Icon_Classic.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -389,7 +389,7 @@
       "source": null,
       "priceTier": null,
       "art": "./scenery_cosmiccurse_portalpanic.webp",
-      "thumb": "./scenery_cosmiccurse_portalpanic.webp",
+      "thumb": "./scenery_icon_cosmiccurse_portalpanic.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -551,7 +551,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_HV_Egypt_Scenery.webp",
-      "thumb": "./Scenery_Ingame_HV_Egypt_Scenery.webp",
+      "thumb": "./Scenery_Icon_HV_Egypt_Scenery.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -569,7 +569,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Epic_Jungle.webp",
-      "thumb": "./Scenery_Ingame_Epic_Jungle.webp",
+      "thumb": "./Scenery_Icon_Epic_Jungle.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -587,7 +587,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Epic_Magic.webp",
-      "thumb": "./Scenery_Ingame_Epic_Magic.webp",
+      "thumb": "./Scenery_Icon_Epic_Magic.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -605,7 +605,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Epic_Winter.webp",
-      "thumb": "./Scenery_Ingame_Epic_Winter.webp",
+      "thumb": "./Scenery_Icon_Epic_Winter.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -677,7 +677,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Future.webp",
-      "thumb": "./Scenery_Ingame_Future.webp",
+      "thumb": "./Scenery_Icon_Future.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -695,7 +695,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Ghost.webp",
-      "thumb": "./Scenery_Ingame_Ghost.webp",
+      "thumb": "./Scenery_Icon_Ghost.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -713,7 +713,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Gingerbread.webp",
-      "thumb": "./Scenery_Ingame_Gingerbread.webp",
+      "thumb": "./Scenery_Icon_Gingerbread.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -749,7 +749,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Goblin_Caves.webp",
-      "thumb": "./Scenery_Ingame_Goblin_Caves.webp",
+      "thumb": "./Scenery_Icon_Goblin_Caves.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -785,7 +785,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Hog_Mountain.webp",
-      "thumb": "./Scenery_Ingame_Hog_Mountain.webp",
+      "thumb": "./Scenery_Icon_Hog_Mountain.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -821,7 +821,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Jungle.webp",
-      "thumb": "./Scenery_Ingame_Jungle.webp",
+      "thumb": "./Scenery_Icon_Jungle.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -839,7 +839,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Justice_Scenery.webp",
-      "thumb": "./Justice_Scenery.webp",
+      "thumb": "./Justice_Scenery_Icon.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -857,7 +857,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Magic_Theatre.webp",
-      "thumb": "./Scenery_Ingame_Magic_Theatre.webp",
+      "thumb": "./Scenery_Icon_Magic_Theatre.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -947,7 +947,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Painter.webp",
-      "thumb": "./Scenery_Ingame_Painter.webp",
+      "thumb": "./Scenery_Icon_Painter.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -965,7 +965,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Pirate.webp",
-      "thumb": "./Scenery_Ingame_Pirate.webp",
+      "thumb": "./Scenery_Icon_Pirate.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -983,7 +983,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Pixel.webp",
-      "thumb": "./Scenery_Ingame_Pixel.webp",
+      "thumb": "./Scenery_Icon_Pixel.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1001,7 +1001,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Primal.webp",
-      "thumb": "./Scenery_Ingame_Primal.webp",
+      "thumb": "./Scenery_Icon_Primal.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1019,7 +1019,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Pumpkin_Graveyard_Original.webp",
-      "thumb": "./Scenery_Ingame_Pumpkin_Graveyard_Original.webp",
+      "thumb": "./Scenery_Icon_Pumpkin_Graveyard.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1037,7 +1037,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Royale.webp",
-      "thumb": "./Scenery_Ingame_Royale.webp",
+      "thumb": "./Scenery_Icon_Royale.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1055,7 +1055,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Shadow.webp",
-      "thumb": "./Scenery_Ingame_Shadow.webp",
+      "thumb": "./Scenery_Icon_Shadow.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1091,7 +1091,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Snow_Day.webp",
-      "thumb": "./Scenery_Ingame_Snow_Day.webp",
+      "thumb": "./Scenery_Icon_Snow_Day.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1127,7 +1127,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Space_Scenery.webp",
-      "thumb": "./Scenery_Ingame_Space_Scenery.webp",
+      "thumb": "./Scenery_Icon_Space_Scenery.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1145,7 +1145,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Spooky.webp",
-      "thumb": "./Scenery_Ingame_Spooky.webp",
+      "thumb": "./Scenery_Icon_Spooky.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1163,7 +1163,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Summer.webp",
-      "thumb": "./Scenery_Ingame_Summer.webp",
+      "thumb": "./Scenery_Icon_Summer.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1199,7 +1199,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Ingame_Tiger_Mountain.webp",
-      "thumb": "./Scenery_Ingame_Tiger_Mountain.webp",
+      "thumb": "./Scenery_Icon_Tiger_Mountain.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1271,7 +1271,7 @@
       "source": null,
       "priceTier": null,
       "art": "./Scenery_Wild_West_Ingame_Scenery.webp",
-      "thumb": "./Scenery_Wild_West_Ingame_Scenery.webp",
+      "thumb": "./Scenery_Icon_WildWest_Scenery.webp",
       "verified": false,
       "unverified": [
         "season",
