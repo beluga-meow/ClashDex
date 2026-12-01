@@ -249,7 +249,7 @@
 .eq-card__media { aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 40%, #f6e3ad, #c9985a); }
 .eq-card .pdx-card__body { gap: var(--s-1); }
 .eq-levels { margin-top: var(--s-1); font-size: var(--fs-xs); }
-.eq-levels summary { cursor: pointer; min-height: 32px; font-weight: 800; color: var(--c-wood-500); }
+.eq-levels summary { cursor: pointer; min-height: var(--tap); font-weight: 800; color: var(--c-wood-500); }
 .eq-table-scroll { overflow-x: auto; margin-top: var(--s-1); border: 2px solid var(--c-paper-300); border-radius: var(--r-sm); background: #fff; }
 .eq-table-scroll table { border-collapse: collapse; width: 100%; font-size: 11px; }
 .eq-table-scroll th, .eq-table-scroll td { padding: 3px 6px; border-bottom: 1px solid #e8dcc0; text-align: right; white-space: nowrap; }
@@ -473,7 +473,7 @@
 }
 .hero-chips { display: flex; flex-wrap: wrap; gap: var(--s-1); padding-bottom: 2px; }
 .hero-chip {
-  min-height: 40px;
+  min-height: var(--tap);
   padding: var(--s-1) var(--s-3);
   border: 3px solid var(--c-wood-700);
   border-radius: 999px;

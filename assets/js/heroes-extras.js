@@ -13,6 +13,8 @@
 
   const esc = value => String(value == null ? "" : value)
     .replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const SPRITE = "./assets/icons/icons.svg";
+  const icon = name => `<svg class="pdx-ico" aria-hidden="true" focusable="false"><use href="${SPRITE}#i-${name}"></use></svg>`;
 
   const cache = new Map();
   async function fetchJSON(path) {
@@ -180,7 +182,7 @@
         <span class="pdx-card__media pet-card__art">
           ${pet.art
             ? `<img src="${esc(pet.art)}" alt="${esc(pet.name)} pet art" width="220" height="220" loading="lazy" decoding="async">`
-            : `<span class="art-missing" role="img" aria-label="${esc(pet.name)} — art not on file">🐾</span>`}
+            : `<span class="art-missing" role="img" aria-label="${esc(pet.name)} — art not on file">${icon("spark")}</span>`}
         </span>
         <div class="pdx-card__body">
           <p class="pdx-card__meta">Pet ${esc(pet.order)} · ${esc(pet.unlock)}</p>
@@ -288,13 +290,15 @@
 
     if (topic) {
       const target = document.getElementById(`extras-${topic}`);
-      if (target) window.requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "smooth" }));
+      if (target) window.requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
     }
   }
 
   /* ---------------------------------------------------------------- router */
   function render(tab, extra) {
     state.tab = tab;
+    const titles = { loadouts: "Suggested Loadouts — PekkaDex Heroes", pets: "Hero Pets — PekkaDex Heroes", guides: "Building Notes — PekkaDex Heroes" };
+    if (titles[tab]) document.title = titles[tab];
     if (tab === "loadouts") {
       const hero = extra && extra.hero ? extra.hero : state.hero;
       return renderLoadouts(hero);

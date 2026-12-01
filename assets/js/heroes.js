@@ -530,6 +530,7 @@
   }
 
   function renderEquipmentTab() {
+    document.title = "Hero Equipment — PekkaDex Heroes";
     const hero = heroById(state.eqHero) || state.data.heroes[0];
     if (!hero) return;
     state.eqHero = hero.id;
@@ -664,6 +665,7 @@
   }
 
   function renderCosmetics() {
+    document.title = state.cosmetic === "skins" ? "Hero Skins — PekkaDex Heroes" : "Scenery Shop — PekkaDex Heroes";
     if (state.cosmetic !== "skins") {
       state.filters.hero = "all";
       state.filters.rarity = "all";
@@ -882,6 +884,8 @@
       if (event.key === "Escape") {
         if (!$("#skinSheet").hidden) { closeDialog($("#skinSheet")); return; }
         if (!$("#sceneryView").hidden) { closeDialog($("#sceneryView")); return; }
+        /* Escape also leaves a hero detail view, the same as the back link. */
+        if (state.heroId) { go("heroes"); return; }
       }
       trapFocus(event);
 
@@ -909,7 +913,7 @@
       applyRoute();
       if (state.heroId && state.heroId !== before) {
         const panel = $("#heroContent");
-        if (panel) panel.scrollIntoView({ block: "start", behavior: "smooth" });
+        if (panel) panel.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }
     });
   }

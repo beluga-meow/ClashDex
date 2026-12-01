@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 — Phase 4: catalog polish (heroes, equipment, cosmetics)
+
+- **Catalog accessibility and honesty pass.** Tap targets for the hero target chips and equipment level tables now meet the 44px minimum. Smooth scrolling (hero detail entry, guide jump links) respects `prefers-reduced-motion`. Page titles update when switching encyclopedia tabs so history and screen readers reflect the view.
+- **Keyboard.** Escape now leaves a hero detail view the same way the “All heroes” link does, matching the dialog Escape behaviour.
+- **Icon consistency.** The pet card fallback for missing art uses the shared SVG icon sprite instead of an emoji, so the page no longer mixes emoji into the icon system.
+- **Cache.** Service worker cache is `pekkadex-v32`; cache-busters restamped.
+- Data validation unchanged: 6 heroes, 30 equipment, 173 skins, 73 sceneries; 0 warnings.
+
 ## 2026-11-29 — Phase 3: skins and sceneries
 
 - **Scenery cards now show the scenery.** `tools/rebuild-art-paths.mjs` asked
