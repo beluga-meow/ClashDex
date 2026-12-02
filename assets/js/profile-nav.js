@@ -56,7 +56,7 @@
 
   function initialOf(name) {
     const clean = String(name || "").trim();
-    if (!clean) return "👤";
+    if (!clean) return "P";
     const first = clean.replace(/[^\p{L}\p{N}]/gu, "").charAt(0);
     return first ? first.toUpperCase() : "👤";
   }
@@ -71,7 +71,7 @@
         link.title = (data.name ? data.name + " · " : "") + (data.tag || "") + " — open profile";
         link.setAttribute("aria-label", "Open " + (data.name || data.tag) + " profile");
       } else {
-        link.textContent = "👤";
+        link.textContent = "P";
         link.classList.remove("is-in");
         link.title = "Profile — sign in";
         link.setAttribute("aria-label", "Open your profile. Sign in or log in.");
