@@ -65,13 +65,13 @@
       "hero": "barbarian-king",
       "rarity": "Epic",
       "maxLevel": 27,
-      "art": null,
+      "art": "./assets/coc/hero-equipment/Hero_Equipment_BQ_Giant_Gauntlet.webp",
       "effect": {
         "text": "Greatly increases his size and damage, and his punches send out a shockwave.",
         "verified": false
       },
       "verified": true,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "spiky-ball",
@@ -289,13 +289,13 @@
       "hero": "royal-champion",
       "rarity": "Common",
       "maxLevel": 18,
-      "art": null,
+      "art": "./assets/coc/hero-equipment/Hero_Equipment_RC_Hog_Rider_Doll.webp",
       "effect": {
         "text": "Summons Hog Riders that jump onto nearby defences.",
         "verified": false
       },
       "verified": true,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "haste-vial",
@@ -345,13 +345,13 @@
       "hero": "minion-prince",
       "rarity": "Common",
       "maxLevel": 18,
-      "art": null,
+      "art": "./assets/coc/hero-equipment/Hero_Equipment_MP_Henchman.webp",
       "effect": {
         "text": "Summons Minions that swarm the nearest defences.",
         "verified": false
       },
       "verified": true,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "dark-orb",

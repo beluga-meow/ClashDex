@@ -54,14 +54,33 @@ def scan(folder):
 def main():
     heroes = scan("heroes")
     equipment = scan("equipment")
+    # also pick up hero equipment stored under coc/hero-equipment
+    base = os.path.join(ROOT, "assets", "coc", "hero-equipment")
+    if os.path.isdir(base):
+        for name in sorted(os.listdir(base)):
+            if os.path.isfile(os.path.join(base,name)) and name.lower().endswith(EXTS):
+                equipment.setdefault(os.path.splitext(name)[0], rel(os.path.join(base,name)))
     sceneries = scan("sceneries")
 
+    CODE_TO_HERO = {"bk":"barbarian-king","aq":"archer-queen","bq":"archer-queen",
+                    "gw":"grand-warden","rc":"royal-champion","mp":"minion-prince",
+                    "dd":"dragon-duke"}
     skins = {}
     for key, path in scan("skins").items():
-        for hero in sorted(HERO_IDS, key=len, reverse=True):
-            if key.startswith(hero + "-"):
-                skins.setdefault(hero, {})[key[len(hero) + 1:]] = path
-                break
+        hero = None
+        for code,h in CODE_TO_HERO.items():
+            if code in key.split("-"):
+                hero = h; break
+        if hero is None:
+            for h in HERO_IDS:
+                if key.startswith(h):
+                    hero = h; break
+        if hero:
+            # strip a leading hero-skin-<code>- prefix
+            name = key
+            for code in CODE_TO_HERO:
+                name = name.replace("hero-skin-" + code + "-", "")
+            skins.setdefault(hero, {})[name] = path
 
     manifest = {
         "heroes": heroes,

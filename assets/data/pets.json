@@ -104,7 +104,7 @@
       "order": 2,
       "verified": false,
       "notes": "Name and unlock order only. Air/ranged behaviour and all stat values are not on file.",
-      "art": "./Hero_Pet_HV_Electro_Owl.webp",
+      "art": "./assets/pets/hero-pet-hv-electro-owl.webp",
       "artMissing": false
     },
     {
@@ -114,7 +114,7 @@
       "order": 3,
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
-      "art": "./Hero_Pet_HV_Mighty_Yak_2_grass.webp",
+      "art": "./assets/pets/hero-pet-hv-mighty-yak-2-grass.webp",
       "artMissing": false
     },
     {
@@ -124,7 +124,7 @@
       "order": 4,
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
-      "art": "./Hero_Pet_HV_Unicorn_2_grass.webp",
+      "art": "./assets/pets/hero-pet-hv-unicorn-2-grass.webp",
       "artMissing": false
     },
     {
@@ -134,7 +134,7 @@
       "order": 5,
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
-      "art": "./Hero_Pet_HV_Frosty_3_grass.webp",
+      "art": "./assets/pets/hero-pet-hv-frosty-3-grass.webp",
       "artMissing": false
     },
     {
@@ -144,7 +144,7 @@
       "order": 6,
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
-      "art": "./Hero_Pet_HV_Diggy_2.webp",
+      "art": "./assets/pets/hero-pet-hv-diggy-2.webp",
       "artMissing": false
     },
     {
@@ -154,7 +154,7 @@
       "order": 7,
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
-      "art": "./Hero_Pet_HV_Poison_Lizard_2.webp",
+      "art": "./assets/pets/hero-pet-hv-poison-lizard-2.webp",
       "artMissing": false
     },
     {
@@ -164,7 +164,7 @@
       "order": 8,
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
-      "art": "./Hero_Pet_HV_Phoenix_1_grass.webp",
+      "art": "./assets/pets/hero-pet-hv-phoenix-1-grass.webp",
       "artMissing": false
     },
     {
@@ -174,7 +174,7 @@
       "order": 9,
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
-      "art": "./Hero_Pet_HV_Spirit_Fox_shadow.webp",
+      "art": "./assets/pets/hero-pet-hv-spirit-fox-shadow.webp",
       "artMissing": false
     },
     {
@@ -184,7 +184,7 @@
       "order": 10,
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
-      "art": "./Hero_Pet_HV_Angry_Jelly_03.webp",
+      "art": "./assets/pets/hero-pet-hv-angry-jelly-03.webp",
       "artMissing": false
     },
     {
@@ -194,7 +194,7 @@
       "order": 11,
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
-      "art": "./Icon_HV_Hero_Pets_Sneezy.webp",
+      "art": "./assets/pets/icon-hv-hero-pets-sneezy.webp",
       "artMissing": false
     },
     {
