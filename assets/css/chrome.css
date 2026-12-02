@@ -184,20 +184,31 @@
   text-transform: uppercase;
   text-shadow: 0 2px 0 var(--c-wood-900);
 }
+.pdx-drawer__hint {
+  margin: 0 0 var(--s-3);
+  color: #ffeab8;
+  font: 700 12px / 1.4 var(--font-body);
+  max-width: 62ch;
+}
 .pdx-drawer__list {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: var(--s-2);
   align-content: start;
+}
+/* A phone gets one readable column: two 150px columns left the labels
+   wrapping under an oversized icon. */
+@media (max-width: 560px) {
+  .pdx-drawer__list { grid-template-columns: minmax(0, 1fr); }
 }
 /* Two classes so the dark label wins over page rules such as
    `body.home-page a { color: inherit }`. */
 .pdx-drawer .pdx-drawer__link {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--s-2);
   min-height: 56px;
   padding: var(--s-2) var(--s-3);
@@ -205,13 +216,29 @@
   border-radius: var(--r-md);
   background: linear-gradient(var(--c-paper-100), var(--c-paper-200));
   color: var(--c-ink);
-  font: 400 var(--fs-md) var(--font-display);
+  font: 400 var(--fs-md) / 1.25 var(--font-display);
   text-decoration: none;
+}
+/* The label and its note keep the dark ink at every width, whatever the page
+   or a cached stylesheet says, so the text is never cream on cream. */
+.pdx-drawer .pdx-drawer__link > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: var(--c-ink);
+  overflow-wrap: anywhere;
+}
+.pdx-drawer .pdx-drawer__link .pdx-ico {
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  color: var(--c-ink);
+  opacity: .85;
 }
 .pdx-drawer__link:hover { filter: brightness(1.04); }
 .pdx-drawer__link:focus-visible { outline: 3px solid var(--c-gold-300); outline-offset: 2px; }
 .pdx-drawer__link[aria-current="page"] { background: linear-gradient(var(--c-gold-300), var(--c-gold-500)); }
-.pdx-drawer__link small { display: block; color: var(--c-ink-2); font: 700 11px / 1.2 var(--font-body); }
+.pdx-drawer .pdx-drawer__link small { display: block; color: var(--c-ink-2); font: 700 12px / 1.3 var(--font-body); }
 .pdx-drawer__emoji { font-size: 22px; line-height: 1; }
 
 /* ---------- bottom nav: six slots on every page ---------- */

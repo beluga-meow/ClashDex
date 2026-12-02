@@ -14,17 +14,15 @@
 
   const SPRITE = "./assets/icons/icons.svg";
 
-  /* The full 13-destination menu, grouped so the drawer reads as three short
-     lists instead of one 13-item wall. Every href points at a page or section
-     that exists in this repo, so the drawer never contains a dead link. */
+  /* The drawer adds only what the main tabs do not already show: Home,
+     Players, Bases, Attack and Heroes stay in the header nav and the bottom
+     bar, so repeating them here made the menu longer without adding a
+     destination. Every href points at a page or section that exists in this
+     repo, so the drawer never contains a dead link. */
   const MENU_GROUPS = [
     {
-      title: "Play",
+      title: "Attack & planning",
       items: [
-        { href: "./index.html", icon: "home", label: "Home", note: "The kingdom overview" },
-        { href: "./index.html#player-finder", icon: "search", label: "Players", note: "Find a player or clan" },
-        { href: "./bases.html", icon: "bases", label: "Base Library", note: "Layouts with copy links" },
-        { href: "./armies.html", icon: "attack", label: "Attack Academy", note: "Armies and attack plans" },
         { href: "./attack-guides.html", icon: "spark", label: "Attack Guides", note: "Queen Walk and attack school" },
         { href: "./planner.html", icon: "bases", label: "Attack Planner", note: "Draw the base, read the plan" },
       ],
@@ -33,7 +31,6 @@
       title: "Archive",
       items: [
         { href: "./heroes.html", icon: "heroes", label: "Encyclopedia", note: "Heroes, gear, skins, pets" },
-        { href: "./heroes.html#heroes", icon: "heroes", label: "Heroes", note: "The six-hero roster" },
         { href: "./heroes.html#equipment", icon: "gear", label: "Equipment", note: "Gear, levels and loadouts" },
         { href: "./troops.html", icon: "attack", label: "Troops", note: "Troops and Super Troops" },
         { href: "./memes.html", icon: "palette", label: "Memes & Emotes", note: "The community gallery" },
@@ -152,6 +149,7 @@
         </button>
       </div>
       <div class="pdx-drawer__scroll">
+        <p class="pdx-drawer__hint">Home, Players, Bases, Attack and Heroes stay in the main tabs. This menu holds the rest of the site.</p>
         ${MENU_GROUPS.map(group => `
           <section class="pdx-drawer__group">
             <h3 class="pdx-drawer__group-title">${group.title}</h3>

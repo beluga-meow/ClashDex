@@ -146,6 +146,14 @@
     return list.sort((a, b) => (state.sort === "oldest" ? a.minTh - b.minTh : b.minTh - a.minTh) || byName(a, b));
   }
 
+  /* A filter re-render replaces the buttons, which would drop keyboard focus
+     to the page body; put it back on the button that was just pressed. */
+  function refocus(scope, attribute, value) {
+    const node = $$(`[${attribute}]`, $(scope) || document)
+      .find(button => button.getAttribute(attribute) === value);
+    if (node) node.focus();
+  }
+
   /* ---------------------------------------------------------------- render */
   function renderThs() {
     const wrap = $("#libThs");
@@ -347,6 +355,18 @@
     if (updateUrl) writeUrl();
   }
 
+  /* The page keeps scrolling behind a modal sheet unless Tab is trapped in
+     it, so keep focus on the sheet's own controls. */
+  function trapDetailFocus(event) {
+    if (event.key !== "Tab" || !veil || veil.hidden) return;
+    const focusable = $$('a[href], button:not([disabled])', veil).filter(node => node.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
+
   function closeDetail() {
     if (!veil || veil.hidden) return;
     veil.hidden = true;
@@ -410,6 +430,7 @@
           renderThs();
           render();
           writeUrl();
+          refocus("#libThs", "data-th", state.th);
           return;
         }
         const chip = event.target.closest("[data-cat]");
@@ -418,6 +439,7 @@
           renderCats();
           render();
           writeUrl();
+          refocus("#libCats", "data-cat", state.cat);
           return;
         }
         const clear = event.target.closest("#libClear");
@@ -463,7 +485,8 @@
         if (copy) copyRecord(recordFor(copy.getAttribute("data-copy")));
       });
       document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && veil && !veil.hidden) closeDetail();
+        if (event.key === "Escape" && veil && !veil.hidden) { closeDetail(); return; }
+        trapDetailFocus(event);
       });
 
       if (deepId) openDetail(deepId, false);

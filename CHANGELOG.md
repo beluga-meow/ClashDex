@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-12-02 — Phase 5: base library polish + readable More menu
+
+- **The More menu lost its duplicates.** Home, Players, Bases, Attack and
+  Heroes already sit in the header nav and the bottom bar, so the drawer no
+  longer repeats them. It now holds the eight destinations that had no tab:
+  Attack Guides, Attack Planner, Encyclopedia, Equipment, Troops, Memes &
+  Emotes, Village Tools and Profile, with a one-line note saying where the main
+  tabs are.
+- **The drawer is readable on a phone.** At 360px it was two 150px columns with
+  cream label text on cream cards and an oversized faint icon behind each one.
+  Labels, notes and icons now keep the dark ink colour at every width, icons
+  are a fixed 26px, and the list is one column below 560px.
+- **The base detail sheet opened underneath the chrome.** It sat at `z-index:
+  90` while the sticky header is 600 and the bottom bar 500, so the header and
+  tab bar covered the top and bottom of the sheet. It is now 900, under the
+  menu drawer only, and the copy toast (940) no longer hides behind the tab bar.
+- **Keyboard.** Tab is trapped inside the open detail sheet and returns to the
+  card button on close. Changing a Town Hall or category filter re-renders the
+  chip rows, so focus is put back on the chip that was pressed instead of
+  dropping to the page.
+- **Mobile sheet bar.** At 360px the title, "Back to Base Library" and the close
+  button now wrap instead of squeezing the title; card action buttons stretch
+  rather than overflow.
+- `bases.html` no longer advertises "Town Hall 1 to 19" in its meta description:
+  the library holds TH9–18 layouts, which is what the page body already says.
+  The results grid is no longer an `aria-live` region (the count already is), so
+  a filter change no longer re-announces every card.
+- Service worker cache is `pekkadex-v33`; cache-busters restamped.
+- Data validation unchanged: 18 base layouts, 22 armies; 0 warnings.
+
 ## 2026-12-01 — Phase 4: catalog polish (heroes, equipment, cosmetics)
 
 - **Catalog accessibility and honesty pass.** Tap targets for the hero target chips and equipment level tables now meet the 44px minimum. Smooth scrolling (hero detail entry, guide jump links) respects `prefers-reduced-motion`. Page titles update when switching encyclopedia tabs so history and screen readers reflect the view.
