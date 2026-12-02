@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-02 — Phase 9: Attack Guides
+
+- **Every jump link landed under the header.** The guide cards had a 16px
+  `scroll-margin-top` while the sticky header is 64–72px tall, so tapping
+  LavaLoon put its heading behind the header. The cards now clear 84px, the
+  offset the hero edition already uses.
+- **Deep links landed in the wrong place.** `#guide-…` links scrolled before
+  the Attack Academy panel above finished loading; when that panel grew, the
+  card was pushed back out of view. The jump now re-runs once the page has
+  settled, instantly rather than animating into the wrong spot (which also
+  respects `prefers-reduced-motion`).
+- **The whole guide area was a live region.** `#guideApp` announced all six
+  guides on every load. It is a plain container with `aria-busy` around the
+  loading state now.
+- **Academy picks open the army they name.** They all pointed at the bare Army
+  Library; each now uses the existing `?army=<id>` deep link.
+- Guide jump tabs are 44px tall instead of 42px, and a missing siege machine
+  reads "Not on file" like every other missing fact.
+- Service worker cache is `pekkadex-v37`.
+- Data unchanged: 6 guides, 22 armies, 0 warnings.
+
 ## 2026-12-02 — Phase 8: Troop Library and the cache-busting gap
 
 - **Five shared files were never cache-busted.** `tools/stamp-versions.mjs`

@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="./assets/css/chrome.css?v=6070de34">
   <script src="./assets/js/media.js?v=603ecc81" defer></script>
   <link rel="stylesheet" href="./assets/css/heroes.css?v=c16b24e8">
-  <link rel="stylesheet" href="./assets/css/guides.css?v=576352bd">
+  <link rel="stylesheet" href="./assets/css/guides.css?v=ea90b63f">
   <link rel="stylesheet" href="./assets/css/academy.css?v=19750832">
 </head>
 <body class="heroes-page guides-page" data-guide="armies" data-page="attacks">
@@ -74,7 +74,9 @@
       <a class="pdx-tab" href="#guide-mass-dragons">Mass Dragons</a>
     </nav>
 
-    <div id="guideApp" aria-live="polite">
+    <!-- Not a live region: six whole guides are injected here, and announcing
+         all of them on every load would read the page out loud. -->
+    <div id="guideApp" aria-busy="true">
       <div class="pdx-skeleton guide-skeleton" aria-hidden="true"></div>
       <noscript>
         <div class="pdx-empty">
@@ -99,8 +101,8 @@
     <span>PEKKADEX · ATTACK GUIDES</span>
   </footer>
 
-  <script src="./assets/js/academy.js?v=31536324"></script>
-  <script src="./assets/js/attack-guides.js?v=f54413cf"></script>
+  <script src="./assets/js/academy.js?v=1e4e6ec6"></script>
+  <script src="./assets/js/attack-guides.js?v=746eaf4c"></script>
   <script src="./assets/js/villager.js?v=6104acbf"></script>
 </body>
 </html>

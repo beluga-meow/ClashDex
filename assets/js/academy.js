@@ -43,7 +43,7 @@
         ? `<b>${list.length}</b> arm${list.length === 1 ? "y" : "ies"} on file for Town Hall ${state.th}.`
         : `No army on file covers Town Hall ${state.th} yet.`}</p>
       <div class="academy-picks__grid">
-        ${list.map(army => `<a class="academy-pick" href="./armies.html">
+        ${list.map(army => `<a class="academy-pick" href="./armies.html?army=${encodeURIComponent(army.id)}">
           <span class="academy-pick__type">${esc(army.type)}</span>
           <strong>${esc(army.name)}</strong>
           <span class="academy-pick__range">TH ${esc(army.minTh)}–${esc(army.maxTh)} · ${esc(army.difficulty)}</span>

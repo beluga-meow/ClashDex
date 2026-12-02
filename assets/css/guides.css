@@ -5,7 +5,7 @@
 .guide-nav { margin-bottom: var(--s-2); }
 .guide-nav .pdx-tab {
   flex: 1 1 150px;
-  min-height: 42px;
+  min-height: var(--tap);
   padding: var(--s-1) var(--s-3);
   font-size: var(--fs-sm);
   text-decoration: none;
@@ -14,7 +14,10 @@
 .guide-skeleton { min-height: 220px; }
 
 #guideApp { display: grid; gap: var(--s-5); min-width: 0; }
-.guide-card { display: grid; gap: var(--s-4); min-width: 0; scroll-margin-top: var(--s-4); }
+/* The header is sticky and 64–72px tall: with a 16px margin every jump link
+   put its guide title underneath the header. 84px is what the hero edition
+   uses for the same job. */
+.guide-card { display: grid; gap: var(--s-4); min-width: 0; scroll-margin-top: 84px; }
 .guide-card__head { display: grid; gap: var(--s-2); min-width: 0; }
 .guide-card__head h2 {
   margin: 0;

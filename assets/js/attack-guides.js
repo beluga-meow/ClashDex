@@ -44,7 +44,7 @@
       ["Town Hall", `${army.minTh}–${army.maxTh}`],
       ["Troops", army.army],
       ["Spells", army.spells],
-      ["Siege machine", army.siege || "None listed"],
+      ["Siege machine", army.siege],
       ["Heroes", army.heroes],
     ];
     return `<dl class="pdx-facts">${rows.map(([label, value]) => `
@@ -138,6 +138,7 @@
   function paintError(error) {
     console.error("[PekkaDex] attack guides failed to load:", error);
     app.textContent = "";
+    app.setAttribute("aria-busy", "false");
     const box = document.createElement("div");
     box.className = "pdx-empty";
     const title = document.createElement("b");
@@ -153,6 +154,12 @@
     app.append(box);
   }
 
+  function jumpToHash() {
+    if (!location.hash || !location.hash.startsWith("#guide-")) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ block: "start", behavior: "auto" });
+  }
+
   async function init() {
     try {
       const [guidesDoc, armiesDoc] = await Promise.all([
@@ -164,14 +171,15 @@
       const guides = Array.isArray(guidesDoc.guides) ? guidesDoc.guides : [];
       paintNav(guides);
       app.innerHTML = guides.map(guide => guideCard(guide, armyById)).join("");
+      app.setAttribute("aria-busy", "false");
 
-      /* Deep links land after the cards exist, so scroll once they are painted. */
-      if (location.hash && location.hash.startsWith("#guide-")) {
-        const target = document.getElementById(location.hash.slice(1));
-        if (target) {
-          window.requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "smooth" }));
-        }
-      }
+      jumpToHash();
+      /* The academy panel above finishes loading after this one and grows, which
+         pushed an already-scrolled deep link back out of place. Jump again once
+         the page has settled instead of animating into the wrong position. */
+      window.requestAnimationFrame(jumpToHash);
+      if (document.readyState === "complete") window.setTimeout(jumpToHash, 250);
+      else window.addEventListener("load", () => { jumpToHash(); window.setTimeout(jumpToHash, 250); }, { once: true });
     } catch (error) {
       paintError(error);
     }
