@@ -31,7 +31,7 @@
     query: "",
     heroQuery: "",
     heroTarget: "all",
-    filters: { hero: "all", source: "all", season: "all", rarity: "all", artOnly: false },
+    filters: { hero: "all", source: "all", season: "all", rarity: "all", artOnly: true },
     loadout: {},
   };
 
@@ -536,6 +536,15 @@
     const hero = heroById(state.eqHero) || state.data.heroes[0];
     if (!hero) return;
     state.eqHero = hero.id;
+    const heroGear = equipmentFor(hero.id);
+    const gearWithArt = heroGear.filter(item => item.art);
+    const gearWithoutArt = heroGear.filter(item => !item.art);
+    const comingSoonBlock = gearWithoutArt.length
+      ? `<details class="coming-soon">
+           <summary>More coming soon (${gearWithoutArt.length})</summary>
+           <ul class="coming-soon__list">${gearWithoutArt.map(item => `<li>${esc(item.name)}</li>`).join("")}</ul>
+         </details>`
+      : "";
     $("#equipmentContent").innerHTML = `
       <div class="hero-picker" role="group" aria-label="Choose a hero">
         ${state.data.heroes.map(entry => `
@@ -546,7 +555,8 @@
           </button>`).join("")}
       </div>
       ${plannerMarkup(hero)}
-      <div class="eq-grid">${equipmentFor(hero.id).map(item => equipmentCard(item, hero)).join("")}</div>`;
+      <div class="eq-grid">${gearWithArt.map(item => equipmentCard(item, hero)).join("")}</div>
+      ${comingSoonBlock}`;
     paintLoadout(hero.id);
   }
 
@@ -737,16 +747,41 @@
     }
 
     content.setAttribute("aria-busy", "false");
-    if (!results.length) {
+    if (!results.length && !state.filters.artOnly) {
       content.innerHTML = `<div class="pdx-empty"><b>Nothing matches those filters</b>
         <p class="pdx-note">Try a shorter search or clear the filters. Every entry here comes from the art that ships with the site.</p>
         <button class="pdx-btn" type="button" data-filter-reset>Clear filters</button></div>`;
       return;
     }
 
-    content.innerHTML = state.cosmetic === "skins"
-      ? `<div class="skin-grid">${results.map(skin => skinCard(skin)).join("")}</div>`
-      : `<div class="scenery-grid">${results.map(sceneryCard).join("")}</div>`;
+    // Entries without art: keep them out of the main grid and tucked into a
+    // collapsed "More coming soon" list (name only, no silhouette, no badge).
+    const comingSoon = state.filters.artOnly
+      ? list.filter(item => !item.thumb && matchesQuery(item) &&
+          (state.cosmetic === "skins"
+            ? (state.filters.hero === "all" || item.hero === state.filters.hero) &&
+              (state.filters.source === "all" || item.source === state.filters.source) &&
+              (state.filters.season === "all" || item.season === state.filters.season) &&
+              (state.filters.rarity === "all" || item.rarity === state.filters.rarity)
+            : (state.filters.source === "all" || item.source === state.filters.source) &&
+              (state.filters.season === "all" || item.season === state.filters.season)))
+      : [];
+
+    const mainGrid = results.length
+      ? (state.cosmetic === "skins"
+          ? `<div class="skin-grid">${results.map(skin => skinCard(skin)).join("")}</div>`
+          : `<div class="scenery-grid">${results.map(sceneryCard).join("")}</div>`)
+      : `<div class="pdx-empty"><b>Nothing with art matches those filters</b>
+          <p class="pdx-note">Try a shorter search or clear the filters.</p></div>`;
+
+    const comingSoonBlock = comingSoon.length
+      ? `<details class="coming-soon">
+           <summary>More coming soon (${comingSoon.length})</summary>
+           <ul class="coming-soon__list">${comingSoon.map(item => `<li>${esc(item.name)}</li>`).join("")}</ul>
+         </details>`
+      : "";
+
+    content.innerHTML = mainGrid + comingSoonBlock;
   }
 
   /* ---------------------------------------------------------- dialogs */
@@ -878,7 +913,7 @@
 
       if (target.closest("[data-filter-reset]")) {
         state.query = "";
-        state.filters = { hero: "all", source: "all", season: "all", rarity: "all", artOnly: false };
+        state.filters = { hero: "all", source: "all", season: "all", rarity: "all", artOnly: true };
         renderCosmetics();
         return;
       }

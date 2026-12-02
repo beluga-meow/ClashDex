@@ -175,14 +175,15 @@
          </div>`
       : "";
 
+    const petsWithArt = (pets.pets || []).filter(pet => pet.art);
+    const petsWithoutArt = (pets.pets || []).filter(pet => !pet.art);
+
     /* Stacked cards instead of a five-column table: on a 360px phone the
        Details column used to be pushed off the edge of the screen. */
-    const cards = (pets.pets || []).map(pet => `
+    const cards = petsWithArt.map(pet => `
       <article class="pdx-card pet-card">
         <span class="pdx-card__media pet-card__art">
-          ${pet.art
-            ? `<img src="${esc(pet.art)}" alt="${esc(pet.name)} pet art" width="220" height="220" loading="lazy" decoding="async">`
-            : `<span class="art-missing" role="img" aria-label="${esc(pet.name)} — art not on file"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 4c-1.5 0-2.7 1.2-2.7 2.7 0 1 .5 1.8 1.2 2.3L9 13c-.4 1.2.4 2.5 1.7 2.8l.8.2v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5v-3.5l.8-.2c1.3-.3 2.1-1.6 1.7-2.8l-1.5-4c.7-.5 1.2-1.3 1.2-2.3C14.7 5.2 13.5 4 12 4z"/></svg></span>`}
+          <img src="${esc(pet.art)}" alt="${esc(pet.name)} pet art" width="220" height="220" loading="lazy" decoding="async">
         </span>
         <div class="pdx-card__body">
           <p class="pdx-card__meta">Pet ${esc(pet.order)} · ${esc(pet.unlock)}</p>
@@ -191,6 +192,13 @@
           <p class="pdx-note">${esc(pet.detail || pet.notes || "Details not confirmed")}</p>
         </div>
       </article>`).join("");
+
+    const comingSoonBlock = petsWithoutArt.length
+      ? `<details class="coming-soon">
+           <summary>More coming soon (${petsWithoutArt.length})</summary>
+           <ul class="coming-soon__list">${petsWithoutArt.map(pet => `<li>${esc(pet.name)}</li>`).join("")}</ul>
+         </details>`
+      : "";
 
     const heroById = new Map((heroes.heroes || []).map(hero => [hero.id, hero]));
     const petById = new Map((pets.pets || []).map(pet => [pet.id, pet]));
@@ -223,6 +231,7 @@
       <h3 class="extras-subhead">Every pet, in unlock order</h3>
       <p class="pdx-note">Only L.A.S.S.I has a full stat line on file. The other pets are listed by name and unlock order, and their card says so instead of inventing numbers.</p>
       <div class="pdx-grid pet-grid">${cards}</div>
+      ${comingSoonBlock}
       <h3 class="extras-subhead">Which pet for which hero</h3>
       <p class="pdx-note">Suggestions, not a tier list. ${esc(pets.pairings?.note || "")}</p>
       <div class="pdx-grid pairing-grid">${pairings}</div>

@@ -312,8 +312,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/animefury-bk-01.webp",
+      "thumb": "./assets/skins/animefury-bk-01.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -324,7 +324,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "barbarian-king-future-king",
@@ -1232,8 +1232,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/animefury-aq-01.webp",
+      "thumb": "./assets/skins/animefury-aq-01.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1244,7 +1244,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "archer-queen-future-queen",
@@ -1830,8 +1830,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/aq-skeleton-kingdom-pose-01.webp",
+      "thumb": "./assets/skins/aq-skeleton-kingdom-pose-01.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1842,7 +1842,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "archer-queen-space-queen",
@@ -2129,8 +2129,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/animefury-gw-02.webp",
+      "thumb": "./assets/skins/animefury-gw-02.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -2141,7 +2141,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "grand-warden-future-warden",
@@ -2612,8 +2612,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/GW_Skeleton_Kingdom_Pose_02_Purple_NS.webp",
+      "thumb": "./assets/skins/GW_Skeleton_Kingdom_Pose_02_Purple_NS.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -2624,7 +2624,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "grand-warden-space-warden",
@@ -2911,8 +2911,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/AnimeFury_RC_01.webp",
+      "thumb": "./assets/skins/AnimeFury_RC_01.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -2923,7 +2923,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "royal-champion-future-champion",
@@ -3417,8 +3417,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/RC_Skeleton_Kingdom_Pose_01_NS.webp",
+      "thumb": "./assets/skins/RC_Skeleton_Kingdom_Pose_01_NS.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -3429,7 +3429,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "royal-champion-space-champion",
@@ -3670,8 +3670,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/animefury-mp-01.webp",
+      "thumb": "./assets/skins/animefury-mp-01.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -3682,7 +3682,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "minion-prince-genie-prince",
@@ -3831,8 +3831,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/mp-skeleton-kingdom-pose-02-ns.webp",
+      "thumb": "./assets/skins/mp-skeleton-kingdom-pose-02-ns.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -3843,7 +3843,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "dragon-duke-fury-duke",
@@ -3854,8 +3854,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/DD_AnimeFury.webp",
+      "thumb": "./assets/skins/DD_AnimeFury.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -3866,7 +3866,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true
+      "artMissing": false
     },
     {
       "id": "dragon-duke-hydra-duke",
@@ -3969,8 +3969,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/dd-skeleton-kingdom-pose-02-purple-shadow.webp",
+      "thumb": "./assets/skins/dd-skeleton-kingdom-pose-02-purple-shadow.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -3981,7 +3981,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true
+      "artMissing": false
     }
   ]
 }

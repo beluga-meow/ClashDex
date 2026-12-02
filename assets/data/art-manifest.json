@@ -195,6 +195,8 @@
  },
  "skins": {
   "archer-queen": {
+   "animefury-aq-01": "./assets/skins/animefury-aq-01.webp",
+   "aq-skeleton-kingdom-pose-01": "./assets/skins/aq-skeleton-kingdom-pose-01.webp",
    "football-queen-05": "./assets/skins/hero-skin-aq-football-queen-05.webp",
    "gingerbread-queen-2-shadow": "./assets/skins/hero-skin-aq-gingerbread-queen-2-shadow.webp",
    "jungle-queen-1": "./assets/skins/hero-skin-aq-jungle-queen-1.webp",
@@ -208,6 +210,7 @@
    "summer-queen-2-shadow": "./assets/skins/hero-skin-aq-summer-queen-2-shadow.webp"
   },
   "barbarian-king": {
+   "animefury-bk-01": "./assets/skins/animefury-bk-01.webp",
    "barbarian-king-lny2025-skin": "./assets/skins/barbarian-king-lny2025-skin.webp",
    "chess-king-1-shadow": "./assets/skins/hero-skin-bk-chess-king-1-shadow.webp",
    "clockwork-king-1-grass": "./assets/skins/hero-skin-bk-clockwork-king-1-grass.webp",
@@ -222,13 +225,20 @@
    "magic-king-2": "./assets/skins/hero-skin-bk-magic-king-2.webp",
    "space-king-1": "./assets/skins/hero-skin-bk-space-king-1.webp"
   },
+  "dragon-duke": {
+   "dd-skeleton-kingdom-pose-02-purple-shadow": "./assets/skins/dd-skeleton-kingdom-pose-02-purple-shadow.webp"
+  },
   "grand-warden": {
+   "animefury-gw-02": "./assets/skins/animefury-gw-02.webp",
    "dark-ages-warden-1-shadow": "./assets/skins/hero-skin-gw-dark-ages-warden-1-shadow.webp",
    "goblin-warden-4": "./assets/skins/hero-skin-gw-goblin-warden-4.webp",
    "jolly-warden-2": "./assets/skins/hero-skin-gw-jolly-warden-2.webp",
    "painter-warden-2-shadow": "./assets/skins/hero-skin-gw-painter-warden-2-shadow.webp",
    "pirate-warden-1": "./assets/skins/hero-skin-gw-pirate-warden-1.webp",
    "pixel-warden-shadow": "./assets/skins/hero-skin-gw-pixel-warden-shadow.webp"
+  },
+  "minion-prince": {
+   "animefury-mp-01": "./assets/skins/animefury-mp-01.webp"
   },
   "royal-champion": {
    "champions-champion-2-shadow": "./assets/skins/hero-skin-rc-champions-champion-2-shadow.webp",
