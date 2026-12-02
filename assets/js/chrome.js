@@ -122,6 +122,7 @@
       <nav class="main-nav" aria-label="Main navigation">${links}</nav>
       <button class="menu-btn" id="pdxMenuBtn" type="button" aria-label="Open the full menu" aria-expanded="false" aria-controls="pdxDrawer">☰</button>
       <div class="header-actions">
+        <button class="nav-app" id="thChip" type="button" aria-label="Set your Town Hall level">TH ?</button>
         <button class="nav-app" id="installApp" type="button" hidden>
           ${icon("gear", 22)}Install
         </button>
@@ -418,4 +419,80 @@
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && sheet && !sheet.hidden) close();
   });
+})();
+
+/* ---- My Town Hall chip + first-visit prompt ---- */
+(() => {
+  "use strict";
+  const KEY = "pdx.th";
+  const ASKED = "pdx.th.asked";
+
+  function getTh() { try { return localStorage.getItem(KEY) || ""; } catch (_) { return ""; } }
+  function setTh(value) {
+    try { localStorage.setItem(KEY, String(value)); } catch (_) {}
+    updateChip();
+    document.dispatchEvent(new CustomEvent("pdx:th", { detail: { th: value } }));
+  }
+
+  function updateChip() {
+    const btn = document.getElementById("thChip");
+    if (!btn) return;
+    const th = getTh();
+    btn.textContent = th ? "TH " + th : "Set TH";
+  }
+
+  function openPicker() {
+    const current = getTh();
+    const choice = window.prompt("What's your Town Hall level? (1-19)", current || "");
+    if (choice === null) return;
+    const n = Number(String(choice).trim());
+    if (!Number.isInteger(n) || n < 1 || n > 19) { alert("Please enter a number from 1 to 19."); return; }
+    setTh(n);
+  }
+
+  function maybePrompt() {
+    let th = "";
+    let asked = false;
+    try { th = localStorage.getItem(KEY) || ""; asked = localStorage.getItem(ASKED) === "1"; } catch (_) {}
+    if (!th && !asked) {
+      try { localStorage.setItem(ASKED, "1"); } catch (_) {}
+      // delay so page renders
+      setTimeout(() => {
+        const choice = window.prompt("Welcome, Chief! What's your Town Hall level? (1-19)", "");
+        if (choice === null) return;
+        const n = Number(String(choice).trim());
+        if (Number.isInteger(n) && n >= 1 && n <= 19) setTh(n);
+      }, 600);
+    }
+  }
+
+  function boot() {
+    updateChip();
+    const btn = document.getElementById("thChip");
+    if (btn) btn.addEventListener("click", openPicker);
+    maybePrompt();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+  else boot();
+})();
+
+/* ---- Floating back-to-top button ---- */
+(() => {
+  "use strict";
+  function boot() {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pdx-backtotop";
+    btn.setAttribute("aria-label", "Back to top");
+    btn.textContent = "↑";
+    btn.hidden = true;
+    document.body.appendChild(btn);
+    const toggle = () => { btn.hidden = window.scrollY < 400; };
+    window.addEventListener("scroll", toggle, { passive: true });
+    toggle();
+    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+  else boot();
 })();

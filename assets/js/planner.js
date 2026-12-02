@@ -63,10 +63,19 @@
 
   function restore() {
     try {
+      const savedTh = window.localStorage.getItem("pdx.th");
+      if (savedTh && !window.localStorage.getItem(STORE)) {
+        const n = Number(savedTh);
+        if (Number.isInteger(n) && n >= 1 && n <= 19) state.th = n;
+      }
       const raw = window.localStorage.getItem(STORE);
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (Number.isInteger(parsed.th) && parsed.th >= 1 && parsed.th <= 19) state.th = parsed.th;
+      else if (savedTh) {
+        const n = Number(savedTh);
+        if (Number.isInteger(n) && n >= 1 && n <= 19) state.th = n;
+      }
       if (Array.isArray(parsed.cells)) {
         state.cells = parsed.cells.filter(cell =>
           cell && defenceById(cell.d) &&

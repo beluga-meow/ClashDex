@@ -378,3 +378,14 @@ button.pdx-card { cursor: pointer; font: inherit; padding: 0; }
   .pdx-skeleton,
   .pdx-sheet__panel { animation: none !important; transition: none !important; }
 }
+
+/* sticky filters on long lists */
+.lib-search, .lib-ths, .lib-chips { position: sticky; top: 0; z-index: 20; background: var(--c-paper-50); padding-top: var(--s-2); }
+.pdx-backtotop {
+  position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom));
+  width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--c-wood-900);
+  background: linear-gradient(var(--c-gold-300), var(--c-gold-500)); color: var(--c-ink);
+  font: 700 20px/1 var(--font-display); cursor: pointer; z-index: 90;
+  box-shadow: 0 4px 0 var(--c-wood-900);
+}
+.pdx-backtotop[hidden] { display: none; }

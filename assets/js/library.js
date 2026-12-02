@@ -51,6 +51,18 @@
 
   const state = { th: "", cat: "All", q: "", sort: "newest", records: [], cats: [], meta: null, openId: null };
   let lastFocus = null;
+  const FAV_KEY = "pdx.favorites";
+  function favStore() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "{}"); } catch (_) { return {}; } }
+  function favList() { const s = favStore(); return Array.isArray(s[page]) ? s[page] : []; }
+  function isFav(id) { return favList().includes(id); }
+  function toggleFav(id) {
+    const store = favStore();
+    const list = Array.isArray(store[page]) ? store[page] : [];
+    const next = list.includes(id) ? list.filter(x => x !== id) : list.concat(id);
+    store[page] = next;
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(store)); } catch (_) {}
+    return next.includes(id);
+  }
 
   /* ------------------------------------------------------------ utilities */
   let toastEl = null;
@@ -99,6 +111,12 @@
   function readUrl() {
     const params = new URLSearchParams(location.search);
     if (/^(1[0-9]|[1-9])$/.test(params.get("th") || "")) state.th = params.get("th");
+    else {
+      try {
+        const saved = localStorage.getItem("pdx.th");
+        if (/^(1[0-9]|[1-9])$/.test(saved || "")) state.th = saved;
+      } catch (_) { /* ignore */ }
+    }
     if (params.get("cat")) state.cat = params.get("cat");
     if (params.get("q")) state.q = params.get("q").slice(0, 60);
     if (params.get("sort") && CONFIG.sorts.some(s => s[0] === params.get("sort"))) state.sort = params.get("sort");
@@ -217,6 +235,7 @@
           <div class="lib-card__actions">
             <button type="button" class="pdx-btn pdx-btn--wood" data-open="${esc(record.id)}">View details</button>
             <button type="button" class="pdx-btn pdx-btn--ghost" data-copy="${esc(record.id)}" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none">Copy base link</button>
+            <button type="button" class="pdx-btn pdx-btn--ghost lib-fav-btn" data-fav="${esc(record.id)}" aria-pressed="${isFav(record.id)}" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none">${isFav(record.id) ? "♥ Saved" : "♡ Save"}</button>
           </div>
         </div>
       </article>`;
@@ -295,7 +314,6 @@
         <div class="lib-block">
           <h4>Copy Base link</h4>
           <p>Open this on the phone that has Clash of Clans, or paste it into clan chat and tap it to import the layout.</p>
-          <p style="word-break:break-all;font-size:12px;color:var(--c-ink-3)">${esc(record.link)}</p>
           <div class="lib-actions">
             <button type="button" class="pdx-btn pdx-btn--wood" data-copy="${esc(record.id)}">Copy base link</button>
             <a class="pdx-btn pdx-btn--ghost" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none" href="${esc(record.link)}" target="_blank" rel="noopener noreferrer">Open link</a>
@@ -467,6 +485,13 @@
         if (open) { openDetail(open.getAttribute("data-open")); return; }
         const copy = event.target.closest("[data-copy]");
         if (copy) copyRecord(recordFor(copy.getAttribute("data-copy")));
+        const fav = event.target.closest("[data-fav]");
+        if (fav) {
+          const nowFav = toggleFav(fav.getAttribute("data-fav"));
+          fav.textContent = nowFav ? "♥ Saved" : "♡ Save";
+          fav.setAttribute("aria-pressed", String(nowFav));
+          toast(nowFav ? "Saved to favorites." : "Removed from favorites.");
+        }
       });
 
       $("#libQuery")?.addEventListener("input", event => {
@@ -491,6 +516,13 @@
         if (event.target === veil) closeDetail();
         const copy = event.target.closest("[data-copy]");
         if (copy) copyRecord(recordFor(copy.getAttribute("data-copy")));
+        const fav = event.target.closest("[data-fav]");
+        if (fav) {
+          const nowFav = toggleFav(fav.getAttribute("data-fav"));
+          fav.textContent = nowFav ? "♥ Saved" : "♡ Save";
+          fav.setAttribute("aria-pressed", String(nowFav));
+          toast(nowFav ? "Saved to favorites." : "Removed from favorites.");
+        }
       });
       document.addEventListener("keydown", event => {
         if (event.key === "Escape" && veil && !veil.hidden) { closeDetail(); return; }
