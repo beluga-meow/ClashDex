@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="./assets/css/chrome.css?v=6070de34">
   <script src="./assets/js/media.js?v=603ecc81" defer></script>
   <link rel="stylesheet" href="./assets/css/heroes.css?v=c16b24e8">
-  <link rel="stylesheet" href="./assets/css/profile.css?v=9c3cd85e">
+  <link rel="stylesheet" href="./assets/css/profile.css?v=05d4f214">
   <link rel="stylesheet" href="./assets/css/villager.css?v=acd85999">
 </head>
 <body class="heroes-page profile-page" data-guide="profile" data-page="profile">
@@ -66,10 +66,10 @@
       </section>
 
       <nav class="profile-tabs" role="tablist" aria-label="Profile sections">
-        <button class="is-active" type="button" data-atab="overview" role="tab" aria-selected="true">Overview</button>
-        <button type="button" data-atab="ranked" role="tab" aria-selected="false">Ranked</button>
-        <button type="button" data-atab="classic" role="tab" aria-selected="false">Classic</button>
-        <button type="button" data-atab="account" role="tab" aria-selected="false">Account</button>
+        <button class="is-active" type="button" data-atab="overview" role="tab" aria-selected="true" aria-controls="tabOverview" tabindex="0">Overview</button>
+        <button type="button" data-atab="ranked" role="tab" aria-selected="false" aria-controls="tabRanked" tabindex="-1">Ranked</button>
+        <button type="button" data-atab="classic" role="tab" aria-selected="false" aria-controls="tabClassic" tabindex="-1">Classic</button>
+        <button type="button" data-atab="account" role="tab" aria-selected="false" aria-controls="tabAccount" tabindex="-1">Account</button>
       </nav>
 
       <section class="paper-panel" id="tabOverview" role="tabpanel">
@@ -129,7 +129,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/js/supabase-config.js?v=f3dfcc9a"></script>
   <script src="./assets/js/profile-nav.js?v=08a83389"></script>
-  <script src="./assets/js/profile.js?v=8bf10d87"></script>
+  <script src="./assets/js/profile.js?v=bdb51f63"></script>
   <script src="./assets/js/villager.js?v=6104acbf"></script>
 </body>
 </html>

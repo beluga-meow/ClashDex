@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-02 — Phase 12: Player Profile
+
+- **The profile tabs ignored the arrow keys.** The hero, troop, meme and
+  Village Tools tab strips move with Arrow Left/Right, Home and End; the
+  profile strip only answered clicks and Enter, so a keyboard user had to Tab
+  through every tab. It now matches the others, with proper `tabindex`
+  roving and `aria-controls` on each tab.
+- Focus-visible outline added to the profile tabs (they previously had none),
+  and the battle delete button is raised to the 44px tap target.
+- Service worker cache is `pekkadex-v40`.
+- Data unchanged.
+
 ## 2026-12-02 — Phase 11: Memes & Emotes
 
 - **The meme tabs ignored the arrow keys.** The hero, troop and Village Tools

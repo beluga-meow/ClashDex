@@ -297,6 +297,7 @@
       const on = b.dataset.atab === tab;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
     });
     [["overview", "#tabOverview"], ["ranked", "#tabRanked"], ["classic", "#tabClassic"], ["account", "#tabAccount"]].forEach(([id, sel]) => {
       const panel = $(sel);
@@ -330,6 +331,26 @@
       saveBattles(identity.tag, list);
       if (del.dataset.mode === "ranked") renderRanked(); else renderClassic();
     }
+  });
+
+  /* The profile tab strip only answered clicks before, so keyboard users had
+     to Tab through every tab. Match the hero/troop/meme strips. */
+  const profileTablist = $(".profile-tabs");
+  profileTablist?.addEventListener("keydown", event => {
+    const target = event.target instanceof Element ? event.target.closest("[data-atab]") : null;
+    if (!target) return;
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    const tabs = $$("[data-atab]", profileTablist);
+    const index = tabs.indexOf(target);
+    if (index < 0) return;
+    event.preventDefault();
+    let next = index;
+    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+    if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = tabs.length - 1;
+    tabs[next].focus();
+    switchTab(tabs[next].dataset.atab);
   });
 
   document.addEventListener("submit", event => {
