@@ -352,6 +352,27 @@
       renderAll();
       $("#atkPicksTitle").textContent = "3 · Best, hot and recommended for Town Hall " + th;
     });
+    /* Arrow-key navigation across the Town Hall picker (mirrors the tab strips). */
+    box.addEventListener("keydown", event => {
+      const button = event.target.closest("[data-th]");
+      if (!button) return;
+      const buttons = Array.from(box.querySelectorAll("[data-th]"));
+      const index = buttons.indexOf(button);
+      let next = -1;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = index + 1;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = index - 1;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = buttons.length - 1;
+      if (next < 0 || next >= buttons.length || next === index) return;
+      event.preventDefault();
+      const nextTh = Number(buttons[next].dataset.th);
+      th = nextTh;
+      renderThs();
+      renderAll();
+      $("#atkPicksTitle").textContent = "3 · Best, hot and recommended for Town Hall " + th;
+      const newBtn = box.querySelector('[data-th="' + nextTh + '"]');
+      if (newBtn) newBtn.focus();
+    });
     box.addEventListener("click", async event => {
       const button = event.target.closest("[data-plan]");
       if (!button) return;
