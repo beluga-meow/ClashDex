@@ -220,7 +220,7 @@ window.PDX_ART = {
     "epic-jungle": "./Scenery_Ingame_Epic_Jungle.webp",
     "epic-magic": "./Scenery_Ingame_Epic_Magic.webp",
     "epic-winter": "./Scenery_Ingame_Epic_Winter.webp",
-    "fire-and-ice": "./Scenery_Fire_%26_Ice.webp",
+    "fire-and-ice": "./Scenery_Fire_and_Ice.webp",
     "football": null,
     "frost-age": "./Scenery_FrostAge_Screenshot.webp",
     "future": "./Scenery_Ingame_Future.webp",
@@ -289,7 +289,7 @@ window.PDX_ART = {
     "dark-orb": "./assets/coc/hero-equipment/Hero_Equipment_MP_DarkOrb.webp",
     "metal-pants": "./assets/coc/hero-equipment/HeroEquipment_MP_IronPants.webp",
     "rocket-backpack": "./assets/coc/hero-equipment/HG_DD_Rocket_BackPack.webp",
-    "flame-blower": "./assets/coc/hero-equipment/HG_DD_Flame%20Blower.webp",
+    "flame-blower": "./assets/coc/hero-equipment/HG_DD_Flame_Blower.webp",
     "electro-fangs": "./assets/coc/hero-equipment/Hero_Equipement_DD_Electro_Fangs.webp"
   },
   "pets": {

@@ -401,7 +401,7 @@
       "hero": "dragon-duke",
       "rarity": "Common",
       "maxLevel": 18,
-      "art": "./assets/coc/hero-equipment/HG_DD_Flame%20Blower.webp",
+      "art": "./assets/coc/hero-equipment/HG_DD_Flame_Blower.webp",
       "effect": {
         "text": "A cone of flame that damages several buildings in front of him.",
         "verified": false
