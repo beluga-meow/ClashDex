@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-02 — Phase 10: Attack Planner
+
+- **Keyboard focus was lost on every tap of the board.** Placing a defence
+  repainted all 144 squares, which removed the square that had focus and
+  dropped it onto the page body — one placement per trip to the top of the
+  page. Focus now returns to the same square, and choosing a defence in the
+  palette keeps focus on that token.
+- **Nothing was announced when something was placed.** The ranking panel was a
+  live region that re-read four armies on every tap, and the status line stayed
+  empty. The ranking is no longer live; the status line now says what was
+  placed or removed and where, e.g. "X-Bow placed at row 2, column 4. 2
+  defences on the board."
+- **The squares were 21px on a phone.** The board now keeps ~40px squares and
+  scrolls inside its frame below 560px, with a one-line swipe hint that only
+  appears at that width. The optional screenshot is stacked in the same grid
+  cell as the board so it stays aligned while the frame scrolls.
+- Planner pick links open the army they name (`?army=<id>`) instead of the bare
+  library, and the small buttons and opacity slider are 44px tall.
+- Service worker cache is `pekkadex-v38`.
+- Data unchanged: 22 armies, 0 warnings.
+
 ## 2026-12-02 — Phase 9: Attack Guides
 
 - **Every jump link landed under the header.** The guide cards had a 16px

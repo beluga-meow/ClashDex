@@ -42,6 +42,15 @@
   };
 
   const defenceById = id => DEFENCES.find(entry => entry.id === id) || null;
+
+  /* Placing a defence repaints the whole 12×12 board, which removed the square
+     the visitor had tabbed to and dropped focus onto the page body. Put focus
+     back on the same square (or token) after the repaint. */
+  function refocus(container, attribute, value) {
+    if (!container || !value) return;
+    const node = container.querySelector(`[${attribute}="${value}"]`);
+    if (node) node.focus();
+  }
   const cellKey = (r, c) => `${r}-${c}`;
   const placedAt = (r, c) => state.cells.find(cell => cell.r === r && cell.c === c) || null;
 
@@ -178,7 +187,7 @@
     picks.innerHTML = `
       <p class="planner-lead"><b>${esc(lead)}</b> Ranked from the ${ranked.length} arm${ranked.length === 1 ? "y" : "ies"} on file for Town Hall ${state.th}.</p>
       ${ranked.length ? ranked.map(({ army, score: points }) => `
-        <a class="planner-pick" href="./armies.html">
+        <a class="planner-pick" href="./armies.html?army=${encodeURIComponent(army.id)}">
           <span class="planner-pick__score" aria-hidden="true">${points}</span>
           <span class="planner-pick__body">
             <strong>${esc(army.name)}</strong>
@@ -280,11 +289,19 @@
       board.addEventListener("click", event => {
         const cell = event.target.closest("[data-cell]");
         if (!cell) return;
-        const [r, c] = cell.dataset.cell.split("-").map(Number);
+        const key = cell.dataset.cell;
+        const [r, c] = key.split("-").map(Number);
         const existing = placedAt(r, c);
         if (existing) state.cells = state.cells.filter(item => !(item.r === r && item.c === c));
         else state.cells.push({ d: state.selected, r, c });
         paintAll();
+        refocus(board, "data-cell", key);
+        const defence = defenceById(existing ? existing.d : state.selected);
+        const where = `row ${r + 1}, column ${c + 1}`;
+        const total = state.cells.length;
+        setStatus(existing
+          ? `${defence.name} removed from ${where}. ${total} defence${total === 1 ? "" : "s"} on the board.`
+          : `${defence.name} placed at ${where}. ${total} defence${total === 1 ? "" : "s"} on the board.`);
       });
     }
 
@@ -293,8 +310,10 @@
       palette.addEventListener("click", event => {
         const token = event.target.closest("[data-defence]");
         if (!token) return;
-        state.selected = token.dataset.defence;
+        const chosen = token.dataset.defence;
+        state.selected = chosen;
         paintPalette();
+        refocus(palette, "data-defence", chosen);
         const defence = defenceById(state.selected);
         const hint = $("#plannerHint");
         if (hint && defence) hint.textContent = `${defence.name} selected. Tap an empty square to place it, or tap a placed defence to remove it.`;

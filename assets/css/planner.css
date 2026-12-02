@@ -22,7 +22,9 @@
   flex-wrap: wrap;
   gap: var(--s-2);
 }
-.planner-opacity input[type="range"] { width: 100%; min-height: 32px; accent-color: var(--c-gold-500); }
+.planner-opacity input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--c-gold-500); }
+/* The small buttons were 38px; they are the page's only controls besides the grid. */
+.planner-page .pdx-btn--sm { min-height: var(--tap); }
 @media (max-width: 560px) {
   .planner-toolbar { grid-template-columns: minmax(0, 1fr); }
 }
@@ -39,7 +41,19 @@
   background: linear-gradient(145deg, #4f7a33, #2f4d1d);
   box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .12), 0 5px 0 var(--c-wood-900);
 }
+/* Board and screenshot share one grid cell so they stay the same size when the
+   frame scrolls on a narrow phone; an absolutely positioned overlay sized
+   itself to the frame instead of the board and drifted out of line. */
+.planner-board-scroll {
+  position: relative;
+  display: grid;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  border-radius: var(--r-sm);
+}
 .planner-board {
+  grid-area: 1 / 1;
   position: relative;
   z-index: 1;
   display: grid;
@@ -48,9 +62,14 @@
   aspect-ratio: 1;
   width: 100%;
 }
+/* 12 squares at 21px were too small to tap on a phone. A 500px minimum gives
+   ~40px squares and lets the frame scroll sideways instead of shrinking them. */
+@media (max-width: 560px) {
+  .planner-board { min-width: 500px; }
+}
 .planner-board__shot {
-  position: absolute;
-  inset: 6px;
+  grid-area: 1 / 1;
+  position: relative;
   z-index: 0;
   border-radius: var(--r-sm);
   background-position: center;
@@ -222,6 +241,9 @@
 .planner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-2); }
 .planner-actions .pdx-status { margin: 0; }
 .planner-hint { min-height: 2.6em; }
+/* Only true while the board frame scrolls. */
+.planner-swipe { display: none; margin: 0 0 var(--s-2); }
+@media (max-width: 560px) { .planner-swipe { display: block; } }
 .planner-disclaimer { margin-top: var(--s-3); padding-top: var(--s-3); border-top: 2px dashed var(--c-paper-300); }
 
 @media (max-width: 420px) {

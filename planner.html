@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="./assets/css/chrome.css?v=6070de34">
   <script src="./assets/js/media.js?v=603ecc81" defer></script>
   <link rel="stylesheet" href="./assets/css/heroes.css?v=c16b24e8">
-  <link rel="stylesheet" href="./assets/css/planner.css?v=88c5c15b">
+  <link rel="stylesheet" href="./assets/css/planner.css?v=6b2df390">
 </head>
 <body class="heroes-page planner-page" data-page="planner">
   <a class="pdx-skip" href="#main">Skip to content</a>
@@ -67,10 +67,16 @@
           </div>
 
           <div class="planner-board-shell">
-            <div class="planner-board" id="plannerBoard" role="group" aria-label="Base plan grid, 12 by 12"></div>
-            <div class="planner-board__shot" id="plannerShotLayer" aria-hidden="true"></div>
+            <!-- On a narrow phone the 12×12 grid needs a minimum square size to
+                 stay tappable, so the board scrolls inside this frame instead of
+                 shrinking the squares to 21px. -->
+            <div class="planner-board-scroll">
+              <div class="planner-board" id="plannerBoard" role="group" aria-label="Base plan grid, 12 by 12"></div>
+              <div class="planner-board__shot" id="plannerShotLayer" aria-hidden="true"></div>
+            </div>
           </div>
           <p class="pdx-note planner-hint" id="plannerHint">Pick a defence below, then tap a square to place it. Tap a placed defence to remove it.</p>
+          <p class="pdx-note planner-swipe">The squares stay finger-sized on a phone, so swipe the board sideways to reach the last columns.</p>
         </div>
 
         <div class="planner-side">
@@ -84,7 +90,9 @@
           <div class="planner-balance" id="plannerBalance"></div>
 
           <h2 class="planner-subhead">Armies that fit</h2>
-          <div class="planner-picks" id="plannerPicks" aria-live="polite"></div>
+          <!-- Not a live region: it re-ranks on every tap. #plannerStatus says
+               what was placed, and the ranking is read on demand. -->
+          <div class="planner-picks" id="plannerPicks"></div>
           <div class="planner-actions">
             <button class="pdx-btn pdx-btn--wood pdx-btn--sm" id="plannerCopy" type="button">Copy the plan</button>
             <span class="pdx-status" id="plannerStatus" role="status" aria-live="polite"></span>
@@ -111,6 +119,6 @@
     <span>PEKKADEX · ATTACK PLANNER</span>
   </footer>
 
-  <script src="./assets/js/planner.js?v=9c36fe23"></script>
+  <script src="./assets/js/planner.js?v=275e6e75"></script>
 </body>
 </html>
