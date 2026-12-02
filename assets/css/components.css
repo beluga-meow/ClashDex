@@ -389,3 +389,11 @@ button.pdx-card { cursor: pointer; font: inherit; padding: 0; }
   box-shadow: 0 4px 0 var(--c-wood-900);
 }
 .pdx-backtotop[hidden] { display: none; }
+
+/* button tap bounce/glow */
+.pdx-btn, .button { transition: transform .12s ease, box-shadow .12s ease; }
+.pdx-btn:active, .button:active { transform: translateY(2px) scale(.98); box-shadow: 0 2px 0 var(--c-wood-900); }
+@media (prefers-reduced-motion: reduce) {
+  .pdx-btn, .button { transition: none; }
+  .pdx-btn:active, .button:active { transform: none; }
+}
