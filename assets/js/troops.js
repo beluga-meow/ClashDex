@@ -6,6 +6,7 @@
 
   const state = { troops: [], squads: [], armies: [], usage: new Map(), kind: "all", query: "", status: "loading" };
   const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const esc = value => String(value == null ? "" : value)
     .replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const SPRITE = "./assets/icons/icons.svg";
@@ -135,9 +136,10 @@
     const items = isSquads ? visibleSquads() : visibleTroops();
     const total = isSquads ? state.squads.length : state.troops.length;
     if (status) {
+      const noun = isSquads ? "squad" : "troop";
       status.textContent = state.query.trim()
-        ? `${items.length} of ${total} ${isSquads ? "squads" : "troops"} match “${state.query.trim()}”.`
-        : `${items.length} ${isSquads ? "squads" : "troops"} shown.`;
+        ? `${items.length} of ${total} ${noun}s match “${state.query.trim()}”.`
+        : `${items.length} ${noun}${items.length === 1 ? "" : "s"} shown.`;
     }
     if (!items.length) {
       grid.innerHTML = `<div class="pdx-empty"><b>Nothing matches that search</b>
@@ -169,6 +171,25 @@
     const search = $("#troopQuery");
     if (search) search.addEventListener("input", () => { state.query = search.value; paint(); });
     window.addEventListener("hashchange", () => setKind(hashState(), { hash: false }));
+    /* The hero and tool tab strips move with the arrow keys; this one only
+       responded to clicks and Enter, so keyboard users were stuck on each tab. */
+    const tablist = $("[data-troop-kind]")?.closest("[role='tablist']");
+    tablist?.addEventListener("keydown", event => {
+      const target = event.target instanceof Element ? event.target.closest("[data-troop-kind]") : null;
+      if (!target) return;
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+      const tabs = $$("[data-troop-kind]", tablist);
+      const index = tabs.indexOf(target);
+      if (index < 0) return;
+      event.preventDefault();
+      let next = index;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      tabs[next].focus();
+      tabs[next].click();
+    });
   }
 
   async function load() {

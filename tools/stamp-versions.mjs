@@ -23,8 +23,11 @@ const hashOf = relPath => {
 for (const page of pages) {
   const path = new URL(page, ROOT);
   const original = readFileSync(path, "utf8");
+  /* A CSS or JS reference with no ?v= at all used to be invisible to this tool,
+     so media.js and four page stylesheets were never cache-busted. Any local
+     .css/.js reference now gets a version, present or not. */
   let next = original.replace(
-    /((?:href|src)="\.\/[^"?]+)\?v=[^"]*"/g,
+    /((?:href|src)="\.\/[^"?]+?\.(?:css|js))\??(?:v=[^"]*)?"/g,
     (match, before) => {
       const file = before.replace(/^.*="?/, "");
       const hash = hashOf(before.slice(before.indexOf("./")));

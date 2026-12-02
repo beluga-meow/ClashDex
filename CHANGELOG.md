@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-02 — Phase 8: Troop Library and the cache-busting gap
+
+- **Five shared files were never cache-busted.** `tools/stamp-versions.mjs`
+  only rewrote a reference that already had `?v=`, so anything added without
+  one stayed unversioned forever. `media.js` (loaded by all ten pages),
+  `academy.css`, `memes.css`, `planner.css` and `troops.css` were in that state:
+  after a deploy a returning visitor could keep the old file until a hard
+  reload. The tool now versions any local `.css`/`.js` reference whether or
+  not it already has a query string; 15 references were stamped across the
+  ten pages.
+- **The troop tabs ignored the arrow keys.** The hero and Village Tools tab
+  strips move with Arrow Left/Right, Home and End; the troop strip only
+  answered clicks and Enter, so a keyboard user had to Tab through every tab.
+  It now matches the other two.
+- The results line said "1 troops shown"; it now says "1 troop shown".
+- Service worker cache is `pekkadex-v36`.
+- Data unchanged: 42 troops (17 elixir, 9 dark, 16 Super), 12 squads, 0
+  warnings.
+
 ## 2026-12-02 — Phase 7: Village Tools
 
 - **The guide greeted planners with the army page's line.** `upgrades.html`
