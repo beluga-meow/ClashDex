@@ -95,7 +95,7 @@
   margin: 0;
   font-size: var(--fs-2xl);
   line-height: var(--lh-tight);
-  text-shadow: 3px 4px #201106, -1px -1px #201106;
+  text-shadow: 1px 1px 0 #201106, -1px -1px 0 #201106, 0 2px 4px rgba(0,0,0,.35);
 }
 .intro > p { margin: var(--s-2) auto 0; max-width: 640px; text-shadow: 1px 2px #173a61; font-size: var(--fs-sm); }
 .intro__stamp { font-weight: 800; letter-spacing: .02em; }

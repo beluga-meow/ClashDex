@@ -30,8 +30,8 @@
       label: "base layout",
       plural: "layouts",
       sorts: [
-        ["newest", "Town Hall: high to low"],
-        ["oldest", "Town Hall: low to high"],
+        ["newest", "TH: high to low"],
+        ["oldest", "TH: low to high"],
         ["name", "Name A to Z"]
       ]
     },
@@ -42,8 +42,8 @@
       label: "army",
       plural: "armies",
       sorts: [
-        ["newest", "Town Hall requirement: high to low"],
-        ["oldest", "Town Hall requirement: low to high"],
+        ["newest", "TH req: high to low"],
+        ["oldest", "TH req: low to high"],
         ["name", "Name A to Z"]
       ]
     }

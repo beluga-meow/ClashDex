@@ -112,7 +112,7 @@
     lineEl.textContent = opts.line || config.line;
     node.hidden = false;
     clearTimeout(hideTimer);
-    if (opts.sticky !== true) hideTimer = setTimeout(hide, 14000);
+    if (opts.sticky !== true) hideTimer = setTimeout(hide, 4000);
   }
 
   function hide() {
@@ -126,7 +126,13 @@
 
   function boot() {
     const mood = PAGE_MOOD[document.body.dataset.guide];
-    if (mood) show(mood);
+    const isHome = document.body.dataset.guide === "home";
+    let alreadyShown = false;
+    try { alreadyShown = sessionStorage.getItem("pdxGuideShown") === "1"; } catch (_) { /* ignore */ }
+    if (mood && (isHome || !alreadyShown)) {
+      show(mood);
+      try { sessionStorage.setItem("pdxGuideShown", "1"); } catch (_) { /* ignore */ }
+    }
 
     /* Sign-out is never delayed or blocked: the message is fired and the real
        handler on the button runs on its own. */

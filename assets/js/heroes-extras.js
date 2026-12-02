@@ -182,7 +182,7 @@
         <span class="pdx-card__media pet-card__art">
           ${pet.art
             ? `<img src="${esc(pet.art)}" alt="${esc(pet.name)} pet art" width="220" height="220" loading="lazy" decoding="async">`
-            : `<span class="art-missing" role="img" aria-label="${esc(pet.name)} — art not on file">${icon("spark")}</span>`}
+            : `<span class="art-missing" role="img" aria-label="${esc(pet.name)} — art not on file"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 4c-1.5 0-2.7 1.2-2.7 2.7 0 1 .5 1.8 1.2 2.3L9 13c-.4 1.2.4 2.5 1.7 2.8l.8.2v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5v-3.5l.8-.2c1.3-.3 2.1-1.6 1.7-2.8l-1.5-4c.7-.5 1.2-1.3 1.2-2.3C14.7 5.2 13.5 4 12 4z"/></svg></span>`}
         </span>
         <div class="pdx-card__body">
           <p class="pdx-card__meta">Pet ${esc(pet.order)} · ${esc(pet.unlock)}</p>
