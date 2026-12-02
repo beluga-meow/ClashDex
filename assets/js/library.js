@@ -228,6 +228,7 @@
         <h3 class="lib-card__title">${esc(record.name)}</h3>
         <p class="lib-copy">${esc(record.army)}</p>
         <div class="lib-meta"><span class="lib-pill">${esc(record.difficulty)}</span><span class="lib-pill">${esc(record.type)}</span></div>
+        <span class="lib-flag">Community recommendation · not re-tested</span>
         <div class="lib-card__actions">
           <button type="button" class="pdx-btn pdx-btn--wood" data-open="${esc(record.id)}">View details</button>
           <button type="button" class="pdx-btn pdx-btn--ghost" data-copy="${esc(record.id)}" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none">Copy army list</button>
@@ -261,7 +262,7 @@
            <div class="lib-source-links">
              <a class="pdx-btn pdx-btn--wood" href="https://cocbasefinder.com/" target="_blank" rel="noopener noreferrer">CocBaseFinder</a>
            </div>`
-        : `<p class="lib-copy">No army is listed for ${esc(th)} and this filter yet. Clear a filter, or check the same category at a nearby Town Hall.</p>`;
+        : `<p class="lib-copy">No army is on file for ${esc(th)} yet.${state.cat !== "All" ? ` Nothing in ${esc(state.cat)} matches it.` : ""} Clear a filter, or check the same category at a nearby Town Hall.</p>`;
       grid.innerHTML = `<div class="lib-empty" style="grid-column:1/-1"><b>Nothing here yet</b>${baseEmpty}
         <div class="lib-source-links"><button type="button" class="pdx-btn pdx-btn--wood" id="libClear">Clear filters</button></div></div>`;
     } else {
@@ -314,7 +315,10 @@
         <span class="lib-pill">${esc(record.difficulty)}</span>
         ${(record.categories || []).map(cat => `<span class="lib-pill">${esc(cat)}</span>`).join("")}
       </div>
-      <div class="lib-sheet__art lib-sheet__art--army"></div>
+      <div class="lib-sheet__art lib-sheet__art--army">
+        ${thImage(record.minTh) ? `<img src="${thImage(record.minTh)}" alt="Town Hall ${record.minTh} artwork" width="150" height="150" decoding="async">` : ""}
+      </div>
+      <p class="lib-art-note">Town Hall ${record.minTh} artwork — no army screenshot is on file.</p>
       <div class="lib-block"><h4>Army</h4><p>${esc(record.army)}</p></div>
       <div class="lib-block"><h4>Spells</h4><p>${esc(record.spells)}</p></div>
       <div class="lib-block"><h4>Siege machine</h4>
@@ -338,6 +342,10 @@
         <h4>Source</h4>
         <p>${esc(record.source)} · ${esc(state.meta.verifiedOn)}</p>
         <p>Composition and tactics are community recommendations, not official data. Verify against the current balance before a war attack.</p>
+      </div>
+      <div class="lib-block lib-warn">
+        <h4>What is not verified</h4>
+        <ul>${(record.unverified || []).map(item => `<li>${esc(item)}</li>`).join("")}</ul>
       </div>`;
   }
 

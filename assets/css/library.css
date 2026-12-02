@@ -181,9 +181,18 @@
 }
 .lib-sheet__body { overflow: auto; padding: var(--s-4); display: grid; gap: var(--s-3); }
 .lib-sheet__title { margin: 0; font: 400 var(--fs-2xl)/1.1 var(--font-display); color: var(--c-ink); }
-.lib-sheet__art { display: grid; place-items: center; min-height: 130px; padding: var(--s-3); border-radius: var(--r-md); background: linear-gradient(160deg, var(--c-sky-500), var(--c-sky-900)); }
+/* A definite height keeps the badge fully visible at every width; it used to
+   sit in a 130px box that clipped its own artwork (and, once a caption was
+   added, let the text spill over the next block). */
+.lib-sheet__art { display: grid; place-items: center; height: 168px; padding: var(--s-3); border-radius: var(--r-md); background: linear-gradient(160deg, var(--c-sky-500), var(--c-sky-900)); }
+/* An army has no screenshot on file, so the sheet says the art is the Town
+   Hall badge rather than letting an empty panel imply missing artwork. */
+.lib-art-note { margin: calc(var(--s-1) * -1) 0 0; color: var(--c-ink-3); font-size: 11px; font-weight: 800; line-height: 1.4; text-align: center; }
 .lib-sheet__art--army { background: linear-gradient(160deg, #b8793b, #5c3517); }
-.lib-sheet__art img { width: min(46%, 150px); height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)); }
+/* A percentage width gave the image no definite height, so the panel stayed at
+   its 130px min-height and the caption below it spilled over the next block.
+   A definite image height lets the panel grow to fit both. */
+.lib-sheet__art img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)); }
 .lib-block { display: grid; gap: 6px; padding: var(--s-3); border: 2px solid var(--c-paper-300); border-radius: var(--r-md); background: #fffdf6; }
 .lib-block h4 { margin: 0; font: 400 var(--fs-md) var(--font-display); color: var(--c-ink); }
 .lib-block p, .lib-block li { margin: 0; color: var(--c-ink-2); font-size: var(--fs-sm); line-height: 1.5; }

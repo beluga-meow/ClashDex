@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-02 — Phase 6: army library detail
+
+- **The army detail sheet opened with an empty panel.** It reserved a 130px
+  brown artwork block and filled it with nothing, which reads as broken
+  artwork. It now shows the Town Hall badge for the army's lowest Town Hall
+  with a caption below it saying that is what it is — no army screenshot exists
+  on file.
+- **That panel was clipping artwork.** Its height was pinned to `min-height`
+  and it ignored the image inside, so the 150px badge lost its bottom edge on
+  both libraries. It now has a definite 168px height and the image scales to
+  fit, which fixes the base detail sheet too.
+- **Every army detail now lists what is not verified.** The JSON already
+  records it per army (composition against the current balance, CopyArmy link,
+  last-updated date); the sheet shows those three lines instead of only a
+  generic sentence, matching the base sheet.
+- Army cards carry the same honesty line as base cards: community
+  recommendation, not re-tested.
+- `armies.html` no longer claims "Town Hall 1 to 19" in its meta description or
+  "a plan for every Town Hall" in the intro: the library starts at TH3.
+- The base library's Phase 5 fixes are shared code, so the detail sheet stacking
+  (900, under the drawer, above header and tab bar), the Tab trap, Escape, focus
+  return and filter focus restore were re-checked on `armies.html`.
+- Service worker cache is `pekkadex-v34`; cache-busters restamped.
+- Data unchanged: 18 base layouts, 22 armies, 0 warnings.
+
 ## 2026-12-02 — Phase 5: base library polish + readable More menu
 
 - **The More menu lost its duplicates.** Home, Players, Bases, Attack and
