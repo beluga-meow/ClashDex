@@ -1183,3 +1183,10 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+document.addEventListener("pdx:synced", (event) => {
+  const keys = (event.detail && event.detail.keys) || [];
+  if (keys.includes("pekkadex.village.calc.v1") || keys.includes("pekkadex.village.track.v1")) {
+    window.location.reload();
+  }
+});

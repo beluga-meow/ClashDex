@@ -385,3 +385,8 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
 })();
+
+document.addEventListener("pdx:synced", (event) => {
+  const keys = (event.detail && event.detail.keys) || [];
+  if (keys.includes("pdx.planner.v1")) window.location.reload();
+});

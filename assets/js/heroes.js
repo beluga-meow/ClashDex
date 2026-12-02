@@ -27,6 +27,7 @@
     eqHero: null,
     extra: null,
     cosmetic: "skins",
+    wishlist: new Set(),
     query: "",
     heroQuery: "",
     heroTarget: "all",
@@ -85,6 +86,7 @@
       state.meta.verifiedOn = heroes.verifiedOn || equipment.verifiedOn || "";
       state.eqHero = state.eqHero || (state.data.heroes[0] || {}).id || null;
       state.status = "ready";
+      await loadWishlist();
       paintLastVerified();
       /* The route was parsed while the data was still empty, so resolve any
          deep link again now that the heroes are known. */
@@ -631,11 +633,46 @@
       matchesQuery(scenery));
   }
 
+  async function loadWishlist() {
+    const client = window.supabaseClient;
+    const user = client ? await client.auth.getSession().then(r => r && r.data && r.data.session && r.data.session.user).catch(() => null) : null;
+    if (user) {
+      try {
+        const { data } = await client.from("hero_wishlist").select("kind,item_id,owned").eq("user_id", user.id);
+        state.wishlist = new Set((data || []).filter(r => r.owned).map(r => r.kind + ":" + r.item_id));
+      } catch (_) { state.wishlist = new Set(); }
+    } else {
+      try { state.wishlist = new Set(JSON.parse(localStorage.getItem("pdx.wishlist") || "[]")); }
+      catch (_) { state.wishlist = new Set(); }
+    }
+  }
+
+  async function toggleWishlist(kind, id) {
+    const key = kind + ":" + id;
+    const nowOwned = !state.wishlist.has(key);
+    if (nowOwned) state.wishlist.add(key); else state.wishlist.delete(key);
+    const client = window.supabaseClient;
+    const user = client ? await client.auth.getSession().then(r => r && r.data && r.data.session && r.data.session.user).catch(() => null) : null;
+    if (user) {
+      try {
+        await client.from("hero_wishlist").upsert(
+          { user_id: user.id, kind, item_id: id, owned: nowOwned },
+          { onConflict: "user_id,kind,item_id" }
+        );
+      } catch (_) {}
+    } else {
+      try { localStorage.setItem("pdx.wishlist", JSON.stringify([...state.wishlist])); } catch (_) {}
+    }
+    renderCosmetics();
+  }
+
   function skinCard(skin, hero) {
     const owner = hero || heroById(skin.hero);
+    const owned = state.wishlist.has("skin:" + skin.id);
     return `<button class="pdx-card skin-card" type="button" data-skin="${esc(skin.id)}">
       <span class="pdx-card__media">
         ${artMarkup(skin.thumb, `${skin.name} skin art`)}
+        <span class="skin-wish" role="button" tabindex="0" data-wishlist="skin" data-wishlist-id="${esc(skin.id)}" aria-pressed="${owned}" aria-label="${owned ? "Remove from wishlist" : "Add to wishlist"}">${owned ? "♥" : "♡"}</span>
       </span>
       <span class="pdx-card__body">
         <span class="pdx-card__title">${esc(skin.name)}</span>
@@ -653,9 +690,11 @@
       : thumbIsArtwork && scenery.art && scenery.art !== scenery.thumb ? "Artwork + in-game view"
         : thumbIsArtwork ? "Artwork"
           : "In-game view";
+    const owned = state.wishlist.has("scenery:" + scenery.id);
     return `<button class="pdx-card scenery-card" type="button" data-scenery="${esc(scenery.id)}">
       <span class="pdx-card__media">
         ${artMarkup(scenery.thumb, `${scenery.name} scenery`, 320, 200)}
+        <span class="skin-wish" role="button" tabindex="0" data-wishlist="scenery" data-wishlist-id="${esc(scenery.id)}" aria-pressed="${owned}" aria-label="${owned ? "Remove from wishlist" : "Add to wishlist"}">${owned ? "♥" : "♡"}</span>
       </span>
       <span class="pdx-card__body">
         <span class="pdx-card__title">${esc(scenery.name)}</span>
@@ -825,6 +864,9 @@
         return;
       }
 
+      const wish = target.closest("[data-wishlist]");
+      if (wish) { event.stopPropagation(); toggleWishlist(wish.dataset.wishlist, wish.dataset.wishlistId); return; }
+
       const skin = target.closest("[data-skin]");
       if (skin) { openSkin(skin.dataset.skin); return; }
 
@@ -958,3 +1000,14 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();
+
+document.addEventListener("keydown", event => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  const wish = target.closest("[data-wishlist]");
+  if (!wish) return;
+  event.preventDefault();
+  event.stopPropagation();
+  toggleWishlist(wish.dataset.wishlist, wish.dataset.wishlistId);
+});

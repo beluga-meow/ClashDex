@@ -121,3 +121,8 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
 })();
+
+document.addEventListener("pdx:synced", (event) => {
+  const keys = (event.detail && event.detail.keys) || [];
+  if (keys.includes("pdx.academy.th")) window.location.reload();
+});

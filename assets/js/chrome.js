@@ -229,10 +229,7 @@
       <a href="${tab.href}"${tab.page === page ? ' class="on" aria-current="page"' : ""}>
         <img class="tab-ico" src="./assets/icons/nav-${tab.icon}.png" alt="" width="28" height="28" decoding="async">
         <span>${tab.label}</span>
-      </a>`).join("") +
-      `<button type="button" data-drawer-open aria-label="Open the full menu">
-         <span class="more-ico" aria-hidden="true">☰</span><span>More</span>
-       </button>`;
+      </a>`).join("");
     document.body.appendChild(nav);
   }
 
