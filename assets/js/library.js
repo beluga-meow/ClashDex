@@ -319,11 +319,11 @@
             <a class="pdx-btn pdx-btn--ghost" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none" href="${esc(record.link)}" target="_blank" rel="noopener noreferrer">Open link</a>
           </div>
         </div>
-        <div class="lib-block lib-warn">
-          <h4>What is not verified</h4>
+        <details class="lib-block lib-warn">
+          <summary>ⓘ What is not verified</summary>
           <p>This link shipped with the project but was not re-opened in the game for this build. Layout screenshots and a last-updated date are not on file, so none are shown.</p>
           <p>Source: ${esc(record.source)}</p>
-        </div>`;
+        </details>`;
     }
     return `
       <h2 class="lib-sheet__title" id="libDetailHeading">${esc(record.name)}</h2>
@@ -361,10 +361,10 @@
         <p>${esc(record.source)} · ${esc(state.meta.verifiedOn)}</p>
         <p>Composition and tactics are community recommendations, not official data. Verify against the current balance before a war attack.</p>
       </div>
-      <div class="lib-block lib-warn">
-        <h4>What is not verified</h4>
+      <details class="lib-block lib-warn">
+        <summary>ⓘ What is not verified</summary>
         <ul>${(record.unverified || []).map(item => `<li>${esc(item)}</li>`).join("")}</ul>
-      </div>`;
+      </details>`;
   }
 
   function openDetail(id, updateUrl = true) {

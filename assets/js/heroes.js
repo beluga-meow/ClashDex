@@ -249,7 +249,7 @@
     const skins = state.data.skins.filter(skin => skin.hero === hero.id).length;
     return `<a class="pdx-card hero-card" href="#hero/${esc(hero.id)}" data-hero="${esc(hero.id)}">
       <span class="pdx-card__media">
-        ${hero.verified === false ? '<span class="pdx-badge">Unverified</span>' : ""}
+        ${hero.verified === false ? '<span class="pdx-note" title="Not confirmed">ⓘ</span>' : ""}
         ${artMarkup(hero.art, `${hero.name} portrait`, 320, 320)}
       </span>
       <span class="pdx-card__body">
