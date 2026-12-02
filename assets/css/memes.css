@@ -92,6 +92,7 @@
   background: rgba(12, 7, 2, .82);
   cursor: pointer;
 }
+.memes-viewer__scrim:focus { outline: none; }
 .memes-viewer__panel {
   position: relative;
   display: grid;

@@ -7,6 +7,7 @@
 
   const state = { data: null, tab: "memes", query: "", status: "loading" };
   const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const esc = value => String(value == null ? "" : value)
     .replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
@@ -111,9 +112,46 @@
     lastFocused = null;
   }
 
+  /* The viewer is a modal dialog: keep Tab on its own controls instead of
+     letting it fall through to the gallery behind the scrim. */
+  function trapViewerFocus(event) {
+    if (event.key !== "Tab") return;
+    const viewer = $("#memesViewer");
+    if (!viewer || viewer.hidden) return;
+    const panel = $(".memes-viewer__panel", viewer);
+    if (!panel) return;
+    const focusable = $$("button, [href], input, select, textarea, [tabindex]:not([tabindex=\"-1\"])", panel)
+      .filter(node => !node.disabled && node.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
+
   function wire() {
     document.querySelectorAll("[data-gallery]").forEach(tab => {
       tab.addEventListener("click", () => setTab(tab.dataset.gallery));
+    });
+    /* The hero, troop and tool tab strips move with the arrow keys; this one
+       only answered clicks and Enter, so keyboard users had to Tab through
+       every tab. */
+    const tablist = $("[data-gallery]")?.closest("[role='tablist']");
+    tablist?.addEventListener("keydown", event => {
+      const target = event.target instanceof Element ? event.target.closest("[data-gallery]") : null;
+      if (!target) return;
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+      const tabs = $$("[data-gallery]", tablist);
+      const index = tabs.indexOf(target);
+      if (index < 0) return;
+      event.preventDefault();
+      let next = index;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      tabs[next].focus();
+      tabs[next].click();
     });
     const search = $("#memesQuery");
     if (search) search.addEventListener("input", () => { state.query = search.value; paint(); });
@@ -126,6 +164,7 @@
     });
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeViewer();
+      trapViewerFocus(event);
     });
     window.addEventListener("hashchange", () => setTab(currentTab(), { hash: false }));
   }
@@ -143,8 +182,11 @@
       state.status = "error";
       console.error("[PekkaDex] meme data failed to load:", error);
       const grid = $("#memesGrid");
-      if (grid) grid.innerHTML = `<div class="pdx-empty"><b>The gallery could not load</b>
+      if (grid) {
+        grid.setAttribute("aria-busy", "false");
+        grid.innerHTML = `<div class="pdx-empty"><b>The gallery could not load</b>
         <p class="pdx-note">The picture index is a static JSON file; reload the page to try again.</p></div>`;
+      }
       const status = $("#memesStatus");
       if (status) status.textContent = "";
     }

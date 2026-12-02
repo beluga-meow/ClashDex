@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-02 — Phase 11: Memes & Emotes
+
+- **The meme tabs ignored the arrow keys.** The hero, troop and Village Tools
+  tab strips move with Arrow Left/Right, Home and End; the meme strip only
+  answered clicks and Enter, so a keyboard user had to Tab through every tab.
+  It now matches the others.
+- **The viewer let focus escape to the gallery behind it.** Tabbing past the
+  close button dropped onto the page behind the scrim. Focus is now trapped
+  inside the dialog, and Tab keeps the close button as the only stop; Escape
+  still closes and returns focus to the tile that opened it.
+- The grid's loading state is cleared on a load failure instead of staying
+  `aria-busy` forever, and the scrim is removed from the tab order so it no
+  longer takes a stop of its own.
+- Service worker cache is `pekkadex-v39`.
+- Data unchanged: 31 memes, 21 emotes, 0 warnings.
+
 ## 2026-12-02 — Phase 10: Attack Planner
 
 - **Keyboard focus was lost on every tap of the board.** Placing a defence
