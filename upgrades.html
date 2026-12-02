@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="./assets/css/chrome.css?v=6070de34">
   <script src="./assets/js/media.js" defer></script>
   <link rel="stylesheet" href="./assets/css/heroes.css?v=c16b24e8">
-  <link rel="stylesheet" href="./assets/css/tools.css?v=ed21d6b7">
+  <link rel="stylesheet" href="./assets/css/tools.css?v=340fe85a">
 </head>
-<body class="heroes-page tools-page" data-guide="armies" data-page="tools">
+<body class="heroes-page tools-page" data-guide="tools" data-page="tools">
   <a class="pdx-skip" href="#main">Skip to content</a>
 
   <header class="site-header" data-chrome-header>
@@ -89,7 +89,10 @@
         </fieldset>
       </form>
 
-      <div class="tool-rows" id="calcRows" aria-live="polite"></div>
+      <!-- Not a live region: every keystroke in a row re-renders the list and a
+           screen reader would re-announce all of it. #calcSummary announces the
+           result, and adding a row moves focus to its name field. -->
+      <div class="tool-rows" id="calcRows"></div>
 
       <div class="tool-actions">
         <button class="pdx-btn pdx-btn--wood" id="calcAdd" type="button">Add upgrade row</button>
@@ -164,7 +167,9 @@
         <p class="pdx-status" id="trackStatus" role="status" aria-live="polite"></p>
       </div>
 
-      <div class="track-list" id="trackList" aria-live="polite"></div>
+      <!-- Not a live region: the list is redrawn every few seconds by the
+           countdown tick. #trackStatus announces what actually changed. -->
+      <div class="track-list" id="trackList"></div>
 
       <div class="track-plan" id="trackPlan">
         <h3 class="tool-subhead">Planner</h3>
@@ -206,7 +211,7 @@
     <span>PEKKADEX · VILLAGE TOOLS</span>
   </footer>
 
-  <script src="./assets/js/upgrades.js?v=31992a0b"></script>
-  <script src="./assets/js/villager.js?v=897be543"></script>
+  <script src="./assets/js/upgrades.js?v=a8244ad4"></script>
+  <script src="./assets/js/villager.js?v=6104acbf"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
   gap: var(--s-3);
   min-width: 0;
 }
-.tool-settings .pdx-input { min-height: 42px; }
+.tool-settings .pdx-input { min-height: var(--tap); }
 
 .tool-longest {
   min-width: 0;
@@ -90,8 +90,9 @@
   white-space: nowrap;
 }
 
+/* 38px boxes were the only controls on the page under the 44px tap minimum. */
 .tool-row .pdx-input,
-.tool-row .pdx-select { min-height: 38px; padding: 4px var(--s-2); font-size: var(--fs-sm); }
+.tool-row .pdx-select { min-height: var(--tap); padding: 4px var(--s-2); font-size: var(--fs-sm); }
 .tool-row__remove {
   justify-self: end;
   width: var(--tap);
@@ -237,6 +238,9 @@
 .track-item__meta b { color: var(--c-ink-2); }
 .track-item__time { margin: 0; color: var(--c-ink-2); font-size: var(--fs-sm); }
 .track-item__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+/* Start / Collect / Remove are the most-tapped controls on the page and were
+   the last ones left at 38px on a phone. */
+.track-item__actions .pdx-btn { min-height: var(--tap); }
 
 .track-progress {
   height: 12px;

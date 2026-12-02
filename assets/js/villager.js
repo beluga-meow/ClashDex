@@ -22,13 +22,17 @@
     welcome: { file: "Villager_info.webp", alt: "Lady Villager greeting you", line: "Hey Chief! Welcome to PekkaDex!" },
     brave: { file: "Villager_Mad.webp", alt: "Lady Villager looking determined", line: "Ready for battle, Chief?" },
     shocked: { file: "Villager_Shocked.webp", alt: "Lady Villager looking shocked", line: "Whoa! Look at those stats!" },
-    farewell: { file: "Villager_pleading.webp", alt: "Lady Villager pleading", line: "Leaving already, Chief? See you next time!" }
+    farewell: { file: "Villager_pleading.webp", alt: "Lady Villager pleading", line: "Leaving already, Chief? See you next time!" },
+    /* Village Tools had no mood of its own and borrowed the army page's, so it
+       greeted planners with "Ready for battle". */
+    plan: { file: "Villager_info.webp", alt: "Lady Villager ready to plan", line: "Let's plan the grind, Chief!" }
   };
 
   const PAGE_MOOD = {
     home: "welcome",
     armies: "brave",
-    profile: "shocked"
+    profile: "shocked",
+    tools: "plan"
   };
 
   let node = null;

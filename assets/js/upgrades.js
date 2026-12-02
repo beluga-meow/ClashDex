@@ -791,6 +791,18 @@
     if (finished.length) saveTrack();
   }
 
+  /* The list is redrawn by the countdown tick, which would remove whichever
+     button the user has tabbed to and drop focus onto the page body. Remember
+     that button's action and put focus back on its rebuilt twin. */
+  function focusedTrackerButton() {
+    const active = document.activeElement;
+    if (!active || !trackList || !trackList.contains(active)) return null;
+    for (const attribute of ["data-start", "data-remove-item", "data-collect"]) {
+      if (active.hasAttribute(attribute)) return { attribute, value: active.getAttribute(attribute) };
+    }
+    return null;
+  }
+
   function tickTracker() {
     let dirty = false;
     for (const item of trackState.items) {
@@ -801,8 +813,13 @@
     }
     if (dirty) saveTrack();
     notifyFinished();
+    const keep = focusedTrackerButton();
     paintTrackList();
     paintTimeline();
+    if (keep) {
+      const again = $(`[${keep.attribute}="${keep.value}"]`, trackList);
+      if (again) again.focus();
+    }
   }
 
   function syncTrackInputs() {
@@ -1098,7 +1115,10 @@
     Object.keys(panels).forEach(key => {
       if (panels[key]) panels[key].hidden = key !== tool;
     });
-    if (location.hash !== `#${tool}` && !location.hash.startsWith("#tracker")) {
+    /* The address bar always names the panel on screen. It used to keep
+       #tracker after switching back to the calculator, so a reload reopened
+       the wrong tool. */
+    if (location.hash !== `#${tool}`) {
       try { history.replaceState(null, "", `#${tool}`); } catch (_) { /* file:// can refuse */ }
     }
     if (tool === "tracker") tickTracker();

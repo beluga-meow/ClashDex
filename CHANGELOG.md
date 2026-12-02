@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-02 — Phase 7: Village Tools
+
+- **The guide greeted planners with the army page's line.** `upgrades.html`
+  borrowed `data-guide="armies"`, so Village Tools said "Ready for battle,
+  Chief?" with the Mad portrait. It now has its own `plan` mood ("Let's plan
+  the grind, Chief!") using the info portrait. Home, Army Library, Attack
+  Guides and Profile keep the lines they had.
+- **The countdown tick stole keyboard focus.** The tracker list is redrawn every
+  five seconds; tabbing to a Start, Collect or Remove button and waiting meant
+  the button was replaced and focus dropped to the page. Focus now returns to
+  the same action on the rebuilt card.
+- **Two lists announced themselves on every repaint.** `#calcRows` was a live
+  region, so typing in one field re-announced every row, and `#trackList`
+  re-announced the whole queue every five seconds. Both are plain containers
+  now; `#calcSummary` and `#trackStatus` still announce results and changes.
+- **Tap targets.** Calculator and tracker inputs were 38–42px and the tracker's
+  Start / Collect / Remove buttons 38px; all are 44px on a phone now.
+- **The address bar named the wrong tool.** Switching back to the calculator
+  kept `#tracker` in the URL, so a reload opened the tracker. The hash now
+  always matches the panel on screen, and `#tracker` still deep-links.
+- Service worker cache is `pekkadex-v35`; cache-busters restamped.
+- Data unchanged: 22 armies, 18 layouts, 0 warnings.
+
 ## 2026-12-02 — Phase 6: army library detail
 
 - **The army detail sheet opened with an empty panel.** It reserved a 130px
