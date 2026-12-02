@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PekkaDex — Compare</title>
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
+  <link rel="stylesheet" href="./assets/css/components.css?v=5a8ea9a5">
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=6070de34">
+</head>
+<body data-page="compare" data-guide="home">
+  <a class="pdx-skip" href="#main">Skip to content</a>
+  <header class="site-header" data-chrome-header></header>
+  <script src="./assets/js/chrome.js?v=092cac6c"></script>
+  <main id="main" class="section">
+    <div class="section-heading"><h2>Compare</h2><p class="section-subtitle">Army vs army, or hero vs hero.</p></div>
+    <div class="pdx-panel">
+      <label>Type <select id="cmpType"><option value="armies">Armies</option><option value="heroes">Heroes</option></select></label>
+      <label>Left <select id="cmpA"></select></label>
+      <label>Right <select id="cmpB"></select></label>
+    </div>
+    <div id="cmpResult" class="pdx-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px"></div>
+  </main>
+  <script src="./assets/js/compare.js?v=b1ade9b3"></script>
+</body>
+</html>
+EOF

@@ -123,6 +123,7 @@
       <button class="menu-btn" id="pdxMenuBtn" type="button" aria-label="Open the full menu" aria-expanded="false" aria-controls="pdxDrawer">☰</button>
       <div class="header-actions">
         <button class="nav-app" id="thChip" type="button" aria-label="Set your Town Hall level">TH ?</button>
+        <button class="nav-app" id="langToggle" type="button" aria-label="Toggle language">EN</button>
         <button class="nav-app" id="installApp" type="button" hidden>
           ${icon("gear", 22)}Install
         </button>
@@ -492,6 +493,25 @@
     window.addEventListener("scroll", toggle, { passive: true });
     toggle();
     btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+  else boot();
+})();
+
+/* ---- Language toggle (i18n scaffold) ---- */
+(() => {
+  "use strict";
+  const KEY = "pdx.lang";
+  function getLang() { try { return localStorage.getItem(KEY) || "en"; } catch (_) { return "en"; } }
+  function setLang(lang) {
+    try { localStorage.setItem(KEY, lang); } catch (_) {}
+    const btn = document.getElementById("langToggle");
+    if (btn) btn.textContent = lang.toUpperCase();
+  }
+  function boot() {
+    setLang(getLang());
+    const btn = document.getElementById("langToggle");
+    if (btn) btn.addEventListener("click", () => setLang(getLang() === "en" ? "tl" : "en"));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
   else boot();
