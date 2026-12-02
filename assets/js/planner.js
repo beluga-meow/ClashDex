@@ -351,6 +351,14 @@
       setStatus("Screenshot removed from the board.");
     });
 
+    $("#plannerShare")?.addEventListener("click", () => {
+      const card = window.PDXShareCard.makeCard("My attack plan", [
+        "Town Hall " + state.th,
+        state.cells.length + " defences placed",
+        "PekkaDex attack planner"
+      ]);
+      window.PDXShareCard.download(card, "pekka-attack-plan.png");
+    });
     $("#plannerCopy")?.addEventListener("click", async () => {
       const text = planText();
       let ok = false;
