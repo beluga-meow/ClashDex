@@ -239,6 +239,10 @@
 }
 .lib-toast.on { opacity: 1; transform: translate(-50%, 0); }
 
+@media (prefers-reduced-motion: reduce) {
+  .lib-toast { transition: none !important; }
+}
+
 @media (max-width: 520px) {
   .lib-ths { grid-auto-columns: 56px; }
   .lib-th { min-height: 62px; }

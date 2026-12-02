@@ -257,7 +257,7 @@
     const go = event => {
       const item = event.target.closest("[data-go]");
       const target = item && document.querySelector(item.dataset.go);
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (target) target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     };
     quickStats.addEventListener("click", go);
     quickStats.addEventListener("keydown", event => {
@@ -670,7 +670,7 @@
         const p = await api("/players/" + encodeURIComponent(normTag(tag)));
         out.innerHTML = playerCard(p);
         say("Found " + (p.name || "player") + ".", "ok");
-        try { out.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+        try { out.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); } catch (_) {}
       } catch (e) {
         out.innerHTML = "";
         say(errText(e), "err");
@@ -786,7 +786,20 @@
     $("#modalClose")?.addEventListener("click", closeModal);
     $("#modalOk")?.addEventListener("click", closeModal);
     modal?.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    function trapModalFocus(event) {
+      if (event.key !== "Tab" || !modal || modal.hidden) return;
+      const focusable = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(node => node.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeModal(); return; }
+      trapModalFocus(e);
+    });
 
     // Seasonal appearance is controlled centrally by the developer theme module.
     const themeButton = $("#themeButton");
