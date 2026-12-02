@@ -28,6 +28,7 @@
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
     deferred = event;
+    button.hidden = false;
   });
 
   window.addEventListener("appinstalled", () => {
