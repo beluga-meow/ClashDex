@@ -39,10 +39,6 @@
         ],
         "rows": [
           {
-            "level": 1,
-            "name": "Barch Squad",
-            "contents": "Barbarian x15 + Archer x15",
-            "housingSpace": "15 (30 as troops)",
             "cells": [
               1,
               "Barch Squad",
@@ -51,10 +47,6 @@
             ]
           },
           {
-            "level": 2,
-            "name": "Giant Wizard Squad",
-            "contents": "Giant x3 + Wizard x5",
-            "housingSpace": "25 (35 as troops)",
             "cells": [
               2,
               "Giant Wizard Squad",
@@ -63,10 +55,6 @@
             ]
           },
           {
-            "level": 3,
-            "name": "Wall Breaker Squad",
-            "contents": "Wall Breaker x5",
-            "housingSpace": "8 (10 as troops)",
             "cells": [
               3,
               "Wall Breaker Squad",
@@ -75,10 +63,6 @@
             ]
           },
           {
-            "level": 4,
-            "name": "Minion Squad",
-            "contents": "Minion x8",
-            "housingSpace": "12 (16 as troops)",
             "cells": [
               4,
               "Minion Squad",
@@ -87,10 +71,6 @@
             ]
           },
           {
-            "level": 5,
-            "name": "Balloon Squad",
-            "contents": "Balloon x4",
-            "housingSpace": "16 (20 as troops)",
             "cells": [
               5,
               "Balloon Squad",
@@ -99,10 +79,6 @@
             ]
           },
           {
-            "level": 6,
-            "name": "Golem Witch Squad",
-            "contents": "Golem x1 + Witch x4",
-            "housingSpace": "55 (78 as troops)",
             "cells": [
               6,
               "Golem Witch Squad",
@@ -111,10 +87,6 @@
             ]
           },
           {
-            "level": 7,
-            "name": "Hog Rider Squad",
-            "contents": "Hog Rider x12",
-            "housingSpace": "48 (60 as troops)",
             "cells": [
               7,
               "Hog Rider Squad",
@@ -123,10 +95,6 @@
             ]
           },
           {
-            "level": 8,
-            "name": "Miner Squad",
-            "contents": "Miner x10",
-            "housingSpace": "48 (60 as troops)",
             "cells": [
               8,
               "Miner Squad",
@@ -135,10 +103,6 @@
             ]
           },
           {
-            "level": 9,
-            "name": "Healer Squad",
-            "contents": "Healer x5 + Balloon x1",
-            "housingSpace": "70 (75 as troops)",
             "cells": [
               9,
               "Healer Squad",
@@ -147,10 +111,6 @@
             ]
           },
           {
-            "level": 10,
-            "name": "P.E.K.K.A Titan Squad",
-            "contents": "P.E.K.K.A x1 + Electro Titan x1",
-            "housingSpace": "46 (57 as troops)",
             "cells": [
               10,
               "P.E.K.K.A Titan Squad",
@@ -159,10 +119,6 @@
             ]
           },
           {
-            "level": 11,
-            "name": "Dragons Squad",
-            "contents": "Dragon x2 + Dragon Rider x2",
-            "housingSpace": "85 (90 as troops)",
             "cells": [
               11,
               "Dragons Squad",
@@ -171,10 +127,6 @@
             ]
           },
           {
-            "level": 12,
-            "name": "Baby Dragon Squad",
-            "contents": "Baby Dragon x3",
-            "housingSpace": "26 (30 as troops)",
             "cells": [
               12,
               "Baby Dragon Squad",
@@ -204,10 +156,6 @@
         ],
         "rows": [
           {
-            "level": null,
-            "name": "Barch Squad",
-            "contents": "Barbarian x15",
-            "housingSpace": "Line across, 0s",
             "cells": [
               "Barch Squad",
               "Barbarian x15",
@@ -215,10 +163,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Barch Squad",
-            "contents": "Archer x15",
-            "housingSpace": "Line across, 0.4s",
             "cells": [
               "Barch Squad",
               "Archer x15",
@@ -226,10 +170,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Giant Wizard Squad",
-            "contents": "Giant x3",
-            "housingSpace": "Arc in front, 0s",
             "cells": [
               "Giant Wizard Squad",
               "Giant x3",
@@ -237,10 +177,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Giant Wizard Squad",
-            "contents": "Wizard x5",
-            "housingSpace": "Semi circle behind, 0.8s",
             "cells": [
               "Giant Wizard Squad",
               "Wizard x5",
@@ -248,10 +184,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Wall Breaker Squad",
-            "contents": "Wall Breaker x5",
-            "housingSpace": "0s, 2.4s, 2.464s, 2.528s, 2.592s",
             "cells": [
               "Wall Breaker Squad",
               "Wall Breaker x5",
@@ -259,10 +191,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Minion Squad",
-            "contents": "Minion x8",
-            "housingSpace": "Line across, 0s",
             "cells": [
               "Minion Squad",
               "Minion x8",
@@ -270,10 +198,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Balloon Squad",
-            "contents": "Balloon x4",
-            "housingSpace": "0s, 0.064s, 0.128s, 0.192s",
             "cells": [
               "Balloon Squad",
               "Balloon x4",
@@ -281,10 +205,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Golem Witch Squad",
-            "contents": "Golem x1",
-            "housingSpace": "Arc in front, 0s",
             "cells": [
               "Golem Witch Squad",
               "Golem x1",
@@ -292,10 +212,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Golem Witch Squad",
-            "contents": "Witch x4",
-            "housingSpace": "Arc behind, 0.8s",
             "cells": [
               "Golem Witch Squad",
               "Witch x4",
@@ -303,10 +219,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Hog Rider Squad",
-            "contents": "Hog Rider x12",
-            "housingSpace": "Line across, 0s",
             "cells": [
               "Hog Rider Squad",
               "Hog Rider x12",
@@ -314,10 +226,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Miner Squad",
-            "contents": "Miner x10",
-            "housingSpace": "Line across, 0s",
             "cells": [
               "Miner Squad",
               "Miner x10",
@@ -325,10 +233,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Healer Squad",
-            "contents": "Balloon x1",
-            "housingSpace": "In front, 0s",
             "cells": [
               "Healer Squad",
               "Balloon x1",
@@ -336,10 +240,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Healer Squad",
-            "contents": "Healer x5",
-            "housingSpace": "Behind, 1s to 1.256s",
             "cells": [
               "Healer Squad",
               "Healer x5",
@@ -347,10 +247,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "P.E.K.K.A Titan Squad",
-            "contents": "P.E.K.K.A x1",
-            "housingSpace": "In front, 0s",
             "cells": [
               "P.E.K.K.A Titan Squad",
               "P.E.K.K.A x1",
@@ -358,10 +254,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "P.E.K.K.A Titan Squad",
-            "contents": "Electro Titan x1",
-            "housingSpace": "Behind, 0.1s",
             "cells": [
               "P.E.K.K.A Titan Squad",
               "Electro Titan x1",
@@ -369,10 +261,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Dragons Squad",
-            "contents": "Dragon x2",
-            "housingSpace": "Line across, 0s",
             "cells": [
               "Dragons Squad",
               "Dragon x2",
@@ -380,10 +268,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Dragons Squad",
-            "contents": "Dragon Rider x2",
-            "housingSpace": "Line across, 1s",
             "cells": [
               "Dragons Squad",
               "Dragon Rider x2",
@@ -391,10 +275,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Baby Dragon Squad",
-            "contents": "Baby Dragon x3",
-            "housingSpace": "Line across, 0s",
             "cells": [
               "Baby Dragon Squad",
               "Baby Dragon x3",
@@ -427,10 +307,6 @@
         ],
         "rows": [
           {
-            "level": null,
-            "name": "Splash Resistance",
-            "contents": "Splash damage affects only a few squad troops per blast",
-            "housingSpace": "Barch, Giant Wizard, Minion, Golem Witch",
             "cells": [
               "Splash Resistance",
               "Splash damage affects only a few squad troops per blast",
@@ -438,10 +314,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Stealthy Start",
-            "contents": "The squad is invisible for a brief time after deployment",
-            "housingSpace": "Wall Breaker",
             "cells": [
               "Stealthy Start",
               "The squad is invisible for a brief time after deployment",
@@ -449,10 +321,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Trap Sense",
-            "contents": "The squad takes reduced damage from traps",
-            "housingSpace": "Balloon, Hog Rider, Miner",
             "cells": [
               "Trap Sense",
               "The squad takes reduced damage from traps",
@@ -460,10 +328,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Shielded Start",
-            "contents": "The squad is invulnerable for a brief time after deployment",
-            "housingSpace": "Healer, Dragons",
             "cells": [
               "Shielded Start",
               "The squad is invulnerable for a brief time after deployment",
@@ -471,10 +335,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Focus Attack",
-            "contents": "The squad focuses on one target",
-            "housingSpace": "P.E.K.K.A Titan",
             "cells": [
               "Focus Attack",
               "The squad focuses on one target",
@@ -482,10 +342,6 @@
             ]
           },
           {
-            "level": null,
-            "name": "Tantrum",
-            "contents": "Damage is increased by 100% when separated from other air units",
-            "housingSpace": "Baby Dragon",
             "cells": [
               "Tantrum",
               "Damage is increased by 100% when separated from other air units",
@@ -540,34 +396,46 @@
         ],
         "rows": [
           {
-            "level": 1,
-            "name": "Earthquake Boots",
-            "contents": ""
+            "cells": [
+              1,
+              "Earthquake Boots",
+              ""
+            ]
           },
           {
-            "level": 2,
-            "name": "Giant Arrow",
-            "contents": ""
+            "cells": [
+              2,
+              "Giant Arrow",
+              ""
+            ]
           },
           {
-            "level": 3,
-            "name": "Metal Pants and Vampstache",
-            "contents": ""
+            "cells": [
+              3,
+              "Metal Pants and Vampstache",
+              ""
+            ]
           },
           {
-            "level": 4,
-            "name": "Rage Gem",
-            "contents": ""
+            "cells": [
+              4,
+              "Rage Gem",
+              ""
+            ]
           },
           {
-            "level": 5,
-            "name": "Healer Puppet and Noble Iron",
-            "contents": ""
+            "cells": [
+              5,
+              "Healer Puppet and Noble Iron",
+              ""
+            ]
           },
           {
-            "level": 6,
-            "name": "Healing Tome",
-            "contents": ""
+            "cells": [
+              6,
+              "Healing Tome",
+              ""
+            ]
           }
         ]
       },
@@ -591,9 +459,6 @@
         ],
         "rows": [
           {
-            "level": 7,
-            "name": "Hog Rider Puppet",
-            "contents": "",
             "cells": [
               7,
               "Hog Rider Puppet",
@@ -601,9 +466,6 @@
             ]
           },
           {
-            "level": 8,
-            "name": "Haste Vial",
-            "contents": "",
             "cells": [
               8,
               "Haste Vial",
@@ -611,9 +473,6 @@
             ]
           },
           {
-            "level": 9,
-            "name": "(No new equipment)",
-            "contents": "",
             "cells": [
               9,
               "(No new equipment)",
@@ -621,9 +480,6 @@
             ]
           },
           {
-            "level": 10,
-            "name": "Electro Fangs",
-            "contents": "",
             "cells": [
               10,
               "Electro Fangs",
@@ -676,36 +532,24 @@
         ],
         "rows": [
           {
-            "level": null,
-            "name": "2nd Builder Hut",
-            "contents": "250",
             "cells": [
               "2nd Builder Hut",
               "250"
             ]
           },
           {
-            "level": null,
-            "name": "3rd Builder Hut",
-            "contents": "500",
             "cells": [
               "3rd Builder Hut",
               "500"
             ]
           },
           {
-            "level": null,
-            "name": "4th Builder Hut",
-            "contents": "1000",
             "cells": [
               "4th Builder Hut",
               "1000"
             ]
           },
           {
-            "level": null,
-            "name": "5th Builder Hut",
-            "contents": "2000",
             "cells": [
               "5th Builder Hut",
               "2000"
@@ -726,9 +570,9 @@
       "notes": "Gem costs and free-Gem sources are compiled from a community guide and are not verified against the game."
     },
     {
-        "id":"external-calculators",
-  "verified": false,
-  "eyebrow":"REFERENCES",
+      "id": "external-calculators",
+      "verified": false,
+      "eyebrow": "REFERENCES",
       "name": "Interactive calculators & tables",
       "summary": "PekkaDex does not duplicate these community tools. The originals are more complete, interactive and kept up to date.",
       "paragraphs": [

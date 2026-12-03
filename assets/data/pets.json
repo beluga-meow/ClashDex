@@ -131,7 +131,6 @@
       "recommendedHeroes": [
         "royal-champion"
       ],
-      "detail": "Full stat line above.",
       "art": null,
       "artMissing": true,
       "verification": "owner-supplied",
@@ -499,14 +498,14 @@
       }
     ],
     "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
-      "verification": "community",
+    "verification": "community",
     "lastChecked": "2026-12-03",
     "source": "Community pet guide",
     "sourceUrl": null
   },
   "lastChecked": "2026-12-03",
   "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
-      "verification": "community",
+  "verification": "community",
   "source": "Site owner and community pet guide",
   "sourceUrl": null
 }

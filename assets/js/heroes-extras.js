@@ -176,7 +176,7 @@
            <div>
              <p class="eyebrow">ON FILE</p>
              <h3>${esc(featured.name)}</h3>
-             <p class="pdx-note">${esc(featured.description || featured.notes || "")}</p>
+             <p class="pdx-note">${esc(featured.description || "")}</p>
              ${Array.isArray(featured.recommendedHeroes) && featured.recommendedHeroes.length
                ? `<p class="pet-card__rec"><b>Recommended for:</b> ${featured.recommendedHeroes.map(id => (heroes.heroes || []).find(h => h.id === id)?.name || id).map(esc).join(", ")}</p>`
                : ""}
@@ -201,7 +201,7 @@
         <div class="pdx-card__body">
           <p class="pdx-card__meta">Pet ${esc(pet.order)} · ${esc(pet.unlock)}</p>
           <h3 class="pdx-card__title">${esc(pet.name)}</h3>
-          <p class="pdx-note pet-card__desc">${esc(pet.description || pet.detail || pet.notes || "")}</p>
+          <p class="pdx-note pet-card__desc">${esc(pet.description || "")}</p>
           <dl class="pdx-facts pet-card__stats">
             ${statLine("Preferred target", pet.preferredTarget)}
             ${statLine("Targets", pet.targets)}
@@ -217,8 +217,6 @@
           <p class="pet-card__status"><span class="pdx-note">${esc(pet.verification || "community")} · community guide</span></p>
         </div>
       </article>`).join("");
-
-    const comingSoonBlock = "";
 
     const heroById = new Map((heroes.heroes || []).map(hero => [hero.id, hero]));
     const petById = new Map((pets.pets || []).map(pet => [pet.id, pet]));
@@ -251,7 +249,6 @@
       <h3 class="extras-subhead">Every pet, in unlock order</h3>
       <p class="pdx-note">Stats, special abilities and recommended hero pairings below are compiled from a community pet guide and are marked unverified. L.A.S.S.I's original stat line is owner-supplied. Nothing here is presented as an official game value.</p>
       <div class="pdx-grid pet-grid">${cards}</div>
-      ${comingSoonBlock}
       <h3 class="extras-subhead">Which pet for which hero</h3>
       <p class="pdx-note">Suggestions, not a tier list. ${esc(pets.pairings?.note || "")}</p>
       <div class="pdx-grid pairing-grid">${pairings}</div>
@@ -263,9 +260,7 @@
     if (!table || !Array.isArray(table.rows)) return "";
     const head = (table.head || []).map(label => `<th scope="col">${esc(label)}</th>`).join("");
     const rows = table.rows.map(row => {
-      const cells = Array.isArray(row.cells)
-        ? row.cells
-        : [row.level, row.name, row.contents].filter(value => value !== undefined);
+      const cells = Array.isArray(row.cells) ? row.cells : [];
       return `<tr>${cells.map(value => `<td>${value === "" || value === null ? "" : esc(value)}</td>`).join("")}</tr>`;
     }).join("");
     return `<div class="tool-table-wrap">
