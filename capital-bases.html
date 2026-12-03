@@ -17,29 +17,54 @@
     <section class="intro">
       <p class="eyebrow">CLAN CAPITAL</p>
       <h1>Clan Capital Base Library</h1>
-      <p>Clan Capital layouts are community-sourced. No verified Supercell copy links are on file yet; browse community sources for your Capital Hall level.</p>
+      <p>Clan Capital layouts are sourced from the community. PekkaDex does not host layouts and does not fabricate them. Verified Supercell copy links will appear here only after they are checked in game. Until then, districts show an honest empty state.</p>
       <p class="intro__links">
         <a class="pdx-btn pdx-btn--wood" href="https://clashofclans-layouts.com/" target="_blank" rel="noopener noreferrer">Community layouts</a>
+        <a class="pdx-btn pdx-btn--wood" href="./bases.html">Home Village Library</a>
+        <a class="pdx-btn pdx-btn--wood" href="./builder-bases.html">Builder Base Library</a>
       </p>
     </section>
     <section class="paper-panel">
       <div class="lib-app">
+        <p class="lib-copy">Capital Hall levels 1–10 are supported for browsing community layouts. Select a level on the community site, then verify any copy link in game before relying on it.</p>
         <div class="lib-ths" role="group" aria-label="Capital Hall levels">
-          <!-- Capital Hall levels 1-10 -->
+          <span class="pdx-field" style="display:block;margin-bottom:4px"><span>Capital Hall</span></span>
         </div>
-        <p class="lib-copy">Select your Capital Hall level above, then browse community layouts. Supercell copy links will appear here once verified entries are on file.</p>
+        <div class="lib-grid" id="capitalDistricts"></div>
       </div>
     </section>
   </main>
   <script>
-    (function(){
-      const wrap = document.querySelector('.lib-ths');
-      if (!wrap) return;
-      let html = '';
-      for (let i = 10; i >= 1; i--) {
-        html += `<a class="pdx-btn pdx-btn--wood" style="margin:4px" href="https://clashofclans-layouts.com/" target="_blank" rel="noopener noreferrer">CH ${i}</a>`;
+    (function () {
+      const levels = document.querySelector('.lib-ths');
+      if (levels) {
+        let html = '';
+        for (let i = 10; i >= 1; i--) {
+          html += `<a class="pdx-btn pdx-btn--wood" style="margin:4px" href="https://clashofclans-layouts.com/" target="_blank" rel="noopener noreferrer" title="Browse community layouts for Capital Hall ${i}">CH ${i}</a>`;
+        }
+        levels.insertAdjacentHTML('beforeend', html);
       }
-      wrap.innerHTML = html;
+
+      const districts = [
+        'Capital Peak',
+        'Barbarian Camp',
+        'Wizard Valley',
+        'Balloon Lagoon',
+        "Builder's Workshop",
+        'Dragon Cliffs',
+        'Golem Quarry',
+        'Skeleton Park'
+      ];
+      const grid = document.getElementById('capitalDistricts');
+      if (grid) {
+        grid.innerHTML = districts.map(name => `
+          <article class="lib-card" style="padding:16px">
+            <h3 style="margin:0 0 8px">${name}</h3>
+            <p class="pdx-note" style="margin:0 0 8px">No verified layouts on file yet.</p>
+            <p class="lib-copy" style="margin:0">Browse community sources for this district, then submit a verified layout with a genuine Supercell copy link.</p>
+          </article>
+        `).join('');
+      }
     })();
   </script>
 </body>
