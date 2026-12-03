@@ -317,6 +317,9 @@ body { overflow-x: clip; }
   font-size: 0.9rem;
 }
 .pdx-search__input:focus { outline: 2px solid var(--accent, #b8860b); outline-offset: 1px; }
+/* Search icon: only on small screens (desktop uses the inline box) */
+.pdx-search-icon { display: none; align-items: center; justify-content: center; }
 @media (max-width: 720px) {
   .pdx-search { display: none; }
+  .pdx-search-icon { display: inline-flex; }
 }

@@ -154,6 +154,9 @@
         <button class="nav-app" id="installApp" type="button" hidden>
           ${icon("gear", 22)}Install
         </button>
+        <a class="nav-app pdx-search-icon" href="./search.html" aria-label="Search PekkaDex" title="Search">
+          ${icon("search", 22)}
+        </a>
         <a class="header-cta" href="./profile.html" data-profile-link aria-label="Open your profile" title="Your profile">
           ${icon("user", 22)}
         </a>
