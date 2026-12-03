@@ -109,35 +109,75 @@
     const close = () => veil.remove();
     box.querySelector("#subClose").addEventListener("click", close);
     veil.addEventListener("click", e => { if (e.target === veil) close(); });
-    box.querySelector("#subSend").addEventListener("click", () => {
+    box.querySelector("#subSend").addEventListener("click", async () => {
       const name = box.querySelector("#subName").value.trim();
       const th = box.querySelector("#subTh").value;
       const cat = box.querySelector("#subCat").value;
       const link = box.querySelector("#subLink").value.trim();
       const creator = box.querySelector("#subCreator").value.trim();
       const source = box.querySelector("#subSource").value.trim();
+      if (!name) { toast("Please enter a name."); return; }
+      const sb = (window.supabaseClient && window.supabaseClient.auth) ? window.supabaseClient : null;
+      let savedRemote = false;
+      if (sb) {
+        try {
+          const { data: sessionData } = await sb.auth.getSession();
+          const userId = sessionData?.session?.user?.id || null;
+          const { error } = await sb.from("base_submissions").insert({
+            user_id: userId,
+            name,
+            town_hall: Number(th),
+            category: cat || null,
+            copy_link: link || null,
+            creator: creator || null,
+            source_url: source || null
+          });
+          if (error) throw error;
+          savedRemote = true;
+        } catch (err) {
+          console.warn("Supabase submission failed", err);
+        }
+      }
       try {
         const list = JSON.parse(localStorage.getItem("pdx.submissions") || "[]");
-        list.unshift({ name, th, cat, link, creator, source, date: new Date().toISOString() });
+        list.unshift({ name, th, cat, link, creator, source, date: new Date().toISOString(), remote: savedRemote });
         localStorage.setItem("pdx.submissions", JSON.stringify(list.slice(0, 50)));
       } catch (_) {}
       const body = encodeURIComponent(`Name: ${name}\nTH: ${th}\nCategory: ${cat}\nCopy link: ${link}\nCreator: ${creator}\nSource: ${source}`);
       window.open(`https://github.com/beluga-meow/ClashDex/issues/new?title=${encodeURIComponent("Base submission: " + name)}&body=${body}`, "_blank");
-      toast("Submission saved locally and GitHub issue opened.");
+      toast(savedRemote ? "Submission saved to Supabase and GitHub issue opened." : "Submission saved locally and GitHub issue opened.");
       close();
     });
   }
-  function openReportModal(id) {
+  async function openReportModal(id) {
     const record = (state.records || []).find(r => r.id === id);
     const name = record ? record.name : id;
     const url = `https://github.com/beluga-meow/ClashDex/issues/new?title=${encodeURIComponent("Report layout: " + name)}&body=${encodeURIComponent("Layout id: " + id + "\nReported from PekkaDex Base Library.")}`;
+    const sb = (window.supabaseClient && window.supabaseClient.auth) ? window.supabaseClient : null;
+    let savedRemote = false;
+    if (sb) {
+      try {
+        const { data: sessionData } = await sb.auth.getSession();
+        const userId = sessionData?.session?.user?.id || null;
+        const { error } = await sb.from("base_reports").insert({
+          user_id: userId,
+          base_id: String(id),
+          reason: "outdated-or-broken",
+          details: `Reported from PekkaDex Base Library (${name})`
+        });
+        if (error) throw error;
+        savedRemote = true;
+      } catch (err) {
+        console.warn("Supabase report failed", err);
+      }
+    }
     try {
       const list = JSON.parse(localStorage.getItem("pdx.reports") || "[]");
-      list.unshift({ id, date: new Date().toISOString() });
+      list.unshift({ id, date: new Date().toISOString(), remote: savedRemote });
       localStorage.setItem("pdx.reports", JSON.stringify(list.slice(0, 50)));
     } catch (_) {}
     window.open(url, "_blank");
-    toast("Report recorded and GitHub issue opened.");
+    toast(savedRemote ? "Report saved to Supabase and GitHub issue opened." : "Report recorded and GitHub issue opened.");
   }
 
   function openZoom(src) {
