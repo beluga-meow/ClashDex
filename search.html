@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7a4a22">
+  <meta name="description" content="Search PekkaDex — heroes, equipment, pets, troops, bases, armies and guides in one place.">
+  <title>Search — PekkaDex</title>
+  <link rel="canonical" href="https://beluga-meow.github.io/ClashDex/search.html">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
+  <link rel="stylesheet" href="./assets/css/components.css?v=36eccb86">
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=3a69e672">
+  <script src="./assets/js/media.js?v=603ecc81" defer></script>
+  <link rel="stylesheet" href="./assets/css/heroes.css?v=5967e536">
+  <link rel="stylesheet" href="./assets/css/library.css?v=90b1ddab">
+</head>
+<body class="heroes-page" data-page="search">
+  <a class="pdx-skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-chrome-header></header>
+  <script src="./assets/js/chrome.js?v=3a69e672"></script>
+  <script src="./assets/js/supabase-config.js?v=83382930"></script>
+  <script src="./assets/js/sync.js?v=dedc1d6e"></script>
+  <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
+
+  <main class="encyclopedia" id="main">
+    <section class="intro">
+      <p class="eyebrow">ONE SEARCH, EVERY ARCHIVE</p>
+      <h1>Search PekkaDex</h1>
+      <p>Heroes, equipment, pets, troops, bases, armies and guides — all in one place.</p>
+    </section>
+
+    <section class="paper-panel">
+      <form class="lib-search" id="searchForm" role="search">
+        <label class="pdx-field">
+          <span>Search</span>
+          <input class="pdx-input" id="searchQuery" type="search" name="q" maxlength="80" placeholder="e.g. queen, lavaloon, pet house, squad" autocomplete="off" autofocus>
+        </label>
+      </form>
+      <p class="lib-count" id="searchCount" role="status" aria-live="polite">Loading…</p>
+      <div id="searchResults"></div>
+    </section>
+  </main>
+
+  <footer class="heroes-footer">
+    <a href="./index.html">Return to PekkaDex</a>
+    <span>PEKKADEX · SEARCH</span>
+  </footer>
+
+  <script src="./assets/js/name-fold.js"></script>
+  <script src="./assets/js/search.js"></script>
+</body>
+</html>

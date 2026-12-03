@@ -30,6 +30,7 @@
     {
       title: "Archive",
       items: [
+        { href: "./search.html", icon: "spark", label: "Search", note: "One search across the whole site" },
         { href: "./encyclopedia.html", icon: "heroes", label: "Game Encyclopedia", note: "All categories and sources" },
         { href: "./heroes.html", icon: "heroes", label: "Clash Heroes Encyclopedia", note: "Heroes, gear, skins, pets" },
         { href: "./heroes.html#equipment", icon: "gear", label: "Equipment", note: "Gear, levels and loadouts" },
@@ -96,6 +97,7 @@
     news: "NEWS & UPDATES",
     store: "STORE & SEASON",
     "base-intelligence": "BASE INTELLIGENCE",
+    search: "SEARCH",
   };
 
   /* Brand mark per page, matching the icon each page used before. */
@@ -140,6 +142,10 @@
         <span class="brand-mark" aria-hidden="true">${icon(BRAND_MARKS[key] || "attack", 22)}</span>
         <span>PEKKA<span class="brand-accent">DEX</span><small>${subtitle}</small></span>
       </a>
+      <form class="pdx-search" role="search" action="./search.html" method="get">
+        <label class="sr-only" for="globalSearch">Search PekkaDex</label>
+        <input id="globalSearch" class="pdx-search__input" type="search" name="q" placeholder="Search…" aria-label="Search PekkaDex" maxlength="80">
+      </form>
       <nav class="main-nav" aria-label="Main navigation">${links}</nav>
       <button class="menu-btn" id="pdxMenuBtn" type="button" aria-label="Open the full menu" aria-expanded="false" aria-controls="pdxDrawer">☰</button>
       <div class="header-actions">
