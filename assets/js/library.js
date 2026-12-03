@@ -90,6 +90,21 @@
       localStorage.setItem(RECENT_KEY, JSON.stringify(next));
     } catch (_) {}
   }
+  async function saveToSupabase(table, row) {
+    const sb = (window.supabaseClient && window.supabaseClient.auth) ? window.supabaseClient : null;
+    if (!sb) return false;
+    try {
+      const { data: sessionData } = await sb.auth.getSession();
+      const userId = sessionData?.session?.user?.id || null;
+      const { error } = await sb.from(table).insert({ user_id: userId, ...row });
+      if (error) throw error;
+      return true;
+    } catch (err) {
+      console.warn(`Supabase ${table} insert failed`, err);
+      return false;
+    }
+  }
+
   function openSubmitModal() {
     const veil = document.createElement("div");
     veil.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px";
@@ -117,27 +132,15 @@
       const creator = box.querySelector("#subCreator").value.trim();
       const source = box.querySelector("#subSource").value.trim();
       if (!name) { toast("Please enter a name."); return; }
-      const sb = (window.supabaseClient && window.supabaseClient.auth) ? window.supabaseClient : null;
       let savedRemote = false;
-      if (sb) {
-        try {
-          const { data: sessionData } = await sb.auth.getSession();
-          const userId = sessionData?.session?.user?.id || null;
-          const { error } = await sb.from("base_submissions").insert({
-            user_id: userId,
-            name,
-            town_hall: Number(th),
-            category: cat || null,
-            copy_link: link || null,
-            creator: creator || null,
-            source_url: source || null
-          });
-          if (error) throw error;
-          savedRemote = true;
-        } catch (err) {
-          console.warn("Supabase submission failed", err);
-        }
-      }
+      savedRemote = await saveToSupabase("base_submissions", {
+        name,
+        town_hall: Number(th),
+        category: cat || null,
+        copy_link: link || null,
+        creator: creator || null,
+        source_url: source || null
+      });
       try {
         const list = JSON.parse(localStorage.getItem("pdx.submissions") || "[]");
         list.unshift({ name, th, cat, link, creator, source, date: new Date().toISOString(), remote: savedRemote });
@@ -153,24 +156,12 @@
     const record = (state.records || []).find(r => r.id === id);
     const name = record ? record.name : id;
     const url = `https://github.com/beluga-meow/ClashDex/issues/new?title=${encodeURIComponent("Report layout: " + name)}&body=${encodeURIComponent("Layout id: " + id + "\nReported from PekkaDex Base Library.")}`;
-    const sb = (window.supabaseClient && window.supabaseClient.auth) ? window.supabaseClient : null;
     let savedRemote = false;
-    if (sb) {
-      try {
-        const { data: sessionData } = await sb.auth.getSession();
-        const userId = sessionData?.session?.user?.id || null;
-        const { error } = await sb.from("base_reports").insert({
-          user_id: userId,
-          base_id: String(id),
-          reason: "outdated-or-broken",
-          details: `Reported from PekkaDex Base Library (${name})`
-        });
-        if (error) throw error;
-        savedRemote = true;
-      } catch (err) {
-        console.warn("Supabase report failed", err);
-      }
-    }
+    savedRemote = await saveToSupabase("base_reports", {
+      base_id: String(id),
+      reason: "outdated-or-broken",
+      details: `Reported from PekkaDex Base Library (${name})`
+    });
     try {
       const list = JSON.parse(localStorage.getItem("pdx.reports") || "[]");
       list.unshift({ id, date: new Date().toISOString(), remote: savedRemote });
