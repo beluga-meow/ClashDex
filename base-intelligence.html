@@ -31,6 +31,18 @@
       <p>PekkaDex does not currently identify a base from a screenshot. There is no verified base-image dataset in this repository, and no recognition result is displayed unless a real comparison has been performed.</p>
     </section>
     <section class="paper-panel">
+      <h2>Try a screenshot locally</h2>
+      <p class="pdx-note">The image stays in your browser. It is not uploaded unless you choose an external service yourself.</p>
+      <label class="pdx-field"><span>Base screenshot</span>
+        <input id="baseImageInput" type="file" accept="image/*"></label>
+      <div id="baseImagePreview" hidden>
+        <img id="baseImageImg" alt="Uploaded base screenshot preview" style="max-width:100%;height:auto;border-radius:8px">
+        <p class="pdx-note" id="baseImageInfo"></p>
+        <button type="button" class="pdx-btn pdx-btn--wood" id="baseImageClear">Remove screenshot</button>
+      </div>
+      <p class="pdx-note" id="baseImageStatus">No verified base-image dataset is on file, so no match can be returned yet.</p>
+    </section>
+    <section class="paper-panel">
       <h2>What you can do instead</h2>
       <ul class="extras-list">
         <li>Use the Attack Planner to mark defences you can see and rank armies on file.</li>
@@ -40,5 +52,32 @@
       <p><a class="pdx-btn" href="./planner.html">Open Attack Planner</a> <a class="pdx-btn pdx-btn--wood" href="./bases.html">Open Base Library</a></p>
     </section>
   </main>
+  <script>
+    (function () {
+      const input = document.getElementById('baseImageInput');
+      const preview = document.getElementById('baseImagePreview');
+      const img = document.getElementById('baseImageImg');
+      const info = document.getElementById('baseImageInfo');
+      const clear = document.getElementById('baseImageClear');
+      if (!input || !preview || !img || !clear) return;
+      input.addEventListener('change', function () {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        img.onload = function () {
+          info.textContent = file.name + ' — ' + img.naturalWidth + ' x ' + img.naturalHeight + ' px';
+          URL.revokeObjectURL(url);
+        };
+        img.src = url;
+        preview.hidden = false;
+      });
+      clear.addEventListener('click', function () {
+        input.value = '';
+        img.removeAttribute('src');
+        preview.hidden = true;
+        info.textContent = '';
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -30,6 +30,7 @@
       label: "base layout",
       plural: "layouts",
       sorts: [
+        ["verified", "Verified links first"],
         ["newest", "TH: high to low"],
         ["oldest", "TH: low to high"],
         ["name", "Name A to Z"]
@@ -42,6 +43,7 @@
       label: "army",
       plural: "armies",
       sorts: [
+        ["verified", "Verified records first"],
         ["newest", "TH req: high to low"],
         ["oldest", "TH req: low to high"],
         ["name", "Name A to Z"]
@@ -49,7 +51,7 @@
     }
   }[page];
 
-  const state = { th: "", cat: "All", q: "", sort: "newest", records: [], cats: [], meta: null, openId: null };
+  const state = { th: "", cat: "All", q: "", sort: "newest", savedOnly: false, records: [], cats: [], meta: null, openId: null };
   let lastFocus = null;
   const FAV_KEY = "pdx.favorites";
   function favStore() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "{}"); } catch (_) { return {}; } }
@@ -120,6 +122,7 @@
     if (params.get("cat")) state.cat = params.get("cat");
     if (params.get("q")) state.q = params.get("q").slice(0, 60);
     if (params.get("sort") && CONFIG.sorts.some(s => s[0] === params.get("sort"))) state.sort = params.get("sort");
+    if (params.get("saved") === "1") state.savedOnly = true;
     return params.get(CONFIG.param);
   }
 
@@ -129,6 +132,7 @@
     if (state.cat !== "All") params.set("cat", state.cat);
     if (state.q) params.set("q", state.q);
     if (state.sort !== "newest") params.set("sort", state.sort);
+    if (state.savedOnly) params.set("saved", "1");
     if (state.openId) params.set(CONFIG.param, state.openId);
     const query = params.toString();
     history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
@@ -147,6 +151,7 @@
       if (level < record.minTh || level > record.maxTh) return false;
     }
     if (state.cat !== "All" && !(record.categories || []).includes(state.cat)) return false;
+    if (state.savedOnly && !isFav(record.id)) return false;
     if (state.q) {
       const haystack = norm([record.name, record.army, record.spells, record.note, record.heroes, (record.categories || []).join(" ")].filter(Boolean).join(" "));
       if (!norm(state.q).split(" ").every(word => haystack.includes(word))) return false;
@@ -158,6 +163,10 @@
     const list = state.records.filter(matches);
     const byName = (a, b) => a.name.localeCompare(b.name);
     if (state.sort === "name") return list.sort(byName);
+    if (state.sort === "verified") {
+      if (page === "bases") return list.sort((a, b) => Number(b.linkVerified) - Number(a.linkVerified) || b.th - a.th || byName(a, b));
+      return list.sort((a, b) => Number(b.verified) - Number(a.verified) || b.minTh - a.minTh || byName(a, b));
+    }
     if (page === "bases") {
       return list.sort((a, b) => (state.sort === "oldest" ? a.th - b.th : b.th - a.th) || byName(a, b));
     }
@@ -519,6 +528,15 @@
         render();
         writeUrl();
       });
+      const savedToggle = $("#libSavedOnly");
+      if (savedToggle) {
+        savedToggle.checked = state.savedOnly;
+        savedToggle.addEventListener("change", event => {
+          state.savedOnly = event.target.checked;
+          render();
+          writeUrl();
+        });
+      }
 
       $("[data-close-detail]", veil)?.addEventListener("click", closeDetail);
       veil?.addEventListener("click", event => {
