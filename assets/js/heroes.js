@@ -33,7 +33,31 @@
     heroTarget: "all",
     filters: { hero: "all", artOnly: true, favoritesOnly: false },
     loadout: {},
+    slotTarget: null,
   };
+
+  const LOADOUT_KEY = "pdx.equipment.v1";
+  function readSavedLoadout() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOADOUT_KEY) || "{}");
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+      const next = {};
+      Object.keys(raw).forEach(heroId => {
+        if (!heroById(heroId) || !Array.isArray(raw[heroId])) return;
+        const items = [];
+        raw[heroId].forEach(id => {
+          const item = equipmentById(id);
+          if (!item || item.hero !== heroId || items.includes(id)) return;
+          items.push(id);
+        });
+        if (items.length) next[heroId] = items.slice(0, 2);
+      });
+      return next;
+    } catch (_) { return {}; }
+  }
+  function saveLoadout() {
+    try { localStorage.setItem(LOADOUT_KEY, JSON.stringify(state.loadout)); } catch (_) {}
+  }
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -97,6 +121,7 @@
         sceneries: sceneries.sceneries || [],
       };
       state.meta.verifiedOn = heroes.lastChecked || heroes.verifiedOn || equipment.lastChecked || equipment.verifiedOn || "";
+      state.loadout = readSavedLoadout();
       state.eqHero = state.eqHero || (state.data.heroes[0] || {}).id || null;
       state.status = "ready";
       await loadWishlist();
@@ -488,6 +513,7 @@
       <h3 id="planner-${esc(hero.id)}">Loadout planner</h3>
       <p class="pdx-note">Choose two pieces for ${esc(hero.name)}. The panel shows both effects together; it does not add their numbers, because the game's exact stacking is not published here.</p>
       <div class="planner__slots" id="plannerSlots-${esc(hero.id)}"></div>
+      <div class="planner__picker" id="plannerPicker-${esc(hero.id)}" hidden></div>
       <div class="planner__out" id="plannerOut-${esc(hero.id)}"></div>
     </section>`;
   }
@@ -501,22 +527,32 @@
 
     slots.innerHTML = [0, 1].map(index => {
       const item = picked[index];
-      if (!item) return `<div class="planner__slot"><span>Slot ${index + 1}</span><b>Empty slot</b><span>Pick a piece below.</span></div>`;
+      if (!item) {
+        return `<div class="planner__slot planner__slot--empty">
+          <span>Slot ${index + 1}</span>
+          <b>Empty slot</b>
+          <span>Choose a compatible piece.</span>
+          <button class="pdx-btn pdx-btn--wood pdx-btn--sm" type="button" data-eq-slot="${index}" data-pick-hero="${esc(heroId)}">Choose equipment</button>
+        </div>`;
+      }
       return `<div class="planner__slot">
         <span>Slot ${index + 1}</span>
         <b>${esc(item.name)}</b>
         <span class="pdx-chip pdx-chip--${item.rarity.toLowerCase()}">${esc(item.rarity)}</span>
-        <button class="pdx-btn pdx-btn--wood" type="button" data-pick="${esc(item.id)}" data-pick-hero="${esc(heroId)}">Remove</button>
+        <div class="planner__slot-actions">
+          <button class="pdx-btn pdx-btn--wood pdx-btn--sm" type="button" data-eq-slot="${index}" data-pick-hero="${esc(heroId)}">Replace</button>
+          <button class="pdx-btn pdx-btn--ghost pdx-btn--sm" type="button" data-pick="${esc(item.id)}" data-pick-hero="${esc(heroId)}">Remove</button>
+        </div>
       </div>`;
     }).join("");
 
     if (!picked.length) {
       out.innerHTML = `<b>Nothing picked yet</b><p class="pdx-note">Add one or two pieces to see their effects listed together.</p>`;
-      return;
+    } else {
+      out.innerHTML = `<b>${esc(hero ? hero.name : "Loadout")} · ${picked.length} of 2 pieces</b>
+        <ul>${picked.map(item => `<li><b>${esc(item.name)}</b> (${esc(item.rarity)}, Lv 1–${esc(item.maxLevel)}) — ${esc(item.effect.text)}</li>`).join("")}</ul>
+        <p class="pdx-note">Both effects belong to the same hero. Effect wording is an archive summary, not a damage formula. Your choice is saved on this device.</p>`;
     }
-    out.innerHTML = `<b>${esc(hero ? hero.name : "Loadout")} · ${picked.length} of 2 pieces</b>
-      <ul>${picked.map(item => `<li><b>${esc(item.name)}</b> (${esc(item.rarity)}, Lv 1–${esc(item.maxLevel)}) — ${esc(item.effect.text)}</li>`).join("")}</ul>
-      <p class="pdx-note">Both effects belong to the same hero. Effect wording is an archive summary, not a damage formula.</p>`;
 
     $$(".eq-card").forEach(card => {
       const button = $("[data-pick]", card);
@@ -525,8 +561,52 @@
       button.setAttribute("aria-pressed", String(on));
       button.textContent = on ? "In the loadout" : "Add to loadout";
       button.classList.toggle("pdx-btn--wood", !on);
-      button.disabled = !on && picked.length >= 2;
+      button.disabled = !on && picked.length >= 2 && state.slotTarget == null;
     });
+
+    paintSlotPicker(heroId);
+  }
+
+  function paintSlotPicker(heroId) {
+    const picker = document.getElementById("plannerPicker-" + heroId);
+    if (!picker) return;
+    if (state.slotTarget == null) {
+      picker.hidden = true;
+      picker.innerHTML = "";
+      return;
+    }
+    const selected = state.loadout[heroId] || [];
+    const other = selected.filter((_, index) => index !== state.slotTarget);
+    const choices = equipmentFor(heroId);
+    picker.hidden = false;
+    picker.innerHTML = `<div class="planner__picker-head">
+        <b>Choose slot ${state.slotTarget + 1} equipment</b>
+        <button class="pdx-btn pdx-btn--wood pdx-btn--sm" type="button" data-eq-cancel data-pick-hero="${esc(heroId)}">Cancel</button>
+      </div>
+      ${choices.length
+        ? `<div class="planner__picker-grid">${choices.map(item => {
+            const used = other.includes(item.id);
+            return `<button class="planner__picker-item${used ? " is-used" : ""}" type="button"
+              data-eq-choose="${esc(item.id)}" data-pick-hero="${esc(heroId)}" ${used ? "disabled" : ""}>
+              <b>${esc(item.name)}</b>
+              <span>${esc(item.rarity)} · Lv 1–${esc(item.maxLevel)}${used ? " · in the other slot" : ""}</span>
+            </button>`;
+          }).join("")}</div>`
+        : `<p class="pdx-note">No compatible equipment is on file for this hero yet.</p>`}`;
+  }
+
+  function chooseSlot(itemId, heroId) {
+    const item = equipmentById(itemId);
+    if (!item || item.hero !== heroId || state.slotTarget == null) return;
+    const list = (state.loadout[heroId] || []).slice();
+    const other = list.filter((_, index) => index !== state.slotTarget);
+    if (other.includes(itemId)) return;
+    list[state.slotTarget] = itemId;
+    state.loadout[heroId] = list.filter(Boolean).slice(0, 2);
+    state.slotTarget = null;
+    saveLoadout();
+    paintLoadout(heroId);
+    if (state.main === "equipment") renderEquipmentTab();
   }
 
   function togglePick(itemId, heroId) {
@@ -535,8 +615,38 @@
     if (index >= 0) list.splice(index, 1);
     else if (list.length < 2) list.push(itemId);
     else return;
+    if (!list.length) delete state.loadout[heroId];
+    state.slotTarget = null;
+    saveLoadout();
     paintLoadout(heroId);
+    if (state.main === "equipment") renderEquipmentTab();
   }
+
+  window.PDXEquipment = {
+    get: heroId => (state.loadout[heroId] || []).slice(),
+    set: (heroId, items) => {
+      const valid = [];
+      (Array.isArray(items) ? items : []).forEach(id => {
+        const item = equipmentById(id);
+        if (!item || item.hero !== heroId || valid.includes(id)) return;
+        valid.push(id);
+      });
+      if (valid.length) state.loadout[heroId] = valid.slice(0, 2);
+      else delete state.loadout[heroId];
+      state.slotTarget = null;
+      saveLoadout();
+      paintLoadout(heroId);
+      if (state.main === "equipment") renderEquipmentTab();
+    },
+    clear: heroId => {
+      delete state.loadout[heroId];
+      state.slotTarget = null;
+      saveLoadout();
+      paintLoadout(heroId);
+      if (state.main === "equipment") renderEquipmentTab();
+    },
+    reload: () => { state.loadout = readSavedLoadout(); applyRoute(); }
+  };
 
   function renderEquipmentTab() {
     document.title = "Hero Equipment — PekkaDex Heroes";
@@ -898,7 +1008,34 @@
       }
 
       const eqHero = target.closest("[data-eq-hero]");
-      if (eqHero) { go("equipment/" + eqHero.dataset.eqHero); return; }
+      if (eqHero) { state.slotTarget = null; go("equipment/" + eqHero.dataset.eqHero); return; }
+
+      const eqSlot = target.closest("[data-eq-slot]");
+      if (eqSlot) {
+        const heroId = eqSlot.dataset.pickHero || state.eqHero || state.heroId;
+        if (heroId) {
+          state.slotTarget = Number(eqSlot.dataset.eqSlot);
+          paintLoadout(heroId);
+          const picker = document.getElementById("plannerPicker-" + heroId);
+          if (picker) picker.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+        return;
+      }
+
+      const eqChoose = target.closest("[data-eq-choose]");
+      if (eqChoose) {
+        const heroId = eqChoose.dataset.pickHero || state.eqHero || state.heroId;
+        if (heroId) chooseSlot(eqChoose.dataset.eqChoose, heroId);
+        return;
+      }
+
+      const eqCancel = target.closest("[data-eq-cancel]");
+      if (eqCancel) {
+        const heroId = eqCancel.dataset.pickHero || state.eqHero || state.heroId;
+        state.slotTarget = null;
+        if (heroId) paintLoadout(heroId);
+        return;
+      }
 
       const pick = target.closest("[data-pick]");
       if (pick) {

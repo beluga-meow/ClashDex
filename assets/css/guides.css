@@ -149,3 +149,14 @@
   .guide-card__head h2 { font-size: var(--fs-xl); }
   .guide-army { padding: var(--s-3); }
 }
+
+/* Guide knowledge-center controls */
+.guide-tools{margin-bottom:18px}
+.guide-tools__grid{display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:10px;align-items:end}
+.guide-tools__grid .pdx-field{margin:0}
+.guide-fav{margin-top:8px}
+.guide-related{margin:10px 0 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){
+  .guide-tools__grid{grid-template-columns:1fr 1fr}
+  .guide-tools__grid .pdx-field:first-child{grid-column:1/-1}
+}

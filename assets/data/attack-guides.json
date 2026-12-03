@@ -9,12 +9,12 @@
       "lede": "Send the Archer Queen in with Healers behind her, let her clear one side of the base, and keep the rest of your army for the core.",
       "hero": "archer-queen",
       "relatedArmy": "qc-hybrid",
-      "healers": "4–5 Healers for most Town Halls; use 5 at TH10+ because Seeking Air Mines can take one or two out. Add one more if the entry side has two air defences covering it.",
-      "equipment": "Anything that keeps her alive or extends her range. The exact best pair depends on the base and on what you own — see the Loadouts tab in the Heroes Encyclopedia for suggestions.",
+      "healers": "4\u20135 Healers for most Town Halls; use 5 at TH10+ because Seeking Air Mines can take one or two out. Add one more if the entry side has two air defences covering it.",
+      "equipment": "Anything that keeps her alive or extends her range. The exact best pair depends on the base and on what you own \u2014 see the Loadouts tab in the Heroes Encyclopedia for suggestions.",
       "spells": "Rage on the Healer cluster when she meets a defence, a Jump or Earthquake to open the next compartment, Freeze for a single-target Inferno Tower or a Scattershot.",
       "parts": [
         {
-          "title": "Part 1 — The basics",
+          "title": "Part 1 \u2014 The basics",
           "paragraphs": [
             "A Queen Walk is the Archer Queen moving around the outside of an enemy village with several Healers behind her. The Healers replace the health she loses, so she can keep shooting instead of dying to the first defence that looks at her.",
             "It works with the Archer Queen specifically because of two things. She attacks at range, unlike the Barbarian King, so she can shoot over walls and never has to break them. And her damage is high, unlike the Grand Warden, whose job is support rather than damage. Those two traits together are what make a walking hero useful: she reaches defences that are tucked behind walls and removes them while the Healers undo the damage she takes.",
@@ -26,7 +26,7 @@
           ]
         },
         {
-          "title": "Part 2 — Threats and defending Clan Castle troops",
+          "title": "Part 2 \u2014 Threats and defending Clan Castle troops",
           "paragraphs": [
             "Air Defences are the main killer of Healers. The Queen cannot damage them if they are set back out of her range, but they still reach the Healers. Plan the route so she either takes them out or avoids them, and remember Healers cut corners when she turns, which can pull them into an Air Defence's range.",
             "Defending Clan Castle troops are a core objective of the walk but also a major threat depending on composition. Keep a Poison Spell ready; specific strategies depend on the troops and are covered below.",
@@ -50,14 +50,14 @@
           ]
         },
         {
-          "title": "Part 3 — Setting up and running the attack",
+          "title": "Part 3 \u2014 Setting up and running the attack",
           "paragraphs": [
             "Scout the air-targeting defences first. Air Defences, Inferno Towers set to air, Wizard Towers, Archer Towers and the Air Sweeper are what end a walk, because those are the buildings that can reach the Healers. Count how many of them cover the side you want to walk, and choose an entry where the number is low and where the sweepers are not aimed at you.",
             "Then choose the corner. Look for a side where the Queen can reach two or three defences without walking into the middle of the base, and where the buildings on the outside will not pull her away from the wall line you want her to follow.",
             "Decide the Healer count before you deploy. Too few and she dies to focused fire; too many and your main army has no support left. Four or five is the usual range, and a sixth is worth it only when the entry side is covered by multiple air defences.",
             "Pick equipment that matches the job: survivability if the walk has to cross fire, or range and damage if the walk only needs to break one compartment open. Take one Rage for the Healer cluster, one Jump or Earthquake if she has to move inward, and a Freeze for whichever defence is most likely to kill her.",
             "Place the Queen first, on the corner you chose, and put the Healers down immediately behind her so they lock onto her rather than drifting to another troop. Watch the Healer group, not only the Queen: if the Healers are taking fire, the walk is already over.",
-            "Let her work along the edge. Rage the Healers when she meets a defence that out-damages them, and use her ability when a burst of damage lands rather than saving it for the end — the invisibility is what buys her the seconds to survive a Scattershot or an Inferno Tower.",
+            "Let her work along the edge. Rage the Healers when she meets a defence that out-damages them, and use her ability when a burst of damage lands rather than saving it for the end \u2014 the invisibility is what buys her the seconds to survive a Scattershot or an Inferno Tower.",
             "Bring the main army in from the opposite side once she has taken out two or three defences and the funnel is open. If the Queen is still alive when the main army reaches the core, keep her moving toward the Town Hall instead of letting her stall on a wall.",
             "Finish the compartment she opened with the troops that suit it. A Queen Walk is a setup tool; the army still has to do the damage to the core."
           ]
@@ -79,7 +79,18 @@
         "Use a Balloon to trigger known air traps before the Healers pass, and stagger Healer deployment when you are unsure where air traps are."
       ],
       "verified": true,
-      "notes": "Strategy advice supplied by the site owner; troop and spell counts come from the linked army entry."
+      "notes": "Strategy advice supplied by the site owner; troop and spell counts come from the linked army entry.",
+      "category": "Hero Strategies",
+      "difficulty": "Advanced",
+      "tags": [
+        "Queen Walk",
+        "Healers",
+        "Equipment"
+      ],
+      "related": [
+        "qc-hybrid",
+        "fireball-walk"
+      ]
     },
     {
       "id": "lavaloon",
@@ -93,7 +104,17 @@
         "Keep a Haste for the balloon clump over the core and a Freeze for the last air defence still firing."
       ],
       "verified": true,
-      "notes": "Advice only; the composition and Town Hall range are read from armies.json."
+      "notes": "Advice only; the composition and Town Hall range are read from armies.json.",
+      "category": "Attack Strategies",
+      "difficulty": "Medium",
+      "tags": [
+        "Air",
+        "LavaLoon",
+        "Balloons"
+      ],
+      "related": [
+        "mass-dragons"
+      ]
     },
     {
       "id": "hog-raid",
@@ -107,7 +128,17 @@
         "Heal over the splash damage rather than at the start; the Heal Spell is for the moment the hogs clump on a Wizard Tower."
       ],
       "verified": true,
-      "notes": "Advice only; counts and plan come from armies.json."
+      "notes": "Advice only; counts and plan come from armies.json.",
+      "category": "Attack Strategies",
+      "difficulty": "Easy",
+      "tags": [
+        "Ground",
+        "Hog Riders",
+        "Healing"
+      ],
+      "related": [
+        "qc-hybrid"
+      ]
     },
     {
       "id": "qc-hybrid",
@@ -121,7 +152,18 @@
         "Release the hybrid from the same side the charge opened, so it walks into a base with its defences already thinned."
       ],
       "verified": true,
-      "notes": "Advice only; composition and plan come from armies.json."
+      "notes": "Advice only; composition and plan come from armies.json.",
+      "category": "Attack Strategies",
+      "difficulty": "Hard",
+      "tags": [
+        "Hybrid",
+        "Queen Charge",
+        "Miners"
+      ],
+      "related": [
+        "queen-walk",
+        "hog-raid"
+      ]
     },
     {
       "id": "fireball-walk",
@@ -135,12 +177,23 @@
         "Use the Freeze on whatever the Fireball did not remove, because the walk has little sustained damage of its own."
       ],
       "verified": true,
-      "notes": "Advice only; composition and plan come from armies.json."
+      "notes": "Advice only; composition and plan come from armies.json.",
+      "category": "Hero Strategies",
+      "difficulty": "Hard",
+      "tags": [
+        "Grand Warden",
+        "Fireball",
+        "Hybrid"
+      ],
+      "related": [
+        "queen-walk",
+        "qc-hybrid"
+      ]
     },
     {
       "id": "mass-dragons",
       "title": "Mass Dragons",
-      "lede": "A wide dragon line that overwhelms air defences with volume — the simplest air attack to learn and the easiest to funnel badly.",
+      "lede": "A wide dragon line that overwhelms air defences with volume \u2014 the simplest air attack to learn and the easiest to funnel badly.",
       "hero": "barbarian-king",
       "relatedArmy": "mass-dragons",
       "focus": [
@@ -149,7 +202,17 @@
         "Rage the pack over the core and Freeze the last air defence or the Air Sweeper covering it."
       ],
       "verified": true,
-      "notes": "Advice only; composition and plan come from armies.json."
+      "notes": "Advice only; composition and plan come from armies.json.",
+      "category": "Beginner Guides",
+      "difficulty": "Easy",
+      "tags": [
+        "Air",
+        "Dragons",
+        "Beginner"
+      ],
+      "related": [
+        "lavaloon"
+      ]
     }
   ]
 }

@@ -544,3 +544,15 @@
 .filter-fav { display: inline-flex; align-items: center; gap: 6px; justify-self: start; }
 .filter-fav .skin-wish__ico { width: 16px; height: 14px; opacity: 1; }
 .pdx-card__media { position: relative; }
+
+/* Equipment planner slots are real controls: tap a slot to choose gear. */
+.planner__slot--empty{border-style:dashed}
+.planner__slot-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.planner__picker{margin-top:10px;padding:10px;border:1px solid var(--c-wood-300,#d9b77a);border-radius:10px;background:#fff8e6}
+.planner__picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.planner__picker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.planner__picker-item{display:flex;flex-direction:column;gap:2px;text-align:left;padding:8px;border:1px solid var(--c-wood-300,#d9b77a);border-radius:8px;background:#fff;color:var(--c-ink,#2b1d0e);cursor:pointer}
+.planner__picker-item:hover,.planner__picker-item:focus-visible{background:#fff3cf;outline:2px solid var(--c-gold-500,#f5b71f);outline-offset:1px}
+.planner__picker-item.is-used{opacity:.55;cursor:not-allowed}
+.planner__picker-item b{font-size:14px}
+.planner__picker-item span{font-size:12px;color:#5b4630}

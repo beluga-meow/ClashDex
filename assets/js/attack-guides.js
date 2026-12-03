@@ -12,6 +12,18 @@
 
   const esc = value => String(value == null ? "" : value)
     .replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const FAV_KEY = "pdx.guideFavorites";
+  const state = {
+    guides: [],
+    armies: new Map(),
+    armyTypes: new Set(),
+    favorites: new Set(),
+    query: "",
+    category: "All",
+    difficulty: "All",
+    favoritesOnly: false,
+    verifiedOn: "",
+  };
 
   async function fetchJSON(path) {
     const response = await fetch(path, { cache: "no-cache" });
@@ -101,12 +113,24 @@
       </div>`;
   }
 
+  function relatedMarkup(guide) {
+    if (!Array.isArray(guide.related) || !guide.related.length) return "";
+    const links = guide.related.map(id => {
+      const related = state.guides.find(item => item.id === id);
+      return related ? `<a class="pdx-chip" href="#guide-${esc(related.id)}">${esc(related.title)}</a>` : "";
+    }).filter(Boolean).join("");
+    return links ? `<p class="guide-related"><b>Related guides:</b> ${links}</p>` : "";
+  }
+
   function guideCard(guide, armyById) {
     const army = guide.relatedArmy ? armyById.get(guide.relatedArmy) : null;
     const isQueen = Array.isArray(guide.parts);
+    const favorite = state.favorites.has(guide.id);
     const chips = [];
+    if (guide.category) chips.push(`<span class="pdx-chip">${esc(guide.category)}</span>`);
     if (army) chips.push(`<span class="pdx-chip">TH ${esc(army.minTh)}–${esc(army.maxTh)}</span>`);
     if (army) chips.push(`<span class="pdx-chip">${esc(army.difficulty)}</span>`);
+    if (guide.difficulty) chips.push(`<span class="pdx-chip">${esc(guide.difficulty)}</span>`);
     chips.push(`<span class="pdx-chip pdx-chip--gold">${esc(isQueen ? "Three-part guide" : "Short guide")}</span>`);
 
     return `<article class="guide-card paper-panel" id="guide-${esc(guide.id)}" aria-labelledby="guide-title-${esc(guide.id)}">
@@ -115,9 +139,13 @@
         <h2 id="guide-title-${esc(guide.id)}">${esc(guide.title)}</h2>
         <p class="guide-card__lede">${esc(guide.lede)}</p>
         <div class="guide-card__chips">${chips.join("")}</div>
+        <button class="pdx-btn pdx-btn--wood pdx-btn--sm guide-fav" type="button" data-guide-fav="${esc(guide.id)}" aria-pressed="${favorite}">
+          ${favorite ? "★ Saved" : "☆ Save guide"}
+        </button>
       </header>
       ${isQueen ? queenWalk(guide) : shortGuide(guide, army)}
       ${verifiedChip(guide, army)}
+      ${relatedMarkup(guide)}
       ${guide.notes ? `<p class="pdx-note guide-note">${esc(guide.notes)}</p>` : ""}
     </article>`;
   }
@@ -133,6 +161,78 @@
       link.textContent = guide.title;
       nav.append(link);
     }
+  }
+
+  function matches(guide) {
+    if (state.category !== "All" && guide.category !== state.category) return false;
+    if (state.difficulty !== "All" && guide.difficulty !== state.difficulty) return false;
+    if (state.favoritesOnly && !state.favorites.has(guide.id)) return false;
+    const needle = state.query.trim().toLowerCase();
+    if (!needle) return true;
+    const army = guide.relatedArmy ? state.armies.get(guide.relatedArmy) : null;
+    return [
+      guide.title, guide.lede, guide.notes, guide.category, guide.difficulty,
+      (guide.tags || []).join(" "),
+      army ? [army.name, army.army, army.spells, army.heroes, army.type, army.difficulty].join(" ") : ""
+    ].filter(Boolean).join(" ").toLowerCase().includes(needle);
+  }
+
+  function filtered() {
+    return state.guides.filter(matches);
+  }
+
+  function loadFavorites() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      state.favorites = new Set(Array.isArray(raw) ? raw.filter(id => typeof id === "string").slice(0, 200) : []);
+    } catch (_) { state.favorites = new Set(); }
+  }
+
+  function saveFavorites() {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify([...state.favorites])); } catch (_) {}
+  }
+
+  function updateStatus(count) {
+    const status = document.getElementById("guideStatus");
+    if (!status) return;
+    const total = state.guides.length;
+    status.textContent = count === total
+      ? `${total} guides shown${state.verifiedOn ? ` · data checked ${state.verifiedOn}` : ""}.`
+      : `${count} of ${total} guides match${state.favoritesOnly ? " the saved filter" : ""}.`;
+  }
+
+  function renderList() {
+    const guides = filtered();
+    app.innerHTML = guides.length
+      ? guides.map(guide => guideCard(guide, state.armies)).join("")
+      : `<div class="pdx-empty"><b>No guide matches those filters</b>
+          <p class="pdx-note">Try a shorter search, a different difficulty, or clear the filters.</p>
+          <button class="pdx-btn" type="button" id="guideEmptyClear">Clear filters</button></div>`;
+    app.setAttribute("aria-busy", "false");
+    updateStatus(guides.length);
+    jumpToHash();
+  }
+
+  function clearFilters() {
+    state.query = "";
+    state.category = "All";
+    state.difficulty = "All";
+    state.favoritesOnly = false;
+    const query = document.getElementById("guideQuery");
+    const category = document.getElementById("guideCategory");
+    const difficulty = document.getElementById("guideDifficulty");
+    const favorites = document.getElementById("guideFavoritesOnly");
+    if (query) query.value = "";
+    if (category) category.value = "All";
+    if (difficulty) difficulty.value = "All";
+    if (favorites) favorites.checked = false;
+    renderList();
+  }
+
+  function jumpToHash() {
+    if (!location.hash || !location.hash.startsWith("#guide-")) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ block: "start", behavior: "auto" });
   }
 
   function paintError(error) {
@@ -154,10 +254,43 @@
     app.append(box);
   }
 
-  function jumpToHash() {
-    if (!location.hash || !location.hash.startsWith("#guide-")) return;
-    const target = document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView({ block: "start", behavior: "auto" });
+  function bind() {
+    document.addEventListener("input", event => {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement) || target.id !== "guideQuery") return;
+      state.query = target.value;
+      renderList();
+    });
+    document.addEventListener("change", event => {
+      const target = event.target;
+      if (target instanceof HTMLSelectElement && target.id === "guideCategory") {
+        state.category = target.value;
+        renderList();
+        return;
+      }
+      if (target instanceof HTMLSelectElement && target.id === "guideDifficulty") {
+        state.difficulty = target.value;
+        renderList();
+        return;
+      }
+      if (target instanceof HTMLInputElement && target.id === "guideFavoritesOnly") {
+        state.favoritesOnly = target.checked;
+        renderList();
+      }
+    });
+    document.addEventListener("click", event => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("#guideClear") || target.closest("#guideEmptyClear")) { clearFilters(); return; }
+      const fav = target.closest("[data-guide-fav]");
+      if (fav) {
+        const id = fav.dataset.guideFav;
+        if (state.favorites.has(id)) state.favorites.delete(id);
+        else state.favorites.add(id);
+        saveFavorites();
+        renderList();
+      }
+    });
   }
 
   async function init() {
@@ -167,16 +300,13 @@
         fetchJSON("./assets/data/armies.json"),
       ]);
       const armies = Array.isArray(armiesDoc.armies) ? armiesDoc.armies : [];
-      const armyById = new Map(armies.map(army => [army.id, army]));
-      const guides = Array.isArray(guidesDoc.guides) ? guidesDoc.guides : [];
-      paintNav(guides);
-      app.innerHTML = guides.map(guide => guideCard(guide, armyById)).join("");
-      app.setAttribute("aria-busy", "false");
-
-      jumpToHash();
-      /* The academy panel above finishes loading after this one and grows, which
-         pushed an already-scrolled deep link back out of place. Jump again once
-         the page has settled instead of animating into the wrong position. */
+      state.guides = Array.isArray(guidesDoc.guides) ? guidesDoc.guides : [];
+      state.armies = new Map(armies.map(army => [army.id, army]));
+      state.verifiedOn = guidesDoc.verifiedOn || guidesDoc.lastChecked || "";
+      loadFavorites();
+      paintNav(state.guides);
+      bind();
+      renderList();
       window.requestAnimationFrame(jumpToHash);
       if (document.readyState === "complete") window.setTimeout(jumpToHash, 250);
       else window.addEventListener("load", () => { jumpToHash(); window.setTimeout(jumpToHash, 250); }, { once: true });

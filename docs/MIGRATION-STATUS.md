@@ -18,3 +18,14 @@ not the same as a migration applied to Supabase.
 - `20261206` hardening adds status/reviewer_note guards to insert policies and indexes on `user_id`.
 - Production application requires explicit owner approval. Do not mark complete until execution is confirmed.
 - Authenticated RLS testing is pending (no confirmed test account in this environment).
+## 2026-12-07 — admin moderation
+
+- File: `supabase/migrations/20261207000000_admin_moderation.sql`
+- Adds `pdx_is_admin()` based on `app_metadata.role = 'admin'`.
+- Adds admin-only SELECT/UPDATE policies for `base_submissions` and
+  `base_reports`, plus `reviewer_id`, `reviewed_at` and (for reports)
+  `reviewer_note` audit columns.
+- Does not add ordinary-user update permissions.
+- Status: **not applied**. Review and apply through the Supabase Dashboard SQL
+  editor or `supabase db push`, then assign at least one admin via
+  `app_metadata.role` and test the review queue.

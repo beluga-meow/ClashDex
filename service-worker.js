@@ -1,6 +1,6 @@
 /* Network-first navigations, cache-first static assets, full offline fallback.
    Cache versioning preserved: bump CACHE on every deploy. */
-const CACHE = "pekkadex-v63";
+const CACHE = "pekkadex-v64";
 const PRECACHE = [
   "./armies.html",
   "./compare.html",
@@ -237,6 +237,14 @@ function isNavigation(request) {
   return request.mode === "navigate";
 }
 
+/* Auth code must never be pinned behind an old cache after a deploy. */
+function isAuthAsset(request) {
+  try {
+    const path = new URL(request.url).pathname;
+    return /\/assets\/js\/(auth|supabase-config)\.js$/.test(path);
+  } catch (_) { return false; }
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -256,6 +264,22 @@ self.addEventListener("fetch", (event) => {
         .catch(() =>
           caches.match(req).then((m) => m || caches.match("./index.html"))
         )
+    );
+    return;
+  }
+
+  // Network-first for auth files so a new OTP build is not hidden by cache.
+  if (isAuthAsset(req)) {
+    event.respondWith(
+      fetch(req, { cache: "no-cache" })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
     );
     return;
   }

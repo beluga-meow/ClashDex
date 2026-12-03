@@ -250,3 +250,11 @@
   .lib-th { min-height: 62px; }
   .lib-sheet__body { padding: var(--s-3); }
 }
+
+/* Admin moderation queue */
+.lib-table-wrap{overflow-x:auto;margin-top:10px}
+.lib-table{width:100%;border-collapse:collapse;font-size:13px;background:#fffdf7}
+.lib-table th,.lib-table td{padding:8px;border-bottom:1px solid #e5d3ae;text-align:left;vertical-align:top}
+.lib-table th{background:#f3e3bf;font-family:var(--font-display);font-weight:400}
+.lib-table small{display:block;color:#5b4630;font-size:12px;margin-top:2px}
+.lib-table td .pdx-select,.lib-table td .pdx-input{min-width:140px;margin:2px 0}

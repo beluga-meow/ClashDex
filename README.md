@@ -21,6 +21,7 @@ upgrades.html                  Village Tools: time-to-max calculator + upgrade t
 attack-guides.html             Attack Guides & Queen Walk hub + the six-stage Academy
 troops.html                    Troop Library (elixir, dark, Super Troops, squads)
 planner.html                   Attack Planner: manual grid, vision board, army fit score
+admin.html                     moderated submission/report queue (admin role only, noindex)
 memes.html                     Memes & Emotes gallery with a full-screen viewer
 profile.html                   your profile (stats, ranked / classic history)
 layouts.json                   real base/army share links in the Base Library
@@ -203,8 +204,9 @@ as `?base=<id>` or `?army=<id>`, with a Back button and Escape to close.
 - **Armies** come from the Attack Academy records through
   `node tools/build-armies.mjs`, plus five classic farming archetypes. Siege
   machine and hero equipment are left open where no recommendation is
-  confirmed. Clash of Clans has no public CopyArmy web link, so “Copy army
-  list” copies the composition and plan as text.
+  confirmed. A CopyArmy link is shown only when the data supplies a
+  structurally valid community link and it is labelled untested; otherwise
+  “Copy army list” copies the composition and plan as text.
 
 ## Lady Villager guide
 

@@ -186,7 +186,16 @@ if (armies) {
     }
     if (!["Easy", "Medium", "Hard"].includes(army.difficulty)) errors.push(`${where}: difficulty must be Easy, Medium or Hard`);
     if (!Array.isArray(army.strategy) || !army.strategy.length) errors.push(`${where}: strategy[] is empty`);
-    if (army.copyArmy) errors.push(`${where}: copyArmy must stay null — there is no public CopyArmy web link`);
+    if (army.copyArmy) {
+      if (!/^https:\/\/link\.clashofclans\.com\/[a-z]{2,}\?action=CopyArmy&army=/i.test(army.copyArmy)) {
+        errors.push(`${where}: copyArmy must be a link.clashofclans.com CopyArmy link`);
+      }
+      if (army.copyArmyVerified !== true) {
+        warnings.push(`${where}: copyArmy is present but copyArmyVerified is not true`);
+      }
+    } else if (army.copyArmyVerified === true) {
+      errors.push(`${where}: copyArmyVerified is true without a copyArmy link`);
+    }
     checkMeta(where, army);
   }
 }

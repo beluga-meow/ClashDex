@@ -41,6 +41,12 @@
     { id: "multi-gear", name: "Multi-Gear Tower", short: "MG", target: "both", unlockTh: 17, w: 3, h: 3 },
     { id: "spiky", name: "Spiky Tower", short: "SP", target: "both", unlockTh: 19, w: 3, h: 3 },
     { id: "firecracker", name: "Firecracker Tower", short: "FC", target: "both", unlockTh: 19, w: 3, h: 3 },
+    /* Newer defences present in planner-limits.json. Their target profile and
+       footprint are kept as unverified planner estimates, the same as the rest
+       of this drawing board. */
+    { id: "firespitter", name: "Firespitter", short: "FS", target: "both", unlockTh: 17, w: 3, h: 3 },
+    { id: "revenge", name: "Revenge Tower", short: "RV", target: "both", unlockTh: 18, w: 3, h: 3 },
+    { id: "super-wizard", name: "Super Wizard Tower", short: "SW", target: "both", unlockTh: 18, w: 3, h: 3 },
   ];
 
   function availableDefences(th) {

@@ -529,11 +529,18 @@
       <div class="lib-block lib-warn"><h4>Watch out</h4><ul>${(record.risks || []).map(risk => `<li>${esc(risk)}</li>`).join("")}</ul></div>
       <div class="lib-block">
         <h4>Copy army</h4>
-        <p>Clash of Clans does not publish a public CopyArmy web link, so this copies the list as text for clan chat instead of inventing a link.</p>
+        ${record.copyArmy ? `
+        <p>A community-supplied CopyArmy link is on file. It has a valid link.clashofclans.com shape, but it has not been tested in game by PekkaDex.</p>
+        <div class="lib-actions">
+          <button type="button" class="pdx-btn pdx-btn--wood" data-copy="${esc(record.id)}">Copy army link</button>
+          <a class="pdx-btn pdx-btn--ghost" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none" href="${esc(record.copyArmy)}" target="_blank" rel="noopener noreferrer">Open link</a>
+          <a class="pdx-btn pdx-btn--ghost" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none" href="./heroes.html#equipment">Hero equipment</a>
+        </div>` : `
+        <p>No verified CopyArmy web link is on file for this army. Copy the composition as text for clan chat instead of inventing a link.</p>
         <div class="lib-actions">
           <button type="button" class="pdx-btn pdx-btn--wood" data-copy="${esc(record.id)}">Copy army list</button>
           <a class="pdx-btn pdx-btn--ghost" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none" href="./heroes.html#equipment">Hero equipment</a>
-        </div>
+        </div>`}
       </div>
       <div class="lib-block">
         <h4>Verification</h4>
@@ -590,6 +597,8 @@
     if (page === "bases" || isBuilder) {
       if (!record.link) { toast("No copy-base link is on file for this layout."); return; }
       text = record.link;
+    } else if (record.copyArmy) {
+      text = record.copyArmy;
     } else {
       text = [
         `${record.name} — TH ${record.minTh}–${record.maxTh} · ${record.type} · ${record.difficulty}`,
@@ -605,7 +614,11 @@
     }
     const ok = await copyText(text);
     toast(ok
-      ? ((page === "bases" || isBuilder) ? "Base link copied — paste it in clan chat and tap it to import." : "Army list copied — paste it in clan chat.")
+      ? ((page === "bases" || isBuilder)
+        ? "Base link copied — paste it in clan chat and tap it to import."
+        : record.copyArmy
+          ? "Army link copied — it is community-supplied and has not been tested in game."
+          : "Army list copied — paste it in clan chat.")
       : "Couldn't copy automatically. Select the text and copy it by hand.");
   }
 
