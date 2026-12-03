@@ -71,7 +71,7 @@
             <label class="pdx-check"><input type="checkbox" id="libSavedOnly"> Saved only</label>
           </div>
           <div class="lib-source-links">
-            <a class="pdx-btn pdx-btn--wood" href="https://github.com/beluga-meow/ClashDex/issues/new?title=Base%20submission" target="_blank" rel="noopener noreferrer">Submit a base</a>
+            <button type="button" class="pdx-btn pdx-btn--wood" data-submit-base>Submit a base</button>
           </div>
         </div>
 
@@ -105,6 +105,8 @@
             <p class="lib-copy">Copy links are stored in <code>assets/data/bases.json</code>.</p>
           </div>
         </noscript>
+
+        <section class="lib-recent" id="libRecent" aria-label="Recently viewed layouts"></section>
 
         <div class="lib-grid" id="libGrid"></div>
 

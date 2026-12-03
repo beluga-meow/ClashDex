@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clan Capital Base Library — PekkaDex</title>
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
+  <link rel="stylesheet" href="./assets/css/components.css?v=36eccb86">
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=6070de34">
+  <link rel="stylesheet" href="./assets/css/heroes.css?v=5967e536">
+  <link rel="stylesheet" href="./assets/css/library.css?v=90b1ddab">
+</head>
+<body class="heroes-page">
+  <header class="site-header" data-chrome-header></header>
+  <script src="./assets/js/chrome.js?v=3a69e672"></script>
+  <main class="encyclopedia" id="main">
+    <section class="intro">
+      <p class="eyebrow">CLAN CAPITAL</p>
+      <h1>Clan Capital Base Library</h1>
+      <p>Clan Capital layouts are community-sourced. No verified Supercell copy links are on file yet; browse community sources for your Capital Hall level.</p>
+      <p class="intro__links">
+        <a class="pdx-btn pdx-btn--wood" href="https://clashofclans-layouts.com/" target="_blank" rel="noopener noreferrer">Community layouts</a>
+      </p>
+    </section>
+    <section class="paper-panel">
+      <div class="lib-app">
+        <div class="lib-ths" role="group" aria-label="Capital Hall levels">
+          <!-- Capital Hall levels 1-10 -->
+        </div>
+        <p class="lib-copy">Select your Capital Hall level above, then browse community layouts. Supercell copy links will appear here once verified entries are on file.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function(){
+      const wrap = document.querySelector('.lib-ths');
+      if (!wrap) return;
+      let html = '';
+      for (let i = 10; i >= 1; i--) {
+        html += `<a class="pdx-btn pdx-btn--wood" style="margin:4px" href="https://clashofclans-layouts.com/" target="_blank" rel="noopener noreferrer">CH ${i}</a>`;
+      }
+      wrap.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

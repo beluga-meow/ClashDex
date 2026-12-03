@@ -1,6 +1,6 @@
 /* Network-first navigations, cache-first static assets, full offline fallback.
    Cache versioning preserved: bump CACHE on every deploy. */
-const CACHE = "pekkadex-v60";
+const CACHE = "pekkadex-v61";
 const PRECACHE = [
   "./armies.html",
   "./compare.html",
@@ -203,6 +203,7 @@ const PRECACHE = [
   "./assets/villager/Villager_pleading.webp",
   "./attack-guides.html",
   "./bases.html",
+  "./capital-bases.html",
   "./encyclopedia.html",
   "./heroes.html",
   "./index.html",

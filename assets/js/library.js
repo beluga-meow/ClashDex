@@ -81,6 +81,87 @@
     return next.includes(id);
   }
 
+  const RECENT_KEY = "pdx.recentBases";
+  function recentList() { try { const raw = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); return Array.isArray(raw) ? raw : []; } catch (_) { return []; } }
+  function pushRecent(id) {
+    if (!(page === "bases" || isBuilder)) return;
+    try {
+      const next = [id].concat(recentList().filter(x => x !== id)).slice(0, 8);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+    } catch (_) {}
+  }
+  function openSubmitModal() {
+    const veil = document.createElement("div");
+    veil.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px";
+    const box = document.createElement("div");
+    box.style.cssText = "background:#fff;max-width:480px;width:100%;padding:20px;border-radius:12px;max-height:90vh;overflow:auto";
+    box.innerHTML = `<h3 style="margin:0 0 12px">Submit a base layout</h3>
+      <p style="font-size:13px;margin:0 0 12px">Submissions are reviewed before publishing. Paste a genuine Supercell copy-base link only.</p>
+      <label style="display:block;margin-bottom:8px">Name<input class="pdx-input" id="subName" style="width:100%"></label>
+      <label style="display:block;margin-bottom:8px">Town Hall<select class="pdx-select" id="subTh" style="width:100%">${Array.from({length:19},(_,i)=>i+1).map(n=>`<option>${n}</option>`).join("")}</select></label>
+      <label style="display:block;margin-bottom:8px">Category<select class="pdx-select" id="subCat" style="width:100%"><option>War</option><option>CWL</option><option>Farming</option><option>Trophy</option><option>Hybrid</option><option>Anti-3 Star</option></select></label>
+      <label style="display:block;margin-bottom:8px">Copy-base link (link.clashofclans.com/...)<input class="pdx-input" id="subLink" style="width:100%"></label>
+      <label style="display:block;margin-bottom:8px">Creator<input class="pdx-input" id="subCreator" style="width:100%"></label>
+      <label style="display:block;margin-bottom:8px">Source URL<input class="pdx-input" id="subSource" style="width:100%"></label>
+      <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="pdx-btn pdx-btn--wood" id="subSend">Open GitHub issue</button><button type="button" class="pdx-btn pdx-btn--ghost" id="subClose" style="color:var(--c-ink)">Cancel</button></div>`;
+    veil.appendChild(box);
+    document.body.appendChild(veil);
+    const close = () => veil.remove();
+    box.querySelector("#subClose").addEventListener("click", close);
+    veil.addEventListener("click", e => { if (e.target === veil) close(); });
+    box.querySelector("#subSend").addEventListener("click", () => {
+      const name = box.querySelector("#subName").value.trim();
+      const th = box.querySelector("#subTh").value;
+      const cat = box.querySelector("#subCat").value;
+      const link = box.querySelector("#subLink").value.trim();
+      const creator = box.querySelector("#subCreator").value.trim();
+      const source = box.querySelector("#subSource").value.trim();
+      try {
+        const list = JSON.parse(localStorage.getItem("pdx.submissions") || "[]");
+        list.unshift({ name, th, cat, link, creator, source, date: new Date().toISOString() });
+        localStorage.setItem("pdx.submissions", JSON.stringify(list.slice(0, 50)));
+      } catch (_) {}
+      const body = encodeURIComponent(`Name: ${name}\nTH: ${th}\nCategory: ${cat}\nCopy link: ${link}\nCreator: ${creator}\nSource: ${source}`);
+      window.open(`https://github.com/beluga-meow/ClashDex/issues/new?title=${encodeURIComponent("Base submission: " + name)}&body=${body}`, "_blank");
+      toast("Submission saved locally and GitHub issue opened.");
+      close();
+    });
+  }
+  function openReportModal(id) {
+    const record = (state.records || []).find(r => r.id === id);
+    const name = record ? record.name : id;
+    const url = `https://github.com/beluga-meow/ClashDex/issues/new?title=${encodeURIComponent("Report layout: " + name)}&body=${encodeURIComponent("Layout id: " + id + "\nReported from PekkaDex Base Library.")}`;
+    try {
+      const list = JSON.parse(localStorage.getItem("pdx.reports") || "[]");
+      list.unshift({ id, date: new Date().toISOString() });
+      localStorage.setItem("pdx.reports", JSON.stringify(list.slice(0, 50)));
+    } catch (_) {}
+    window.open(url, "_blank");
+    toast("Report recorded and GitHub issue opened.");
+  }
+
+  function openZoom(src) {
+    const veil = document.createElement("div");
+    veil.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out";
+    const img = document.createElement("img");
+    img.src = src; img.alt = "Base screenshot"; img.style.cssText = "max-width:95vw;max-height:95vh;object-fit:contain";
+    veil.appendChild(img);
+    veil.addEventListener("click", () => veil.remove());
+    document.body.appendChild(veil);
+  }
+
+  function renderRecent() {
+    const wrap = $("#libRecent");
+    if (!wrap || !(page === "bases" || isBuilder)) return;
+    const ids = recentList();
+    const records = ids.map(id => state.records.find(r => r.id === id)).filter(Boolean);
+    if (!records.length) { wrap.innerHTML = ""; return; }
+    wrap.innerHTML = `<h3 class="lib-recent__title">Recently viewed</h3><div class="lib-recent__strip">${records.map(r => {
+      const key = isBuilder ? "bh" : "th"; const prefix = isBuilder ? "BH" : "TH";
+      return `<button type="button" class="lib-recent__chip" data-open="${esc(r.id)}">${prefix} ${r[key]} · ${esc(r.name)}</button>`;
+    }).join("")}</div>`;
+  }
+
   /* ------------------------------------------------------------ utilities */
   let toastEl = null;
   let toastTimer = 0;
@@ -317,6 +398,7 @@
     const coverageEl = $("#libCoverage");
     if (coverageEl) coverageEl.textContent = coverage();
     if (count) count.textContent = `${list.length} ${list.length === 1 ? CONFIG.label : CONFIG.plural}`;
+    renderRecent();
 
     if (!list.length) {
       const th = state.th ? `${isBuilder ? "BH" : "TH"}${state.th}` : "this filter";
@@ -362,6 +444,7 @@
           ${img ? `<img src="${img}" alt="${prefix} ${record[key]} artwork" width="150" height="150" decoding="async">` : ""}
         </div>
         ${record.note ? `<div class="lib-block"><h4>About this layout</h4><p>${esc(record.note)}</p></div>` : ""}
+        ${record.screenshot ? `<div class="lib-block"><h4>Layout screenshot</h4><img src="${esc(record.screenshot)}" alt="${esc(record.name)} screenshot" data-zoom-src="${esc(record.screenshot)}" style="max-width:100%;cursor:zoom-in;border-radius:8px" loading="lazy"></div>` : ""}
         <div class="lib-block">
           <h4>Copy Base link (Clash of Clans)</h4>
           ${record.link ? `
@@ -379,7 +462,10 @@
           <h4>Verification</h4>
           <p>Level: ${esc(record.verification || "community-summary")}. Record verified: ${record.verified ? "yes" : "no"}. Copy Base link tested in game: ${record.linkVerified ? "yes" : "no"}.</p>
           <p>Last checked: ${esc(record.lastChecked || state.meta.lastChecked || state.meta.verifiedOn || "not recorded")}.</p>
+          <p>Creator: ${esc(record.creator || "not recorded")}.</p>
           <p>Source: ${esc(record.source)}${record.sourceUrl ? ` (<a href="${esc(record.sourceUrl)}" target="_blank" rel="noopener noreferrer">source</a>)` : ""}.</p>
+          <p>Date added: ${esc(record.dateAdded || "not recorded")}.</p>
+          <div class="lib-actions" style="margin-top:8px"><button type="button" class="pdx-btn pdx-btn--ghost" data-report="${esc(record.id)}" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none">Report outdated / broken</button></div>
         </div>
         <details class="lib-block lib-warn">
           <summary>ⓘ Data notes</summary>
@@ -436,6 +522,7 @@
     if (!record || !veil || !body) return;
     lastFocus = document.activeElement;
     state.openId = id;
+    pushRecent(id);
     if (titleEl) titleEl.textContent = (page === "bases" || isBuilder) ? "Base details" : "Army details";
     body.innerHTML = detailBody(record);
     veil.hidden = false;
@@ -548,6 +635,12 @@
         }
         const open = event.target.closest("[data-open]");
         if (open) { openDetail(open.getAttribute("data-open")); return; }
+        const zoom = event.target.closest("[data-zoom-src]");
+        if (zoom) { openZoom(zoom.getAttribute("data-zoom-src")); return; }
+        const submitBtn = event.target.closest("[data-submit-base]");
+        if (submitBtn) { openSubmitModal(); return; }
+        const reportBtn = event.target.closest("[data-report]");
+        if (reportBtn) { openReportModal(reportBtn.getAttribute("data-report")); return; }
         const copy = event.target.closest("[data-copy]");
         if (copy) copyRecord(recordFor(copy.getAttribute("data-copy")));
         const fav = event.target.closest("[data-fav]");
