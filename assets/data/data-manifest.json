@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "updated": "2026-12-03",
+  "lastChecked": "2026-12-03",
+  "note": "Index of every dataset in assets/data. Counts are record counts; verification levels describe the current state of the data, not the quality of the source.",
+  "datasets": [
+    { "id": "heroes", "file": "heroes.json", "category": "encyclopedia", "records": 6, "verification": "community-summary", "verified": false, "lastChecked": "2026-11-25" },
+    { "id": "equipment", "file": "equipment.json", "category": "encyclopedia", "records": 30, "verification": "community-summary", "verified": false, "lastChecked": "2026-11-25" },
+    { "id": "skins", "file": "skins.json", "category": "cosmetics", "records": 173, "verification": "art-only", "verified": false, "lastChecked": "2026-11-28" },
+    { "id": "sceneries", "file": "sceneries.json", "category": "cosmetics", "records": 73, "verification": "art-only", "verified": false, "lastChecked": "2026-11-28" },
+    { "id": "troops", "file": "troops.json", "category": "encyclopedia", "records": 42, "verification": "community-summary", "verified": false, "lastChecked": "2026-11-28" },
+    { "id": "spells", "file": "spells.json", "category": "encyclopedia", "records": 19, "verification": "wiki-checked", "verified": false, "lastChecked": "2026-12-03" },
+    { "id": "buildings", "file": "buildings.json", "category": "encyclopedia", "records": 50, "verification": "wiki-checked", "verified": false, "lastChecked": "2026-12-03" },
+    { "id": "achievements", "file": "achievements.json", "category": "encyclopedia", "records": 22, "verification": "wiki-checked", "verified": false, "lastChecked": "2026-12-03" },
+    { "id": "mechanics", "file": "mechanics.json", "category": "encyclopedia", "records": 10, "verification": "wiki-checked", "verified": false, "lastChecked": "2026-12-03" },
+    { "id": "pets", "file": "pets.json", "category": "encyclopedia", "records": 12, "verification": "owner-supplied", "verified": false, "lastChecked": "2026-11-28" },
+    { "id": "bases", "file": "bases.json", "category": "bases", "records": 18, "verification": "community-summary", "verified": false, "lastChecked": "2026-11-25" },
+    { "id": "armies", "file": "armies.json", "category": "armies", "records": 22, "verification": "community-summary", "verified": false, "lastChecked": "2026-11-25" },
+    { "id": "attack-guides", "file": "attack-guides.json", "category": "guides", "records": 6, "verification": "community-summary", "verified": false, "lastChecked": "2026-11-25" },
+    { "id": "loadouts", "file": "loadouts.json", "category": "guides", "records": 18, "verification": "community-summary", "verified": false, "lastChecked": "2026-11-25" },
+    { "id": "guides", "file": "guides.json", "category": "guides", "records": 3, "verification": "community-summary", "verified": false, "lastChecked": "2026-11-25" },
+    { "id": "academy", "file": "academy.json", "category": "guides", "records": 6, "verification": "community-summary", "verified": false, "lastChecked": "2026-11-28" },
+    { "id": "memes", "file": "memes.json", "category": "gallery", "records": 52, "verification": "art-only", "verified": false, "lastChecked": "2026-11-28" },
+    { "id": "events", "file": "events.json", "category": "site", "records": 4, "verification": "community-summary", "verified": false, "lastChecked": "2026-11-29" },
+    { "id": "season", "file": "season.json", "category": "site", "records": 6, "verification": "community-summary", "verified": false, "lastChecked": "2026-12-03" },
+    { "id": "sources", "file": "sources.json", "category": "reference", "records": 13, "verification": "wiki-checked", "verified": false, "lastChecked": "2026-12-03" },
+    { "id": "coverage", "file": "coverage.json", "category": "reference", "records": 9, "verification": "community-summary", "verified": false, "lastChecked": "2026-12-03" },
+    { "id": "encyclopedia", "file": "encyclopedia.json", "category": "reference", "records": 12, "verification": "community-summary", "verified": false, "lastChecked": "2026-12-03" },
+    { "id": "layouts", "file": "layouts.json", "category": "bases", "records": 23, "verification": "community-summary", "verified": false, "lastChecked": "2026-11-25" },
+    { "id": "equipment-levels", "file": "equipment-levels.json", "category": "encyclopedia", "records": 30, "verification": "wiki-checked", "verified": false, "lastChecked": "2026-11-25" }
+  ]
+}

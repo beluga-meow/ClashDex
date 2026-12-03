@@ -567,3 +567,10 @@
 - Scenery preview has no “sample base” overlay — the reference screenshots show one, but compositing game art without a verified source was out of scope.
 - Empty `assets/data/equipment-levels.json` and `season.json` were left as they were.
 - `assets/js/heroes-encyclopedia.js` is still unreferenced (it was already dead before this change; it was not in the deletion list).
+
+## 2026-12-03 — Phase 14: Final polish and release notes
+
+- Added `docs/RELEASE-NOTES.md` with the 2026-12-03 release summary, dataset counts, verification status, checks run, and known limitations.
+- Service worker cache remains `pekkadex-v50`.
+- Final automated checks passed: data validation, search tests, version stamp check, JavaScript syntax checks, and relative asset/precache reference checks.
+- No additional UI, data, or deployment changes were made in this phase.

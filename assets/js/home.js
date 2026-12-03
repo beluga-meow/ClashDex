@@ -236,10 +236,61 @@
     sections.forEach(section => io.observe(section));
   }
 
+  /* ---------------------------------------------------------- hero showcase */
+  async function setupHeroShowcase() {
+    const img = $("#heroShowcaseImg");
+    const caption = $("#heroShowcaseCaption");
+    const showcase = $("#heroShowcase");
+    if (!img || !caption || !showcase) return;
+    let items = [];
+    try {
+      const skins = await fetchJSON("./assets/data/skins.json");
+      items = (skins.skins || [])
+        .filter(item => item.art)
+        .map(item => ({ name: item.name, art: item.art, hero: HERO_NAMES[item.hero] || "Hero" }));
+    } catch (error) {
+      try { console.warn("[PekkaDex] hero showcase unavailable:", error.message); } catch (_) {}
+    }
+    if (!items.length) {
+      items = [{ name: "Archer Queen", art: "./assets/heroes/archer-queen.webp", hero: "Archer Queen" }];
+    }
+    let index = 0;
+    let timer = 0;
+    let paused = reduceMotion();
+    const show = next => {
+      index = (next + items.length) % items.length;
+      const item = items[index];
+      img.src = item.art;
+      img.alt = item.name + " skin";
+      caption.textContent = item.name + " · " + item.hero;
+    };
+    const stop = () => { if (timer) { clearInterval(timer); timer = 0; } };
+    const startTimer = () => {
+      if (timer || paused || document.hidden) return;
+      timer = window.setInterval(() => show(index + 1), 4500);
+    };
+    const setPaused = value => {
+      paused = value;
+      if (paused) stop(); else startTimer();
+    };
+    show(0);
+    setPaused(paused);
+    const prev = $("#heroShowcasePrev");
+    const next = $("#heroShowcaseNext");
+    if (prev) prev.addEventListener("click", () => { show(index - 1); stop(); startTimer(); });
+    if (next) next.addEventListener("click", () => { show(index + 1); stop(); startTimer(); });
+    showcase.addEventListener("pointerenter", stop);
+    showcase.addEventListener("pointerleave", startTimer);
+    showcase.addEventListener("focusin", stop);
+    showcase.addEventListener("focusout", event => { if (!showcase.contains(event.relatedTarget)) startTimer(); });
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : startTimer());
+  }
+
   function start() {
     setupBanner();
     setupEvents();
     setupPick();
+    setupHeroShowcase();
     setupReveal();
   }
 

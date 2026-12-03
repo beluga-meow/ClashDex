@@ -15,7 +15,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "rage-vial",
@@ -29,7 +33,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "earthquake-boots",
@@ -43,7 +51,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "vampstache",
@@ -57,7 +69,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "giant-gauntlet",
@@ -71,7 +87,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "spiky-ball",
@@ -85,7 +105,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": true
+      "artMissing": true,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "archer-puppet",
@@ -99,7 +123,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": true
+      "artMissing": true,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "invisibility-vial",
@@ -113,7 +141,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": true
+      "artMissing": true,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "giant-arrow",
@@ -127,7 +159,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": true
+      "artMissing": true,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "healer-puppet",
@@ -141,7 +177,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": true
+      "artMissing": true,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "frozen-arrow",
@@ -155,7 +195,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": true
+      "artMissing": true,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "magic-mirror",
@@ -169,7 +213,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": true
+      "artMissing": true,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "eternal-tome",
@@ -183,7 +231,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "life-gem",
@@ -197,7 +249,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "rage-gem",
@@ -211,7 +267,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "healing-tome",
@@ -225,7 +285,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "fireball",
@@ -239,7 +303,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "lavaloon-puppet",
@@ -253,7 +321,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "seeking-shield",
@@ -267,7 +339,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "royal-gem",
@@ -281,7 +357,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "hog-rider-puppet",
@@ -295,7 +375,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "haste-vial",
@@ -309,7 +393,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "rocket-spear",
@@ -323,7 +411,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "electro-boots",
@@ -337,7 +429,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "henchmen-puppet",
@@ -351,7 +447,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "dark-orb",
@@ -365,7 +465,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "metal-pants",
@@ -379,7 +483,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "rocket-backpack",
@@ -393,7 +501,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "flame-blower",
@@ -407,7 +519,11 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     },
     {
       "id": "electro-fangs",
@@ -421,7 +537,14 @@
         "verified": false
       },
       "verified": true,
-      "artMissing": false
+      "artMissing": false,
+      "verification": "wiki-checked",
+      "lastChecked": "2026-11-25",
+      "source": "Clash of Clans Wiki equipment tables",
+      "sourceUrl": null
     }
-  ]
+  ],
+  "lastChecked": "2026-11-25",
+  "verification": "wiki-checked",
+  "sourceUrl": null
 }

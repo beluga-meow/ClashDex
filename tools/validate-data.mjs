@@ -60,10 +60,12 @@ const heroes = read("heroes.json");
 const heroIds = new Set();
 if (heroes) {
   if (!heroes.verifiedOn) errors.push("heroes.json: missing verifiedOn");
+  if (!heroes.lastChecked) errors.push("heroes.json: missing lastChecked");
+  if (!heroes.verification) errors.push("heroes.json: missing verification");
   if (!Array.isArray(heroes.heroes) || !heroes.heroes.length) errors.push("heroes.json: heroes[] is empty");
   for (const hero of heroes.heroes || []) {
     const where = `heroes.json/${hero.id || "?"}`;
-    need(where, hero, ["id", "name", "role", "unlock", "targets", "speed", "bio", "ability", "art"]);
+    need(where, hero, ["id", "name", "role", "unlock", "targets", "speed", "bio", "ability", "art", "verification", "lastChecked"]);
     if (!hero.id) continue;
     if (heroIds.has(hero.id)) errors.push(`${where}: duplicate id`);
     heroIds.add(hero.id);
@@ -79,9 +81,11 @@ const equipment = read("equipment.json");
 const equipmentIds = new Set();
 if (equipment) {
   if (!equipment.verifiedOn) errors.push("equipment.json: missing verifiedOn");
+  if (!equipment.lastChecked) errors.push("equipment.json: missing lastChecked");
+  if (!equipment.verification) errors.push("equipment.json: missing verification");
   for (const item of equipment.equipment || []) {
     const where = `equipment.json/${item.id || "?"}`;
-    need(where, item, ["id", "name", "hero", "rarity", "maxLevel", "art", "effect"]);
+    need(where, item, ["id", "name", "hero", "rarity", "maxLevel", "art", "effect", "verification", "lastChecked"]);
     if (!equipmentIds.has(item.id)) equipmentIds.add(item.id);
     else errors.push(`${where}: duplicate id`);
     if (!heroIds.has(item.hero)) errors.push(`${where}: unknown hero "${item.hero}"`);
@@ -97,11 +101,13 @@ if (equipment) {
 const skins = read("skins.json");
 if (skins) {
   if (!skins.verifiedOn) errors.push("skins.json: missing verifiedOn");
+  if (!skins.lastChecked) errors.push("skins.json: missing lastChecked");
+  if (!skins.verification) errors.push("skins.json: missing verification");
   if (!Array.isArray(skins.skins)) errors.push("skins.json: skins[] must be an array");
   const seen = new Set();
   for (const skin of skins.skins || []) {
     const where = `skins.json/${skin.id || "?"}`;
-    need(where, skin, ["id", "name", "hero", "season", "source", "priceTier", "art", "thumb", "obtainable", "verified"]);
+    need(where, skin, ["id", "name", "hero", "season", "source", "priceTier", "art", "thumb", "obtainable", "verified", "verification", "lastChecked"]);
     if (seen.has(skin.id)) errors.push(`${where}: duplicate id`);
     seen.add(skin.id);
     if (!heroIds.has(skin.hero)) errors.push(`${where}: unknown hero "${skin.hero}"`);
@@ -115,11 +121,13 @@ if (skins) {
 const sceneries = read("sceneries.json");
 if (sceneries) {
   if (!sceneries.verifiedOn) errors.push("sceneries.json: missing verifiedOn");
+  if (!sceneries.lastChecked) errors.push("sceneries.json: missing lastChecked");
+  if (!sceneries.verification) errors.push("sceneries.json: missing verification");
   if (!Array.isArray(sceneries.sceneries)) errors.push("sceneries.json: sceneries[] must be an array");
   const seen = new Set();
   for (const scenery of sceneries.sceneries || []) {
     const where = `sceneries.json/${scenery.id || "?"}`;
-    need(where, scenery, ["id", "name", "season", "source", "priceTier", "art", "thumb", "verified"]);
+    need(where, scenery, ["id", "name", "season", "source", "priceTier", "art", "thumb", "verified", "verification", "lastChecked"]);
     if (seen.has(scenery.id)) errors.push(`${where}: duplicate id`);
     seen.add(scenery.id);
     needImage(where, scenery.art);
@@ -138,7 +146,7 @@ if (bases) {
   const links = new Set();
   for (const base of bases.bases || []) {
     const where = `bases.json/${base.id || "?"}`;
-    need(where, base, ["id", "name", "th", "categories", "link", "source", "verified"]);
+    need(where, base, ["id", "name", "th", "categories", "link", "source", "verified", "verification", "lastChecked", "linkVerified"]);
     if (!base.id) continue;
     if (seen.has(base.id)) errors.push(`${where}: duplicate id`);
     seen.add(base.id);
@@ -165,7 +173,7 @@ if (armies) {
   const seen = new Set();
   for (const army of armies.armies || []) {
     const where = `armies.json/${army.id || "?"}`;
-    need(where, army, ["id", "name", "minTh", "maxTh", "categories", "difficulty", "army", "spells", "heroes", "strategy", "source", "verified"]);
+    need(where, army, ["id", "name", "minTh", "maxTh", "categories", "difficulty", "army", "spells", "heroes", "strategy", "source", "verified", "verification", "lastChecked", "copyArmyVerified"]);
     if (!army.id) continue;
     if (seen.has(army.id)) errors.push(`${where}: duplicate id`);
     seen.add(army.id);
@@ -237,6 +245,8 @@ if (loadouts) {
 const pets = read("pets.json");
 if (pets) {
   if (!pets.verifiedOn) errors.push("pets.json: missing verifiedOn");
+  if (!pets.lastChecked) errors.push("pets.json: missing lastChecked");
+  if (!pets.verification) errors.push("pets.json: missing verification");
   if (!pets.petHouse) errors.push("pets.json: missing petHouse");
   if (!Array.isArray(pets.pets) || pets.pets.length !== 12) {
     errors.push(`pets.json: pets[] should list 12 pets (found ${(pets.pets || []).length})`);
@@ -245,7 +255,7 @@ if (pets) {
   const petIds = new Set((pets.pets || []).map(pet => pet.id));
   for (const pet of pets.pets || []) {
     const where = `pets.json/${pet.id || "?"}`;
-    need(where, pet, ["id", "name", "unlock", "order", "verified"]);
+    need(where, pet, ["id", "name", "unlock", "order", "verified", "verification", "lastChecked"]);
     if (pet.verified === false && !pet.notes && !pet.detail) {
       errors.push(`${where}: an unverified pet needs a note saying what is missing`);
     }
@@ -290,12 +300,14 @@ if (memes) {
 const troops = read("troops.json");
 if (troops) {
   if (!troops.updated) errors.push("troops.json: missing updated");
+  if (!troops.lastChecked) errors.push("troops.json: missing lastChecked");
+  if (!troops.verification) errors.push("troops.json: missing verification");
   if (!Array.isArray(troops.troops) || !troops.troops.length) errors.push("troops.json: troops[] is empty");
   const names = new Set((troops.troops || []).map(troop => troop.name));
   const seen = new Set();
   for (const troop of troops.troops || []) {
     const where = `troops.json/${troop.id || "?"}`;
-    need(where, troop, ["id", "name", "kind", "role", "use"]);
+    need(where, troop, ["id", "name", "kind", "role", "use", "verification", "lastChecked", "verified"]);
     if (!troop.id) continue;
     if (seen.has(troop.id)) errors.push(`${where}: duplicate id`);
     seen.add(troop.id);
@@ -307,7 +319,7 @@ if (troops) {
   }
   for (const squad of troops.squads || []) {
     const where = `troops.json/squads/${squad.id || "?"}`;
-    need(where, squad, ["id", "name", "icon", "info"]);
+    need(where, squad, ["id", "name", "icon", "info", "verification", "lastChecked", "verified"]);
     if (squad.icon) needImage(where, squad.icon);
     if (squad.info) needImage(where, squad.info);
   }
@@ -325,6 +337,80 @@ if (academy) {
     need(where, stage, ["n", "title", "goal", "checks"]);
     if (!Array.isArray(stage.checks) || !stage.checks.length) errors.push(`${where}: checks[] is empty`);
     if (stage.practice) need(`${where}.practice`, stage.practice, ["label", "href"]);
+  }
+}
+
+/* ----------------------------------------------------- game encyclopedia */
+const encyclopedia = read("encyclopedia.json");
+if (encyclopedia) {
+  if (!encyclopedia.lastChecked) errors.push("encyclopedia.json: missing lastChecked");
+  if (!Array.isArray(encyclopedia.categories) || !encyclopedia.categories.length) {
+    errors.push("encyclopedia.json: categories[] is empty");
+  }
+  const seen = new Set();
+  for (const category of encyclopedia.categories || []) {
+    const where = `encyclopedia.json/${category.id || "?"}`;
+    need(where, category, ["id", "title", "description", "page", "dataset", "records", "verification", "verified", "lastChecked"]);
+    if (!category.id) continue;
+    if (seen.has(category.id)) errors.push(`${where}: duplicate id`);
+    seen.add(category.id);
+    if (!Number.isInteger(category.records) || category.records < 0) {
+      errors.push(`${where}: records must be a non-negative integer`);
+    }
+    if (!fileExists(category.page.replace(/^\.\//, ""))) errors.push(`${where}: page not found at ${category.page}`);
+  }
+}
+
+/* ----------------------------------------------------------- data manifest */
+const dataManifest = read("data-manifest.json");
+if (dataManifest) {
+  if (!dataManifest.lastChecked) errors.push("data-manifest.json: missing lastChecked");
+  if (!Array.isArray(dataManifest.datasets) || !dataManifest.datasets.length) {
+    errors.push("data-manifest.json: datasets[] is empty");
+  }
+  const seen = new Set();
+  for (const dataset of dataManifest.datasets || []) {
+    const where = `data-manifest.json/${dataset.id || "?"}`;
+    need(where, dataset, ["id", "file", "category", "records", "verification", "verified", "lastChecked"]);
+    if (!dataset.id) continue;
+    if (seen.has(dataset.id)) errors.push(`${where}: duplicate id`);
+    seen.add(dataset.id);
+    if (!Number.isInteger(dataset.records) || dataset.records < 0) {
+      errors.push(`${where}: records must be a non-negative integer`);
+    }
+    const dataPath = fileExists(`assets/data/${dataset.file}`)
+      ? `assets/data/${dataset.file}`
+      : fileExists(dataset.file) ? dataset.file : null;
+    if (!dataPath) errors.push(`${where}: data file not found at ${dataset.file}`);
+  }
+}
+
+/* --------------------------------------------------------- sourced datasets */
+const SOURCED_FIELDS = {
+  "spells.json": ["id", "name", "category", "summary", "sourceUrl", "lastChecked", "verification", "verified"],
+  "buildings.json": ["id", "name", "village", "category", "summary", "sourceUrl", "lastChecked", "verification", "verified"],
+  "achievements.json": ["id", "name", "group", "sourceUrl", "lastChecked", "verification", "verified"],
+  "mechanics.json": ["id", "title", "category", "summary", "sourceUrl", "lastChecked", "verification", "verified"],
+};
+for (const name of ["spells.json", "buildings.json", "achievements.json", "mechanics.json"]) {
+  const data = read(name);
+  if (!data) continue;
+  if (!data.lastChecked) errors.push(`${name}: missing lastChecked`);
+  if (!data.verification) errors.push(`${name}: missing verification`);
+  const arrayKey = name === "spells.json" ? "spells"
+    : name === "buildings.json" ? "buildings"
+    : name === "achievements.json" ? "achievements"
+    : "mechanics";
+  if (!Array.isArray(data[arrayKey]) || !data[arrayKey].length) {
+    errors.push(`${name}: ${arrayKey}[] is empty`);
+  }
+  const seen = new Set();
+  for (const record of data[arrayKey] || []) {
+    const where = `${name}/${record.id || "?"}`;
+    need(where, record, SOURCED_FIELDS[name]);
+    if (!record.id) continue;
+    if (seen.has(record.id)) errors.push(`${where}: duplicate id`);
+    seen.add(record.id);
   }
 }
 

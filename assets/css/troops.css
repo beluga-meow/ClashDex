@@ -51,6 +51,7 @@
 .troop-card__used { margin: 3px 0 0; color: var(--c-ink-2); font-size: var(--fs-xs); line-height: 1.35; }
 .troop-card__used b { color: var(--c-wood-600); }
 .troop-card__used--none { color: #8a6a3e; font-style: italic; }
+.troop-card__verify { margin: 4px 0 0; color: #8a6a3e; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
 
 /* ---------- squads ---------- */
 .squad-grid {

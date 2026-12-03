@@ -487,6 +487,25 @@ body.home-page [hidden] { display: none !important; }
   text-align: center;
 }
 .auth-panel h3 { font-size: var(--fs-lg); }
+.auth-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--c-wood-900);
+  border-radius: 50%;
+  background: var(--c-paper-50);
+  color: var(--c-ink);
+  font: 400 24px/1 var(--font-display);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--c-wood-700);
+}
+.auth-close[hidden] { display: none !important; }
+.auth-close:hover { filter: brightness(1.04); }
+.auth-close:focus-visible { outline: var(--focus); outline-offset: 2px; }
 .auth-panel p { margin: 0; color: var(--c-ink-2); font-size: var(--fs-sm); line-height: 1.55; }
 .auth-emblem {
   display: grid;
@@ -1518,4 +1537,58 @@ body.home-page [hidden] { display: none !important; }
   .quick-tile:hover { transform: none; }
   .reveal,
   .reveal.is-in { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- homepage hero showcase ---------- */
+.hero-showcase {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto;
+  border: 4px solid var(--c-wood-800);
+  border-radius: var(--r-xl);
+  background: radial-gradient(circle at 50% 38%, #ffe58b, #bd7a2b 78%);
+  box-shadow: 0 8px 0 var(--c-wood-900), inset 0 0 0 3px rgba(255,255,255,.18);
+  overflow: hidden;
+}
+.hero-showcase img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+}
+.hero-showcase__caption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 10px;
+  border-radius: var(--r-md);
+  background: rgba(36,22,10,.72);
+  color: #fff7d6;
+  font: 400 var(--fs-sm) var(--font-display);
+  text-align: center;
+  backdrop-filter: blur(2px);
+}
+.hero-showcase__controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+}
+.hero-showcase__controls button {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--c-wood-800);
+  border-radius: 50%;
+  background: linear-gradient(var(--c-gold-300), var(--c-gold-500));
+  color: var(--c-ink);
+  font: 700 18px/1 var(--font-display);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-showcase img { transition: none; }
 }

@@ -198,11 +198,11 @@ button.pdx-card { cursor: pointer; font: inherit; padding: 0; }
 }
 .pdx-tab:hover { filter: brightness(1.06); }
 .pdx-tab[aria-selected="true"] {
-  background: linear-gradient(var(--c-gold-300), var(--c-gold-500));
+  background: linear-gradient(#f6e7b8, #e8cf7a);
   color: var(--c-ink);
-  border-color: var(--c-wood-700);
+  border-color: var(--c-wood-600);
   text-shadow: 0 1px 0 rgba(255, 255, 255, .6);
-  box-shadow: 0 3px 0 var(--c-gold-700);
+  box-shadow: 0 2px 0 var(--c-wood-600);
 }
 .pdx-tab:focus-visible { outline: var(--focus); outline-offset: 2px; }
 

@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "updated": "2026-12-03",
+  "lastChecked": "2026-12-03",
+  "attribution": "Wiki-derived material on this site is limited to short, original summaries of factual game information. The Clash of Clans Wiki is a Fandom community wiki. Text on Fandom wikis is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0) unless otherwise noted. PekkaDex does not republish full articles.",
+  "licenses": [
+    {
+      "id": "cc-by-sa-3.0",
+      "name": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+      "shortName": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "appliesTo": "Text on the Clash of Clans Wiki (Fandom)",
+      "requirements": [
+        "Credit the wiki and its contributors.",
+        "Link to the source page and to the CC BY-SA 3.0 license.",
+        "Indicate if changes were made.",
+        "Share adaptations under a compatible ShareAlike license."
+      ]
+    },
+    {
+      "id": "supercell-fan-content",
+      "name": "Supercell Fan Content Policy",
+      "shortName": "Fan Content Policy",
+      "url": "https://www.supercell.com/fan-content-policy/",
+      "appliesTo": "PekkaDex's use of Clash of Clans names, game facts and existing PekkaDex game art",
+      "requirements": [
+        "Keep the project non-commercial and clearly unofficial.",
+        "Do not imply endorsement by Supercell.",
+        "Follow Supercell's current policy for any game assets."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "coc-wiki-home",
+      "title": "Clash of Clans Wiki",
+      "authors": "Clash of Clans Wiki contributors (see each page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Clash_of_Clans_Wiki",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Category structure and general game reference",
+      "reuse": "Consulted for structure and facts; no article text copied."
+    },
+    {
+      "id": "supercell-clash-of-clans",
+      "title": "Clash of Clans",
+      "authors": "Supercell",
+      "publisher": "Supercell",
+      "url": "https://supercell.com/en/games/clashofclans/",
+      "license": "supercell-fan-content",
+      "accessed": "2026-12-03",
+      "usedFor": "Official game information, announcements, store links and fan-content policy",
+      "reuse": "Linked as the official source; no article text copied."
+    },
+    {
+      "id": "coc-wiki-spells",
+      "title": "Spells",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Spells",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Spell names and Elixir/Dark categories",
+      "reuse": "Names and categories are factual data; effect summaries are original PekkaDex paraphrases."
+    },
+    {
+      "id": "coc-wiki-buildings",
+      "title": "Buildings",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Buildings",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Building names, villages and categories",
+      "reuse": "Names and categories are factual data; purpose summaries are original PekkaDex paraphrases."
+    },
+    {
+      "id": "coc-wiki-achievements",
+      "title": "Achievements",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Achievements",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Achievement names, requirements, experience and Gem rewards",
+      "reuse": "Factual requirements and reward values re-expressed in PekkaDex's own schema and wording."
+    },
+    {
+      "id": "coc-wiki-trophies",
+      "title": "Trophies",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Trophies",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Trophy and league mechanics",
+      "reuse": "Original summary; no article paragraphs copied."
+    },
+    {
+      "id": "coc-wiki-shield",
+      "title": "Shield",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Shield",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Shield and Village Guard mechanics",
+      "reuse": "Original summary; exact durations omitted where not re-checked."
+    },
+    {
+      "id": "coc-wiki-clans",
+      "title": "Clans",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Clans",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Clan ranks and donation mechanics",
+      "reuse": "Original summary; no article paragraphs copied."
+    },
+    {
+      "id": "coc-wiki-clan-wars",
+      "title": "Clan Wars",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Clan_Wars",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Clan War phases, attacks and star rules",
+      "reuse": "Original summary; no article paragraphs copied."
+    },
+    {
+      "id": "coc-wiki-clan-games",
+      "title": "Clan Games",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Clan_Games",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Clan Games challenge and reward mechanics",
+      "reuse": "Original summary; exact event tiers omitted."
+    },
+    {
+      "id": "coc-wiki-clan-capital",
+      "title": "Clan Capital",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Clan_Capital",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Capital Gold, districts and Raid Weekend mechanics",
+      "reuse": "Original summary; exact storage caps omitted."
+    },
+    {
+      "id": "coc-wiki-town-hall",
+      "title": "Town Hall",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Town_Hall",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Town Hall progression and weapons",
+      "reuse": "Original summary; exact costs and timers omitted."
+    },
+    {
+      "id": "coc-wiki-pets",
+      "title": "Pets",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Pets",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Pet system overview",
+      "reuse": "Original summary; exact stats omitted."
+    },
+    {
+      "id": "coc-wiki-hero-equipment",
+      "title": "Hero Equipment",
+      "authors": "Clash of Clans Wiki contributors (see page history)",
+      "publisher": "Fandom",
+      "url": "https://clashofclans.fandom.com/wiki/Hero_Equipment",
+      "license": "cc-by-sa-3.0",
+      "accessed": "2026-12-03",
+      "usedFor": "Hero equipment system overview",
+      "reuse": "Original summary; exact stats omitted."
+    }
+  ],
+  "images": {
+    "policy": "No images from the Clash of Clans Wiki or Fandom were downloaded, copied or republished for this update.",
+    "note": "PekkaDex's existing game art remains in place under its prior source and Supercell Fan Content Policy terms. The CC BY-SA 3.0 text license does not automatically cover images on the wiki; each image has its own file page and may have separate permissions.",
+    "existingArt": "Existing PekkaDex images were preserved and are not relicensed by this page."
+  },
+  "attributionExample": "This page uses factual information from the Clash of Clans Wiki article \"Spells\" at https://clashofclans.fandom.com/wiki/Spells. The wiki's text is licensed CC BY-SA 3.0. PekkaDex rewrote the information as short original summaries; it did not copy the article."
+}

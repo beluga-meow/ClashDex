@@ -1,0 +1,712 @@
+{
+  "schema": 1,
+  "updated": "2026-12-03",
+  "lastChecked": "2026-12-03",
+  "source": "Clash of Clans Wiki (Fandom)",
+  "sourceUrl": "https://clashofclans.fandom.com/wiki/Buildings",
+  "license": "CC BY-SA 3.0 Unported for wiki text; every summary below is an original PekkaDex paraphrase.",
+  "note": "A curated core-building inventory, not all 175 building pages on the wiki. Names, villages and categories come from the wiki building index; purposes are original summaries. Exact hitpoints, costs, build times and levels are omitted until checked against the live game.",
+  "buildings": [
+    {
+      "id": "home-cannon",
+      "name": "Cannon",
+      "village": "Home Village",
+      "category": "Defensive",
+      "summary": "The basic ground-targeting defense. Cheap, reliable and usually the first line of a base.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Cannon/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-archer-tower",
+      "name": "Archer Tower",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A flexible tower that can hit both ground and air troops.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Archer_Tower/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-mortar",
+      "name": "Mortar",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "Lobs splash damage at ground troops from a long range, but cannot hit air units.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Mortar",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-air-defense",
+      "name": "Air Defense",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A dedicated anti-air defense with long range and high damage against air troops.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Air_Defense/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-wizard-tower",
+      "name": "Wizard Tower",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "Splash-damage defense that hits both ground and air troops.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Wizard_Tower",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-air-sweeper",
+      "name": "Air Sweeper",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "Pushes air troops away with a cone of wind instead of dealing direct damage.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Air_Sweeper",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact push strength, range and levels"
+      ]
+    },
+    {
+      "id": "home-hidden-tesla",
+      "name": "Hidden Tesla",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A trap-like defense that stays hidden until an attacker gets close, then hits ground and air.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Hidden_Tesla/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-bomb-tower",
+      "name": "Bomb Tower",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A ground-only tower that explodes for area damage when destroyed.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Bomb_Tower/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints and levels"
+      ]
+    },
+    {
+      "id": "home-x-bow",
+      "name": "X-Bow",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A long-range defense that can be set to target ground only or both ground and air.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/X-Bow/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-inferno-tower",
+      "name": "Inferno Tower",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A single-target defense whose beam ramps up in damage the longer it stays on one target.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Inferno_Tower/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage ramp, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-eagle-artillery",
+      "name": "Eagle Artillery",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A long-range splash defense that fires a volley of shells at distant troops.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Eagle_Artillery",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact volley damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-scattershot",
+      "name": "Scattershot",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "Fires a spread of projectiles that can hit several troops at once, including air units.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Scattershot",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-spell-tower",
+      "name": "Spell Tower",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "Casts a defensive spell on attackers; its spell type can be changed.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Spell_Tower",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact spell values, hitpoints and levels"
+      ]
+    },
+    {
+      "id": "home-monolith",
+      "name": "Monolith",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A high-damage single-target defense that can hit both ground and air.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Monolith",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-multi-archer-tower",
+      "name": "Multi-Archer Tower",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A merged Archer Tower that fires at several targets at once.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Multi-Archer_Tower",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-ricochet-cannon",
+      "name": "Ricochet Cannon",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A merged Cannon whose shots bounce to additional ground targets.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Ricochet_Cannon",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-multi-gear-tower",
+      "name": "Multi-Gear Tower",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A merged tower with multiple gear-driven attack modes.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Multi-Gear_Tower",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact attack modes, damage, hitpoints and levels"
+      ]
+    },
+    {
+      "id": "home-firespitter",
+      "name": "Firespitter",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "A defense that sprays fire at ground and air troops in front of it.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Firespitter",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints, range and levels"
+      ]
+    },
+    {
+      "id": "home-wall",
+      "name": "Wall",
+      "category": "Defensive",
+      "village": "Home Village",
+      "summary": "Blocks ground movement and creates compartments; walls are upgraded separately from defenses.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Wall/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact hitpoints, costs and levels"
+      ]
+    },
+    {
+      "id": "home-gold-mine",
+      "name": "Gold Mine",
+      "category": "Resource",
+      "village": "Home Village",
+      "summary": "Produces Gold over time and stores a small amount until it is collected.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Gold_Mine/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact production rate, capacity and levels"
+      ]
+    },
+    {
+      "id": "home-elixir-collector",
+      "name": "Elixir Collector",
+      "category": "Resource",
+      "village": "Home Village",
+      "summary": "Produces Elixir over time and stores a small amount until it is collected.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Elixir_Collector/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact production rate, capacity and levels"
+      ]
+    },
+    {
+      "id": "home-dark-elixir-drill",
+      "name": "Dark Elixir Drill",
+      "category": "Resource",
+      "village": "Home Village",
+      "summary": "Produces Dark Elixir slowly and stores it until collection.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Dark_Elixir_Drill",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact production rate, capacity and levels"
+      ]
+    },
+    {
+      "id": "home-gold-storage",
+      "name": "Gold Storage",
+      "category": "Resource",
+      "village": "Home Village",
+      "summary": "Stores collected Gold and protects part of it from raids.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Gold_Storage/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact capacity and levels"
+      ]
+    },
+    {
+      "id": "home-elixir-storage",
+      "name": "Elixir Storage",
+      "category": "Resource",
+      "village": "Home Village",
+      "summary": "Stores collected Elixir and protects part of it from raids.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Elixir_Storage/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact capacity and levels"
+      ]
+    },
+    {
+      "id": "home-dark-elixir-storage",
+      "name": "Dark Elixir Storage",
+      "category": "Resource",
+      "village": "Home Village",
+      "summary": "Stores Dark Elixir and protects part of it from raids.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Dark_Elixir_Storage",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact capacity and levels"
+      ]
+    },
+    {
+      "id": "home-clan-castle",
+      "name": "Clan Castle",
+      "category": "Resource",
+      "village": "Home Village",
+      "summary": "Houses donated troops and spells, holds Treasury loot, and is required for clan membership.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Clan_Castle",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact capacity by level"
+      ]
+    },
+    {
+      "id": "home-army-camp",
+      "name": "Army Camp",
+      "category": "Army",
+      "village": "Home Village",
+      "summary": "Holds trained troops before an attack; more camps mean more army housing space.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Army_Camp/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact housing capacity and levels"
+      ]
+    },
+    {
+      "id": "home-barracks",
+      "name": "Barracks",
+      "category": "Army",
+      "village": "Home Village",
+      "summary": "Trains Elixir troops and unlocks higher-tier troops as it is upgraded.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Barracks/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact training speed and levels"
+      ]
+    },
+    {
+      "id": "home-dark-barracks",
+      "name": "Dark Barracks",
+      "category": "Army",
+      "village": "Home Village",
+      "summary": "Trains Dark Elixir troops.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Dark_Barracks",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact training speed and levels"
+      ]
+    },
+    {
+      "id": "home-laboratory",
+      "name": "Laboratory",
+      "category": "Army",
+      "village": "Home Village",
+      "summary": "Researches troop, spell and siege-machine upgrades.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Laboratory",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact research speed and levels"
+      ]
+    },
+    {
+      "id": "home-spell-factory",
+      "name": "Spell Factory",
+      "category": "Army",
+      "village": "Home Village",
+      "summary": "Brews Elixir spells and increases spell capacity as it is upgraded.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Spell_Factory",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact brewing speed, capacity and levels"
+      ]
+    },
+    {
+      "id": "home-dark-spell-factory",
+      "name": "Dark Spell Factory",
+      "category": "Army",
+      "village": "Home Village",
+      "summary": "Brews Dark Elixir spells and increases Dark spell capacity.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Dark_Spell_Factory",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact brewing speed, capacity and levels"
+      ]
+    },
+    {
+      "id": "home-hero-hall",
+      "name": "Hero Hall",
+      "category": "Army",
+      "village": "Home Village",
+      "summary": "The building where heroes are managed and upgraded.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Hero_Hall",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact upgrade costs and levels"
+      ]
+    },
+    {
+      "id": "home-blacksmith",
+      "name": "Blacksmith",
+      "category": "Army",
+      "village": "Home Village",
+      "summary": "The building used to craft and upgrade hero equipment.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Blacksmith",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact crafting costs and levels"
+      ]
+    },
+    {
+      "id": "home-pet-house",
+      "name": "Pet House",
+      "category": "Army",
+      "village": "Home Village",
+      "summary": "Houses and upgrades pets that fight alongside heroes.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Pet_House",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact capacity and levels"
+      ]
+    },
+    {
+      "id": "home-workshop",
+      "name": "Workshop",
+      "category": "Army",
+      "village": "Home Village",
+      "summary": "Builds and upgrades siege machines.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Workshop",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact build speed and levels"
+      ]
+    },
+    {
+      "id": "home-town-hall",
+      "name": "Town Hall",
+      "category": "Other",
+      "village": "Home Village",
+      "summary": "The central progression building. Upgrading it unlocks new buildings, traps, heroes and levels.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Town_Hall",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact costs, build times and per-level unlocks"
+      ]
+    },
+    {
+      "id": "home-builders-hut",
+      "name": "Builder's Hut",
+      "category": "Other",
+      "village": "Home Village",
+      "summary": "Provides a builder for construction and upgrades; additional huts can be bought with Gems.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Builder%27s_Hut",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact Gem costs and hitpoints"
+      ]
+    },
+    {
+      "id": "home-helper-hut",
+      "name": "Helper Hut",
+      "category": "Other",
+      "village": "Home Village",
+      "summary": "Houses the Builder's Apprentice, who can speed up one builder's work.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Helper_Hut",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact apprentice duration and upgrade costs"
+      ]
+    },
+    {
+      "id": "builder-hall",
+      "name": "Builder Hall",
+      "category": "Other",
+      "village": "Builder Base",
+      "summary": "The central progression building of the Builder Base.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Builder_Hall",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact costs, build times and per-level unlocks"
+      ]
+    },
+    {
+      "id": "builder-double-cannon",
+      "name": "Double Cannon",
+      "category": "Defensive",
+      "village": "Builder Base",
+      "summary": "A Builder Base defense that fires two quick cannon shots.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Double_Cannon",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints and levels"
+      ]
+    },
+    {
+      "id": "builder-crusher",
+      "name": "Crusher",
+      "category": "Defensive",
+      "village": "Builder Base",
+      "summary": "A ground-only defense that slams the ground for heavy area damage.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Crusher/Builder_Base",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints and levels"
+      ]
+    },
+    {
+      "id": "builder-guard-post",
+      "name": "Guard Post",
+      "category": "Defensive",
+      "village": "Builder Base",
+      "summary": "Spawns guards that attack invading troops.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Guard_Post",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact guard count, damage and levels"
+      ]
+    },
+    {
+      "id": "builder-multi-mortar",
+      "name": "Multi Mortar",
+      "category": "Defensive",
+      "village": "Builder Base",
+      "summary": "Fires several mortar shells at once for wider ground splash.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Multi_Mortar/Builder_Base",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints and levels"
+      ]
+    },
+    {
+      "id": "builder-giant-cannon",
+      "name": "Giant Cannon",
+      "category": "Defensive",
+      "village": "Builder Base",
+      "summary": "A heavy single-target cannon with high damage but a slow reload.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Giant_Cannon/Builder_Base",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints and levels"
+      ]
+    },
+    {
+      "id": "builder-gem-mine",
+      "name": "Gem Mine",
+      "category": "Resource",
+      "village": "Builder Base",
+      "summary": "Produces Gems over time.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Gem_Mine",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact production rate and levels"
+      ]
+    },
+    {
+      "id": "clan-capital-hall",
+      "name": "Capital Hall",
+      "category": "Other",
+      "village": "Clan Capital",
+      "summary": "The central building of the Clan Capital; its level controls district unlocks and upgrade limits.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Capital_Hall",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact costs and per-level unlocks"
+      ]
+    },
+    {
+      "id": "clan-district-hall",
+      "name": "District Hall",
+      "category": "Other",
+      "village": "Clan Capital",
+      "summary": "The central building of a Clan Capital district.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/District_Hall",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact costs and per-level unlocks"
+      ]
+    },
+    {
+      "id": "clan-capital-cannon",
+      "name": "Cannon",
+      "category": "Defensive",
+      "village": "Clan Capital",
+      "summary": "The basic ground defense used in Clan Capital districts.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Cannon/Clan_Capital",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, hitpoints and levels"
+      ]
+    },
+    {
+      "id": "clan-capital-army-camp",
+      "name": "Army Camp",
+      "category": "Army",
+      "village": "Clan Capital",
+      "summary": "Provides army housing for Clan Capital raid attacks.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Army_Camp/Clan_Capital",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact housing capacity and levels"
+      ]
+    }
+  ],
+  "verification": "wiki-checked"
+}

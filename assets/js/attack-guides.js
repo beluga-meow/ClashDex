@@ -35,7 +35,7 @@
     if (army && army.verified === false) unverified.push(...(army.unverified || []));
     if (!unverified.length) return "";
     const unique = [...new Set(unverified)].slice(0, 4);
-    return `<p class="guide-unverified"><span class="pdx-note" title="Not confirmed">ⓘ Not confirmed</span>
+    return `<p class="guide-unverified"><span class="pdx-note" title="Compiled by the community">ⓘ Community note</span>
       <span>${esc(unique.join(" · "))}</span></p>`;
   }
 

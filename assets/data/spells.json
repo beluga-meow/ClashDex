@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "updated": "2026-12-03",
+  "lastChecked": "2026-12-03",
+  "source": "Clash of Clans Wiki (Fandom)",
+  "sourceUrl": "https://clashofclans.fandom.com/wiki/Spells",
+  "license": "CC BY-SA 3.0 Unported for wiki text; every summary below is an original PekkaDex paraphrase.",
+  "note": "This is a complete name-and-category inventory of the 19 Home Village spells listed by the wiki on 2026-12-03. Exact damage, duration, radius, housing space and upgrade values are deliberately omitted until they are checked against the live game, so each record is marked wiki-checked rather than verified.",
+  "verificationLegend": {
+    "verified": "Checked against a current official or otherwise authoritative source and safe to treat as confirmed.",
+    "wiki-checked": "The name, category and effect summary were checked against the cited wiki page, but exact values have not been confirmed against the live game.",
+    "unverified": "Not yet checked against a current source."
+  },
+  "spells": [
+    {
+      "id": "lightning-spell",
+      "name": "Lightning Spell",
+      "category": "Elixir",
+      "summary": "Drops a short, concentrated lightning strike that damages buildings and troops in a small area.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Lightning_Spell/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage, radius, duration and housing space"
+      ]
+    },
+    {
+      "id": "healing-spell",
+      "name": "Healing Spell",
+      "category": "Elixir",
+      "summary": "Creates a healing area that restores health to friendly troops standing inside it.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Healing_Spell/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact healing per second, radius, duration and housing space"
+      ]
+    },
+    {
+      "id": "rage-spell",
+      "name": "Rage Spell",
+      "category": "Elixir",
+      "summary": "Boosts the movement speed and damage of friendly units inside its area.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Rage_Spell/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact boost percentages, radius, duration and housing space"
+      ]
+    },
+    {
+      "id": "jump-spell",
+      "name": "Jump Spell",
+      "category": "Elixir",
+      "summary": "Lets ground troops and heroes cross enemy walls inside its area.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Jump_Spell/Home_Village",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact radius, duration and housing space"
+      ]
+    },
+    {
+      "id": "freeze-spell",
+      "name": "Freeze Spell",
+      "category": "Elixir",
+      "summary": "Freezes enemy defenses and troops inside its radius for a short time.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Freeze_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact freeze duration, radius and housing space"
+      ]
+    },
+    {
+      "id": "clone-spell",
+      "name": "Clone Spell",
+      "category": "Elixir",
+      "summary": "Creates temporary copies of friendly troops that enter the spell area.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Clone_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact clone capacity, radius, duration and housing space"
+      ]
+    },
+    {
+      "id": "invisibility-spell",
+      "name": "Invisibility Spell",
+      "category": "Elixir",
+      "summary": "Makes units inside its radius untargetable for a short time; walls and siege machines are not affected.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Invisibility_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact radius, duration and housing space"
+      ]
+    },
+    {
+      "id": "recall-spell",
+      "name": "Recall Spell",
+      "category": "Elixir",
+      "summary": "Returns deployed troops, heroes and pets from its area to the deployment bar so they can be sent out again.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Recall_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact recall capacity, radius and housing space"
+      ]
+    },
+    {
+      "id": "revive-spell",
+      "name": "Revive Spell",
+      "category": "Elixir",
+      "summary": "Brings a defeated hero inside its range back into the battle with restored health.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Revive_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact health restored, range and housing space"
+      ]
+    },
+    {
+      "id": "totem-spell",
+      "name": "Totem Spell",
+      "category": "Elixir",
+      "summary": "Drops a durable totem that stuns nearby enemies and pulls their attention away from the main army.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Totem_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact totem hitpoints, stun duration, radius and housing space"
+      ]
+    },
+    {
+      "id": "heroic-spell",
+      "name": "Heroic Spell",
+      "category": "Elixir",
+      "summary": "Gives friendly troops in its area a speed boost, damage reduction and, for ground units, the ability to cross walls.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Heroic_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact boost percentages, duration, radius and housing space"
+      ]
+    },
+    {
+      "id": "poison-spell",
+      "name": "Poison Spell",
+      "category": "Dark Elixir",
+      "summary": "Creates a damaging area that slows enemy troops and heroes inside it.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Poison_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage per second, slow, radius and housing space"
+      ]
+    },
+    {
+      "id": "earthquake-spell",
+      "name": "Earthquake Spell",
+      "category": "Dark Elixir",
+      "summary": "Damages buildings and walls in an area; repeated casts can finish walls that are already weakened.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Earthquake_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage percentages, radius and housing space"
+      ]
+    },
+    {
+      "id": "haste-spell",
+      "name": "Haste Spell",
+      "category": "Dark Elixir",
+      "summary": "Increases the movement speed of friendly units inside its area without adding damage.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Haste_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact speed boost, radius, duration and housing space"
+      ]
+    },
+    {
+      "id": "skeleton-spell",
+      "name": "Skeleton Spell",
+      "category": "Dark Elixir",
+      "summary": "Summons a group of Skeletons at the target location to distract and damage defenses.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Skeleton_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact Skeleton count, levels, radius and housing space"
+      ]
+    },
+    {
+      "id": "bat-spell",
+      "name": "Bat Spell",
+      "category": "Dark Elixir",
+      "summary": "Summons a swarm of Bats that attack nearby buildings and distract air defenses.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Bat_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact Bat count, levels, radius and housing space"
+      ]
+    },
+    {
+      "id": "overgrowth-spell",
+      "name": "Overgrowth Spell",
+      "category": "Dark Elixir",
+      "summary": "Roots buildings in an area, disabling defenses and making the affected buildings temporarily invulnerable.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Overgrowth_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact radius, duration and housing space"
+      ]
+    },
+    {
+      "id": "ice-block-spell",
+      "name": "Ice Block Spell",
+      "category": "Dark Elixir",
+      "summary": "Encases friendly ground and air troops in ice, greatly reducing incoming damage while stopping their movement and attacks.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Ice_Block_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact damage reduction, radius, duration and housing space"
+      ]
+    },
+    {
+      "id": "angry-spell",
+      "name": "Angry Spell",
+      "category": "Dark Elixir",
+      "summary": "Temporarily makes friendly troops inside its radius target defenses instead of their normal preferences.",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Angry_Spell",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact radius, duration and housing space"
+      ]
+    }
+  ],
+  "verification": "wiki-checked"
+}

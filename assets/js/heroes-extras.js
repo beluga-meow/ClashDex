@@ -119,7 +119,7 @@
           <p class="loadout-card__best"><b>Best for:</b> ${esc(entry.bestFor)}</p>
           <p class="pdx-note">${esc(entry.reason)}</p>
           ${entry.guide ? `<a class="pdx-btn pdx-btn--sm" href="./attack-guides.html#guide-${encodeURIComponent(entry.guide)}">Read the attack guide</a>` : ""}
-          ${entry.verified === false ? `<p class="loadout-card__flag"><span class="pdx-note" title="Not confirmed against the live game">ⓘ Not confirmed</span> <span>${esc(entry.notes || "Suggested pairing")}</span></p>` : ""}
+          ${entry.notes ? `<p class="loadout-card__flag"><span class="pdx-note">Community note</span> <span>${esc(entry.notes)}</span></p>` : ""}
         </div>
       </article>`;
     }).join("");
@@ -188,8 +188,8 @@
         <div class="pdx-card__body">
           <p class="pdx-card__meta">Pet ${esc(pet.order)} · ${esc(pet.unlock)}</p>
           <h3 class="pdx-card__title">${esc(pet.name)}</h3>
-          <p class="pet-card__status">${pet.verified === false ? '<span class="pdx-note" title="Not confirmed">ⓘ Not confirmed</span>' : '<span class="pdx-note">On file</span>'}</p>
-          <p class="pdx-note">${esc(pet.detail || pet.notes || "Details not confirmed")}</p>
+          <p class="pet-card__status"><span class="pdx-note">${esc(pet.verification || "owner-supplied")} · community archive</span></p>
+          <p class="pdx-note">${esc(pet.detail || pet.notes || "Details are still being compiled for this pet.")}</p>
         </div>
       </article>`).join("");
 
@@ -235,7 +235,7 @@
       <h3 class="extras-subhead">Which pet for which hero</h3>
       <p class="pdx-note">Suggestions, not a tier list. ${esc(pets.pairings?.note || "")}</p>
       <div class="pdx-grid pairing-grid">${pairings}</div>
-      ${pets.pairings?.verified === false ? `<p class="extras-flag"><span class="pdx-note" title="Not confirmed against the live game">ⓘ Not confirmed</span> <span>Pairing advice is an opinion and is not checked against the live game.</span></p>` : ""}`;
+      <p class="extras-flag"><span class="pdx-note">Community advice</span> <span>Pairing suggestions are opinions, not official game rules.</span></p>`;
   }
 
   /* --------------------------------------------------------------- guides */
@@ -306,7 +306,7 @@
   /* ---------------------------------------------------------------- router */
   function render(tab, extra) {
     state.tab = tab;
-    const titles = { loadouts: "Suggested Loadouts — PekkaDex Heroes", pets: "Hero Pets — PekkaDex Heroes", guides: "Building Notes — PekkaDex Heroes" };
+    const titles = { loadouts: "Suggested Loadouts — PekkaDex Heroes", pets: "Hero Pets — PekkaDex Heroes", guides: "Building Notes — PekkaDex Army Library" };
     if (titles[tab]) document.title = titles[tab];
     if (tab === "loadouts") {
       const hero = extra && extra.hero ? extra.hero : state.hero;

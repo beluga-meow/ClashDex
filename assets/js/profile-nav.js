@@ -7,6 +7,7 @@
   window.__pdxProfileNav = true;
 
   const KEY = "pdx.identity";
+  const USER_ICON = '<svg class="pdx-ico" width="22" height="22" aria-hidden="true" focusable="false"><use href="./assets/icons/icons.svg#i-user"></use></svg>';
 
   function read() {
     try {
@@ -54,24 +55,19 @@
     document.head.appendChild(s);
   }
 
-  function initialOf(name) {
-    const clean = String(name || "").trim();
-    if (!clean) return "P";
-    const first = clean.replace(/[^\p{L}\p{N}]/gu, "").charAt(0);
-    return first ? first.toUpperCase() : "👤";
-  }
-
   function paint() {
     const data = read();
     const links = Array.from(document.querySelectorAll("[data-profile-link]"));
     links.forEach(link => {
       if (data) {
-        link.textContent = initialOf(data.name);
+        link.innerHTML = USER_ICON;
         link.classList.add("is-in");
         link.title = (data.name ? data.name + " · " : "") + (data.tag || "") + " — open profile";
         link.setAttribute("aria-label", "Open " + (data.name || data.tag) + " profile");
       } else {
-        link.textContent = "P";
+        /* Keep the same sign-in silhouette the other pages use. The old "P"
+           looked like a broken avatar and differed from the header on bases. */
+        link.innerHTML = USER_ICON;
         link.classList.remove("is-in");
         link.title = "Profile — sign in";
         link.setAttribute("aria-label", "Open your profile. Sign in or log in.");

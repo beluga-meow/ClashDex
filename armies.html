@@ -20,11 +20,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
-  <link rel="stylesheet" href="./assets/css/components.css?v=5a8ea9a5">
+  <link rel="stylesheet" href="./assets/css/components.css?v=36eccb86">
   <link rel="stylesheet" href="./assets/css/chrome.css?v=6070de34">
   <script src="./assets/js/media.js?v=603ecc81" defer></script>
-  <link rel="stylesheet" href="./assets/css/heroes.css?v=5d64f86f">
+  <link rel="stylesheet" href="./assets/css/heroes.css?v=5967e536">
   <link rel="stylesheet" href="./assets/css/library.css?v=90b1ddab">
+  <link rel="stylesheet" href="./assets/css/heroes-extras.css?v=3d7818bb">
   <link rel="stylesheet" href="./assets/css/villager.css?v=395c0f34">
 </head>
 <body class="heroes-page library-page" data-library="armies" data-guide="armies" data-page="attacks">
@@ -33,16 +34,17 @@
   <header class="site-header" data-chrome-header>
     <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
   </header>
-  <script src="./assets/js/chrome.js?v=092cac6c"></script>
+  <script src="./assets/js/chrome.js?v=15c1a5b1"></script>
   <script src="./assets/js/supabase-config.js?v=f3dfcc9a"></script>
   <script src="./assets/js/sync.js?v=dedc1d6e"></script>
+  <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
 
   <main class="encyclopedia" id="main">
     <section class="intro">
       <p class="eyebrow">MASTER THE BATTLEFIELD</p>
       <h1>Army Library</h1>
       <p>Compositions, spells and a step-by-step plan covering Town Hall 3 to 19. These are community recommendations, not official Supercell data — every detail view ends with the list of what has not been checked.</p>
-      <p class="intro__links"><a class="pdx-btn" href="./attack-guides.html">Attack Guides &amp; Queen Walk</a></p>
+      <p class="intro__links"><a class="pdx-btn" href="./attack-guides.html">Attack Guides &amp; Queen Walk</a> <a class="pdx-btn pdx-btn--wood" href="#guides">Building Notes</a></p>
     </section>
 
     <section class="paper-panel">
@@ -108,6 +110,17 @@
       </div>
     </section>
 
+    <section class="paper-panel" id="guidesArea" aria-labelledby="guidesHeading">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">BUILDING NOTES</p>
+          <h2 id="guidesHeading">Supercharge, Squads &amp; Blacksmith</h2>
+        </div>
+        <p class="panel-heading__meta">Unlock notes</p>
+      </div>
+      <div id="guidesContent" class="content-area"></div>
+    </section>
+
     <p class="disclaimer">
       Unofficial fan-made reference. Not affiliated with, endorsed, sponsored or specifically approved by Supercell.
       Strategies are community recommendations and can fall out of date after a balance change.
@@ -135,7 +148,25 @@
     </div>
   </div>
 
-  <script src="./assets/js/library.js?v=02224e63"></script>
+  <script src="./assets/js/library.js?v=db833b3a"></script>
+  <script src="./assets/js/heroes-extras.js?v=c1880ae6"></script>
+  <script>
+    (function () {
+      function renderGuidesFromHash() {
+        if (!window.pdxHeroExtras) return;
+        var raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+        var parts = raw.split("/").filter(Boolean);
+        var topic = parts[0] === "guides" ? (parts[1] || null) : null;
+        window.pdxHeroExtras.render("guides", topic ? { topic: topic } : null);
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderGuidesFromHash);
+      } else {
+        renderGuidesFromHash();
+      }
+      window.addEventListener("hashchange", renderGuidesFromHash);
+    })();
+  </script>
   <script src="./assets/js/villager.js?v=dd6d3a2a"></script>
 </body>
 </html>

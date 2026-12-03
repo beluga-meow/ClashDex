@@ -96,6 +96,7 @@
         ${uses.length
           ? `<p class="troop-card__used"><b>Seen in</b> ${uses.slice(0, 4).map(army => esc(army.name)).join(" · ")}${uses.length > 4 ? ` +${uses.length - 4}` : ""}</p>`
           : `<p class="troop-card__used troop-card__used--none">No composition on file lists this troop yet.</p>`}
+        <p class="troop-card__verify">Community summary · not game values</p>
       </div>
     </article>`;
   }
@@ -131,7 +132,7 @@
     const stamp = $("#troopStamp");
     if (!grid) return;
     grid.setAttribute("aria-busy", "false");
-    if (stamp) stamp.textContent = `${state.troops.length} troops · ${state.troops.filter(t => t.kind === "super").length} Super Troops · ${state.squads.length} squads on file`;
+    if (stamp) stamp.textContent = `${state.troops.length} troops · ${state.troops.filter(t => t.kind === "super").length} Super Troops · ${state.squads.length} squads on file · checked ${state.lastChecked || "not recorded"}`;
     const isSquads = state.kind === "squads";
     const items = isSquads ? visibleSquads() : visibleTroops();
     const total = isSquads ? state.squads.length : state.troops.length;
@@ -203,6 +204,7 @@
       ]);
       state.troops = troops.troops || [];
       state.squads = troops.squads || [];
+      state.lastChecked = troops.lastChecked || troops.updated || "not recorded";
       state.armies = armies.armies || [];
       state.usage = buildUsage(state.troops, state.armies);
       state.status = "ready";

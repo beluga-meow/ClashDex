@@ -19,7 +19,11 @@
         "verified": true
       },
       "verified": true,
-      "notes": ""
+      "notes": "",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-25",
+      "source": "PekkaDex hero summaries",
+      "sourceUrl": null
     },
     {
       "id": "archer-queen",
@@ -37,7 +41,11 @@
         "verified": true
       },
       "verified": true,
-      "notes": ""
+      "notes": "",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-25",
+      "source": "PekkaDex hero summaries",
+      "sourceUrl": null
     },
     {
       "id": "grand-warden",
@@ -55,7 +63,11 @@
         "verified": true
       },
       "verified": true,
-      "notes": ""
+      "notes": "",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-25",
+      "source": "PekkaDex hero summaries",
+      "sourceUrl": null
     },
     {
       "id": "royal-champion",
@@ -73,7 +85,11 @@
         "verified": false
       },
       "verified": false,
-      "notes": "Targets, speed and the exact number of shield targets need confirming against the current in-game info panel."
+      "notes": "Targets, speed and the exact number of shield targets need confirming against the current in-game info panel.",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-25",
+      "source": "PekkaDex hero summaries",
+      "sourceUrl": null
     },
     {
       "id": "minion-prince",
@@ -91,7 +107,11 @@
         "verified": false
       },
       "verified": false,
-      "notes": "Unlock Town Hall and ability numbers need confirming."
+      "notes": "Unlock Town Hall and ability numbers need confirming.",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-25",
+      "source": "PekkaDex hero summaries",
+      "sourceUrl": null
     },
     {
       "id": "dragon-duke",
@@ -109,7 +129,14 @@
         "verified": false
       },
       "verified": false,
-      "notes": "Newest hero in the archive: unlock Town Hall, targets and ability details all still need a source before this is presented as fact."
+      "notes": "Newest hero in the archive: unlock Town Hall, targets and ability details all still need a source before this is presented as fact.",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-25",
+      "source": "PekkaDex hero summaries",
+      "sourceUrl": null
     }
-  ]
+  ],
+  "lastChecked": "2026-11-25",
+  "verification": "community-summary",
+  "sourceUrl": null
 }

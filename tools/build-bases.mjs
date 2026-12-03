@@ -70,7 +70,10 @@ for (const row of rows) {
     /* The link shipped with the project, but this pass did not open it in the
        game, so the card must not claim it was re-tested. */
     linkVerified: false,
+    verification: "community-summary",
+    lastChecked: "2026-11-25",
     source: "Project layouts.json",
+    sourceUrl: null,
     added: row.added ? String(row.added) : null,
     updated: row.updated ? String(row.updated) : null,
     verified: false,
@@ -83,6 +86,8 @@ bases.sort((a, b) => b.th - a.th || a.name.localeCompare(b.name));
 const out = {
   schema: 1,
   verifiedOn: "2026-11-25",
+  lastChecked: "2026-11-25",
+  verification: "community-summary",
   note:
     "Imported from layouts.json. Each entry keeps the in-game Copy Base link that shipped with the project; " +
     "this archive cannot open the game, so links are labelled as supplied rather than re-tested. Town Halls with " +

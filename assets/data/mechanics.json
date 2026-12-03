@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "updated": "2026-12-03",
+  "lastChecked": "2026-12-03",
+  "source": "Clash of Clans Wiki (Fandom)",
+  "sourceUrl": "https://clashofclans.fandom.com/wiki/Clash_of_Clans_Wiki",
+  "license": "CC BY-SA 3.0 Unported for wiki text; every explanation below is an original PekkaDex summary.",
+  "note": "Ten core systems explained for newer players. These are explanatory summaries, not a complete rules manual. Exact values that change with updates are omitted or marked unverified.",
+  "mechanics": [
+    {
+      "id": "trophies",
+      "title": "Trophies and leagues",
+      "category": "Competition",
+      "summary": "Trophies are the score used in Ranked Battles and Legend League. Winning attacks and defenses can move the number up or down, and the score determines your league and leaderboard position.",
+      "keyFacts": [
+        "Ranked Battles award or remove trophies from both attacks and defenses.",
+        "Legend League is attack-only for trophy movement.",
+        "Trophies reset at the end of a Ranked Battle tournament or a Legend League season."
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Trophies",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact trophy offers, reset dates and league thresholds"
+      ]
+    },
+    {
+      "id": "shields",
+      "title": "Shields and Village Guard",
+      "category": "Defense",
+      "summary": "A shield is a temporary period where other players cannot attack your village. New accounts start with one, successful raids can award one, and additional shields can be bought with Gems.",
+      "keyFacts": [
+        "A Magic Shield can be awarded after a raid takes enough of the available loot.",
+        "Attacking does not consume shield time; the player can dismiss a shield manually.",
+        "Legend Shields are a separate Legend League protection and prevent both attacks and defenses for the day."
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Shield",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact loot threshold, shield durations and cooldowns"
+      ]
+    },
+    {
+      "id": "clans",
+      "title": "Clans and donations",
+      "category": "Social",
+      "summary": "A clan is a group of up to 50 players with shared chat, donations, friendly challenges and clan-level perks. Members can donate troops, spells and siege machines.",
+      "keyFacts": [
+        "The four ranks are Member, Elder, Co-leader and Leader.",
+        "Clan Castle level limits the level of donated units a player can receive.",
+        "Clan Perks increase donation limits as the clan levels up."
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Clans",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact donation limits by clan level"
+      ]
+    },
+    {
+      "id": "clan-wars",
+      "title": "Clan Wars",
+      "category": "Competition",
+      "summary": "Clan Wars are scheduled clan-vs-clan events with a preparation day and a battle day. The clan with more stars wins; total destruction breaks a star tie.",
+      "keyFacts": [
+        "Each participant normally gets two attacks during Battle Day.",
+        "A clan cannot use both attacks on the same enemy base.",
+        "Only the best attack on each enemy base counts toward the clan's stars."
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Clan_Wars",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact preparation and battle durations for every war type"
+      ]
+    },
+    {
+      "id": "clan-games",
+      "title": "Clan Games",
+      "category": "Events",
+      "summary": "Clan Games are time-limited clan challenges. Members complete tasks for points, and the clan unlocks reward tiers as its combined score rises.",
+      "keyFacts": [
+        "Challenges are replaced when a member takes one, so the board does not run out.",
+        "Players must be in the clan while participating; leaving can interrupt participation.",
+        "Rewards can include resources, Gems and Magic Items."
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Clan_Games",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact current point caps and reward tiers"
+      ]
+    },
+    {
+      "id": "clan-capital",
+      "title": "Clan Capital and Raid Weekends",
+      "category": "Clan",
+      "summary": "The Clan Capital is a shared clan village made of districts. Members contribute Capital Gold to rebuild and upgrade it, then attack other clans' capitals during Raid Weekends.",
+      "keyFacts": [
+        "Capital Gold is the main building resource; Raid Medals are awarded after Raid Weekends.",
+        "Every member's attack deals permanent damage to an enemy district, so the clan can finish it together.",
+        "The Capital Hall level controls district unlocks and upgrade limits."
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Clan_Capital",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact storage caps and per-level district unlocks"
+      ]
+    },
+    {
+      "id": "town-hall-progression",
+      "title": "Town Hall progression",
+      "category": "Village",
+      "summary": "The Town Hall is the centre of Home Village progression. Upgrading it unlocks new buildings, traps, heroes and higher levels, and later levels give the Town Hall its own defensive weapon or guardians.",
+      "keyFacts": [
+        "Most buildings available at a Town Hall level must be placed before the next upgrade.",
+        "The Clan Castle and Builder's Huts are exceptions to that placement rule.",
+        "Town Hall weapons change over time: Giga Tesla, Giga Inferno, Inferno Artillery and Guardians."
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Town_Hall",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact costs, timers and per-level unlock lists"
+      ]
+    },
+    {
+      "id": "spell-system",
+      "title": "Spell system",
+      "category": "Army",
+      "summary": "Spells are one-use support effects brewed in the Spell Factory or Dark Spell Factory. They can damage, heal, redirect, protect or reposition troops and buildings.",
+      "keyFacts": [
+        "Elixir spells are brewed in the Spell Factory; Dark Elixir spells use the Dark Spell Factory.",
+        "Spell capacity is increased by upgrading the factories and the Clan Castle.",
+        "Spells are donated separately from troops and siege machines."
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Spells",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact housing space and capacity by level"
+      ]
+    },
+    {
+      "id": "pets",
+      "title": "Hero pets",
+      "category": "Army",
+      "summary": "Pets are unlocked through the Pet House and assigned to heroes. Each pet fights alongside its hero and has its own behaviour and upgrade path.",
+      "keyFacts": [
+        "Pets are managed in the Pet House.",
+        "A pet is assigned to one hero at a time.",
+        "Pet upgrades are separate from hero levels."
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Pets",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact pet stats, unlock Town Halls and upgrade costs"
+      ]
+    },
+    {
+      "id": "hero-equipment",
+      "title": "Hero equipment",
+      "category": "Army",
+      "summary": "Hero equipment gives each hero two equipable pieces that change or add to their ability. Equipment is crafted and upgraded through the Blacksmith.",
+      "keyFacts": [
+        "Each hero has two equipment slots.",
+        "Equipment rarity affects how far it can be upgraded.",
+        "Equipment is separate from the hero's level."
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Hero_Equipment",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Exact max levels, ore costs and balance values"
+      ]
+    }
+  ],
+  "verification": "wiki-checked"
+}

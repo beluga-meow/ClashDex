@@ -261,7 +261,8 @@
     const halls = new Set(state.records.map(record => record.th));
     const missing = [];
     for (let level = 19; level >= 1; level--) if (!halls.has(level)) missing.push(level);
-    return `Last data check <time datetime="${esc(state.meta.verifiedOn)}">${esc(state.meta.verifiedOn)}</time>. ` +
+          const checked = state.meta.lastChecked || state.meta.verifiedOn || "not recorded";
+      return `Last data check <time datetime="${esc(checked)}">${esc(checked)}</time>. ` +
       `${state.records.length} linked layouts cover TH${Math.min(...halls)}–TH${Math.max(...halls)}; ` +
       `no genuine link is on file yet for ${missing.length === 1 ? "TH" : "TH "}${missing.join(", ")}.`;
   }
@@ -319,10 +320,16 @@
             <a class="pdx-btn pdx-btn--ghost" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none" href="${esc(record.link)}" target="_blank" rel="noopener noreferrer">Open link</a>
           </div>
         </div>
+        <div class="lib-block">
+          <h4>Verification</h4>
+          <p>Level: ${esc(record.verification || "community-summary")}. Record verified: ${record.verified ? "yes" : "no"}. Copy Base link tested in game: ${record.linkVerified ? "yes" : "no"}.</p>
+          <p>Last checked: ${esc(record.lastChecked || state.meta.lastChecked || state.meta.verifiedOn || "not recorded")}.</p>
+          <p>Source: ${esc(record.source)}${record.sourceUrl ? ` (<a href="${esc(record.sourceUrl)}" target="_blank" rel="noopener noreferrer">source</a>)` : ""}.</p>
+        </div>
         <details class="lib-block lib-warn">
-          <summary>ⓘ What is not verified</summary>
-          <p>This link shipped with the project but was not re-opened in the game for this build. Layout screenshots and a last-updated date are not on file, so none are shown.</p>
-          <p>Source: ${esc(record.source)}</p>
+          <summary>ⓘ Data notes</summary>
+          <ul>${(record.unverified || []).map(item => `<li>${esc(item)}</li>`).join("")}</ul>
+          <p>Layout screenshots are not on file, so Town Hall artwork is shown instead. Links are labelled as supplied rather than re-tested.</p>
         </details>`;
     }
     return `
@@ -357,12 +364,14 @@
         </div>
       </div>
       <div class="lib-block">
-        <h4>Source</h4>
-        <p>${esc(record.source)} · ${esc(state.meta.verifiedOn)}</p>
+        <h4>Verification</h4>
+        <p>Level: ${esc(record.verification || "community-summary")}. Record verified: ${record.verified ? "yes" : "no"}. CopyArmy link available: ${record.copyArmyVerified ? "yes" : "no"}.</p>
+        <p>Last checked: ${esc(record.lastChecked || state.meta.lastChecked || state.meta.verifiedOn || "not recorded")}.</p>
+        <p>Source: ${esc(record.source)}${record.sourceUrl ? ` (<a href="${esc(record.sourceUrl)}" target="_blank" rel="noopener noreferrer">source</a>)` : ""}.</p>
         <p>Composition and tactics are community recommendations, not official data. Verify against the current balance before a war attack.</p>
       </div>
       <details class="lib-block lib-warn">
-        <summary>ⓘ What is not verified</summary>
+        <summary>ⓘ Data notes</summary>
         <ul>${(record.unverified || []).map(item => `<li>${esc(item)}</li>`).join("")}</ul>
       </details>`;
   }

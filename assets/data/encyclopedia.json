@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "updated": "2026-12-03",
+  "lastChecked": "2026-12-03",
+  "source": "PekkaDex Game Encyclopedia index",
+  "note": "This index links to the pages and datasets already in PekkaDex. It does not duplicate their data. Verification levels describe the underlying dataset, not the index.",
+  "categories": [
+    {
+      "id": "heroes",
+      "title": "Heroes",
+      "description": "The six heroes, their roles, abilities, unlock Town Halls and encyclopedia tabs.",
+      "page": "./heroes.html",
+      "dataset": "heroes.json",
+      "records": 6,
+      "verification": "community-summary",
+      "verified": false,
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "equipment",
+      "title": "Hero equipment",
+      "description": "Gear pieces, rarity, max levels, owners and effect summaries.",
+      "page": "./heroes.html#equipment",
+      "dataset": "equipment.json",
+      "records": 30,
+      "verification": "community-summary",
+      "verified": false,
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "pets",
+      "title": "Hero pets",
+      "description": "Pet House facts, the L.A.S.S.I. table and the other pets by name and unlock order.",
+      "page": "./heroes.html#pets",
+      "dataset": "pets.json",
+      "records": 12,
+      "verification": "owner-supplied",
+      "verified": false,
+      "lastChecked": "2026-11-28"
+    },
+    {
+      "id": "skins",
+      "title": "Skins",
+      "description": "Hero skin gallery with art coverage and metadata that is still being reviewed.",
+      "page": "./heroes.html#cosmetics/skins",
+      "dataset": "skins.json",
+      "records": 173,
+      "verification": "art-only",
+      "verified": false,
+      "lastChecked": "2026-11-28"
+    },
+    {
+      "id": "sceneries",
+      "title": "Sceneries",
+      "description": "Scenery gallery with card artwork and in-game views.",
+      "page": "./heroes.html#cosmetics/sceneries",
+      "dataset": "sceneries.json",
+      "records": 73,
+      "verification": "art-only",
+      "verified": false,
+      "lastChecked": "2026-11-28"
+    },
+    {
+      "id": "troops",
+      "title": "Troops",
+      "description": "Elixir, Dark and Super Troops, plus squads.",
+      "page": "./troops.html",
+      "dataset": "troops.json",
+      "records": 42,
+      "verification": "community-summary",
+      "verified": false,
+      "lastChecked": "2026-11-28"
+    },
+    {
+      "id": "spells",
+      "title": "Spells",
+      "description": "The 19 Home Village spells by Elixir and Dark category.",
+      "page": "./reference.html#spells",
+      "dataset": "spells.json",
+      "records": 19,
+      "verification": "wiki-checked",
+      "verified": false,
+      "lastChecked": "2026-12-03"
+    },
+    {
+      "id": "buildings",
+      "title": "Buildings",
+      "description": "Selected core buildings across Home Village, Builder Base and Clan Capital.",
+      "page": "./reference.html#buildings",
+      "dataset": "buildings.json",
+      "records": 50,
+      "verification": "wiki-checked",
+      "verified": false,
+      "lastChecked": "2026-12-03"
+    },
+    {
+      "id": "achievements",
+      "title": "Achievements",
+      "description": "Achievement names, requirements and rewards for 22 of 54 achievements.",
+      "page": "./reference.html#achievements",
+      "dataset": "achievements.json",
+      "records": 22,
+      "verification": "wiki-checked",
+      "verified": false,
+      "lastChecked": "2026-12-03"
+    },
+    {
+      "id": "mechanics",
+      "title": "Game mechanics",
+      "description": "Trophies, shields, clans, wars, Clan Games, Clan Capital, Town Hall progression and more.",
+      "page": "./reference.html#mechanics",
+      "dataset": "mechanics.json",
+      "records": 10,
+      "verification": "wiki-checked",
+      "verified": false,
+      "lastChecked": "2026-12-03"
+    },
+    {
+      "id": "bases",
+      "title": "Base layouts",
+      "description": "Verified-format Copy Base links for 18 layouts.",
+      "page": "./bases.html",
+      "dataset": "bases.json",
+      "records": 18,
+      "verification": "community-summary",
+      "verified": false,
+      "lastChecked": "2026-11-25"
+    },
+    {
+      "id": "armies",
+      "title": "Army compositions",
+      "description": "22 community army compositions with Town Hall ranges and plans.",
+      "page": "./armies.html",
+      "dataset": "armies.json",
+      "records": 22,
+      "verification": "community-summary",
+      "verified": false,
+      "lastChecked": "2026-11-25"
+    }
+  ]
+}

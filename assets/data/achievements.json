@@ -1,0 +1,727 @@
+{
+  "schema": 1,
+  "updated": "2026-12-03",
+  "lastChecked": "2026-12-03",
+  "source": "Clash of Clans Wiki (Fandom)",
+  "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+  "license": "CC BY-SA 3.0 Unported for wiki text; requirement wording and reward values below are factual data re-expressed by PekkaDex.",
+  "note": "The wiki lists 54 achievements. This dataset covers 22 high-value achievements and includes only the tiers that were transcribed from the current page. It is intentionally incomplete; missing achievements and missing later tiers are not guessed.",
+  "totalAchievementsOnWiki": 54,
+  "achievements": [
+    {
+      "id": "keep-your-account-safe",
+      "name": "Keep Your Account Safe!",
+      "group": "Home Village",
+      "totalTiers": 1,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Link the village to a Supercell ID",
+          "experience": 100,
+          "gems": 50
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "bigger-and-better",
+      "name": "Bigger & Better",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Upgrade the Town Hall to level 3",
+          "experience": 10,
+          "gems": 5
+        },
+        {
+          "tier": 2,
+          "requirement": "Upgrade the Town Hall to level 5",
+          "experience": 100,
+          "gems": 10
+        },
+        {
+          "tier": 3,
+          "requirement": "Upgrade the Town Hall to level 8",
+          "experience": 1000,
+          "gems": 20
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "discover-new-troops",
+      "name": "Discover New Troops",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Upgrade the Barracks to level 2",
+          "experience": 10,
+          "gems": 5
+        },
+        {
+          "tier": 2,
+          "requirement": "Upgrade the Barracks to level 5",
+          "experience": 100,
+          "gems": 10
+        },
+        {
+          "tier": 3,
+          "requirement": "Upgrade the Barracks to level 9",
+          "experience": 1000,
+          "gems": 20
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "bigger-coffers",
+      "name": "Bigger Coffers",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Upgrade a Gold Storage to level 2",
+          "experience": 10,
+          "gems": 2
+        },
+        {
+          "tier": 2,
+          "requirement": "Upgrade a Gold Storage to level 5",
+          "experience": 100,
+          "gems": 5
+        },
+        {
+          "tier": 3,
+          "requirement": "Upgrade a Gold Storage to level 10",
+          "experience": 1000,
+          "gems": 10
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "nice-and-tidy",
+      "name": "Nice and Tidy",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Remove 5 obstacles",
+          "experience": 10,
+          "gems": 5
+        },
+        {
+          "tier": 2,
+          "requirement": "Remove 50 obstacles",
+          "experience": 100,
+          "gems": 10
+        },
+        {
+          "tier": 3,
+          "requirement": "Remove 500 obstacles",
+          "experience": 1000,
+          "gems": 20
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "empire-builder",
+      "name": "Empire Builder",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Upgrade the Clan Castle to level 1",
+          "experience": 10,
+          "gems": 5
+        },
+        {
+          "tier": 2,
+          "requirement": "Upgrade the Clan Castle to level 2",
+          "experience": 100,
+          "gems": 10
+        },
+        {
+          "tier": 3,
+          "requirement": "Upgrade the Clan Castle to level 4",
+          "experience": 1000,
+          "gems": 20
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "friend-in-need",
+      "name": "Friend in Need",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Donate 100 housing space of troops",
+          "experience": 10,
+          "gems": 5
+        },
+        {
+          "tier": 2,
+          "requirement": "Donate 5,000 housing space of troops",
+          "experience": 100,
+          "gems": 25
+        },
+        {
+          "tier": 3,
+          "requirement": "Donate 25,000 housing space of troops",
+          "experience": 1000,
+          "gems": 250
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "sharing-is-caring",
+      "name": "Sharing is caring",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Donate 100 housing space of spells",
+          "experience": 20,
+          "gems": 20
+        },
+        {
+          "tier": 2,
+          "requirement": "Donate 2,000 housing space of spells",
+          "experience": 200,
+          "gems": 100
+        },
+        {
+          "tier": 3,
+          "requirement": "Donate 10,000 housing space of spells",
+          "experience": 2000,
+          "gems": 500
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "siege-sharer",
+      "name": "Siege Sharer",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Donate 50 housing space of siege machines",
+          "experience": 20,
+          "gems": 20
+        },
+        {
+          "tier": 2,
+          "requirement": "Donate 1,000 housing space of siege machines",
+          "experience": 200,
+          "gems": 100
+        },
+        {
+          "tier": 3,
+          "requirement": "Donate 5,000 housing space of siege machines",
+          "experience": 2000,
+          "gems": 500
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "war-hero",
+      "name": "War Hero",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Earn 10 stars in Clan Wars",
+          "experience": 50,
+          "gems": 50
+        },
+        {
+          "tier": 2,
+          "requirement": "Earn 150 stars in Clan Wars",
+          "experience": 500,
+          "gems": 200
+        },
+        {
+          "tier": 3,
+          "requirement": "Earn 1,000 stars in Clan Wars",
+          "experience": 5000,
+          "gems": 1000
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "war-league-legend",
+      "name": "War League Legend",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Earn 20 stars in Clan War Leagues",
+          "experience": 200,
+          "gems": 20
+        },
+        {
+          "tier": 2,
+          "requirement": "Earn 100 stars in Clan War Leagues",
+          "experience": 1000,
+          "gems": 100
+        },
+        {
+          "tier": 3,
+          "requirement": "Earn 250 stars in Clan War Leagues",
+          "experience": 2500,
+          "gems": 250
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "games-champion",
+      "name": "Games Champion",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Score 10,000 points in Clan Games",
+          "experience": 20,
+          "gems": 50
+        },
+        {
+          "tier": 2,
+          "requirement": "Score 50,000 points in Clan Games",
+          "experience": 200,
+          "gems": 100
+        },
+        {
+          "tier": 3,
+          "requirement": "Score 100,000 points in Clan Games",
+          "experience": 2000,
+          "gems": 250
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "unbreakable",
+      "name": "Unbreakable",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Win 10 defenses in multiplayer battles",
+          "experience": 10,
+          "gems": 5
+        },
+        {
+          "tier": 2,
+          "requirement": "Win 250 defenses in multiplayer battles",
+          "experience": 100,
+          "gems": 50
+        },
+        {
+          "tier": 3,
+          "requirement": "Win 500 defenses in multiplayer battles",
+          "experience": 1000,
+          "gems": 100
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "get-those-goblins",
+      "name": "Get those Goblins!",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Earn 10 stars in the Single Player Campaign",
+          "experience": 10,
+          "gems": 5
+        },
+        {
+          "tier": 2,
+          "requirement": "Earn 50 stars in the Single Player Campaign",
+          "experience": 100,
+          "gems": 10
+        },
+        {
+          "tier": 3,
+          "requirement": "Earn 150 stars in the Single Player Campaign",
+          "experience": 1000,
+          "gems": 20
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "supercharger",
+      "name": "Supercharger",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Apply 5 Supercharges",
+          "experience": 10,
+          "gems": 10
+        },
+        {
+          "tier": 2,
+          "requirement": "Apply 25 Supercharges",
+          "experience": 100,
+          "gems": 30
+        },
+        {
+          "tier": 3,
+          "requirement": "Apply 75 Supercharges",
+          "experience": 1000,
+          "gems": 50
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "superb-work",
+      "name": "Superb Work",
+      "group": "Home Village",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Boost Super Troops 20 times",
+          "experience": 10,
+          "gems": 10
+        },
+        {
+          "tier": 2,
+          "requirement": "Boost Super Troops 100 times",
+          "experience": 100,
+          "gems": 30
+        },
+        {
+          "tier": 3,
+          "requirement": "Boost Super Troops 250 times",
+          "experience": 1000,
+          "gems": 100
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "high-gear",
+      "name": "High Gear",
+      "group": "Builder Base",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Gear up 1 building with the Master Builder",
+          "experience": 20,
+          "gems": 10
+        },
+        {
+          "tier": 2,
+          "requirement": "Gear up 2 buildings with the Master Builder",
+          "experience": 200,
+          "gems": 30
+        },
+        {
+          "tier": 3,
+          "requirement": "Gear up 3 buildings with the Master Builder",
+          "experience": 2000,
+          "gems": 50
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "next-generation-model",
+      "name": "Next Generation Model",
+      "group": "Builder Base",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Upgrade the Builder Barracks to level 2",
+          "experience": 20,
+          "gems": 10
+        },
+        {
+          "tier": 2,
+          "requirement": "Upgrade the Builder Barracks to level 7",
+          "experience": 200,
+          "gems": 30
+        },
+        {
+          "tier": 3,
+          "requirement": "Upgrade the Builder Barracks to level 10",
+          "experience": 2000,
+          "gems": 50
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "un-build-it",
+      "name": "Un-Build It",
+      "group": "Builder Base",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Destroy 5 Builder Halls in Versus Battles",
+          "experience": 20,
+          "gems": 10
+        },
+        {
+          "tier": 2,
+          "requirement": "Destroy 100 Builder Halls in Versus Battles",
+          "experience": 200,
+          "gems": 30
+        },
+        {
+          "tier": 3,
+          "requirement": "Destroy 2,000 Builder Halls in Versus Battles",
+          "experience": 2000,
+          "gems": 50
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "champion-builder",
+      "name": "Champion Builder",
+      "group": "Builder Base",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Reach 200 Versus Trophies",
+          "experience": 50,
+          "gems": 10
+        },
+        {
+          "tier": 2,
+          "requirement": "Reach 1,000 Versus Trophies",
+          "experience": 500,
+          "gems": 100
+        },
+        {
+          "tier": 3,
+          "requirement": "Reach 3,000 Versus Trophies",
+          "experience": 5000,
+          "gems": 1000
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "aggressive-capitalism",
+      "name": "Aggressive Capitalism",
+      "group": "Clan Capital",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Loot 20,000 Capital Gold in Raid Attacks",
+          "experience": 10,
+          "gems": 50
+        },
+        {
+          "tier": 2,
+          "requirement": "Loot 250,000 Capital Gold in Raid Attacks",
+          "experience": 100,
+          "gems": 100
+        },
+        {
+          "tier": 3,
+          "requirement": "Loot 1,000,000 Capital Gold in Raid Attacks",
+          "experience": 1000,
+          "gems": 250
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    },
+    {
+      "id": "most-valuable-clanmate",
+      "name": "Most Valuable Clanmate",
+      "group": "Clan Capital",
+      "totalTiers": 3,
+      "tiers": [
+        {
+          "tier": 1,
+          "requirement": "Contribute 40,000 Capital Gold to Clan Capital upgrades",
+          "experience": 20,
+          "gems": 75
+        },
+        {
+          "tier": 2,
+          "requirement": "Contribute 500,000 Capital Gold to Clan Capital upgrades",
+          "experience": 200,
+          "gems": 150
+        },
+        {
+          "tier": 3,
+          "requirement": "Contribute 2,000,000 Capital Gold to Clan Capital upgrades",
+          "experience": 2000,
+          "gems": 500
+        }
+      ],
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Achievements",
+      "lastChecked": "2026-12-03",
+      "verification": "wiki-checked",
+      "verified": false,
+      "unverified": [
+        "Independent confirmation against the live game"
+      ]
+    }
+  ],
+  "verification": "wiki-checked"
+}

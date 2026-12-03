@@ -79,7 +79,11 @@ const armies = attacks.map(army => ({
   popularity: army.popularity,
   power: army.power,
   copyArmy: null,
+  copyArmyVerified: false,
+  verification: "community-summary",
+  lastChecked: "2026-11-25",
   source: "PekkaDex Attack Academy — community recommendation",
+  sourceUrl: null,
   updated: null,
   verified: false,
   unverified: ["composition checked against the current balance", "CopyArmy link", "last-updated date"]
@@ -197,7 +201,11 @@ const farming = [
   siege: null,
   equipment: null,
   copyArmy: null,
+  copyArmyVerified: false,
+  verification: "community-summary",
+  lastChecked: "2026-11-25",
   source: "Community farming archetype — editorial",
+  sourceUrl: null,
   updated: null,
   verified: false,
   unverified: ["composition checked against the current balance", "CopyArmy link", "last-updated date"]
@@ -209,6 +217,8 @@ if (new Set(all.map(a => a.id)).size !== all.length) throw new Error("Duplicate 
 const out = {
   schema: 1,
   verifiedOn: "2026-11-25",
+  lastChecked: "2026-11-25",
+  verification: "community-summary",
   note:
     "Compositions and tactics are community recommendations, not official data. Siege machines and hero equipment are " +
     "deliberately left unset where no recommendation is confirmed. Clash of Clans has no public CopyArmy web link, " +

@@ -63,10 +63,10 @@
   }
 
   function stateLabel() {
-    if (player) return { text: identity && identity.kind === "local" ? "Live · unverified" : "Live stats", cls: identity && identity.kind === "local" ? "unverified" : "" };
+    if (player) return { text: identity && identity.kind === "local" ? "Live · local profile" : "Live stats", cls: "" };
     if (identity && identity.kind === "verified") return { text: "Verified", cls: "" };
-    if (identity && identity.kind === "local") return { text: "Unverified", cls: "unverified" };
-    return { text: "Email account", cls: "unverified" };
+    if (identity && identity.kind === "local") return { text: "Local profile", cls: "" };
+    return { text: "Email account", cls: "" };
   }
 
   function paintHead() {
@@ -248,7 +248,7 @@
     const rows = [
       ["Email sign-in", user ? (clashEmail ? "Signed in with Clash of Clans" : esc(user.email || "Signed in")) : "Not signed in with email"],
       ["Player tag", identity && identity.tag ? esc(identity.tag) : "Not linked"],
-      ["Account type", identity ? (identity.kind === "verified" ? "Verified Clash of Clans account" : identity.kind === "local" ? "Local profile (unverified)" : "Email account") : "—"],
+      ["Account type", identity ? (identity.kind === "verified" ? "Verified Clash of Clans account" : identity.kind === "local" ? "Local profile (saved on this device)" : "Email account") : "—"],
       ["Profile name", profileRow && profileRow.display_name ? esc(profileRow.display_name) : esc((identity && identity.name) || "—")]
     ];
     if (profileRow && profileRow.created_at) rows.push(["PekkaDex member since", esc(new Date(profileRow.created_at).toLocaleDateString())]);

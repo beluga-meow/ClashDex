@@ -30,10 +30,17 @@
     {
       title: "Archive",
       items: [
-        { href: "./heroes.html", icon: "heroes", label: "Encyclopedia", note: "Heroes, gear, skins, pets" },
+        { href: "./encyclopedia.html", icon: "heroes", label: "Game Encyclopedia", note: "All categories and sources" },
+        { href: "./heroes.html", icon: "heroes", label: "Clash Heroes Encyclopedia", note: "Heroes, gear, skins, pets" },
         { href: "./heroes.html#equipment", icon: "gear", label: "Equipment", note: "Gear, levels and loadouts" },
         { href: "./troops.html", icon: "attack", label: "Troops", note: "Troops and Super Troops" },
         { href: "./memes.html", icon: "palette", label: "Memes & Emotes", note: "The community gallery" },
+        { href: "./reference.html", icon: "spark", label: "Game Reference", note: "Spells, buildings, achievements, mechanics" },
+        { href: "./sources.html", icon: "gear", label: "Sources & Licenses", note: "Where the facts come from" },
+        { href: "./videos.html", icon: "attack", label: "Attack Videos", note: "Verified strategy videos" },
+        { href: "./news.html", icon: "spark", label: "News & Updates", note: "Official sources and release notes" },
+        { href: "./store.html", icon: "gear", label: "Store & Season", note: "Official store links" },
+        { href: "./base-intelligence.html", icon: "bases", label: "Base Intelligence", note: "Screenshot matching status" },
       ],
     },
     {
@@ -41,6 +48,13 @@
       items: [
         { href: "./upgrades.html", icon: "gear", label: "Village Tools", note: "Time to max and tracker" },
         { href: "./profile.html", icon: "user", label: "Profile", note: "Your saved player tag" },
+      ],
+    },
+    {
+      title: "Help & feedback",
+      items: [
+        { href: "https://github.com/beluga-meow/ClashDex/issues/new/choose", icon: "spark", label: "Report a problem", note: "Tell us what to fix", external: true },
+        { href: "https://github.com/beluga-meow/ClashDex/issues/new/choose", icon: "palette", label: "Suggest an improvement", note: "Ideas for the archive", external: true },
       ],
     },
   ];
@@ -67,6 +81,7 @@
   const SUBTITLES = {
     index: "YOUR KINGDOM COMPANION",
     heroes: "CLASH HEROES ENCYCLOPEDIA",
+    encyclopedia: "GAME ENCYCLOPEDIA",
     bases: "BASE LIBRARY",
     armies: "ARMY LIBRARY",
     "attack-guides": "ATTACK GUIDES",
@@ -75,6 +90,12 @@
     troops: "TROOP LIBRARY",
     memes: "MEMES &amp; EMOTES",
     profile: "YOUR PROFILE",
+    reference: "GAME REFERENCE",
+    sources: "SOURCES & LICENSES",
+    videos: "ATTACK VIDEO LIBRARY",
+    news: "NEWS & UPDATES",
+    store: "STORE & SEASON",
+    "base-intelligence": "BASE INTELLIGENCE",
   };
 
   /* Brand mark per page, matching the icon each page used before. */
@@ -159,6 +180,7 @@
               ${group.items.map(item => `
                 <li>
                   <a class="pdx-drawer__link" href="${item.href}"
+                     ${item.external ? 'target="_blank" rel="noopener noreferrer"' : ""}
                      ${isCurrent(item.href, page) ? 'aria-current="page"' : ""}>
                     ${icon(item.icon)}
                     <span>${item.label}<small>${item.note}</small></span>
@@ -178,10 +200,17 @@
     if (page === "guides") return href === "./attack-guides.html";
     if (page === "planner") return href === "./planner.html";
     if (page === "heroes") return href === "./heroes.html";
+    if (page === "encyclopedia") return href === "./encyclopedia.html";
     if (page === "troops") return href === "./troops.html";
     if (page === "memes") return href === "./memes.html";
     if (page === "tools") return href === "./upgrades.html";
     if (page === "profile") return href === "./profile.html";
+    if (page === "reference") return href === "./reference.html";
+    if (page === "sources") return href === "./sources.html";
+    if (page === "videos") return href === "./videos.html";
+    if (page === "news") return href === "./news.html";
+    if (page === "store") return href === "./store.html";
+    if (page === "base-intelligence") return href === "./base-intelligence.html";
     return false;
   }
 
@@ -273,7 +302,7 @@
   /* ------------------------------------------------- service worker */
   function registerServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.register("./service-worker.js?v=45").then(r => r.update()).catch(() => {});
+    navigator.serviceWorker.register("./service-worker.js?v=55").then(r => r.update()).catch(() => {});
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!window.__r) { window.__r = 1; location.reload(); }
     });

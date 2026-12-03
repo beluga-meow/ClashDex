@@ -42,10 +42,10 @@
   background: radial-gradient(circle at 50% 40%, #ffe58b, #bd7a2b 80%);
 }
 .loadout-pick.is-on {
-  border-color: var(--c-wood-700);
-  background: linear-gradient(var(--c-gold-300), var(--c-gold-500));
+  border-color: var(--c-wood-600);
+  background: linear-gradient(#f6e7b8, #e8cf7a);
   color: var(--c-ink);
-  box-shadow: 0 3px 0 var(--c-gold-700);
+  box-shadow: 0 2px 0 var(--c-wood-600);
 }
 .loadout-pick:focus-visible { outline: var(--focus); outline-offset: 2px; }
 

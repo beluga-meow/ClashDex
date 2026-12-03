@@ -11,6 +11,8 @@
     Object.keys(screens).forEach(k => { if (screens[k]) screens[k].hidden = k !== s; });
     const game = $("authGameScreen");
     if (game) game.hidden = s !== "game";
+    const close = $("authClose");
+    if (close) close.hidden = s === "method" || s === "in";
   };
   const friendly = e => {
     const m = (e && e.message) || "";
@@ -190,6 +192,8 @@
   }
 
   buildGameScreen();
+  const authClose = $("authClose");
+  if (authClose) authClose.addEventListener("click", () => { show("method"); say(""); });
   $("authGameButton").addEventListener("click", () => { show("game"); say(""); });
   $("authEmailButton").addEventListener("click", () => { show("email"); say(""); });
   $("authEmailBack").addEventListener("click", () => { show("method"); say(""); });

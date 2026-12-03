@@ -10,7 +10,12 @@
       "role": "Cheap swarm",
       "use": "The first troop in the game. Numbers beat quality; they clear the outside ring while something tankier walks behind.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "archer",
@@ -19,7 +24,12 @@
       "role": "Ranged swarm",
       "use": "Ranged chip damage behind a tank. They are also the reason a Queen Walk needs a clean edge to work.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "giant",
@@ -28,7 +38,12 @@
       "role": "Defence-seeker tank",
       "use": "Walks straight at the nearest defence. Everything else in the army is there to keep up with him.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "goblin",
@@ -37,7 +52,12 @@
       "role": "Loot runner",
       "use": "Ignores everything except resources. The classic farm-then-leave troop.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "wall-breaker",
@@ -46,7 +66,12 @@
       "role": "Wall opener",
       "use": "Opens the compartment you actually want. Deploy them after the tank has pulled the splash.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "balloon",
@@ -55,7 +80,12 @@
       "role": "Air siege",
       "use": "Slow, fragile, enormous damage. It needs a Lava Hound or a Warden to reach the core.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "wizard",
@@ -64,7 +94,12 @@
       "role": "Splash damage",
       "use": "Clears skeletons and clustered buildings behind a tank. Fragile to any splash defence.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "healer",
@@ -73,7 +108,12 @@
       "role": "Sustain",
       "use": "Keeps a Queen Walk or a tank push alive. Healing does not stack well past a couple of healers.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "dragon",
@@ -82,7 +122,12 @@
       "role": "Air tank",
       "use": "One big flying body that ignores walls. Mass Dragons is the classic first air army.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "pekka",
@@ -91,7 +136,12 @@
       "role": "Heavy melee",
       "use": "Slow, huge single-target damage. Gets distracted easily, so funnel her first.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "baby-dragon",
@@ -100,7 +150,12 @@
       "role": "Air splash",
       "use": "Strong alone, weaker in a group. Best used on the outside to pick off collectors.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "miner",
@@ -109,7 +164,12 @@
       "role": "Burrower",
       "use": "Travels underground and surfaces under defences, ignoring walls entirely.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "electro-dragon",
@@ -118,7 +178,12 @@
       "role": "Chain air damage",
       "use": "Chains lightning between buildings. Slow, so it needs a funnel and a rage.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "yeti",
@@ -127,7 +192,12 @@
       "role": "Bruiser",
       "use": "Tanky melee that spawns smaller bodies when it is hurt. Good in smash attacks.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "dragon-rider",
@@ -136,7 +206,12 @@
       "role": "Fast air siege",
       "use": "Flies quickly and hits hard, but it is expensive and needs a plan for air defences.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "root-rider",
@@ -145,7 +220,12 @@
       "role": "Wall-free tank",
       "use": "A ground tank that walks through walls. The core of most modern smash armies.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "hog-rider",
@@ -154,7 +234,12 @@
       "role": "Defence-seeker",
       "use": "Jumps walls and goes straight for defences. Dies instantly to a giant bomb.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "minion",
@@ -163,7 +248,12 @@
       "role": "Air swarm",
       "use": "Cheap flying chip. Excellent for cleaning up the last few percent.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "valkyrie",
@@ -172,7 +262,12 @@
       "role": "Spinning melee",
       "use": "Splash melee that shreds clustered buildings. Funnel her or she circles the base.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "golem",
@@ -181,7 +276,12 @@
       "role": "Tank",
       "use": "The original wall of hit points. Splits into smaller golems when destroyed.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "witch",
@@ -190,7 +290,12 @@
       "role": "Skeleton summoner",
       "use": "Keeps spawning skeletons. Slow, but she creates her own funnel.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "lava-hound",
@@ -199,7 +304,12 @@
       "role": "Air tank",
       "use": "Absorbs air-defence fire and drops lava pups when it dies. Made for LavaLoon.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "bowler",
@@ -208,7 +318,12 @@
       "role": "Bouncing splash",
       "use": "Rocks bounce between buildings. Strong in a tight core, weak on spread bases.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "ice-golem",
@@ -217,7 +332,12 @@
       "role": "Freeze tank",
       "use": "Freezes defences on death. Used to buy a few seconds for the main push.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "headhunter",
@@ -226,7 +346,12 @@
       "role": "Hero killer",
       "use": "Targets heroes specifically. Deploy her once the defending hero is committed.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-barbarian",
@@ -235,7 +360,12 @@
       "role": "Super troop",
       "use": "Bigger Barbarian with far more hit points and damage. Uses the Barbarian slot.",
       "art": "Icon_HV_Super_Barbarian.webp",
-      "base": "Barbarian"
+      "base": "Barbarian",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-archer",
@@ -244,7 +374,12 @@
       "role": "Super troop",
       "use": "Longer range and more damage than an Archer. Uses the Archer slot.",
       "art": "Icon_HV_Super_Archer.webp",
-      "base": "Archer"
+      "base": "Archer",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-giant",
@@ -253,7 +388,12 @@
       "role": "Super troop",
       "use": "A Giant that hits harder and survives longer. Uses the Giant slot.",
       "art": "Icon_HV_Super_Giant.webp",
-      "base": "Giant"
+      "base": "Giant",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-wall-breaker",
@@ -262,7 +402,12 @@
       "role": "Super troop",
       "use": "A much larger wall breaker with a bigger blast. Uses the Wall Breaker slot.",
       "art": "Icon_HV_Super_Wall_Breaker%20.webp",
-      "base": "Wall Breaker"
+      "base": "Wall Breaker",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-wizard",
@@ -271,7 +416,12 @@
       "role": "Super troop",
       "use": "Faster, harder-hitting splash. Uses the Wizard slot.",
       "art": "Icon_HV_Super_Wizard.webp",
-      "base": "Wizard"
+      "base": "Wizard",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-dragon",
@@ -280,7 +430,12 @@
       "role": "Super troop",
       "use": "A bigger Dragon with a heavier breath. Uses the Dragon slot.",
       "art": "Icon_HV_Super_Dragon.webp",
-      "base": "Dragon"
+      "base": "Dragon",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-minion",
@@ -289,7 +444,12 @@
       "role": "Super troop",
       "use": "A tougher Minion with a longer range. Uses the Minion slot.",
       "art": "Icon_HV_Super_Minion.webp",
-      "base": "Minion"
+      "base": "Minion",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-hog-rider",
@@ -298,7 +458,12 @@
       "role": "Super troop",
       "use": "A Hog Rider that survives splash better. Uses the Hog Rider slot.",
       "art": "Icon_HV_Super_Hog_Rider.webp",
-      "base": "Hog Rider"
+      "base": "Hog Rider",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-valkyrie",
@@ -307,7 +472,12 @@
       "role": "Super troop",
       "use": "A Valkyrie with a wider spin and more health. Uses the Valkyrie slot.",
       "art": "Icon_HV_Super_Valkyrie.webp",
-      "base": "Valkyrie"
+      "base": "Valkyrie",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-witch",
@@ -316,7 +486,12 @@
       "role": "Super troop",
       "use": "Summons a much bigger skeleton. Uses the Witch slot.",
       "art": "Icon_HV_Super_Witch.webp",
-      "base": "Witch"
+      "base": "Witch",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-bowler",
@@ -325,7 +500,12 @@
       "role": "Super troop",
       "use": "Bouncing rocks with more power. Uses the Bowler slot.",
       "art": "Icon_HV_Super_Bowler.webp",
-      "base": "Bowler"
+      "base": "Bowler",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-ice-hound",
@@ -334,7 +514,12 @@
       "role": "Super troop",
       "use": "An air tank that freezes on death. Uses the Lava Hound slot.",
       "art": "Icon_HV_Super_Ice_Hound.webp",
-      "base": "Lava Hound"
+      "base": "Lava Hound",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "inferno-dragon",
@@ -343,7 +528,12 @@
       "role": "Single-target air",
       "use": "Ramps up damage on one target. Best sent at a core defence after the air defences are busy.",
       "art": null,
-      "base": null
+      "base": null,
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-inferno-dragon",
@@ -352,7 +542,12 @@
       "role": "Super troop",
       "use": "A heavier Inferno Dragon beam. Uses the Inferno Dragon slot.",
       "art": "Icon_HV_Super_Inferno_Dragon.webp",
-      "base": "Inferno Dragon"
+      "base": "Inferno Dragon",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "super-miner",
@@ -361,7 +556,12 @@
       "role": "Super troop",
       "use": "A Miner that burrows faster and hits harder. Uses the Miner slot.",
       "art": "Icon_HV_Super_Miner.webp",
-      "base": "Miner"
+      "base": "Miner",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "rocket-balloon",
@@ -370,7 +570,12 @@
       "role": "Super troop",
       "use": "A Balloon with a rocket boost. Uses the Balloon slot.",
       "art": "Icon_HV_Super_Rocket_Balloon.webp",
-      "base": "Balloon"
+      "base": "Balloon",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "sneaky-goblin",
@@ -379,7 +584,12 @@
       "role": "Super troop",
       "use": "A Goblin that stays invisible until it attacks. Uses the Goblin slot.",
       "art": "Icon_HV_Sneaky_Goblin.webp",
-      "base": "Goblin"
+      "base": "Goblin",
+      "verification": "community-summary",
+      "lastChecked": "2026-11-28",
+      "source": "PekkaDex troop summaries",
+      "sourceUrl": null,
+      "verified": false
     }
   ],
   "squads": [
@@ -387,73 +597,137 @@
       "id": "baby-dragon",
       "name": "Baby Dragon Squad",
       "icon": "icon_baby_dragon_squad.webp",
-      "info": "info_squad_baby_dragon.webp"
+      "info": "info_squad_baby_dragon.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "balloon",
       "name": "Balloon Squad",
       "icon": "icon_balloon_squad.webp",
-      "info": "info_squad_balloon.webp"
+      "info": "info_squad_balloon.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "barcher",
       "name": "Barcher Squad",
       "icon": "icon_barcher_squad.webp",
-      "info": "info_squad_barcher.webp"
+      "info": "info_squad_barcher.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "dragon",
       "name": "Dragon Squad",
       "icon": "icon_dragon_squad.webp",
-      "info": "info_squad_dragon.webp"
+      "info": "info_squad_dragon.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "giant-wizard",
       "name": "Giant Wizard Squad",
       "icon": "icon_giant_wizard_squad.webp",
-      "info": "info_squad_giant_wizard.webp"
+      "info": "info_squad_giant_wizard.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "golem-witch",
       "name": "Golem Witch Squad",
       "icon": "icon_golem_witch_squad.webp",
-      "info": "info_squad_golem_witch.webp"
+      "info": "info_squad_golem_witch.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "healer",
       "name": "Healer Squad",
       "icon": "icon_healer_squad.webp",
-      "info": "info_squad_healer.webp"
+      "info": "info_squad_healer.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "hog-rider",
       "name": "Hog Rider Squad",
       "icon": "icon_hog_rider_squad.webp",
-      "info": "info_squad_hog_rider.webp"
+      "info": "info_squad_hog_rider.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "miner",
       "name": "Miner Squad",
       "icon": "icon_miner_squad.webp",
-      "info": "info_squad_miner.webp"
+      "info": "info_squad_miner.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "minion",
       "name": "Minion Squad",
       "icon": "icon_minion_squad.webp",
-      "info": "info_squad_minion.webp"
+      "info": "info_squad_minion.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "pekka-etitan",
       "name": "PEKKA eTitan Squad",
       "icon": "icon_pekka_etitan_squad.webp",
-      "info": "info_squad_pekka_etitan.webp"
+      "info": "info_squad_pekka_etitan.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     },
     {
       "id": "wall-breaker",
       "name": "Wall Breaker Squad",
       "icon": "icon_wall_breaker_squad.webp",
-      "info": "info_squad_wall_breaker.webp"
+      "info": "info_squad_wall_breaker.webp",
+      "verification": "art-only",
+      "lastChecked": "2026-11-28",
+      "source": "Repository squad art",
+      "sourceUrl": null,
+      "verified": false
     }
-  ]
+  ],
+  "lastChecked": "2026-11-28",
+  "verification": "community-summary",
+  "source": "PekkaDex troop summaries",
+  "sourceUrl": null
 }

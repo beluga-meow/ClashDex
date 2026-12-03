@@ -21,11 +21,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
-  <link rel="stylesheet" href="./assets/css/components.css?v=5a8ea9a5">
+  <link rel="stylesheet" href="./assets/css/components.css?v=36eccb86">
   <link rel="stylesheet" href="./assets/css/chrome.css?v=6070de34">
   <script src="./assets/js/media.js?v=603ecc81" defer></script>
-  <link rel="stylesheet" href="./assets/css/heroes.css?v=5d64f86f">
-  <link rel="stylesheet" href="./assets/css/heroes-extras.css?v=cd8b97a2">
+  <link rel="stylesheet" href="./assets/css/heroes.css?v=5967e536">
+  <link rel="stylesheet" href="./assets/css/heroes-extras.css?v=3d7818bb">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,7 +44,7 @@
   <header class="site-header" data-chrome-header>
     <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
   </header>
-  <script src="./assets/js/chrome.js?v=092cac6c"></script>
+  <script src="./assets/js/chrome.js?v=15c1a5b1"></script>
 
   <main class="encyclopedia" id="main">
     <section class="intro">
@@ -60,7 +60,6 @@
       <button class="pdx-tab" id="tab-cosmetics" type="button" role="tab" aria-selected="false" aria-controls="cosmeticsArea" tabindex="-1" data-main="cosmetics">Cosmetics</button>
       <button class="pdx-tab" id="tab-loadouts" type="button" role="tab" aria-selected="false" aria-controls="loadoutsArea" tabindex="-1" data-main="loadouts">Loadouts</button>
       <button class="pdx-tab" id="tab-pets" type="button" role="tab" aria-selected="false" aria-controls="petsArea" tabindex="-1" data-main="pets">Pets</button>
-      <button class="pdx-tab" id="tab-guides" type="button" role="tab" aria-selected="false" aria-controls="guidesArea" tabindex="-1" data-main="guides">Guides</button>
     </nav>
 
     <!-- HEROES -->
@@ -149,18 +148,6 @@
       <div id="petsContent" class="content-area"></div>
     </section>
 
-    <!-- GUIDES -->
-    <section id="guidesArea" class="paper-panel" role="tabpanel" aria-labelledby="tab-guides" tabindex="0" hidden>
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">BUILDING NOTES</p>
-          <h2>Supercharge, Squads &amp; Blacksmith</h2>
-        </div>
-        <p class="panel-heading__meta">Unlock notes</p>
-      </div>
-      <div id="guidesContent" class="content-area"></div>
-    </section>
-
     <p class="disclaimer">
       Unofficial fan-made reference. Not affiliated with, endorsed, sponsored or specifically approved by Supercell.
       Prices in the game vary by region and change over time, so this archive lists price tiers and never a buy button.
@@ -206,9 +193,14 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
   <script src="./assets/js/supabase-config.js?v=f3dfcc9a"></script>
   <script src="./assets/js/sync.js?v=dedc1d6e"></script>
-  <script src="./assets/js/profile-nav.js?v=d52dbf44"></script>
+  <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
   <script src="./assets/js/equipment-levels.js?v=9276b1f0"></script>
-  <script src="./assets/js/heroes-extras.js?v=570bad99"></script>
-  <script src="./assets/js/heroes.js?v=ccefb100"></script>
+  <script>
+    if (location.hash.toLowerCase().startsWith("#guides")) {
+      location.replace("./armies.html" + location.hash);
+    }
+  </script>
+  <script src="./assets/js/heroes-extras.js?v=c1880ae6"></script>
+  <script src="./assets/js/heroes.js?v=9c62e38c"></script>
 </body>
 </html>

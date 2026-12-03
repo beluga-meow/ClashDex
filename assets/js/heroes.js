@@ -31,7 +31,7 @@
     query: "",
     heroQuery: "",
     heroTarget: "all",
-    filters: { hero: "all", source: "all", season: "all", rarity: "all", artOnly: true },
+    filters: { hero: "all", source: "all", season: "all", rarity: "all", artOnly: true, favoritesOnly: false },
     loadout: {},
   };
 
@@ -52,6 +52,19 @@
     }
     return `<img src="${esc(src)}" alt="${esc(name)}" width="${width}" height="${height}"
       loading="lazy" decoding="async"${extra ? " " + extra : ""}>`;
+  }
+  /* A chunky 8-bit heart. Filled state is full opacity; the empty state is a
+     faint version of the same shape, so the control stays legible on art. */
+  function heartMarkup() {
+    return `<svg class="skin-wish__ico" viewBox="0 0 16 16" width="18" height="16" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+      <g fill="currentColor">
+        <rect x="3" y="2" width="3" height="2"/><rect x="10" y="2" width="3" height="2"/>
+        <rect x="2" y="4" width="12" height="3"/>
+        <rect x="3" y="7" width="10" height="2"/>
+        <rect x="5" y="9" width="6" height="2"/>
+        <rect x="7" y="11" width="2" height="2"/>
+      </g>
+    </svg>`;
   }
   const titleCase = value => String(value).charAt(0).toUpperCase() + String(value).slice(1);
   const plural = (unit, count) => (unit === "scenery"
@@ -83,7 +96,7 @@
         skins: skins.skins || [],
         sceneries: sceneries.sceneries || [],
       };
-      state.meta.verifiedOn = heroes.verifiedOn || equipment.verifiedOn || "";
+      state.meta.verifiedOn = heroes.lastChecked || heroes.verifiedOn || equipment.lastChecked || equipment.verifiedOn || "";
       state.eqHero = state.eqHero || (state.data.heroes[0] || {}).id || null;
       state.status = "ready";
       await loadWishlist();
@@ -130,7 +143,6 @@
       return { main: "loadouts", extra: { hero: hero ? hero.id : null } };
     }
     if (parts[0] === "pets") return { main: "pets" };
-    if (parts[0] === "guides") return { main: "guides", extra: { topic: parts[1] || null } };
     if (parts[0] === "heroes" || parts[0] === "hero") parts.shift();
     if (!parts.length) return { main: "heroes" };
     const hero = findHero(parts[0]);
@@ -178,7 +190,7 @@
     if (state.main === "heroes") renderHeroes();
     if (state.main === "equipment") renderEquipmentTab();
     if (state.main === "cosmetics") renderCosmetics();
-    if (state.main === "loadouts" || state.main === "pets" || state.main === "guides") {
+    if (state.main === "loadouts" || state.main === "pets") {
       /* heroes-extras.js owns these three panels and fetches their JSON lazily. */
       if (window.pdxHeroExtras) window.pdxHeroExtras.render(state.main, state.extra);
     }
@@ -196,7 +208,6 @@
       cosmetics: "#cosmeticsArea",
       loadouts: "#loadoutsArea",
       pets: "#petsArea",
-      guides: "#guidesArea",
     };
     Object.keys(panels).forEach(key => {
       const panel = $(panels[key]);
@@ -249,7 +260,7 @@
     const skins = state.data.skins.filter(skin => skin.hero === hero.id).length;
     return `<a class="pdx-card hero-card" href="#hero/${esc(hero.id)}" data-hero="${esc(hero.id)}">
       <span class="pdx-card__media">
-        ${hero.verified === false ? '<span class="pdx-note" title="Not confirmed">ⓘ</span>' : ""}
+
         ${artMarkup(hero.art, `${hero.name} portrait`, 320, 320)}
       </span>
       <span class="pdx-card__body">
@@ -345,6 +356,7 @@
       <li><b>Speed</b><span>${esc(hero.speed)}</span></li>
       <li><b>Equipment</b><span>${state.data.equipment.filter(item => item.hero === hero.id).length}</span></li>
       <li><b>Skins</b><span>${state.data.skins.filter(skin => skin.hero === hero.id).length}</span></li>
+      <li><b>Verification</b><span>${esc(hero.verification || "community-summary")}</span></li>
     </ul>`;
   }
 
@@ -361,10 +373,7 @@
             <h2>${esc(hero.name)}</h2>
             <p class="hero-head__bio">${esc(hero.bio)}</p>
             ${heroFacts(hero)}
-            ${hero.verified === false
-              ? `<span class="verify-chip">${icon("spark")} Not verified yet</span>
-                 ${hero.notes ? `<p class="verify-notes">${esc(hero.notes)}</p>` : ""}`
-              : '<span class="verify-chip" style="border-color:#2a6a10;background:#f1fbe8;color:#2a6a10">Checked against published values</span>'}
+            ${hero.notes ? `<p class="verify-notes">${esc(hero.notes)}</p>` : ""}
           </div>
         </header>
 
@@ -396,7 +405,6 @@
         <div class="ability-card">
           <h3>Hero ability · ${esc(hero.ability.name)}</h3>
           <p>${esc(hero.ability.text)}</p>
-          ${hero.ability.verified === false ? '<span class="verify-chip">Ability text needs confirmation</span>' : ""}
         </div>
         <h3 class="section-title">In this entry</h3>
         <p class="pdx-note">Abilities explains what the hero's ability does. Equipment lists every piece with its per-level wiki table and a two-slot planner. Skins shows the art that ships with the site. Anything the archive could not confirm is labelled instead of guessed.</p>
@@ -407,7 +415,6 @@
         <div class="ability-card">
           <h3>${esc(hero.ability.name)}</h3>
           <p>${esc(hero.ability.text)}</p>
-          ${hero.ability.verified === false ? '<span class="verify-chip">Needs confirmation</span>' : ""}
         </div>
         <h3 class="section-title">Equipment that changes the ability</h3>
         <p class="pdx-note">Several pieces of gear trigger or replace part of the ability. Open the Equipment tab to read each one and compare two of them side by side.</p>
@@ -434,7 +441,7 @@
         <p class="pdx-note">Skin art is added to assets/skins and then regenerated into skins.json.</p></div>`;
     }
     return `
-      <p class="pdx-note">Tap a skin for its full art and details. Season, source and price tier are marked as unverified until they are checked against the game.</p>
+      <p class="pdx-note">Tap a skin for its full art and details. Season, source and price tier come from the community archive and may lag behind the latest in-game release.</p>
       <div class="skin-grid">
         ${skins.map(skin => skinCard(skin, hero)).join("")}
       </div>`;
@@ -466,7 +473,7 @@
         <span class="pdx-chip pdx-chip--${item.rarity.toLowerCase()}">${esc(item.rarity)}</span>
         <h3 class="pdx-card__title">${esc(item.name)}</h3>
         <p class="pdx-note">${esc(item.effect.text)}</p>
-        <p class="pdx-card__meta">Lv 1–${esc(item.maxLevel)} · ${esc(hero.name)}</p>
+        <p class="pdx-card__meta">Lv 1–${esc(item.maxLevel)} · ${esc(hero.name)} · ${esc(item.verification || "wiki-checked")}</p>
         ${levelTable(item)}
         <button class="pdx-btn ${picked ? "" : "pdx-btn--wood"}" type="button"
           data-pick="${esc(item.id)}" data-pick-hero="${esc(hero.id)}"
@@ -590,6 +597,8 @@
     if (!root) return;
     const options = filterOptions(list);
     const withArt = list.filter(item => item.thumb).length;
+    const kind = state.cosmetic === "skins" ? "skin" : "scenery";
+    const saved = list.filter(item => state.wishlist.has(kind + ":" + item.id)).length;
     root.innerHTML = `
       <div class="filter-bar__row">
         <label class="pdx-field"><span>Search</span>
@@ -604,6 +613,9 @@
       </div>
       <div class="filter-bar__row">
         <label class="pdx-check"><input type="checkbox" id="filterArtOnly" ${state.filters.artOnly ? "checked" : ""}> Only entries with art</label>
+        <button class="pdx-btn ${state.filters.favoritesOnly ? "" : "pdx-btn--wood"} filter-fav" type="button" data-filter-favorites aria-pressed="${state.filters.favoritesOnly}">
+          ${heartMarkup()}<span>Favorites ${saved}</span>
+        </button>
         <button class="pdx-btn pdx-btn--wood filter-clear" type="button" data-filter-reset>Clear filters</button>
         <p class="gallery-note">${withArt} of ${list.length} have art on file; the rest keep a labelled silhouette. ${options.source.length || options.season.length
           ? "Filters apply as you type."
@@ -628,6 +640,7 @@
   function filteredSkins() {
     return state.data.skins.filter(skin =>
       (!state.filters.artOnly || Boolean(skin.thumb)) &&
+      (!state.filters.favoritesOnly || state.wishlist.has("skin:" + skin.id)) &&
       (state.filters.hero === "all" || skin.hero === state.filters.hero) &&
       (state.filters.source === "all" || skin.source === state.filters.source) &&
       (state.filters.season === "all" || skin.season === state.filters.season) &&
@@ -638,6 +651,7 @@
   function filteredSceneries() {
     return state.data.sceneries.filter(scenery =>
       (!state.filters.artOnly || Boolean(scenery.thumb)) &&
+      (!state.filters.favoritesOnly || state.wishlist.has("scenery:" + scenery.id)) &&
       (state.filters.source === "all" || scenery.source === state.filters.source) &&
       (state.filters.season === "all" || scenery.season === state.filters.season) &&
       matchesQuery(scenery));
@@ -682,7 +696,7 @@
     return `<button class="pdx-card skin-card" type="button" data-skin="${esc(skin.id)}">
       <span class="pdx-card__media">
         ${artMarkup(skin.thumb, `${skin.name} skin art`)}
-        <span class="skin-wish" role="button" tabindex="0" data-wishlist="skin" data-wishlist-id="${esc(skin.id)}" aria-pressed="${owned}" aria-label="${owned ? "Remove from wishlist" : "Add to wishlist"}">${owned ? "♥" : "♡"}</span>
+        <span class="skin-wish" role="button" tabindex="0" data-wishlist="skin" data-wishlist-id="${esc(skin.id)}" aria-pressed="${owned}" aria-label="${owned ? "Remove from favorites" : "Save to favorites"}">${heartMarkup()}</span>
       </span>
       <span class="pdx-card__body">
         <span class="pdx-card__title">${esc(skin.name)}</span>
@@ -704,7 +718,7 @@
     return `<button class="pdx-card scenery-card" type="button" data-scenery="${esc(scenery.id)}">
       <span class="pdx-card__media">
         ${artMarkup(scenery.thumb, `${scenery.name} scenery`, 320, 200)}
-        <span class="skin-wish" role="button" tabindex="0" data-wishlist="scenery" data-wishlist-id="${esc(scenery.id)}" aria-pressed="${owned}" aria-label="${owned ? "Remove from wishlist" : "Add to wishlist"}">${owned ? "♥" : "♡"}</span>
+        <span class="skin-wish" role="button" tabindex="0" data-wishlist="scenery" data-wishlist-id="${esc(scenery.id)}" aria-pressed="${owned}" aria-label="${owned ? "Remove from favorites" : "Save to favorites"}">${heartMarkup()}</span>
       </span>
       <span class="pdx-card__body">
         <span class="pdx-card__title">${esc(scenery.name)}</span>
@@ -747,10 +761,13 @@
     }
 
     content.setAttribute("aria-busy", "false");
-    if (!results.length && !state.filters.artOnly) {
-      content.innerHTML = `<div class="pdx-empty"><b>Nothing matches those filters</b>
-        <p class="pdx-note">Try a shorter search or clear the filters. Every entry here comes from the art that ships with the site.</p>
-        <button class="pdx-btn" type="button" data-filter-reset>Clear filters</button></div>`;
+    if (!results.length) {
+      const savedMode = state.filters.favoritesOnly;
+      content.innerHTML = `<div class="pdx-empty"><b>${savedMode ? `No saved ${unit}s yet` : "Nothing matches those filters"}</b>
+        <p class="pdx-note">${savedMode
+          ? `Tap the heart on any ${unit} to save it here. Favorites stay on this device until you sign in.`
+          : "Try a shorter search or clear the filters. Every entry here comes from the art that ships with the site."}</p>
+        <button class="pdx-btn" type="button" data-filter-reset>${savedMode ? "Show all" : "Clear filters"}</button></div>`;
       return;
     }
 
@@ -758,6 +775,7 @@
     // collapsed "More coming soon" list (name only, no silhouette, no badge).
     const comingSoon = state.filters.artOnly
       ? list.filter(item => !item.thumb && matchesQuery(item) &&
+          (!state.filters.favoritesOnly || state.wishlist.has((state.cosmetic === "skins" ? "skin:" : "scenery:") + item.id)) &&
           (state.cosmetic === "skins"
             ? (state.filters.hero === "all" || item.hero === state.filters.hero) &&
               (state.filters.source === "all" || item.source === state.filters.source) &&
@@ -814,13 +832,13 @@
         <div><dt>Hero</dt><dd>${esc(hero ? hero.name : "Unknown")}</dd></div>
         <div><dt>Release date</dt><dd>${esc(skin.released || "Not on file yet")}</dd></div>
         <div><dt>Season</dt><dd>${esc(skin.season || "Not listed yet")}</dd></div>
-        <div><dt>Price</dt><dd>${esc(skin.priceTier || "Not verified yet")}</dd></div>
+        <div><dt>Price</dt><dd>${esc(skin.priceTier || "Not listed yet")}</dd></div>
         <div><dt>How to get it</dt><dd>${esc(skin.source || skin.obtainable || "Not listed yet")}</dd></div>
-        <div><dt>Availability</dt><dd>${esc(skin.obtainable || skin.availability || "Not confirmed — this skin may no longer be in the shop")}</dd></div>
+        <div><dt>Availability</dt><dd>${esc(skin.obtainable || skin.availability || "Not listed yet — check the in-game shop for current availability")}</dd></div>
         <div><dt>Rarity</dt><dd>${esc(skin.rarity || "Not listed yet")}</dd></div>
+        <div><dt>Verification</dt><dd>${esc(skin.verification || "art-only")} · ${skin.verified ? "verified" : "not independently verified"} · checked ${esc(skin.lastChecked || state.meta.verifiedOn || "not recorded")}</dd></div>
       </dl>
       <p class="pdx-note">In-game price varies by region. This archive never links to a purchase: open the game's own shop to see today's offer.</p>
-      ${skin.verified === false ? '<span class="verify-chip">Details not verified yet</span>' : ""}
       <button class="pdx-btn pdx-btn--wood" type="button" data-close-sheet style="justify-self:start">Back to skins</button>`;
     openDialog($("#skinSheet"), ".pdx-sheet__bar [data-close-sheet]");
   }
@@ -839,9 +857,9 @@
     $("#sceneryDetails").innerHTML = `
       ${cardArt}
       <p><b>Release date:</b> ${esc(scenery.released || "Not on file yet")} · <b>Season:</b> ${esc(scenery.season || "Not listed yet")}</p>
-      <p><b>Price:</b> ${esc(scenery.priceTier || "Not verified yet")} · <b>Source:</b> ${esc(scenery.source || "Not listed yet")}</p>
+      <p><b>Price:</b> ${esc(scenery.priceTier || "Not listed yet")} · <b>Source:</b> ${esc(scenery.source || "Not listed yet")}</p>
+      <p><b>Verification:</b> ${esc(scenery.verification || "art-only")} · ${scenery.verified ? "verified" : "not independently verified"} · checked ${esc(scenery.lastChecked || state.meta.verifiedOn || "not recorded")}</p>
       <p>In-game price varies by region, and sceneries rotate in and out of the shop.</p>
-      ${scenery.verified === false ? '<p>Scenery details are not verified yet.</p>' : ""}
       <button class="pdx-btn pdx-btn--wood" type="button" data-close-scenery>Back to Scenery Shop</button>`;
     openDialog($("#sceneryView"), "[data-close-scenery]");
   }
@@ -911,9 +929,15 @@
       if (target.closest("[data-close-sheet]")) { closeDialog($("#skinSheet")); return; }
       if (target.closest("[data-close-scenery]")) { closeDialog($("#sceneryView")); return; }
 
+      if (target.closest("[data-filter-favorites]")) {
+        state.filters.favoritesOnly = !state.filters.favoritesOnly;
+        renderCosmetics();
+        return;
+      }
+
       if (target.closest("[data-filter-reset]")) {
         state.query = "";
-        state.filters = { hero: "all", source: "all", season: "all", rarity: "all", artOnly: true };
+        state.filters = { hero: "all", source: "all", season: "all", rarity: "all", artOnly: true, favoritesOnly: false };
         renderCosmetics();
         return;
       }
@@ -958,6 +982,13 @@
     });
 
     document.addEventListener("keydown", event => {
+      const wish = event.target instanceof Element ? event.target.closest("[data-wishlist]") : null;
+      if (wish && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleWishlist(wish.dataset.wishlist, wish.dataset.wishlistId);
+        return;
+      }
       if (event.key === "Escape") {
         if (!$("#skinSheet").hidden) { closeDialog($("#skinSheet")); return; }
         if (!$("#sceneryView").hidden) { closeDialog($("#sceneryView")); return; }
@@ -1021,9 +1052,9 @@
       ? (state.cosmetic === "skins"
         ? `<div class="skin-grid">${results.map(skin => skinCard(skin)).join("")}</div>`
         : `<div class="scenery-grid">${results.map(sceneryCard).join("")}</div>`)
-      : `<div class="pdx-empty"><b>Nothing matches those filters</b>
-          <p class="pdx-note">Try a shorter search or clear the filters.</p>
-          <button class="pdx-btn" type="button" data-filter-reset>Clear filters</button></div>`;
+      : `<div class="pdx-empty"><b>${state.filters.favoritesOnly ? `No saved ${unit}s yet` : "Nothing matches those filters"}</b>
+          <p class="pdx-note">${state.filters.favoritesOnly ? `Tap the heart on any ${unit} to save it here.` : "Try a shorter search or clear the filters."}</p>
+          <button class="pdx-btn" type="button" data-filter-reset>${state.filters.favoritesOnly ? "Show all" : "Clear filters"}</button></div>`;
   }
 
   function init() {
@@ -1035,14 +1066,3 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();
-
-document.addEventListener("keydown", event => {
-  if (event.key !== "Enter" && event.key !== " ") return;
-  const target = event.target;
-  if (!(target instanceof Element)) return;
-  const wish = target.closest("[data-wishlist]");
-  if (!wish) return;
-  event.preventDefault();
-  event.stopPropagation();
-  toggleWishlist(wish.dataset.wishlist, wish.dataset.wishlistId);
-});

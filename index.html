@@ -13,10 +13,10 @@
   <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
-  <link rel="stylesheet" href="./assets/css/components.css?v=5a8ea9a5">
+  <link rel="stylesheet" href="./assets/css/components.css?v=36eccb86">
   <link rel="stylesheet" href="./assets/css/chrome.css?v=6070de34">
   <script src="./assets/js/media.js?v=603ecc81" defer></script>
-  <link rel="stylesheet" href="./assets/css/home.css?v=363ff9ac">
+  <link rel="stylesheet" href="./assets/css/home.css?v=2b24343e">
   <link rel="stylesheet" href="./assets/css/villager.css?v=395c0f34">
 </head>
 <body class="home-page" data-guide="home" data-page="home">
@@ -31,7 +31,7 @@
   <header class="site-header" data-chrome-header>
     <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
   </header>
-  <script src="./assets/js/chrome.js?v=092cac6c"></script>
+  <script src="./assets/js/chrome.js?v=15c1a5b1"></script>
 
   <main id="home">
     <section class="hero">
@@ -52,13 +52,13 @@
         <div class="hero-orbit" aria-hidden="true"></div>
         <div class="hero-orbit orbit-two" aria-hidden="true"></div>
         <div class="hero-sun" aria-hidden="true"></div>
-        <div class="castle" aria-hidden="true">
-          <div class="castle-flag">⚑</div>
-          <div class="tower tower-left"><i></i></div>
-          <div class="tower tower-right"><i></i></div>
-          <div class="castle-roof"></div>
-          <div class="castle-body"><div class="castle-door"></div><div class="castle-window"></div></div>
-          <div class="castle-base"></div>
+        <div class="hero-showcase" id="heroShowcase" aria-label="Rotating heroes and hero skins">
+          <img id="heroShowcaseImg" src="./assets/heroes/archer-queen.webp" alt="Archer Queen" width="284" height="284" loading="eager" decoding="async">
+          <div class="hero-showcase__caption" id="heroShowcaseCaption">Archer Queen</div>
+          <div class="hero-showcase__controls">
+            <button type="button" id="heroShowcasePrev" aria-label="Previous hero or skin">‹</button>
+            <button type="button" id="heroShowcaseNext" aria-label="Next hero or skin">›</button>
+          </div>
         </div>
         <div class="hero-ground" aria-hidden="true"></div>
         <div class="floating-tag tag-top">Plan your next win</div>
@@ -70,7 +70,7 @@
 
     <section class="banner" aria-label="PekkaDex highlights" data-banner>
       <div class="banner__viewport">
-        <article class="banner__slide is-active" data-slide aria-roledescription="slide" aria-label="Highlight 1 of 3">
+        <article class="banner__slide is-active" data-slide aria-roledescription="slide" aria-label="Highlight 1 of 2">
           <div class="banner__copy">
             <span class="banner__kicker">Featured archive</span>
             <h2>Every hero, every skin, one archive</h2>
@@ -81,7 +81,7 @@
             <img src="./assets/heroes/archer-queen.webp" alt="Archer Queen portrait from the PekkaDex archive" width="284" height="284" loading="eager" decoding="async">
           </div>
         </article>
-        <article class="banner__slide" data-slide hidden aria-roledescription="slide" aria-label="Highlight 2 of 3">
+        <article class="banner__slide" data-slide hidden aria-roledescription="slide" aria-label="Highlight 2 of 2">
           <div class="banner__copy">
             <span class="banner__kicker">Plan the grind</span>
             <h2>Know the wait before you start</h2>
@@ -90,17 +90,6 @@
           </div>
           <div class="banner__art">
             <img src="./assets/heroes/grand-warden.svg" alt="Grand Warden portrait from the PekkaDex archive" width="284" height="284" loading="lazy" decoding="async">
-          </div>
-        </article>
-        <article class="banner__slide" data-slide hidden aria-roledescription="slide" aria-label="Highlight 3 of 3">
-          <div class="banner__copy">
-            <span class="banner__kicker">Attack Academy</span>
-            <h2>A plan for every Town Hall</h2>
-            <p>Ranked attacks with an entry route, ability timing and the risks to watch — plus guides for Queen Walks and the rest of the toolkit.</p>
-            <a class="pdx-btn pdx-btn--sm" href="./attack-guides.html">Browse Attack Guides</a>
-          </div>
-          <div class="banner__art">
-            <img src="./assets/heroes/barbarian-king.webp" alt="Barbarian King portrait from the PekkaDex archive" width="284" height="284" loading="lazy" decoding="async">
           </div>
         </article>
       </div>
@@ -174,6 +163,7 @@
         <span class="section-badge">Community</span>
       </div>
       <div class="auth-panel">
+        <button class="auth-close" id="authClose" type="button" aria-label="Back to sign-in options" hidden>×</button>
         <div id="authMethodScreen">
           <div class="auth-emblem" aria-hidden="true"><svg class="pdx-ico" width="28" height="28" focusable="false"><use href="./assets/icons/icons.svg#i-heroes"></use></svg></div>
           <h3>Welcome to PekkaDex</h3>
@@ -409,6 +399,8 @@
       <a href="./bases.html">Base Library</a>
       <a href="./armies.html">Army Library</a>
       <a href="./heroes.html">Heroes</a>
+      <a href="./reference.html">Game Reference</a>
+      <a href="./sources.html">Sources &amp; Licenses</a>
     </div>
     <small class="copyright">© <span id="year"></span> PekkaDex. All game trademarks belong to their respective owners.</small>
   </footer>
@@ -427,15 +419,15 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/js/supabase-config.js?v=f3dfcc9a"></script>
   <script src="./assets/js/sync.js?v=dedc1d6e"></script>
-  <script src="./assets/js/art-data.js?v=da8bb871"></script>
+  <script src="./assets/js/art-data.js?v=76663bdd"></script>
   <script src="./assets/js/name-fold.js?v=d08912b4"></script>
   <script src="./assets/js/player-search.js?v=c058e3c3"></script>
   <script src="./assets/js/timers.js?v=921383de"></script>
   <script src="./assets/js/app.js?v=a7672fa5"></script>
   <script src="./assets/js/attacks.js?v=2543d23d"></script>
-  <script src="./assets/js/profile-nav.js?v=d52dbf44"></script>
-  <script src="./assets/js/auth.js?v=d96030e2"></script>
+  <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
+  <script src="./assets/js/auth.js?v=f820b7e7"></script>
   <script src="./assets/js/villager.js?v=dd6d3a2a"></script>
-  <script src="./assets/js/home.js?v=3a9d8eca" defer></script>
+  <script src="./assets/js/home.js?v=48def468" defer></script>
 </body>
 </html>

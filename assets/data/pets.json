@@ -45,7 +45,11 @@
       }
     ],
     "verified": true,
-    "notes": "Supplied by the site owner; not re-checked against the game this session."
+    "notes": "Supplied by the site owner; not re-checked against the game this session.",
+    "verification": "owner-supplied",
+    "lastChecked": "2026-11-28",
+    "source": "Site owner",
+    "sourceUrl": null
   },
   "featured": {
     "id": "lassi",
@@ -84,7 +88,11 @@
       }
     ],
     "notes": "Stat line supplied by the site owner. No level-by-level table is on file.",
-    "art": null
+    "art": null,
+    "verification": "owner-supplied",
+    "lastChecked": "2026-11-28",
+    "source": "Site owner",
+    "sourceUrl": null
   },
   "pets": [
     {
@@ -95,7 +103,11 @@
       "verified": true,
       "detail": "Full stat line above.",
       "art": null,
-      "artMissing": true
+      "artMissing": true,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     },
     {
       "id": "electro-owl",
@@ -105,7 +117,11 @@
       "verified": false,
       "notes": "Name and unlock order only. Air/ranged behaviour and all stat values are not on file.",
       "art": "./assets/pets/hero-pet-hv-electro-owl.webp",
-      "artMissing": false
+      "artMissing": false,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     },
     {
       "id": "mighty-yak",
@@ -115,7 +131,11 @@
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
       "art": "./assets/pets/hero-pet-hv-mighty-yak-2-grass.webp",
-      "artMissing": false
+      "artMissing": false,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     },
     {
       "id": "unicorn",
@@ -125,7 +145,11 @@
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
       "art": "./assets/pets/hero-pet-hv-unicorn-2-grass.webp",
-      "artMissing": false
+      "artMissing": false,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     },
     {
       "id": "frosty",
@@ -135,7 +159,11 @@
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
       "art": "./assets/pets/hero-pet-hv-frosty-3-grass.webp",
-      "artMissing": false
+      "artMissing": false,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     },
     {
       "id": "diggy",
@@ -145,7 +173,11 @@
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
       "art": "./assets/pets/hero-pet-hv-diggy-2.webp",
-      "artMissing": false
+      "artMissing": false,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     },
     {
       "id": "poison-lizard",
@@ -155,7 +187,11 @@
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
       "art": "./assets/pets/hero-pet-hv-poison-lizard-2.webp",
-      "artMissing": false
+      "artMissing": false,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     },
     {
       "id": "phoenix",
@@ -165,7 +201,11 @@
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
       "art": "./assets/pets/hero-pet-hv-phoenix-1-grass.webp",
-      "artMissing": false
+      "artMissing": false,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     },
     {
       "id": "spirit-fox",
@@ -175,7 +215,11 @@
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
       "art": "./assets/pets/hero-pet-hv-spirit-fox-shadow.webp",
-      "artMissing": false
+      "artMissing": false,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     },
     {
       "id": "angry-jelly",
@@ -185,7 +229,11 @@
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
       "art": "./assets/pets/hero-pet-hv-angry-jelly-03.webp",
-      "artMissing": false
+      "artMissing": false,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     },
     {
       "id": "sneezy",
@@ -195,7 +243,11 @@
       "verified": false,
       "notes": "Name and unlock order only; stats not on file.",
       "art": "./assets/pets/icon-hv-hero-pets-sneezy.webp",
-      "artMissing": false
+      "artMissing": false,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     },
     {
       "id": "unconfirmed-th18",
@@ -205,7 +257,11 @@
       "verified": false,
       "notes": "The owner's material says Town Hall 18 adds one more pet, but its name is not confirmed, so it is left unnamed.",
       "art": null,
-      "artMissing": true
+      "artMissing": true,
+      "verification": "owner-supplied",
+      "lastChecked": "2026-11-28",
+      "source": "Site owner and PekkaDex pet summaries",
+      "sourceUrl": null
     }
   ],
   "pairings": {
@@ -256,6 +312,14 @@
         ],
         "reason": "A melee hero benefits from a second body taking hits beside him."
       }
-    ]
-  }
+    ],
+    "verification": "community-summary",
+    "lastChecked": "2026-11-28",
+    "source": "PekkaDex community pairings",
+    "sourceUrl": null
+  },
+  "lastChecked": "2026-11-28",
+  "verification": "owner-supplied",
+  "source": "Site owner and PekkaDex pet summaries",
+  "sourceUrl": null
 }
