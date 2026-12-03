@@ -95,6 +95,14 @@ Existing tables already use owner-only RLS:
 - Local development may use `http://localhost:3000` or `http://127.0.0.1:3000`.
 - No frontend code should hardcode `localhost` as a production redirect.
 
+## 7b. Development-only auth diagnostics
+
+The frontend renders an `Auth diagnostics (development only)` panel only when
+`window.location.hostname` is `localhost`, `127.0.0.1`, or `::1`. It uses the
+existing `window.supabaseClient` instance and never displays access tokens,
+refresh tokens, service-role keys, passwords, or other private credentials.
+It is not rendered on GitHub Pages or any other production host.
+
 ## 8. Verification checklist
 
 After dashboard configuration:

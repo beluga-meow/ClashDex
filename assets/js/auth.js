@@ -6,6 +6,12 @@
   const screens = { method: $("authMethodScreen"), email: $("authEmailScreen"), otp: $("authOtpScreen"), in: $("authLoggedIn") };
   const panel = document.querySelector("#account .auth-panel");
   let email = "", mode = "signup", cool = 0, timer = 0;
+  let sendingCode = false, verifyingCode = false, loggingOut = false;
+  const isDevHost = () => {
+    const h = window.location.hostname || "";
+    return h === "localhost" || h === "127.0.0.1" || h === "::1";
+  };
+  const diag = { lastError: "", otpResult: "none", authState: "unknown" };
   const PRODUCTION_SITE_URL = "https://beluga-meow.github.io/ClashDex/";
   const authRedirectUrl = () => {
     const origin = window.location.origin || "";
@@ -189,8 +195,13 @@
     b.disabled = true;
   }
   async function send(btn) {
+    if (sendingCode) return;
+    sendingCode = true;
     if (btn) btn.disabled = true;
     say("Sending your code…");
+    diag.lastError = "";
+    diag.otpResult = "requesting";
+    renderDiagnostics();
     try {
       const { error } = await withTimeout(
         client.auth.signInWithOtp({ email, options: { shouldCreateUser: mode === "signup", emailRedirectTo: authRedirectUrl() } }),
@@ -200,12 +211,63 @@
       if (error) throw error;
       $("authPendingEmail").textContent = email; $("authOtp").value = "";
       show("otp"); startCooldown();
+      diag.otpResult = "sent";
+      diag.authState = "otp-sent";
       say("Code sent. Check your inbox and spam folder.");
-    } catch (e) { say(friendly(e)); }
-    finally { if (btn) btn.disabled = false; }
+    } catch (e) {
+      const msg = friendly(e);
+      diag.lastError = msg;
+      diag.otpResult = "request-failed";
+      diag.authState = "error";
+      say(msg);
+    } finally {
+      sendingCode = false;
+      if (btn) btn.disabled = false;
+      renderDiagnostics();
+    }
+  }
+
+  function renderDiagnostics() {
+    if (!isDevHost()) return;
+    const box = document.getElementById("pdxAuthDiagnostics");
+    if (!box) return;
+    (async () => {
+      let session = null;
+      try { const { data } = await client.auth.getSession(); session = data && data.session; }
+      catch (e) { diag.lastError = (e && e.message) || diag.lastError; }
+      const user = session && session.user;
+      const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+      set("diagSession", session ? "true" : "false");
+      set("diagUserId", user ? user.id : "—");
+      set("diagEmail", user ? (user.email || "—") : "—");
+      set("diagState", diag.authState);
+      set("diagPersistence", "localStorage (persistSession: true)");
+      set("diagLastError", diag.lastError || "none");
+      set("diagOtpResult", diag.otpResult);
+    })();
+  }
+
+  function createDiagnosticsPanel() {
+    if (!isDevHost()) return;
+    const host = document.querySelector("#account .auth-panel");
+    if (!host || document.getElementById("pdxAuthDiagnostics")) return;
+    const box = document.createElement("div");
+    box.id = "pdxAuthDiagnostics";
+    box.style.cssText = "margin-top:12px;padding:10px;border:1px dashed #8a6a3a;border-radius:8px;background:#fff8e6;font-size:12px;color:#2b1d0e;";
+    box.innerHTML = '<strong>Auth diagnostics (development only)</strong>' +
+      '<div>Session authenticated: <span id="diagSession">—</span></div>' +
+      '<div>User ID: <span id="diagUserId">—</span></div>' +
+      '<div>Email: <span id="diagEmail">—</span></div>' +
+      '<div>Auth state: <span id="diagState">—</span></div>' +
+      '<div>Session persistence: <span id="diagPersistence">—</span></div>' +
+      '<div>Last auth error: <span id="diagLastError">—</span></div>' +
+      '<div>OTP verification result: <span id="diagOtpResult">—</span></div>';
+    host.appendChild(box);
   }
 
   buildGameScreen();
+  createDiagnosticsPanel();
+  renderDiagnostics();
   const authClose = $("authClose");
   if (authClose) authClose.addEventListener("click", () => { show("method"); say(""); });
   $("authGameButton").addEventListener("click", () => { show("game"); say(""); });
@@ -225,9 +287,14 @@
   });
   $("authOtpForm").addEventListener("submit", async e => {
     e.preventDefault();
+    if (verifyingCode) return;
     const token = $("authOtp").value.replace(/\s/g, ""), b = $("authVerifyButton");
     if (!/^\d{6}$/.test(token)) return say("Enter the 6-digit code from your email.");
+    verifyingCode = true;
     b.disabled = true; b.textContent = "Checking…"; say("Checking your code…");
+    diag.lastError = "";
+    diag.otpResult = "verifying";
+    renderDiagnostics();
     try {
       const { data, error } = await withTimeout(
         client.auth.verifyOtp({ email, token, type: "email" }),
@@ -243,21 +310,45 @@
       } catch (_) { /* Profile storage is optional; auth session is authoritative. */ }
       const existing = window.PDXIdentity && window.PDXIdentity.read();
       if (!existing) window.PDXIdentity.write({ tag: "", name: email.split("@")[0], kind: "email" });
+      diag.otpResult = "verified";
+      diag.authState = "authenticated";
       say("You're in. Welcome to PekkaDex!");
       session(data.session);
-    } catch (er) { say(friendly(er)); }
-    finally { b.disabled = false; b.textContent = "Continue"; }
+    } catch (er) {
+      const msg = friendly(er);
+      diag.lastError = msg;
+      diag.otpResult = "failed";
+      diag.authState = "error";
+      say(msg);
+    } finally {
+      verifyingCode = false;
+      b.disabled = false; b.textContent = "Continue";
+      renderDiagnostics();
+    }
   });
-  $("authResend").addEventListener("click", () => { if (cool <= 0) send(null); });
+  $("authResend").addEventListener("click", () => { if (cool <= 0 && !sendingCode) send(null); });
   $("authOtpBack").addEventListener("click", () => { show("email"); say(""); });
   $("authLogout").addEventListener("click", async () => {
+    if (loggingOut) return;
+    loggingOut = true;
     /* Clear the device identity first so the auth-state callback below cannot
        re-show the signed-in card after the session disappears. */
     if (window.PDXIdentity) window.PDXIdentity.clear();
     const { error } = await client.auth.signOut();
-    if (error) return say(friendly(error));
+    if (error) {
+      const msg = friendly(error);
+      diag.lastError = msg;
+      say(msg);
+      loggingOut = false;
+      renderDiagnostics();
+      return;
+    }
+    diag.authState = "signed-out";
+    diag.otpResult = "none";
     const panel = $("authGameScreen"); if (panel) panel.hidden = true;
     say("You have signed out."); show("method");
+    loggingOut = false;
+    renderDiagnostics();
   });
 
   /* Player tag save on the signed-in card */
@@ -283,8 +374,21 @@
     }
   });
 
-  client.auth.onAuthStateChange((_e, s) => session(s));
-  client.auth.getSession().then(r => session(r.data && r.data.session)).catch(() => session(null));
+  client.auth.onAuthStateChange((_e, s) => {
+    diag.authState = s ? "authenticated" : "signed-out";
+    renderDiagnostics();
+    session(s);
+  });
+  client.auth.getSession().then(r => {
+    const s = r && r.data && r.data.session;
+    diag.authState = s ? "authenticated" : "signed-out";
+    renderDiagnostics();
+    session(s);
+  }).catch(() => {
+    diag.authState = "error";
+    renderDiagnostics();
+    session(null);
+  });
 
   /* Profile page buttons link here with ?signin=game or ?signin=email. */
   const intent = (new URLSearchParams(location.search).get("signin") || "").toLowerCase();
