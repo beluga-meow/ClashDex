@@ -236,7 +236,7 @@
     sections.forEach(section => io.observe(section));
   }
 
-  /* ---------------------------------------------------------- hero showcase */
+    /* ---------------------------------------------------------- hero showcase */
   async function setupHeroShowcase() {
     const img = $("#heroShowcaseImg");
     const caption = $("#heroShowcaseCaption");
@@ -246,7 +246,7 @@
     try {
       const skins = await fetchJSON("./assets/data/skins.json");
       items = (skins.skins || [])
-        .filter(item => item.art)
+        .filter(item => item && item.art)
         .map(item => ({ name: item.name, art: item.art, hero: HERO_NAMES[item.hero] || "Hero" }));
     } catch (error) {
       try { console.warn("[PekkaDex] hero showcase unavailable:", error.message); } catch (_) {}
@@ -254,20 +254,41 @@
     if (!items.length) {
       items = [{ name: "Archer Queen", art: "./assets/heroes/archer-queen.webp", hero: "Archer Queen" }];
     }
+    // Shuffle the full available set once; keep a stable order for this page load.
+    const shuffled = items.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    items = shuffled;
+
+    const sameEntry = (a, b) => Boolean(a && b && (a.art === b.art || a.name === b.name));
     let index = 0;
     let timer = 0;
     let paused = reduceMotion();
     const show = next => {
-      index = (next + items.length) % items.length;
+      if (!items.length) return;
+      let target = (next + items.length) % items.length;
+      // Avoid showing the same skin twice in a row when more than one entry exists.
+      if (items.length > 1 && target !== index && sameEntry(items[target], items[index])) {
+        target = (target + 1) % items.length;
+      }
+      index = target;
       const item = items[index];
       img.src = item.art;
       img.alt = item.name + " skin";
       caption.textContent = item.name + " · " + item.hero;
     };
+    img.addEventListener("error", () => {
+      if (items.length <= 1) return;
+      items.splice(index, 1);
+      if (index >= items.length) index = 0;
+      show(index);
+    });
     const stop = () => { if (timer) { clearInterval(timer); timer = 0; } };
     const startTimer = () => {
       if (timer || paused || document.hidden) return;
-      timer = window.setInterval(() => show(index + 1), 4500);
+      timer = window.setInterval(() => show(index + 1), 4000);
     };
     const setPaused = value => {
       paused = value;

@@ -31,7 +31,7 @@
     query: "",
     heroQuery: "",
     heroTarget: "all",
-    filters: { hero: "all", source: "all", season: "all", rarity: "all", artOnly: true, favoritesOnly: false },
+    filters: { hero: "all", artOnly: true, favoritesOnly: false },
     loadout: {},
   };
 
@@ -607,9 +607,6 @@
             aria-label="Search ${state.cosmetic === "skins" ? "skins" : "sceneries"} by name">
         </label>
         ${state.cosmetic === "skins" ? selectMarkup("filterHero", "Hero", "All", options.hero, id => (heroById(id) || {}).name || id) : ""}
-        ${selectMarkup("filterSource", "Source", "All", options.source)}
-        ${selectMarkup("filterSeason", "Season", "All", options.season)}
-        ${state.cosmetic === "skins" ? selectMarkup("filterRarity", "Rarity", "All", options.rarity) : ""}
       </div>
       <div class="filter-bar__row">
         <label class="pdx-check"><input type="checkbox" id="filterArtOnly" ${state.filters.artOnly ? "checked" : ""}> Only entries with art</label>
@@ -617,12 +614,10 @@
           ${heartMarkup()}<span>Favorites ${saved}</span>
         </button>
         <button class="pdx-btn pdx-btn--wood filter-clear" type="button" data-filter-reset>Clear filters</button>
-        <p class="gallery-note">${withArt} of ${list.length} have art on file; the rest keep a labelled silhouette. ${options.source.length || options.season.length
-          ? "Filters apply as you type."
-          : `Season, source and rarity are not confirmed for these entries yet, so only the name${state.cosmetic === "skins" ? ", hero" : ""} and art filters do anything.`}</p>
+        <p class="gallery-note">${withArt} of ${list.length} have art on file; the rest keep a labelled silhouette. Filters apply as you type.</p>
       </div>`;
 
-    const map = { filterHero: "hero", filterSource: "source", filterSeason: "season", filterRarity: "rarity" };
+    const map = { filterHero: "hero" };
     Object.keys(map).forEach(id => {
       const node = document.getElementById(id);
       if (node && state.filters[map[id]] !== "all") node.value = state.filters[map[id]];
@@ -642,9 +637,6 @@
       (!state.filters.artOnly || Boolean(skin.thumb)) &&
       (!state.filters.favoritesOnly || state.wishlist.has("skin:" + skin.id)) &&
       (state.filters.hero === "all" || skin.hero === state.filters.hero) &&
-      (state.filters.source === "all" || skin.source === state.filters.source) &&
-      (state.filters.season === "all" || skin.season === state.filters.season) &&
-      (state.filters.rarity === "all" || skin.rarity === state.filters.rarity) &&
       matchesQuery(skin));
   }
 
@@ -652,8 +644,6 @@
     return state.data.sceneries.filter(scenery =>
       (!state.filters.artOnly || Boolean(scenery.thumb)) &&
       (!state.filters.favoritesOnly || state.wishlist.has("scenery:" + scenery.id)) &&
-      (state.filters.source === "all" || scenery.source === state.filters.source) &&
-      (state.filters.season === "all" || scenery.season === state.filters.season) &&
       matchesQuery(scenery));
   }
 
@@ -937,7 +927,7 @@
 
       if (target.closest("[data-filter-reset]")) {
         state.query = "";
-        state.filters = { hero: "all", source: "all", season: "all", rarity: "all", artOnly: true, favoritesOnly: false };
+        state.filters = { hero: "all", artOnly: true, favoritesOnly: false };
         renderCosmetics();
         return;
       }
@@ -974,7 +964,7 @@
         return;
       }
       if (!(select instanceof HTMLSelectElement)) return;
-      const map = { filterHero: "hero", filterSource: "source", filterSeason: "season", filterRarity: "rarity" };
+      const map = { filterHero: "hero" };
       const key = map[select.id];
       if (!key) return;
       state.filters[key] = select.value;
