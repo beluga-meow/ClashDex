@@ -33,7 +33,7 @@
 .profile-head-copy{flex:1 1 260px;min-width:0}
 .profile-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
 .profile-tag{padding:3px 10px;border-radius:999px;border:2px solid var(--c-wood-400);background:var(--c-paper-50);font:400 13px var(--font-display);color:var(--c-ink)}
-.profile-tag.th{background:linear-gradient(var(--c-gold-300),var(--c-gold-500));border-color:var(--c-gold-700);color:var(--c-ink)}
+.profile-tag.th{background:linear-gradient(var(--c-gold-300),var(--c-gold-500));border-color:var(--c-gold-700);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
 .profile-state{padding:3px 10px;border-radius:999px;border:2px solid #8cc24f;background:#e8f6d4;font-size:12px;font-weight:900;color:#3f6a14;letter-spacing:.3px;text-transform:uppercase}
 .profile-state.unverified{border-color:#e0a872;background:#fff0d6;color:#8a5a12}
 .profile-sub{margin:8px 0 0;color:var(--c-ink-2);font-size:13.5px;line-height:1.5}
@@ -41,9 +41,9 @@
 
 /* tabs */
 .profile-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.profile-tabs button{min-height:48px;padding:8px 6px;border:3px solid var(--c-wood-900);border-radius:13px;background:linear-gradient(var(--c-wood-400),var(--c-wood-500));color:#ffeab8;
+.profile-tabs button{min-height:48px;padding:8px 6px;border:3px solid var(--c-wood-900);border-radius:13px;background:linear-gradient(var(--c-wood-400),var(--c-wood-500));
   font:400 15px var(--font-display);text-shadow:0 2px 0 var(--c-wood-900);box-shadow:0 4px 0 var(--c-wood-900),inset 0 2px rgba(255,255,255,.22)}
-.profile-tabs button.is-active{background:linear-gradient(var(--c-gold-300),var(--c-gold-500));color:var(--c-ink);border-color:var(--c-wood-700);text-shadow:none;box-shadow:0 4px 0 #9b6810,inset 0 2px rgba(255,255,255,.6)}
+.profile-tabs button.is-active{background:linear-gradient(var(--c-gold-300),var(--c-gold-500));color:#fff;border-color:var(--c-wood-700);text-shadow:0 1px 0 rgba(0,0,0,.35);box-shadow:0 4px 0 #9b6810,inset 0 2px rgba(255,255,255,.6)}
 .profile-tabs button:focus-visible{outline:var(--focus);outline-offset:2px}
 
 /* stats */
@@ -103,7 +103,7 @@
 .tag-form label{flex:1 1 220px;min-width:0}
 .tag-form .pdx-btn{flex:0 0 auto}
 .account-danger{margin-top:6px;padding:12px;border:2px dashed #ddb3a3;border-radius:13px;background:#fff6f2}
-.legend-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:2px solid var(--c-gold-700);background:linear-gradient(var(--c-gold-300),var(--c-gold-500));font:400 13px var(--font-display);color:var(--c-ink)}
+.legend-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:2px solid var(--c-gold-700);background:linear-gradient(var(--c-gold-300),var(--c-gold-500));font:400 13px var(--font-display);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
 
 @media(max-width:780px){
   .profile-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}

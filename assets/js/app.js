@@ -294,6 +294,7 @@
       stat("🎁 Donated", p.donations) + stat("📥 Received", p.donationsReceived) + "</div>" +
       (heroes.length ? '<h4 class="cx-sub">Heroes</h4><div class="cx-heroes">' + heroes.map(heroRow).join("") + "</div>" : "") +
       '<div class="cx-actions"><button class="cx-btn gold sm" type="button" data-copy="' + esc(p.tag) + '">Copy tag</button>' +
+      '<button class="cx-btn blue sm" type="button" data-fav="' + esc(p.tag) + '" data-favname="' + esc(p.name) + '">' + (favHas(p.tag) ? '★ Saved' : '☆ Save') + '</button>' +
       '<a class="cx-btn green sm" href="' + esc(gameLink("OpenPlayerProfile", p.tag)) + '" target="_blank" rel="noopener noreferrer">Open in game</a></div></article>';
   }
 
@@ -333,9 +334,11 @@
     const th = thOptions("All Town Halls");
     const box = div("cx-panel cx-app", "cxFinder");
     box.innerHTML =
-      '<div class="cx-tabs cx-tabs2" role="tablist" aria-label="Search type">' +
+      '<div class="cx-tabs cx-tabs4" role="tablist" aria-label="Search type">' +
         '<button type="button" class="cx-tab on" data-tab="players" role="tab" aria-selected="true"><span aria-hidden="true">👤</span>Search players</button>' +
-        '<button type="button" class="cx-tab" data-tab="clans" role="tab" aria-selected="false"><span aria-hidden="true">🛡️</span>Search clans</button></div>' +
+        '<button type="button" class="cx-tab" data-tab="clans" role="tab" aria-selected="false"><span aria-hidden="true">🛡️</span>Search clans</button>' +
+        '<button type="button" class="cx-tab" data-tab="favorites" role="tab" aria-selected="false"><span aria-hidden="true">⭐</span>Favorites</button>' +
+        '<button type="button" class="cx-tab" data-tab="compare" role="tab" aria-selected="false"><span aria-hidden="true">⚖️</span>Compare</button></div>' +
       '<form id="cxPlayerForm" novalidate>' +
         '<label class="cx-search"><span class="cx-sr">Player name or tag</span><i aria-hidden="true">🔍</i>' +
           '<input id="cxPQ" type="search" maxlength="30" enterkeyhint="search" placeholder="Find a Player (enter Name or #Tag)" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="cxSuggest" aria-expanded="false"></label>' +
@@ -357,6 +360,8 @@
           '<label class="cx-field"><span>Clans I can join with</span><select id="cxCTH">' + th + "</select></label>" +
           '<button type="button" class="cx-close" data-crit-close="cxCCrit">Close</button></div>' +
         '<button class="cx-btn green cx-go" type="submit">Search clan</button></form>' +
+      '<div id="cxFavs" class="cx-favs" hidden></div>' +
+      '<div id="cxCompare" class="cx-compare" hidden></div>' +
       '<p class="cx-coverage" id="cxCoverage" hidden></p>' +
       '<p class="cx-msg" id="cxMsg" aria-live="polite">Type a player name or tag. Add criteria to narrow it down.</p>' +
       '<div class="cx-results" id="cxOut"></div>';
@@ -364,6 +369,100 @@
     const msg = $("#cxMsg", box), out = $("#cxOut", box);
     const coverage = $("#cxCoverage", box), suggest = $("#cxSuggest", box);
     const pForm = $("#cxPlayerForm", box), cForm = $("#cxClanForm", box);
+    const favsEl = $("#cxFavs", box);
+    const compareEl = $("#cxCompare", box);
+    const FAV_KEY = "pdx.favPlayers";
+    function favLoad() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (_) { return []; } }
+    function favSave(list) { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (_) {} }
+    function favHas(tag) { return favLoad().some(f => f.tag === tag); }
+    function favAdd(tag, name) {
+      const list = favLoad();
+      if (list.some(f => f.tag === tag)) return;
+      list.unshift({ tag: tag, name: name || tag, savedAt: new Date().toISOString() });
+      favSave(list);
+    }
+    function favRemove(tag) { favSave(favLoad().filter(f => f.tag !== tag)); }
+    function favNote(text) { say(text, "ok"); }
+    function renderFavs() {
+      const list = favLoad();
+      if (!list.length) {
+        favsEl.innerHTML = '<div class="cx-empty"><p>No saved players yet. Open a player profile and tap ☆ Save.</p></div>';
+        return;
+      }
+      favsEl.innerHTML = '<div class="cx-list">' + list.map(f =>
+        '<div class="cx-row"><div class="grow"><strong>' + esc(f.name) + '</strong><small>' + esc(f.tag) + (f.savedAt ? ' · saved ' + esc(new Date(f.savedAt).toLocaleDateString()) : '') + '</small></div>' +
+        '<button class="cx-btn blue sm" type="button" data-view="' + esc(f.tag) + '">View</button>' +
+        '<button class="cx-btn gold sm" type="button" data-favremove="' + esc(f.tag) + '">Remove</button></div>'
+      ).join("") + '</div>';
+    }
+    favsEl.addEventListener("click", e => {
+      const v = e.target.closest("[data-view]");
+      if (v) { loadPlayer(v.dataset.view); return; }
+      const r = e.target.closest("[data-favremove]");
+      if (r) { favRemove(r.dataset.favremove); renderFavs(); toast("Removed from favorites."); return; }
+    });
+
+    function renderCompareShell() {
+      compareEl.innerHTML =
+        '<form id="cxCompareForm" class="cx-compare__form" novalidate>' +
+        '<label class="cx-field"><span>Player 1 tag</span><input id="cxCmp1" type="search" maxlength="15" placeholder="#ABC123" autocomplete="off"></label>' +
+        '<label class="cx-field"><span>Player 2 tag</span><input id="cxCmp2" type="search" maxlength="15" placeholder="#XYZ789" autocomplete="off"></label>' +
+        '<button class="cx-btn green" type="submit">Compare</button></form>' +
+        '<div id="cxCompareOut" class="cx-compare__out"></div>';
+      const form = $("#cxCompareForm", compareEl);
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const t1 = normTag($("#cxCmp1", compareEl).value.trim());
+        const t2 = normTag($("#cxCmp2", compareEl).value.trim());
+        if (!validTag(t1) || !validTag(t2)) { say("Enter two valid player tags.", "err"); return; }
+        const out = $("#cxCompareOut", compareEl);
+        out.innerHTML = '<p class="cx-msg">Loading profiles…</p>';
+        try {
+          const [p1, p2] = await Promise.all([api("/players/" + encodeURIComponent(t1)), api("/players/" + encodeURIComponent(t2))]);
+          out.innerHTML = buildCompareTable(p1, p2);
+          say("Compared " + p1.name + " and " + p2.name + ".", "ok");
+        } catch (err) {
+          out.innerHTML = '<p class="cx-msg cx-msg--err">' + esc(errText(err)) + '</p>';
+          say(errText(err), "err");
+        }
+      });
+    }
+
+    function buildCompareTable(a, b) {
+      const rows = [
+        ["Name", a.name, b.name, null],
+        ["Tag", a.tag, b.tag, null],
+        ["Town Hall", a.townHallLevel, b.townHallLevel, "high"],
+        ["XP Level", a.expLevel, b.expLevel, "high"],
+        ["Trophies", a.trophies, b.trophies, "high"],
+        ["Best Trophies", a.bestTrophies, b.bestTrophies, "high"],
+        ["War Stars", a.warStars, b.warStars, "high"],
+        ["Attack Wins", a.attackWins, b.attackWins, "high"],
+        ["Defense Wins", a.defenseWins, b.defenseWins, "high"],
+        ["Donated", a.donations, b.donations, "high"],
+        ["Received", a.donationsReceived, b.donationsReceived, "high"],
+        ["Clan", (a.clan && a.clan.name) || "—", (b.clan && b.clan.name) || "—", null],
+        ["Clan Role", roleName(a.role) || "—", roleName(b.role) || "—", null],
+      ];
+      const heroesA = (a.heroes || []).filter(h => h.village === "home");
+      const heroesB = (b.heroes || []).filter(h => h.village === "home");
+      const heroNames = Array.from(new Set(heroesA.concat(heroesB).map(h => h.name)));
+      heroNames.forEach(name => {
+        const ha = heroesA.find(h => h.name === name);
+        const hb = heroesB.find(h => h.name === name);
+        rows.push([name, ha ? ha.level : "—", hb ? hb.level : "—", "high"]);
+      });
+      const html = '<table class="cx-compare__table"><thead><tr><th>Stat</th><th>' + esc(a.name) + '</th><th>' + esc(b.name) + '</th></tr></thead><tbody>' +
+        rows.map(([label, va, vb, mode]) => {
+          let clsA = "", clsB = "";
+          if (mode === "high" && typeof va === "number" && typeof vb === "number") {
+            if (va > vb) clsA = " cx-win";
+            else if (vb > va) clsB = " cx-win";
+          }
+          return '<tr><td>' + esc(label) + '</td><td class="' + clsA.trim() + '">' + esc(va) + '</td><td class="' + clsB.trim() + '">' + esc(vb) + '</td></tr>';
+        }).join("") + '</tbody></table>';
+      return html;
+    }
     const input = $("#cxPQ", box);
     const say = (t, kind) => { msg.textContent = t; msg.className = "cx-msg" + (kind ? " " + kind : ""); };
     const lock = (form, on) => {
@@ -655,8 +754,15 @@
     $$(".cx-tab", box).forEach(b => b.addEventListener("click", () => {
       $$(".cx-tab", box).forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on ? "true" : "false"); });
       const players = b.dataset.tab === "players";
+      const clans = b.dataset.tab === "clans";
+      const favs = b.dataset.tab === "favorites";
+      const compare = b.dataset.tab === "compare";
       pForm.hidden = !players;
-      cForm.hidden = players;
+      cForm.hidden = !clans;
+      favsEl.hidden = !favs;
+      compareEl.hidden = !compare;
+      if (favs) renderFavs();
+      if (compare) renderCompareShell();
       pending = null;
       searchToken++;
       hideSuggest();
@@ -758,6 +864,14 @@
         } catch (err) {
           say(errText(err), "err");
         }
+        return;
+      }
+      const f = e.target.closest("[data-fav]");
+      if (f) {
+        const tag = f.dataset.fav;
+        if (favHas(tag)) { favRemove(tag); toast("Removed from favorites."); }
+        else { favAdd(tag, f.dataset.favname); toast("Saved to favorites."); }
+        f.textContent = favHas(tag) ? "★ Saved" : "☆ Save";
         return;
       }
       const c = e.target.closest("[data-copy]");

@@ -21,7 +21,9 @@
 
   const TH_EXT = { 2: "png", 3: "png", 4: "png", 5: "png", 6: "png", 7: "png", 8: "png", 9: "png", 10: "webp", 11: "webp", 12: "png", 13: "webp", 14: "png", 15: "png", 16: "webp", 17: "webp", 18: "webp", 19: "webp" };
   const thImage = th => (TH_EXT[th] ? `./assets/townhalls/th-${th}.${TH_EXT[th]}` : "");
+  const bhImage = bh => `./assets/builder-halls/bh${bh}_min.jpg`;
 
+  const isBuilder = page === "builderbases";
   const CONFIG = {
     bases: {
       file: "./assets/data/bases.json",
@@ -33,6 +35,19 @@
         ["verified", "Verified links first"],
         ["newest", "TH: high to low"],
         ["oldest", "TH: low to high"],
+        ["name", "Name A to Z"]
+      ]
+    },
+    builderbases: {
+      file: "./assets/data/builder-bases.json",
+      key: "id",
+      param: "base",
+      label: "base layout",
+      plural: "layouts",
+      sorts: [
+        ["verified", "Verified links first"],
+        ["newest", "BH: high to low"],
+        ["oldest", "BH: low to high"],
         ["name", "Name A to Z"]
       ]
     },
@@ -145,7 +160,7 @@
   }
 
   function matches(record) {
-    if (state.th && page === "bases" && String(record.th) !== state.th) return false;
+    if (state.th && (page === "bases" || isBuilder) && String(isBuilder ? record.bh : record.th) !== state.th) return false;
     if (state.th && page === "armies") {
       const level = Number(state.th);
       if (level < record.minTh || level > record.maxTh) return false;
@@ -164,11 +179,12 @@
     const byName = (a, b) => a.name.localeCompare(b.name);
     if (state.sort === "name") return list.sort(byName);
     if (state.sort === "verified") {
-      if (page === "bases") return list.sort((a, b) => Number(b.linkVerified) - Number(a.linkVerified) || b.th - a.th || byName(a, b));
+      if (page === "bases" || isBuilder) { const key = isBuilder ? "bh" : "th"; return list.sort((a, b) => Number(b.linkVerified) - Number(a.linkVerified) || b[key] - a[key] || byName(a, b)); }
       return list.sort((a, b) => Number(b.verified) - Number(a.verified) || b.minTh - a.minTh || byName(a, b));
     }
-    if (page === "bases") {
-      return list.sort((a, b) => (state.sort === "oldest" ? a.th - b.th : b.th - a.th) || byName(a, b));
+    if (page === "bases" || isBuilder) {
+      const key = isBuilder ? "bh" : "th";
+      return list.sort((a, b) => (state.sort === "oldest" ? a[key] - b[key] : b[key] - a[key]) || byName(a, b));
     }
     return list.sort((a, b) => (state.sort === "oldest" ? a.minTh - b.minTh : b.minTh - a.minTh) || byName(a, b));
   }
@@ -188,12 +204,22 @@
     let html = `<button type="button" class="lib-th lib-th--all" data-th="" aria-pressed="${state.th === ""}">
         <b style="font-size:22px;line-height:1">★</b><small>All</small>
       </button>`;
-    for (let level = 19; level >= 1; level--) {
-      const image = thImage(level);
-      html += `<button type="button" class="lib-th" data-th="${level}" aria-pressed="${state.th === String(level)}" aria-label="Town Hall ${level}">
-        ${image ? `<img src="${image}" alt="" width="40" height="40" loading="lazy" decoding="async">` : `<b>TH</b>`}
-        <b>${level}</b><small>TH</small>
-      </button>`;
+    if (isBuilder) {
+      for (let level = 10; level >= 3; level--) {
+        const image = bhImage(level);
+        html += `<button type="button" class="lib-th" data-th="${level}" aria-pressed="${state.th === String(level)}" aria-label="Builder Hall ${level}">
+          ${image ? `<img src="${image}" alt="" width="40" height="40" loading="lazy" decoding="async">` : `<b>BH</b>`}
+          <b>${level}</b><small>BH</small>
+        </button>`;
+      }
+    } else {
+      for (let level = 19; level >= 1; level--) {
+        const image = thImage(level);
+        html += `<button type="button" class="lib-th" data-th="${level}" aria-pressed="${state.th === String(level)}" aria-label="Town Hall ${level}">
+          ${image ? `<img src="${image}" alt="" width="40" height="40" loading="lazy" decoding="async">` : `<b>TH</b>`}
+          <b>${level}</b><small>TH</small>
+        </button>`;
+      }
     }
     wrap.innerHTML = html;
   }
@@ -214,11 +240,13 @@
   }
 
   function media(record) {
-    if (page === "bases") {
-      const image = thImage(record.th);
+    if (page === "bases" || isBuilder) {
+      const key = isBuilder ? "bh" : "th";
+      const prefix = isBuilder ? "BH" : "TH";
+      const image = isBuilder ? bhImage(record.bh) : thImage(record.th);
       return `<div class="lib-card__media">
-        <div class="lib-card__badges"><span class="pdx-badge">TH ${record.th}</span></div>
-        ${image ? `<img src="${image}" alt="Town Hall ${record.th}" width="128" height="128" loading="lazy" decoding="async">` : ""}
+        <div class="lib-card__badges"><span class="pdx-badge">${prefix} ${record[key]}</span></div>
+        ${image ? `<img src="${image}" alt="${prefix} ${record[key]}" width="128" height="128" loading="lazy" decoding="async">` : ""}
       </div>`;
     }
     /* No army or layout screenshots exist in the repository, so the card
@@ -233,11 +261,13 @@
 
   function card(record) {
     const pills = (record.categories || []).slice(0, 2).map(cat => `<span class="lib-pill">${esc(cat)}</span>`).join("");
-    if (page === "bases") {
+    if (page === "bases" || isBuilder) {
+      const key = isBuilder ? "bh" : "th";
+      const prefix = isBuilder ? "BH" : "TH";
       return `<article class="lib-card" data-card="${esc(record.id)}">
         ${media(record)}
         <div class="lib-card__body">
-          <div class="lib-meta"><span class="lib-pill lib-pill--th">TH ${record.th}</span>${pills}</div>
+          <div class="lib-meta"><span class="lib-pill lib-pill--th">${prefix} ${record[key]}</span>${pills}</div>
           <h3 class="lib-card__title">${esc(record.name)}</h3>
           ${record.note ? `<p class="lib-copy">${esc(record.note)}</p>` : ""}
           <span class="lib-flag">Link supplied with the project · not re-tested</span>
@@ -266,14 +296,18 @@
   }
 
   function coverage() {
-    if (page !== "bases") return "";
-    const halls = new Set(state.records.map(record => record.th));
+    if (page !== "bases" && !isBuilder) return "";
+    const key = isBuilder ? "bh" : "th";
+    const maxLevel = isBuilder ? 10 : 19;
+    const minLevel = isBuilder ? 3 : 1;
+    const halls = new Set(state.records.map(record => record[key]));
     const missing = [];
-    for (let level = 19; level >= 1; level--) if (!halls.has(level)) missing.push(level);
+    for (let level = maxLevel; level >= minLevel; level--) if (!halls.has(level)) missing.push(level);
           const checked = state.meta.lastChecked || state.meta.verifiedOn || "not recorded";
+      const prefix = isBuilder ? "BH" : "TH";
       return `Last data check <time datetime="${esc(checked)}">${esc(checked)}</time>. ` +
-      `${state.records.length} linked layouts cover TH${Math.min(...halls)}–TH${Math.max(...halls)}; ` +
-      `no genuine link is on file yet for ${missing.length === 1 ? "TH" : "TH "}${missing.join(", ")}.`;
+      `${state.records.length} linked layouts cover ${prefix}${Math.min(...halls)}–${prefix}${Math.max(...halls)}; ` +
+      `no genuine link is on file yet for ${missing.length === 1 ? prefix : prefix + " "}${missing.join(", ")}.`;
   }
 
   function render() {
@@ -285,10 +319,14 @@
     if (count) count.textContent = `${list.length} ${list.length === 1 ? CONFIG.label : CONFIG.plural}`;
 
     if (!list.length) {
-      const th = state.th ? `TH${state.th}` : "this filter";
-      const baseEmpty = page === "bases"
-        ? `<p class="lib-copy">No genuine layout link is on file for ${esc(th)} yet, so nothing is shown rather than a placeholder. Community libraries to check in the meantime:</p>
+      const th = state.th ? `${isBuilder ? "BH" : "TH"}${state.th}` : "this filter";
+      const sourceUrl = (page === "bases" || isBuilder) && state.th
+        ? (isBuilder ? `https://clashofclans-layouts.com/builder_hall_bases/bh_${state.th}/` : `https://clashofclans-layouts.com/plans/th_${state.th}/`)
+        : (isBuilder ? "https://clashofclans-layouts.com/builder_hall_bases/" : "https://clashofclans-layouts.com/");
+      const baseEmpty = page === "bases" || isBuilder
+        ? `<p class="lib-copy">No curated layout is on file for ${esc(th)} yet, so nothing is shown rather than a placeholder. Browse real layouts for this Town Hall on the community source, or clear the filters:</p>
            <div class="lib-source-links">
+             <a class="pdx-btn pdx-btn--wood" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">Browse ${esc(th)} layouts on clashofclans-layouts.com</a>
              <a class="pdx-btn pdx-btn--wood" href="https://cocbasefinder.com/" target="_blank" rel="noopener noreferrer">CocBaseFinder</a>
            </div>`
         : `<p class="lib-copy">No army is on file for ${esc(th)} yet.${state.cat !== "All" ? ` Nothing in ${esc(state.cat)} matches it.` : ""} Clear a filter, or check the same category at a nearby Town Hall.</p>`;
@@ -309,16 +347,19 @@
   }
 
   function detailBody(record) {
-    if (page === "bases") {
+    if (page === "bases" || isBuilder) {
+      const key = isBuilder ? "bh" : "th";
+      const prefix = isBuilder ? "BH" : "TH";
+      const img = isBuilder ? bhImage(record.bh) : thImage(record.th);
       return `
         <h2 class="lib-sheet__title" id="libDetailHeading">${esc(record.name)}</h2>
         <div class="lib-meta">
-          <span class="lib-pill lib-pill--th">TH ${record.th}</span>
+          <span class="lib-pill lib-pill--th">${prefix} ${record[key]}</span>
           ${(record.categories || []).map(cat => `<span class="lib-pill">${esc(cat)}</span>`).join("")}
           ${(record.tags || []).map(tag => `<span class="lib-pill">${esc(tag)}</span>`).join("")}
         </div>
         <div class="lib-sheet__art">
-          ${thImage(record.th) ? `<img src="${thImage(record.th)}" alt="Town Hall ${record.th} artwork" width="150" height="150" decoding="async">` : ""}
+          ${img ? `<img src="${img}" alt="${prefix} ${record[key]} artwork" width="150" height="150" decoding="async">` : ""}
         </div>
         ${record.note ? `<div class="lib-block"><h4>About this layout</h4><p>${esc(record.note)}</p></div>` : ""}
         <div class="lib-block">
@@ -338,7 +379,7 @@
         <details class="lib-block lib-warn">
           <summary>ⓘ Data notes</summary>
           <ul>${(record.unverified || []).map(item => `<li>${esc(item)}</li>`).join("")}</ul>
-          <p>Layout screenshots are not on file, so Town Hall artwork is shown instead. Links are labelled as supplied rather than re-tested.</p>
+          <p>Layout screenshots are not on file, so ${prefix} artwork is shown instead. Links are labelled as supplied rather than re-tested.</p>
         </details>`;
     }
     return `
@@ -390,7 +431,7 @@
     if (!record || !veil || !body) return;
     lastFocus = document.activeElement;
     state.openId = id;
-    if (titleEl) titleEl.textContent = page === "bases" ? "Base details" : "Army details";
+    if (titleEl) titleEl.textContent = (page === "bases" || isBuilder) ? "Base details" : "Army details";
     body.innerHTML = detailBody(record);
     veil.hidden = false;
     document.body.style.overflow = "hidden";
@@ -423,7 +464,7 @@
   async function copyRecord(record) {
     if (!record) return;
     let text;
-    if (page === "bases") {
+    if (page === "bases" || isBuilder) {
       text = record.link;
     } else {
       text = [
@@ -440,7 +481,7 @@
     }
     const ok = await copyText(text);
     toast(ok
-      ? (page === "bases" ? "Base link copied — paste it in clan chat and tap it to import." : "Army list copied — paste it in clan chat.")
+      ? ((page === "bases" || isBuilder) ? "Base link copied — paste it in clan chat and tap it to import." : "Army list copied — paste it in clan chat.")
       : "Couldn't copy automatically. Select the text and copy it by hand.");
   }
 

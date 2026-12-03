@@ -5,6 +5,16 @@
   "verification": "community-summary",
   "note": "Compositions and tactics are community recommendations, not official data. Siege machines and hero equipment are deliberately left unset where no recommendation is confirmed. Clash of Clans has no public CopyArmy web link, so the library copies the army as text for clan chat instead.",
   "categories": [
+    "Air",
+    "Ground",
+    "Hybrid",
+    "War",
+    "CWL",
+    "Legends League",
+    "Farming",
+    "Trophy Pushing",
+    "Beginner Friendly",
+    "Spam Attacks",
     "Most Popular",
     "War Armies",
     "Trophy Pushing",
@@ -14,7 +24,12 @@
     "Ground Attacks",
     "Hybrid Attacks",
     "Beginner-Friendly",
-    "Event and Challenge Armies"
+    "Event and Challenge Armies",
+    "Guide Available",
+    "Super Troops",
+    "Hero Equipment",
+    "Clan Castle",
+    "Pets"
   ],
   "armies": [
     {
@@ -26,7 +41,9 @@
         "Most Popular",
         "Trophy Pushing",
         "Air Attacks",
-        "Beginner-Friendly"
+        "Beginner-Friendly",
+        "Air",
+        "Beginner Friendly"
       ],
       "difficulty": "Easy",
       "type": "Air",
@@ -55,7 +72,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -70,7 +87,8 @@
       "minTh": 8,
       "maxTh": 10,
       "categories": [
-        "Ground Attacks"
+        "Ground Attacks",
+        "Ground"
       ],
       "difficulty": "Medium",
       "type": "Ground",
@@ -99,7 +117,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -115,7 +133,8 @@
       "maxTh": 13,
       "categories": [
         "Most Popular",
-        "Air Attacks"
+        "Air Attacks",
+        "Air"
       ],
       "difficulty": "Medium",
       "type": "Air",
@@ -144,7 +163,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -162,7 +181,9 @@
         "Most Popular",
         "Trophy Pushing",
         "Ground Attacks",
-        "Beginner-Friendly"
+        "Beginner-Friendly",
+        "Ground",
+        "Beginner Friendly"
       ],
       "difficulty": "Easy",
       "type": "Ground",
@@ -191,7 +212,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -209,7 +230,9 @@
         "Most Popular",
         "Trophy Pushing",
         "Air Attacks",
-        "Beginner-Friendly"
+        "Beginner-Friendly",
+        "Air",
+        "Beginner Friendly"
       ],
       "difficulty": "Easy",
       "type": "Air",
@@ -238,7 +261,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -254,7 +277,9 @@
       "maxTh": 15,
       "categories": [
         "War Armies",
-        "Ground Attacks"
+        "Ground Attacks",
+        "Ground",
+        "War"
       ],
       "difficulty": "Medium",
       "type": "Ground",
@@ -283,7 +308,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -301,7 +326,9 @@
         "Most Popular",
         "War Armies",
         "Trophy Pushing",
-        "Hybrid Attacks"
+        "Hybrid Attacks",
+        "Hybrid",
+        "War"
       ],
       "difficulty": "Hard",
       "type": "Hybrid",
@@ -330,7 +357,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -347,7 +374,9 @@
       "categories": [
         "Most Popular",
         "War Armies",
-        "Hybrid Attacks"
+        "Hybrid Attacks",
+        "Hybrid",
+        "War"
       ],
       "difficulty": "Hard",
       "type": "Hybrid",
@@ -376,7 +405,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -392,7 +421,9 @@
       "maxTh": 17,
       "categories": [
         "War Armies",
-        "Air Attacks"
+        "Air Attacks",
+        "Air",
+        "War"
       ],
       "difficulty": "Hard",
       "type": "Air",
@@ -421,7 +452,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -440,7 +471,10 @@
         "War Armies",
         "Trophy Pushing",
         "Legend League",
-        "Ground Attacks"
+        "Ground Attacks",
+        "Ground",
+        "War",
+        "Legends League"
       ],
       "difficulty": "Medium",
       "type": "Ground",
@@ -469,7 +503,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -488,7 +522,10 @@
         "War Armies",
         "Trophy Pushing",
         "Legend League",
-        "Hybrid Attacks"
+        "Hybrid Attacks",
+        "Hybrid",
+        "War",
+        "Legends League"
       ],
       "difficulty": "Hard",
       "type": "Hybrid",
@@ -517,7 +554,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -534,7 +571,10 @@
       "categories": [
         "War Armies",
         "Legend League",
-        "Ground Attacks"
+        "Ground Attacks",
+        "Ground",
+        "War",
+        "Legends League"
       ],
       "difficulty": "Medium",
       "type": "Ground",
@@ -563,7 +603,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -581,7 +621,10 @@
         "War Armies",
         "Trophy Pushing",
         "Legend League",
-        "Air Attacks"
+        "Air Attacks",
+        "Air",
+        "War",
+        "Legends League"
       ],
       "difficulty": "Hard",
       "type": "Air",
@@ -610,7 +653,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -626,7 +669,9 @@
       "maxTh": 18,
       "categories": [
         "War Armies",
-        "Ground Attacks"
+        "Ground Attacks",
+        "Ground",
+        "War"
       ],
       "difficulty": "Medium",
       "type": "Ground",
@@ -655,7 +700,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -673,7 +718,10 @@
         "War Armies",
         "Trophy Pushing",
         "Legend League",
-        "Air Attacks"
+        "Air Attacks",
+        "Air",
+        "War",
+        "Legends League"
       ],
       "difficulty": "Medium",
       "type": "Air",
@@ -702,7 +750,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -719,7 +767,10 @@
       "categories": [
         "War Armies",
         "Legend League",
-        "Ground Attacks"
+        "Ground Attacks",
+        "Ground",
+        "War",
+        "Legends League"
       ],
       "difficulty": "Hard",
       "type": "Ground",
@@ -748,7 +799,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -765,7 +816,10 @@
       "categories": [
         "War Armies",
         "Ground Attacks",
-        "Beginner-Friendly"
+        "Beginner-Friendly",
+        "Ground",
+        "War",
+        "Beginner Friendly"
       ],
       "difficulty": "Easy",
       "type": "Ground",
@@ -794,7 +848,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "PekkaDex Attack Academy — community recommendation",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -812,7 +866,9 @@
         "Farming",
         "Beginner-Friendly",
         "Ground Attacks",
-        "Most Popular"
+        "Most Popular",
+        "Ground",
+        "Beginner Friendly"
       ],
       "difficulty": "Easy",
       "type": "Ground",
@@ -841,7 +897,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "Community farming archetype — editorial",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -857,7 +913,8 @@
       "maxTh": 11,
       "categories": [
         "Farming",
-        "Ground Attacks"
+        "Ground Attacks",
+        "Ground"
       ],
       "difficulty": "Medium",
       "type": "Ground",
@@ -886,7 +943,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "Community farming archetype — editorial",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -903,7 +960,8 @@
       "categories": [
         "Farming",
         "Most Popular",
-        "Ground Attacks"
+        "Ground Attacks",
+        "Ground"
       ],
       "difficulty": "Easy",
       "type": "Ground",
@@ -932,7 +990,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "Community farming archetype — editorial",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -949,7 +1007,9 @@
       "categories": [
         "Farming",
         "Ground Attacks",
-        "Beginner-Friendly"
+        "Beginner-Friendly",
+        "Ground",
+        "Beginner Friendly"
       ],
       "difficulty": "Easy",
       "type": "Ground",
@@ -978,7 +1038,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "Community farming archetype — editorial",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [
@@ -994,7 +1054,8 @@
       "maxTh": 19,
       "categories": [
         "Farming",
-        "Ground Attacks"
+        "Ground Attacks",
+        "Ground"
       ],
       "difficulty": "Easy",
       "type": "Ground",
@@ -1023,7 +1084,7 @@
       "verification": "community-summary",
       "lastChecked": "2026-11-25",
       "source": "Community farming archetype — editorial",
-      "sourceUrl": null,
+      "sourceUrl": "https://www.clasharmies.com/armies",
       "updated": null,
       "verified": false,
       "unverified": [

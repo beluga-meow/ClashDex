@@ -40,8 +40,9 @@
   border: 3px solid var(--c-wood-500);
   border-radius: var(--r-md);
   background: linear-gradient(var(--c-wood-400), var(--c-wood-500));
-  color: #ffeab8;
+  color: #fff;
   font-family: var(--font-display);
+  text-shadow: 0 2px 0 var(--c-wood-800);
   font-size: var(--fs-sm);
   box-shadow: var(--sh-1);
   cursor: pointer;
@@ -54,7 +55,8 @@
 .lib-th[aria-pressed="true"] {
   border-color: var(--c-wood-900);
   background: linear-gradient(var(--c-gold-300), var(--c-gold-500));
-  color: var(--c-ink);
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0,0,0,.35);
   box-shadow: var(--sh-inset), 0 3px 0 var(--c-gold-700);
 }
 .lib-th--all img { width: 28px; height: 28px; }
@@ -124,7 +126,7 @@
   font-size: 11px;
   font-weight: 800;
 }
-.lib-pill--th { border-color: var(--c-gold-700); background: var(--c-gold-300); color: var(--c-ink); }
+.lib-pill--th { border-color: var(--c-gold-700); background: var(--c-gold-300); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.35); }
 .lib-copy { margin: 0; font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); }
 .lib-card__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: auto; }
 .lib-card__actions .pdx-btn { flex: 1 1 auto; min-height: var(--tap); }

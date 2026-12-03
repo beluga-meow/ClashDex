@@ -49,7 +49,8 @@
   border: var(--line);
   border-radius: 50%;
   background: linear-gradient(var(--c-gold-300), var(--c-gold-500));
-  color: var(--c-ink);
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0,0,0,.35);
   font: 400 var(--fs-lg) / 1 var(--font-display);
   box-shadow: 0 3px 0 var(--c-gold-700);
 }

@@ -112,7 +112,8 @@
   padding: var(--s-2);
   border-bottom: 3px solid var(--c-wood-800);
   background: linear-gradient(var(--c-wood-400), var(--c-wood-600));
-  color: #ffeab8;
+  color: #fff;
+  text-shadow: 0 2px 0 var(--c-wood-900);
 }
 .memes-viewer__bar strong {
   flex: 1;

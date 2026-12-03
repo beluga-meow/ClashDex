@@ -7,26 +7,63 @@
 (() => {
   "use strict";
 
-  const COLS = 12;
-  const ROWS = 12;
-  const STORE = "pdx.planner.v1";
+  /* Real Clash of Clans villages are 44×44 at high Town Halls (40×40 at
+     lower levels). Kept dynamic so saved plans validate against the board. */
+  let COLS = 44;
+  let ROWS = 44;
+  function boardSize(th) { return (th <= 9) ? 40 : 44; }
+  function applyBoardSize(th) { const s = boardSize(th); COLS = s; ROWS = s; }
+  const STORE = "pdx.planner.v2";
 
   /* Defence tokens only say what the building can hit. Levels, ranges and
-     damage are deliberately absent — they are not verified data here. */
+     damage are deliberately absent — they are not verified data here.
+     unlockTh / mergedAway are sourced from the Clash of Clans wiki Town Hall
+     unlock tables (community reference) and are marked unverified. */
+  /* Footprints (w×h in grid cells) are approximate Clash of Clans building
+     sizes; marked unverified. Most defences are 3×3. */
   const DEFENCES = [
-    { id: "air-defence", name: "Air Defence", short: "AD", target: "air" },
-    { id: "air-sweeper", name: "Air Sweeper", short: "AS", target: "air" },
-    { id: "inferno", name: "Inferno Tower", short: "IN", target: "both" },
-    { id: "eagle", name: "Eagle Artillery", short: "EA", target: "both" },
-    { id: "scattershot", name: "Scattershot", short: "SC", target: "both" },
-    { id: "x-bow", name: "X-Bow", short: "XB", target: "both" },
-    { id: "wizard-tower", name: "Wizard Tower", short: "WT", target: "both" },
-    { id: "archer-tower", name: "Archer Tower", short: "AT", target: "both" },
-    { id: "cannon", name: "Cannon", short: "CA", target: "ground" },
-    { id: "mortar", name: "Mortar", short: "MO", target: "ground" },
-    { id: "monolith", name: "Monolith", short: "MN", target: "both" },
-    { id: "spell-tower", name: "Spell Tower", short: "ST", target: "both" }
+    { id: "cannon", name: "Cannon", short: "CA", target: "ground", unlockTh: 1, w: 3, h: 3 },
+    { id: "archer-tower", name: "Archer Tower", short: "AT", target: "both", unlockTh: 2, w: 3, h: 3 },
+    { id: "mortar", name: "Mortar", short: "MO", target: "ground", unlockTh: 3, w: 3, h: 3 },
+    { id: "air-defence", name: "Air Defence", short: "AD", target: "air", unlockTh: 4, w: 3, h: 3 },
+    { id: "wizard-tower", name: "Wizard Tower", short: "WT", target: "both", unlockTh: 5, w: 3, h: 3 },
+    { id: "air-sweeper", name: "Air Sweeper", short: "AS", target: "air", unlockTh: 6, w: 2, h: 2 },
+    { id: "hidden-tesla", name: "Hidden Tesla", short: "HT", target: "both", unlockTh: 7, w: 2, h: 2 },
+    { id: "bomb-tower", name: "Bomb Tower", short: "BT", target: "ground", unlockTh: 8, w: 3, h: 3 },
+    { id: "x-bow", name: "X-Bow", short: "XB", target: "both", unlockTh: 9, w: 3, h: 3 },
+    { id: "inferno", name: "Inferno Tower", short: "IN", target: "both", unlockTh: 10, w: 2, h: 2 },
+    { id: "eagle", name: "Eagle Artillery", short: "EA", target: "both", unlockTh: 11, mergedAway: 17, w: 4, h: 4 },
+    { id: "scattershot", name: "Scattershot", short: "SC", target: "both", unlockTh: 13, w: 3, h: 3 },
+    { id: "spell-tower", name: "Spell Tower", short: "ST", target: "both", unlockTh: 14, w: 2, h: 2 },
+    { id: "monolith", name: "Monolith", short: "MN", target: "both", unlockTh: 15, w: 3, h: 3 },
+    { id: "rico", name: "Ricochet Cannon", short: "RC", target: "ground", unlockTh: 16, w: 3, h: 3 },
+    { id: "multi-archer", name: "Multi-Archer Tower", short: "MA", target: "both", unlockTh: 16, w: 3, h: 3 },
+    { id: "multi-gear", name: "Multi-Gear Tower", short: "MG", target: "both", unlockTh: 17, w: 3, h: 3 },
+    { id: "spiky", name: "Spiky Tower", short: "SP", target: "both", unlockTh: 19, w: 3, h: 3 },
+    { id: "firecracker", name: "Firecracker Tower", short: "FC", target: "both", unlockTh: 19, w: 3, h: 3 },
   ];
+
+  function availableDefences(th) {
+    return DEFENCES.filter(d => d.unlockTh <= th && !(d.mergedAway && th >= d.mergedAway));
+  }
+
+  const TRAPS = [
+    { id: "bomb", name: "Bomb", short: "BO", target: "ground", unlockTh: 3, w: 1, h: 1 },
+    { id: "spring-trap", name: "Spring Trap", short: "SP", target: "ground", unlockTh: 4, w: 1, h: 1 },
+    { id: "air-bomb", name: "Air Bomb", short: "AB", target: "air", unlockTh: 5, w: 1, h: 1 },
+    { id: "giant-bomb", name: "Giant Bomb", short: "GB", target: "ground", unlockTh: 6, w: 2, h: 2 },
+    { id: "seeking-air-mine", name: "Seeking Air Mine", short: "SA", target: "air", unlockTh: 7, w: 1, h: 1 },
+    { id: "skeleton-trap", name: "Skeleton Trap", short: "SK", target: "both", unlockTh: 8, w: 1, h: 1 },
+    { id: "tornado-trap", name: "Tornado Trap", short: "TO", target: "both", unlockTh: 11, w: 1, h: 1 },
+    { id: "giga-bomb", name: "Giga Bomb", short: "GI", target: "ground", unlockTh: 17, w: 2, h: 2 },
+  ];
+
+  function availableTraps(th) {
+    return TRAPS.filter(t => t.unlockTh <= th);
+  }
+
+  /* Limits loaded from assets/data/planner-limits.json (unverified). */
+  const limits = { defenses: {}, traps: {}, walls: [] };
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const esc = value => String(value == null ? "" : value)
@@ -41,9 +78,52 @@
     shotName: "",
   };
 
-  const defenceById = id => DEFENCES.find(entry => entry.id === id) || null;
+  const defenceById = id => DEFENCES.find(entry => entry.id === id) || TRAPS.find(entry => entry.id === id) || null;
+  const sizeOf = item => ({ w: (item && item.w) || 1, h: (item && item.h) || 1 });
+  const toTh = value => {
+    const n = Number(value);
+    return Number.isInteger(n) && n >= 1 && n <= 19 ? n : null;
+  };
+  const cellKey = (r, c) => `${r}-${c}`;
+  /* All grid cells (keys) a placed building occupies. */
+  const footprintKeys = cell => {
+    const item = defenceById(cell.d);
+    if (!item) return [];
+    const { w, h } = sizeOf(item);
+    const keys = [];
+    for (let dr = 0; dr < h; dr += 1)
+      for (let dc = 0; dc < w; dc += 1)
+        keys.push(cellKey(cell.r + dr, cell.c + dc));
+    return keys;
+  };
+  const buildingAt = (r, c) => state.cells.find(cell => footprintKeys(cell).includes(cellKey(r, c))) || null;
+  const occupiedKeys = (list = state.cells) => {
+    const set = new Set();
+    list.forEach(cell => footprintKeys(cell).forEach(key => set.add(key)));
+    return set;
+  };
+  const inBounds = cell => {
+    const item = defenceById(cell.d);
+    if (!item) return false;
+    const { w, h } = sizeOf(item);
+    return Number.isInteger(cell.r) && Number.isInteger(cell.c) &&
+      cell.r >= 0 && cell.c >= 0 && cell.r + h <= ROWS && cell.c + w <= COLS;
+  };
+  const sanitizeBuildings = list => {
+    const kept = [];
+    const occ = new Set();
+    list.forEach(cell => {
+      if (!cell || !defenceById(cell.d)) return;
+      if (!inBounds(cell)) return;
+      const keys = footprintKeys(cell);
+      if (keys.some(key => occ.has(key))) return;
+      kept.push(cell);
+      keys.forEach(key => occ.add(key));
+    });
+    return kept;
+  };
 
-  /* Placing a defence repaints the whole 12×12 board, which removed the square
+  /* Placing a defence repaints the whole board, which removed the square
      the visitor had tabbed to and dropped focus onto the page body. Put focus
      back on the same square (or token) after the repaint. */
   function refocus(container, attribute, value) {
@@ -51,8 +131,6 @@
     const node = container.querySelector(`[${attribute}="${value}"]`);
     if (node) node.focus();
   }
-  const cellKey = (r, c) => `${r}-${c}`;
-  const placedAt = (r, c) => state.cells.find(cell => cell.r === r && cell.c === c) || null;
 
   /* --------------------------------------------------------------- storage */
   function save() {
@@ -63,56 +141,81 @@
 
   function restore() {
     try {
-      const savedTh = window.localStorage.getItem("pdx.th");
+          const savedTh = window.localStorage.getItem("pdx.th");
       if (savedTh && !window.localStorage.getItem(STORE)) {
-        const n = Number(savedTh);
-        if (Number.isInteger(n) && n >= 1 && n <= 19) state.th = n;
+        const n = toTh(savedTh);
+        if (n) state.th = n;
       }
       const raw = window.localStorage.getItem(STORE);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (Number.isInteger(parsed.th) && parsed.th >= 1 && parsed.th <= 19) state.th = parsed.th;
-      else if (savedTh) {
-        const n = Number(savedTh);
-        if (Number.isInteger(n) && n >= 1 && n <= 19) state.th = n;
+      const parsed = raw ? JSON.parse(raw) : {};
+      const parsedTh = toTh(parsed.th);
+      if (parsedTh) state.th = parsedTh;
+      else {
+        const legacyTh = toTh(savedTh);
+        if (legacyTh) state.th = legacyTh;
       }
-      if (Array.isArray(parsed.cells)) {
-        state.cells = parsed.cells.filter(cell =>
-          cell && defenceById(cell.d) &&
-          Number.isInteger(cell.r) && cell.r >= 0 && cell.r < ROWS &&
-          Number.isInteger(cell.c) && cell.c >= 0 && cell.c < COLS);
-      }
+      applyBoardSize(state.th);
+      if (Array.isArray(parsed.cells)) state.cells = sanitizeBuildings(parsed.cells);
     } catch (_) { /* a corrupt save should not stop the page */ }
+    applyBoardSize(state.th);
   }
 
   /* ----------------------------------------------------------------- board */
   function paintBoard() {
     const board = $("#plannerBoard");
     if (!board) return;
+    board.style.gridTemplateColumns = `repeat(${COLS}, 18px)`;
+    board.style.width = `${COLS * 20}px`;
     let html = "";
     for (let r = 0; r < ROWS; r += 1) {
       for (let c = 0; c < COLS; c += 1) {
-        const cell = placedAt(r, c);
-        const defence = cell ? defenceById(cell.d) : null;
-        html += `<button class="planner-cell${defence ? " planner-cell--filled" : ""}${defence ? " planner-cell--" + defence.target : ""}"
+        const building = buildingAt(r, c);
+        const isOrigin = building && building.r === r && building.c === c;
+        const defence = building ? defenceById(building.d) : null;
+        const occupied = !!building && !isOrigin;
+        html += `<button class="planner-cell${building ? " planner-cell--filled" : ""}${defence ? " planner-cell--" + defence.target : ""}${occupied ? " planner-cell--occupied" : ""}"
           type="button" data-cell="${cellKey(r, c)}"
-          aria-label="Row ${r + 1}, column ${c + 1}: ${defence ? defence.name : "empty"}"
-          ${defence ? `title="${esc(defence.name)}"` : ""}>${defence ? `<span aria-hidden="true">${esc(defence.short)}</span>` : ""}</button>`;
+          aria-label="Row ${r + 1}, column ${c + 1}: ${defence ? defence.name + (occupied ? " (occupied)" : "") : "empty"}"
+          ${defence ? `title="${esc(defence.name)}"` : ""}>${isOrigin && defence ? `<span aria-hidden="true">${esc(defence.short)}</span>` : ""}</button>`;
       }
     }
     board.innerHTML = html;
   }
 
+  function countPlaced(id) { return state.cells.filter(c => c.d === id).length; }
+  function limitFor(kind, id, th) {
+    const table = kind === "trap" ? limits.traps : limits.defenses;
+    const arr = table && table[id];
+    if (!Array.isArray(arr)) return 0;
+    return Number(arr[th - 1]) || 0;
+  }
+
   function paintPalette() {
     const palette = $("#plannerPalette");
     if (!palette) return;
-    palette.innerHTML = DEFENCES.map(defence => `
-      <button class="planner-token planner-token--${defence.target}" type="button"
-        data-defence="${defence.id}" aria-pressed="${state.selected === defence.id}">
-        <span class="planner-token__short" aria-hidden="true">${esc(defence.short)}</span>
-        <span class="planner-token__name">${esc(defence.name)}</span>
-        <span class="planner-token__target">${defence.target === "both" ? "Air &amp; ground" : defence.target === "air" ? "Air only" : "Ground only"}</span>
-      </button>`).join("");
+    const defs = availableDefences(state.th);
+    const traps = availableTraps(state.th);
+    if (![...defs, ...traps].some(d => d.id === state.selected)) state.selected = (defs[0] && defs[0].id) || (traps[0] && traps[0].id) || null;
+    const renderToken = (item, kind) => {
+      const limit = limitFor(kind, item.id, state.th);
+      const placed = countPlaced(item.id);
+      const atLimit = limit > 0 && placed >= limit;
+      return `<button class="planner-token planner-token--${item.target}${atLimit ? " planner-token--full" : ""}" type="button"
+        data-defence="${item.id}" data-kind="${kind}" aria-pressed="${state.selected === item.id}">
+        <span class="planner-token__short" aria-hidden="true">${esc(item.short)}</span>
+        <span class="planner-token__name">${esc(item.name)}</span>
+        <span class="planner-token__target">${item.target === "both" ? "Air &amp; ground" : item.target === "air" ? "Air only" : "Ground only"} · TH ${item.unlockTh}+${limit ? " · " + placed + "/" + limit : ""}</span>
+      </button>`;
+    };
+    let html = "";
+    if (defs.length) {
+      html += '<p class="planner-palette__head">Defences</p>' + defs.map(d => renderToken(d, "defense")).join("");
+    }
+    if (traps.length) {
+      html += '<p class="planner-palette__head">Traps</p>' + traps.map(t => renderToken(t, "trap")).join("");
+    }
+    if (!html) html = '<p class="pdx-note">Nothing available at this Town Hall.</p>';
+    palette.innerHTML = html;
   }
 
   function paintPlaced() {
@@ -161,6 +264,13 @@
     const groundOnly = placed.filter(item => item.target === "ground").length;
     const total = placed.length || 1;
 
+    const limitRows = [...availableDefences(state.th), ...availableTraps(state.th)].map(item => {
+      const kind = TRAPS.some(t => t.id === item.id) ? "trap" : "defense";
+      const limit = limitFor(kind, item.id, state.th);
+      const placed = countPlaced(item.id);
+      return `<li>${esc(item.name)}: ${placed}/${limit || "—"}${limit && placed >= limit ? " (full)" : ""}</li>`;
+    }).join("");
+    const wallCount = limits.walls && limits.walls[state.th - 1];
     balance.innerHTML = `
       <div class="planner-meter">
         <span class="planner-meter__label">Can hit air</span>
@@ -174,7 +284,11 @@
       </div>
       <p class="pdx-note">${placed.length
         ? `${airOnly} defence${airOnly === 1 ? "" : "s"} are air-only and ${groundOnly} ground-only; the rest hit both.`
-        : "Place a few defences and this panel starts counting."}</p>`;
+        : "Place a few defences and this panel starts counting."}</p>
+      <details class="planner-limits"><summary>Limits for TH ${state.th} (unverified)</summary>
+        <ul class="planner-limits__list">${limitRows}</ul>
+        ${wallCount ? `<p class="pdx-note">Walls available: ${wallCount} (not placed on this board).</p>` : ""}
+      </details>`;
 
     if (!placed.length) {
       picks.innerHTML = `<p class="pdx-note">No defences placed yet, so there is nothing to rank. Add the Air Defences and the Eagle first — they decide most plans.</p>`;
@@ -298,11 +412,37 @@
       board.addEventListener("click", event => {
         const cell = event.target.closest("[data-cell]");
         if (!cell) return;
+        if (!state.selected) { setStatus("Select a defence or trap first."); return; }
         const key = cell.dataset.cell;
         const [r, c] = key.split("-").map(Number);
-        const existing = placedAt(r, c);
-        if (existing) state.cells = state.cells.filter(item => !(item.r === r && item.c === c));
-        else state.cells.push({ d: state.selected, r, c });
+        const existing = buildingAt(r, c);
+        if (existing) {
+          state.cells = state.cells.filter(item => !(item.r === existing.r && item.c === existing.c));
+        } else {
+          const item = defenceById(state.selected);
+          if (!item) { setStatus("Select a defence or trap first."); return; }
+          const kind = TRAPS.some(t => t.id === state.selected) ? "trap" : "defense";
+          const limit = limitFor(kind, state.selected, state.th);
+          const placed = countPlaced(state.selected);
+          if (limit > 0 && placed >= limit) {
+            setStatus(`${item.name} limit reached (${placed}/${limit}) for Town Hall ${state.th}.`);
+            return;
+          }
+          const { w, h } = sizeOf(item);
+          if (r + h > ROWS || c + w > COLS) {
+            setStatus(`${item.name} does not fit at this position.`);
+            return;
+          }
+          const occ = occupiedKeys();
+          const overlaps = Array.from({ length: h }, (_, dr) =>
+            Array.from({ length: w }, (_, dc) => occ.has(cellKey(r + dr, c + dc)))
+          ).some(row => row.some(Boolean));
+          if (overlaps) {
+            setStatus(`${item.name} overlaps another building.`);
+            return;
+          }
+          state.cells.push({ d: state.selected, r, c });
+        }
         paintAll();
         refocus(board, "data-cell", key);
         const defence = defenceById(existing ? existing.d : state.selected);
@@ -330,9 +470,12 @@
     }
 
     $("#plannerTh")?.addEventListener("change", event => {
-      state.th = Number(event.target.value);
-      paintAnalysis();
-      save();
+      const next = toTh(event.target.value);
+      if (!next) return;
+      state.th = next;
+      applyBoardSize(state.th);
+      state.cells = sanitizeBuildings(state.cells);
+      paintAll();
     });
 
     $("#plannerReset")?.addEventListener("click", () => {
@@ -392,11 +535,26 @@
     paintAnalysis();
   }
 
+  async function loadLimits() {
+    try {
+      const response = await fetch("./assets/data/planner-limits.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error(`planner-limits.json answered ${response.status}`);
+      const data = await response.json();
+      if (data.defenses) limits.defenses = data.defenses;
+      if (data.traps) limits.traps = data.traps;
+      if (Array.isArray(data.walls)) limits.walls = data.walls;
+    } catch (error) {
+      console.error("[PekkaDex] planner could not load limits:", error);
+    }
+    paintPalette();
+  }
+
   function start() {
     restore();
     wire();
     paintAll();
     loadArmies();
+    loadLimits();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
@@ -405,5 +563,5 @@
 
 document.addEventListener("pdx:synced", (event) => {
   const keys = (event.detail && event.detail.keys) || [];
-  if (keys.includes("pdx.planner.v1")) window.location.reload();
+  if (keys.includes("pdx.planner.v2")) window.location.reload();
 });

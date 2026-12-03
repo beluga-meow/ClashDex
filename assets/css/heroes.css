@@ -45,7 +45,7 @@
   border: 2px solid #3a2009;
   border-radius: var(--r-md);
   background: rgba(0, 0, 0, .22);
-  color: #ffeab8;
+  color: #fff;
   font: 400 var(--fs-sm) var(--font-display);
   text-shadow: 0 2px 0 #3a2009;
   text-decoration: none;
@@ -241,7 +241,7 @@
   scroll-snap-align: start;
 }
 .hero-pick img { width: 52px; height: 52px; border-radius: var(--r-sm); object-fit: cover; background: #3a2179; }
-.hero-pick[aria-pressed="true"] { background: linear-gradient(var(--c-gold-300), var(--c-gold-500)); box-shadow: 0 3px 0 var(--c-gold-700); }
+.hero-pick[aria-pressed="true"] { background: linear-gradient(var(--c-gold-300), var(--c-gold-500)); box-shadow: 0 3px 0 var(--c-gold-700); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.35); }
 .hero-pick:focus-visible { outline: 3px solid var(--c-wood-900); outline-offset: 2px; }
 
 .eq-grid { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
@@ -488,6 +488,8 @@
 .hero-chip[aria-pressed="true"] {
   background: linear-gradient(var(--c-gold-300), var(--c-gold-500));
   border-color: var(--c-gold-700);
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0,0,0,.35);
 }
 .hero-chip:focus-visible { outline: var(--focus); outline-offset: 2px; }
 

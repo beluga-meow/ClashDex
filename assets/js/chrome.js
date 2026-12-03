@@ -311,7 +311,7 @@
   /* ------------------------------------------------- service worker */
   function registerServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.register("./service-worker.js?v=56").then(r => r.update()).catch(() => {});
+    navigator.serviceWorker.register("./service-worker.js?v=59").then(r => r.update()).catch(() => {});
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!window.__r) { window.__r = 1; location.reload(); }
     });

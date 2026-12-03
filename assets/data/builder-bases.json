@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "verifiedOn": "2026-12-03",
+  "lastChecked": "2026-12-03",
+  "verification": "community-summary",
+  "note": "Builder Base layouts are browsed on the community source. PekkaDex does not host them and does not claim them as its own. Each entry keeps an in-game Copy Base link only when one is on file; Builder Hall entries without a verified link currently point to the source page instead of showing a placeholder.",
+  "categories": [
+    "War",
+    "Farming",
+    "Defense",
+    "Trophy",
+    "Hybrid",
+    "Anti-2 Star",
+    "Anti-3 Star",
+    "Anti-Everything",
+    "Anti-Air",
+    "Anti-Ground",
+    "Legend League",
+    "Progress Base"
+  ],
+  "builderbases": []
+}
