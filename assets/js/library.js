@@ -538,9 +538,8 @@
         });
       }
 
-      $("[data-close-detail]", veil)?.addEventListener("click", closeDetail);
       veil?.addEventListener("click", event => {
-        if (event.target === veil) closeDetail();
+        if (event.target === veil || event.target.closest("[data-close-detail]")) closeDetail();
         const copy = event.target.closest("[data-copy]");
         if (copy) copyRecord(recordFor(copy.getAttribute("data-copy")));
         const fav = event.target.closest("[data-fav]");
