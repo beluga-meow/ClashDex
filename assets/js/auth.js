@@ -6,6 +6,14 @@
   const screens = { method: $("authMethodScreen"), email: $("authEmailScreen"), otp: $("authOtpScreen"), in: $("authLoggedIn") };
   const panel = document.querySelector("#account .auth-panel");
   let email = "", mode = "signup", cool = 0, timer = 0;
+  const PRODUCTION_SITE_URL = "https://beluga-meow.github.io/ClashDex/";
+  const authRedirectUrl = () => {
+    const origin = window.location.origin || "";
+    if (origin.indexOf("localhost") !== -1 || origin.indexOf("127.0.0.1") !== -1) {
+      return origin + (window.location.pathname || "/").replace(/[^/]*$/, "");
+    }
+    return PRODUCTION_SITE_URL;
+  };
   const say = t => { const m = $("authMessage"); if (m) m.textContent = t || ""; };
   const show = s => {
     Object.keys(screens).forEach(k => { if (screens[k]) screens[k].hidden = k !== s; });
@@ -19,6 +27,8 @@
     if (/rate limit|too many|seconds/i.test(m)) return "Too many codes requested. Wait a minute and try again.";
     if (/signups? not allowed|not found/i.test(m)) return "No account with this email yet. Choose Create an account.";
     if (/expired|invalid/i.test(m)) return "That code is wrong or expired. Request a new one.";
+    if (/took too long|network|fetch/i.test(m)) return "Network problem. Check your connection and try again.";
+    if (/already registered|user already/i.test(m)) return "That email is already registered. Switch to Sign in.";
     return m || "Something went wrong. Try again.";
   };
   const normTag = raw => {
@@ -182,7 +192,11 @@
     if (btn) btn.disabled = true;
     say("Sending your code…");
     try {
-      const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: mode === "signup" } });
+      const { error } = await withTimeout(
+        client.auth.signInWithOtp({ email, options: { shouldCreateUser: mode === "signup", emailRedirectTo: authRedirectUrl() } }),
+        20000,
+        "Sending the code took too long. Check your connection and try again."
+      );
       if (error) throw error;
       $("authPendingEmail").textContent = email; $("authOtp").value = "";
       show("otp"); startCooldown();
@@ -213,19 +227,26 @@
     e.preventDefault();
     const token = $("authOtp").value.replace(/\s/g, ""), b = $("authVerifyButton");
     if (!/^\d{6}$/.test(token)) return say("Enter the 6-digit code from your email.");
-    b.disabled = true; say("Checking your code…");
+    b.disabled = true; b.textContent = "Checking…"; say("Checking your code…");
     try {
-      const { data, error } = await client.auth.verifyOtp({ email, token, type: "email" });
+      const { data, error } = await withTimeout(
+        client.auth.verifyOtp({ email, token, type: "email" }),
+        20000,
+        "Checking the code took too long. Check your connection and try again."
+      );
       if (error) throw error;
-      if (data.user) {
-        await client.from("profiles").upsert({ id: data.user.id, display_name: email.split("@")[0] }, { onConflict: "id" });
-        const existing = window.PDXIdentity && window.PDXIdentity.read();
-        if (!existing) window.PDXIdentity.write({ tag: "", name: email.split("@")[0], kind: "email" });
+      if (!data || !data.session || !data.user) {
+        throw new Error("Verification did not create a session. Request a new code.");
       }
+      try {
+        await client.from("profiles").upsert({ id: data.user.id, display_name: email.split("@")[0] }, { onConflict: "id" });
+      } catch (_) { /* Profile storage is optional; auth session is authoritative. */ }
+      const existing = window.PDXIdentity && window.PDXIdentity.read();
+      if (!existing) window.PDXIdentity.write({ tag: "", name: email.split("@")[0], kind: "email" });
       say("You're in. Welcome to PekkaDex!");
       session(data.session);
     } catch (er) { say(friendly(er)); }
-    finally { b.disabled = false; }
+    finally { b.disabled = false; b.textContent = "Continue"; }
   });
   $("authResend").addEventListener("click", () => { if (cool <= 0) send(null); });
   $("authOtpBack").addEventListener("click", () => { show("email"); say(""); });
@@ -263,7 +284,7 @@
   });
 
   client.auth.onAuthStateChange((_e, s) => session(s));
-  client.auth.getSession().then(r => session(r.data && r.data.session));
+  client.auth.getSession().then(r => session(r.data && r.data.session)).catch(() => session(null));
 
   /* Profile page buttons link here with ?signin=game or ?signin=email. */
   const intent = (new URLSearchParams(location.search).get("signin") || "").toLowerCase();
