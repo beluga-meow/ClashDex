@@ -17,7 +17,9 @@ Supabase Dashboard -> Authentication -> Providers -> Email
 - Confirm email: ON
 - Secure email change: ON (recommended)
 - Email OTP / magic link: use the email template below so the message contains `{{ .Token }}`
+- Apply the OTP template to **both** `Confirm signup` and `Magic Link`. A new user goes through `Confirm signup`, not `Magic Link`; leaving `Confirm signup` on the default template sends a confirmation URL instead of a six-digit code.
 - Do not rely on a magic sign-in link for PekkaDex. The frontend verifies a 6-digit code with `type: "email"`.
+- If a received PekkaDex email contains `redirect_to=http://localhost:3000`, the Site URL below is still the default localhost value and has not been changed.
 
 ## 3. URL configuration
 
@@ -36,8 +38,7 @@ authoritative for any link-based flow.
 
 ## 4. Email template
 
-Supabase Dashboard -> Authentication -> Email Templates -> Magic Link (or the email
-template used by `signInWithOtp`)
+Supabase Dashboard -> Authentication -> Email Templates -> **Confirm signup** and **Magic Link** (both templates are used by `signInWithOtp` depending on whether the account already exists)
 
 Subject:
 
