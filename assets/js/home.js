@@ -266,45 +266,117 @@
     let index = 0;
     let timer = 0;
     let paused = reduceMotion();
+    let transitioning = false;
+    const transitionMs = 1000;
+    const displayMs = 12000;
+    let activeImg = img;
+    const nextImg = $("#heroShowcaseImgNext");
+    const prev = $("#heroShowcasePrev");
+    const next = $("#heroShowcaseNext");
+    const pauseButton = null;
+
+    function setTransitioning(value) {
+      transitioning = value;
+      if (prev) prev.disabled = value;
+      if (next) next.disabled = value;
+    }
+
     const show = next => {
-      if (!items.length) return;
+      if (!items.length || transitioning) return;
       let target = (next + items.length) % items.length;
-      // Avoid showing the same skin twice in a row when more than one entry exists.
       if (items.length > 1 && target !== index && sameEntry(items[target], items[index])) {
         target = (target + 1) % items.length;
       }
       index = target;
       const item = items[index];
-      img.src = item.art;
-      img.alt = item.name + " skin";
-      caption.textContent = item.name + " · " + item.hero;
+      const outgoing = activeImg;
+      const incoming = activeImg === img ? nextImg : img;
+
+      setTransitioning(true);
+      caption.classList.add("is-changing");
+
+      const preload = new Image();
+      preload.onload = () => {
+        incoming.src = item.art;
+        incoming.alt = item.name + " skin";
+        incoming.setAttribute("aria-hidden", "false");
+        outgoing.setAttribute("aria-hidden", "true");
+        requestAnimationFrame(() => {
+          caption.textContent = item.name;
+          caption.classList.remove("is-changing");
+          incoming.classList.add("is-active");
+          outgoing.classList.remove("is-active");
+        });
+        window.setTimeout(() => {
+          activeImg = incoming;
+          setTransitioning(false);
+          if (!paused && !document.hidden) startTimer();
+        }, transitionMs);
+      };
+      preload.onerror = () => {
+        caption.classList.remove("is-changing");
+        setTransitioning(false);
+        if (items.length <= 1) return;
+        items.splice(index, 1);
+        if (index >= items.length) index = 0;
+        if (items.length) show(index);
+      };
+      preload.src = item.art;
     };
-    img.addEventListener("error", () => {
-      if (items.length <= 1) return;
-      items.splice(index, 1);
-      if (index >= items.length) index = 0;
-      show(index);
-    });
-    const stop = () => { if (timer) { clearInterval(timer); timer = 0; } };
-    const startTimer = () => {
-      if (timer || paused || document.hidden) return;
-      timer = window.setInterval(() => show(index + 1), 4000);
-    };
+
+    function stop() {
+      if (timer) {
+        clearTimeout(timer);
+        timer = 0;
+      }
+    }
+    function startTimer() {
+      if (timer || paused || document.hidden || transitioning) return;
+      timer = window.setTimeout(() => {
+        timer = 0;
+        if (!paused && !document.hidden && !transitioning) show(index + 1);
+      }, displayMs);
+    }
     const setPaused = value => {
       paused = value;
-      if (paused) stop(); else startTimer();
+      if (paused) stop();
+      else startTimer();
+      if (pauseButton) {
+        pauseButton.textContent = paused ? "Play" : "Pause";
+        pauseButton.setAttribute("aria-pressed", paused ? "true" : "false");
+        pauseButton.setAttribute("aria-label", paused ? "Play the highlights" : "Pause the highlights");
+      }
     };
-    show(0);
+
+    if (items.length) {
+      const initial = items[0];
+      index = 0;
+      img.src = initial.art;
+      img.alt = initial.name + " skin";
+      img.classList.add("is-active");
+      if (nextImg) nextImg.classList.remove("is-active");
+      caption.textContent = initial.name;
+    }
     setPaused(paused);
-    const prev = $("#heroShowcasePrev");
-    const next = $("#heroShowcaseNext");
-    if (prev) prev.addEventListener("click", () => { show(index - 1); stop(); startTimer(); });
-    if (next) next.addEventListener("click", () => { show(index + 1); stop(); startTimer(); });
+
+    if (prev) prev.addEventListener("click", () => {
+      if (transitioning) return;
+      show(index - 1);
+    });
+    if (next) next.addEventListener("click", () => {
+      if (transitioning) return;
+      show(index + 1);
+    });
     showcase.addEventListener("pointerenter", stop);
     showcase.addEventListener("pointerleave", startTimer);
     showcase.addEventListener("focusin", stop);
-    showcase.addEventListener("focusout", event => { if (!showcase.contains(event.relatedTarget)) startTimer(); });
-    document.addEventListener("visibilitychange", () => document.hidden ? stop() : startTimer());
+    showcase.addEventListener("focusout", event => {
+      if (!showcase.contains(event.relatedTarget)) startTimer();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else startTimer();
+    });
   }
 
   function start() {

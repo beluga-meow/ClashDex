@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="./assets/css/components.css?v=36eccb86">
   <link rel="stylesheet" href="./assets/css/chrome.css?v=6070de34">
   <script src="./assets/js/media.js?v=603ecc81" defer></script>
-  <link rel="stylesheet" href="./assets/css/home.css?v=2b24343e">
+  <link rel="stylesheet" href="./assets/css/home.css?v=e1caeb67">
   <link rel="stylesheet" href="./assets/css/villager.css?v=395c0f34">
 </head>
 <body class="home-page" data-guide="home" data-page="home">
@@ -53,7 +53,8 @@
         <div class="hero-orbit orbit-two" aria-hidden="true"></div>
         <div class="hero-sun" aria-hidden="true"></div>
         <div class="hero-showcase" id="heroShowcase" aria-label="Rotating heroes and hero skins">
-          <img id="heroShowcaseImg" src="./assets/heroes/archer-queen.webp" alt="Archer Queen" width="284" height="284" loading="eager" decoding="async">
+          <img id="heroShowcaseImg" class="hero-showcase__img is-active" src="./assets/heroes/archer-queen.webp" alt="Archer Queen skin" width="284" height="284" loading="eager" decoding="async">
+          <img id="heroShowcaseImgNext" class="hero-showcase__img" src="./assets/heroes/archer-queen.webp" alt="" width="284" height="284" loading="lazy" decoding="async" aria-hidden="true">
           <div class="hero-showcase__caption" id="heroShowcaseCaption">Archer Queen</div>
           <div class="hero-showcase__controls">
             <button type="button" id="heroShowcasePrev" aria-label="Previous hero or skin">‹</button>
@@ -66,28 +67,6 @@
       </div>
     </section>
 
-    <section class="banner" aria-label="PekkaDex highlights" data-banner>
-      <div class="banner__viewport">
-        <article class="banner__slide is-active" data-slide aria-roledescription="slide" aria-label="Highlight 1 of 1">
-          <div class="banner__copy">
-            <span class="banner__kicker">Attack Academy</span>
-            <h2>A plan for every Town Hall</h2>
-            <p>Ranked attacks with an entry route, ability timing and the risks to watch — plus guides for Queen Walks and the rest of the toolkit.</p>
-            <a class="pdx-btn pdx-btn--sm" href="./attack-guides.html">Browse Attack Guides</a>
-          </div>
-          <div class="banner__art">
-            <img src="./assets/heroes/barbarian-king.webp" alt="Barbarian King portrait from the PekkaDex archive" width="284" height="284" loading="lazy" decoding="async">
-          </div>
-        </article>
-      </div>
-      <div class="banner__nav" data-banner-nav hidden>
-        <button class="banner__arrow" type="button" data-banner-prev aria-label="Previous highlight">‹</button>
-        <div class="banner__dots" data-banner-dots role="group" aria-label="Choose a highlight"></div>
-        <button class="banner__arrow" type="button" data-banner-next aria-label="Next highlight">›</button>
-        <button class="banner__pause" type="button" data-banner-pause aria-label="Pause the highlights" aria-pressed="false">Pause</button>
-      </div>
-      <p class="banner__status" data-banner-status role="status" aria-live="polite"></p>
-    </section>
 
     <section class="quick-tiles" aria-label="Quick actions">
       <a class="quick-tile" href="./upgrades.html#tracker">
@@ -133,12 +112,6 @@
       </article>
     </section>
 
-    <section class="quick-stats" aria-label="PekkaDex features">
-      <div data-go="#player-finder" role="link" tabindex="0"><span class="stat-icon" aria-hidden="true"><svg class="pdx-ico" width="24" height="24" focusable="false"><use href="./assets/icons/icons.svg#i-search"></use></svg></span><strong>Player lookup</strong><small>By tag or name</small></div>
-      <div data-go="#bases" role="link" tabindex="0"><span class="stat-icon" aria-hidden="true"><svg class="pdx-ico" width="24" height="24" focusable="false"><use href="./assets/icons/icons.svg#i-bases"></use></svg></span><strong>Base layouts</strong><small>Browse by Town Hall</small></div>
-      <div data-go="#attacks" role="link" tabindex="0"><span class="stat-icon" aria-hidden="true"><svg class="pdx-ico" width="24" height="24" focusable="false"><use href="./assets/icons/icons.svg#i-attack"></use></svg></span><strong>Attack guides</strong><small>Browse army guides</small></div>
-      <div data-go="#heroes" role="link" tabindex="0"><span class="stat-icon" aria-hidden="true"><svg class="pdx-ico" width="24" height="24" focusable="false"><use href="./assets/icons/icons.svg#i-heroes"></use></svg></span><strong>Clash Heroes</strong><small>Heroes, skins &amp; equipment</small></div>
-    </section>
 
     <section class="section" id="account">
       <div class="section-heading">
@@ -415,6 +388,6 @@
   <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
   <script src="./assets/js/auth.js?v=d93517e1"></script>
   <script src="./assets/js/villager.js?v=dd6d3a2a"></script>
-  <script src="./assets/js/home.js?v=539018aa" defer></script>
+  <script src="./assets/js/home.js?v=4f97bc4e" defer></script>
 </body>
 </html>
