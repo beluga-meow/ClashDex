@@ -585,12 +585,51 @@
       ],
       "table": {
         "caption": "Blacksmith unlock order (levels 7-10; levels 1-6 are in the verified Blacksmith section above)",
-        "head": ["Blacksmith level", "Unlocks"],
+        "head": [
+          "Blacksmith level",
+          "Unlocks"
+        ],
         "rows": [
-          { "level": 7, "name": "Hog Rider Puppet", "contents": "", "cells": [7, "Hog Rider Puppet", ""] },
-          { "level": 8, "name": "Haste Vial", "contents": "", "cells": [8, "Haste Vial", ""] },
-          { "level": 9, "name": "(No new equipment)", "contents": "", "cells": [9, "(No new equipment)", ""] },
-          { "level": 10, "name": "Electro Fangs", "contents": "", "cells": [10, "Electro Fangs", ""] }
+          {
+            "level": 7,
+            "name": "Hog Rider Puppet",
+            "contents": "",
+            "cells": [
+              7,
+              "Hog Rider Puppet",
+              ""
+            ]
+          },
+          {
+            "level": 8,
+            "name": "Haste Vial",
+            "contents": "",
+            "cells": [
+              8,
+              "Haste Vial",
+              ""
+            ]
+          },
+          {
+            "level": 9,
+            "name": "(No new equipment)",
+            "contents": "",
+            "cells": [
+              9,
+              "(No new equipment)",
+              ""
+            ]
+          },
+          {
+            "level": 10,
+            "name": "Electro Fangs",
+            "contents": "",
+            "cells": [
+              10,
+              "Electro Fangs",
+              ""
+            ]
+          }
         ]
       },
       "bullets": [
@@ -621,41 +660,6 @@
       "notes": "Ore sources and upgrade strategy are compiled from a community guide and are not verified against the game."
     },
     {
-      "id": "max-donation-levels",
-      "name": "Max level troops you can donate",
-      "eyebrow": "CLAN CASTLE",
-      "summary": "The maximum level of troops, spells, siege machines and super troops that can be donated depends on Town Hall level and Clan level.",
-      "paragraphs": [
-        "Donation levels are not simply your own troop levels. The Clan Castle can only receive troops up to a cap set by the recipient's Town Hall level, and a Clan level boost raises that cap further. A donated troop that is above the cap is downgraded to the cap when it arrives.",
-        "The guide separates two views: \"Your Village\" shows the donation caps for your current Town Hall and Clan level, while \"Maxed Town Hall\" shows the highest possible donation caps at a fully maxed Town Hall of a chosen level.",
-        "Icons in the original guide: a locked icon means the troop is locked but available at that Town Hall level; a max-level icon means it is the maximum level for that Town Hall; a green icon means you can donate the max level; and -1 means one level below the maximum."
-      ],
-      "bullets": [
-        "Troops, Dark Troops, Spells, Siege Machines and Super Troops each have their own caps.",
-        "Higher Clan levels grant a donation level boost (+0 to +4 levels depending on Clan level).",
-        "You can never donate above your own unlocked troop level."
-      ],
-      "verified": false,
-      "notes": "Concept and icon legend paraphrased from a community guide. Exact per-troop caps are not reproduced here; use the original guide's interactive table for your specific Town Hall and Clan level."
-    },
-    {
-      "id": "maxing-town-hall",
-      "name": "How long will it take to max a Town Hall level?",
-      "eyebrow": "PROGRESSION",
-      "summary": "Maxing a Town Hall level takes weeks to months depending on builders, resources and gems; the original guide calculates time, cost and gem cost per level.",
-      "paragraphs": [
-        "The time to max a Town Hall level depends on how many Builders you have, how much loot you collect or buy, and whether you use Magic Items or Gems to speed up upgrades. The original guide offers a calculator that shows per-level totals for a single Town Hall or a range of levels.",
-        "As a rule of thumb, more Builders means less wall time but the same total builder-time; the bottleneck is usually resources and builder availability, not the upgrades themselves."
-      ],
-      "bullets": [
-        "Select a single Town Hall level or a Start/End range to see totals.",
-        "Compare time, resource cost and Gem cost side by side.",
-        "Unlocking all 5 Builders for free (see the related guide) is the biggest single speed-up."
-      ],
-      "verified": false,
-      "notes": "Concept paraphrased from a community guide. Exact per-level time, resource and Gem totals are not reproduced here; use the original guide's calculator for your Town Hall range."
-    },
-    {
       "id": "unlock-five-builders",
       "name": "How to unlock 5 builders for free",
       "eyebrow": "PROGRESSION",
@@ -666,12 +670,47 @@
       ],
       "table": {
         "caption": "Builder hut Gem costs",
-        "head": ["Builder hut", "Gem cost"],
+        "head": [
+          "Builder hut",
+          "Gem cost"
+        ],
         "rows": [
-          { "level": null, "name": "2nd Builder Hut", "contents": "250", "cells": ["2nd Builder Hut", "250"] },
-          { "level": null, "name": "3rd Builder Hut", "contents": "500", "cells": ["3rd Builder Hut", "500"] },
-          { "level": null, "name": "4th Builder Hut", "contents": "1000", "cells": ["4th Builder Hut", "1000"] },
-          { "level": null, "name": "5th Builder Hut", "contents": "2000", "cells": ["5th Builder Hut", "2000"] }
+          {
+            "level": null,
+            "name": "2nd Builder Hut",
+            "contents": "250",
+            "cells": [
+              "2nd Builder Hut",
+              "250"
+            ]
+          },
+          {
+            "level": null,
+            "name": "3rd Builder Hut",
+            "contents": "500",
+            "cells": [
+              "3rd Builder Hut",
+              "500"
+            ]
+          },
+          {
+            "level": null,
+            "name": "4th Builder Hut",
+            "contents": "1000",
+            "cells": [
+              "4th Builder Hut",
+              "1000"
+            ]
+          },
+          {
+            "level": null,
+            "name": "5th Builder Hut",
+            "contents": "2000",
+            "cells": [
+              "5th Builder Hut",
+              "2000"
+            ]
+          }
         ]
       },
       "bullets": [
@@ -687,23 +726,36 @@
       "notes": "Gem costs and free-Gem sources are compiled from a community guide and are not verified against the game."
     },
     {
-      "id": "next-update",
-      "name": "When is the next update?",
-      "eyebrow": "UPDATES",
-      "summary": "Clash of Clans gets 3-4 major updates a year; the next major update is estimated for November 2026.",
+        "id":"external-calculators",
+  "verified": false,
+  "eyebrow":"REFERENCES",
+      "name": "Interactive calculators & tables",
+      "summary": "PekkaDex does not duplicate these community tools. The originals are more complete, interactive and kept up to date.",
       "paragraphs": [
-        "Based on previous years' release schedules, the next major update is estimated for November 2026 (unconfirmed). It is expected to introduce Town Hall 19, new building, hero, troop and pet levels, battle modifier difficulty increases, and cost/time reductions for Town Halls 11-18.",
-        "Town Hall 19 can be configured between four modes: Original (no defending troops), Barbarian Hall (15 Barbarians), Archer Hall (15 Archers) and Wizard Hall (4 Wizards). Archer Hall unlocks once Archers reach level 15; Wizard Hall once Wizards reach level 15. The defending troops emerge when the first eligible attacker gets within 13 tiles, at your researched troop levels."
+        "These interactive tables and calculators live on clash.ninja. They require a browser and are maintained by the community site."
       ],
-      "bullets": [
-        "New building levels: Air Defense 17, Multi-Archer Tower 5, Builder Hut 9, Ricochet Cannon 5, Multi-Gear Tower 4, Hidden Tesla 18, X-Bow 14, Air Bomb 14, Skeleton Trap 6, Spring Trap 14, Smasher 6-10, Clan Castle 15, Spell Factory 10, Lab 17, Hero Hall 13, Gold/Elixir Storage 20, Dark Elixir Storage 14, and more.",
-        "New hero levels at Town Hall 19: Barbarian King 111-115, Archer Queen 111-115, Minion Prince 96-100, Grand Warden 86-90, Royal Champion 56-60, Dragon Duke 26-30.",
-        "New troop levels at Town Hall 19 across Barbarians, Archers, Giants, Goblins, Wall Breakers, Balloons, Wizards, Healers, Dragons, P.E.K.K.A, Baby Dragons, Miners, Electro Dragons, Yetis, Dragon Riders, Electro Titans, Root Riders, Throwers, Meteor Golems, spells and dark troops.",
-        "New pet levels at Town Hall 18: Angry Jelly 11-15.",
-        "Cost and time reductions apply to many Town Hall 11-18 upgrades (Air Defense, Builder Huts, Bomb Towers, X-Bows, Inferno Towers, mortars, Army Camps, barracks, storages, troops, spells, siege machines and more)."
-      ],
-      "verified": false,
-      "notes": "Update contents and the cost/time reduction table are compiled from a community sneak-peek guide and are not verified against the game. The estimated release date is unconfirmed."
+      "links": [
+        {
+          "name": "Max level troops you can donate",
+          "url": "https://www.clash.ninja/guides/max-level-donation-troops",
+          "note": "interactive table by Town Hall and Clan level"
+        },
+        {
+          "name": "How long to max a Town Hall level",
+          "url": "https://www.clash.ninja/guides/how-long-to-max-th",
+          "note": "time, cost and gem calculator"
+        },
+        {
+          "name": "History of updates",
+          "url": "https://www.clash.ninja/guides/history-of-updates-what-has-changed",
+          "note": "reverse-chronological timeline"
+        },
+        {
+          "name": "When is the next update?",
+          "url": "https://www.clash.ninja/guides/when-is-the-next-update",
+          "note": "latest release notes"
+        }
+      ]
     },
     {
       "id": "new-player-guide",
@@ -726,106 +778,6 @@
       ],
       "verified": false,
       "notes": "Overview paraphrased from a community new-player guide. Troop/defence/spell descriptions are summaries; refer to the original guide for full detail."
-    },
-    {
-      "id": "history-of-updates",
-      "name": "History of Updates - What has changed?",
-      "eyebrow": "UPDATES",
-      "summary": "A reverse-chronological timeline of major Clash of Clans updates, newest first.",
-      "paragraphs": [
-        "Clash of Clans receives roughly 3-4 major updates per year plus smaller balance patches. The timeline below lists the headline changes for each major update; refer to the original guide for full detail."
-      ],
-      "bullets": [
-        "Nov 2026 (est.): Town Hall 19 with configurable Town Hall modes, new levels, cost/time reductions.",
-        "Sep 2026: Balancing (Thrower DPS/HP/move speed).",
-        "Aug 2026: Diggy 11-15, Monolith & Builder's Hut supercharge, Ruin Witch changes, new end-of-battle screen, QoL and bug fixes.",
-        "Jun 2026: Ruin Witch, Angry Spell, new building/hero levels, Hero Journey.",
-        "May 2026: Balance changes (Giant Arrow, Rocket Backpack, Fire Heart, Dragon Duke, Sky Wagon, Dragon Rider, Inferno Dragon, Lava Launcher, Air Bombs, Roaster).",
-        "Apr 2026: Logger guardian, Sky Wagon, new building/troop/spell levels, Legend League split, Ranked Mode changes, CWL leagues, many bug fixes.",
-        "Feb 2026: Dragon Duke, Greedy Raven, new building/troop/spell levels, Gold Pass rework, Prospector perk.",
-        "Jan 2026: Balance changes (Heroic Torch, Life Gem, Lavaloon Puppet, Hog Pupper, Wall Wrecker, Battle Drill, L.A.S.S.I, Druid, Electro Dragon, Super Witch, Big Boy, Super Valkyrie, Meteor Golem, Totem Spell, Longshot, Sneezy).",
-        "Nov 2025: Town Hall 18 (Revenge Tower, Super Wizard Tower, Guardians, Meteor Golem, Totem Spell), Crafted Defenses season 2, Ranked improvements.",
-        "Oct 2025: Ranked Battles, League rework, Battle Modifiers, Shield/Guard rework, Spring Trap rework.",
-        "Jun 2025: Crafted Defenses, Ice Block Spell, new levels, Cookbook, SCID guest accounts.",
-        "Mar 2025: Clash Anytime (no training/healing times), army recipes, Sneezy, Furnace, Noble Iron.",
-        "Feb 2025: Multi-Gear Tower, Troop Launcher, new levels, Hard Mode changes, resource changes.",
-        "Nov 2024: Town Hall 17 (Firespitter, Thrower, Revive Spell, Inferno Artillery, Giga Bomb), Hero Hall, Minion Prince.",
-        "Sep 2024: Supercharge levels, Magic Snacks, Clan Notice Board, economy changes, Hard Mode changes.",
-        "Jun 2024: Druid, Hard Mode, Tactical Overview, Apprentice Builder, cost/time reductions.",
-        "Apr 2024: Angry Jelly, new defense/building/troop/siege levels, Clan Chat/QoL improvements.",
-        "Mar 2024: Balance changes (Multi-Archer Tower, Root Rider, Apprentice Warden, Spirit Fox).",
-        "Feb 2024: Overgrowth Spell, Hog Rider Puppet, Haste Vial, new levels, Alchemist, training time reductions.",
-        "Dec 2023: Town Hall 16 (Ricochet Cannon, Multi-Archer Tower, Spirit Fox, Root Rider, Hero Equipment), Blacksmith.",
-        "Oct 2023: Clan Capital (Goblin Mines, Mega Sparky, Super Miner, Endless Haste, Goblin Thrower, Spear Trap), Work for Hire.",
-        "Sep 2023: Capital spells/defenses/troops balance, Home Village defense DPS reductions.",
-        "Jun 2023: Apprentice Warden, Super Hog Rider, new levels, cost reductions, Pet Potion.",
-        "May 2023: Builder Base 2.0 overhaul, new BH10 (X-Bow, Electrofire Wizard).",
-        "Jan 2023: Recall Spell capacity, Long Shot, Clan Capital skeleton count.",
-        "Dec 2022: Super Miner, Chief's Journey, Clan Capital (Skeleton Park, Inferno Dragon, Graveyard Spell, Mini-Minion Hive, Reflector), Monolith nerf.",
-        "Oct 2022: Town Hall 15 (Spell Towers, Monolith, Recall Spell, Electro Titan, Battle Drill, 4 pets).",
-        "Sep 2022: Royal Champion Seeking Shield nerf, Air Defense DPS buff.",
-        "Jun 2022: Removal of army training costs, wall upgrade with Gold/Elixir from TH5, Clan Castle Elixir upgrade, scenery randomiser.",
-        "May 2022: Clan Capital, Air Ship, The Forge, Trader rework.",
-        "Feb 2022: Hero Extra Life, Clan UI changes, Gold Pass warning.",
-        "Dec 2021: Flame Flinger, Super Dragon, cost/time reductions.",
-        "Sep 2021: Super Bowler, new defense/troop levels, QoL and bug fixes.",
-        "Jun 2021: Dragon Rider, Rocket Balloon, new defense/trap/troop levels, army composition sharing links.",
-        "Apr 2021: Town Hall 14 (Battle Builder Huts, Pets), Clan Castle donation caps, starter challenges.",
-        "Jan 2021: Balancing (Super Wizard, Bomb, Super Archer, Warden priority).",
-        "Dec 2020: Invisibility Spell, Log Launcher, Super Wizard, Ice Hound, Royal Champion 21-25.",
-        "Oct 2020: Super Valkyrie, Super Minion, new defense/troop/army camp levels, Super Troop cooldown removal.",
-        "Jun 2020: Headhunter, Inferno Dragon, Super Witch, new defense/troop/spell/hero levels, sceneries.",
-        "Apr 2020: Super Troops for TH11+, cost reductions, new collector/defense/troop/spell levels, Friendly Challenge CC troops.",
-        "Feb 2020: Spring Trap radius, Bomb Tower buffs, Cannon DPS nerf.",
-        "Jan 2020: Legends League exploit fix, Cannon HP buff, Yetimites no longer trigger traps.",
-        "Dec 2019: Town Hall 13 (Giga Inferno, Scattershot, Royal Champion, Yeti, Siege Barracks).",
-        "Oct 2019: Clan Recruitment tool, army quick train 6 slots, Season Challenges UI, Well Seasoned achievement.",
-        "Sep 2019: Balance changes (Golem, Dragon, Valkyrie, Hog Rider, Hog Glider, Inferno Tower, Hidden Tesla, Mortar).",
-        "Jun 2019: Builder Hall 9 (Lava Launcher, Hog Glider, O.T.T.O), Operation Blue Skies, Practice mode, new hero/spell levels.",
-        "Apr 2019: Season Challenges, new troop/structure levels, cost/time reductions, traps/defences auto-rearm.",
-        "Feb 2019: X-Bow/Mortar DPS buff, Cannon/Archer Tower DPS nerf, Barbarian/Goblin HP buff.",
-        "Jan 2019: Level 13 wall limit increased to 250.",
-        "Dec 2018: Ice Golem, Bat Spell, Stone Slammer, additional war base layouts.",
-        "Oct 2018: Clan War Leagues, League Medals, Hammers, 25 new single player maps.",
-        "Jun 2018: Town Hall 12 (Giga Tesla, Electro Dragon, Siege Machines), upgrade time reductions.",
-        "Mar 2018: Builder Hall 8 (Super P.E.K.K.A, Mega Tesla), Trader.",
-        "Dec 2017: Clan Games and Magic Items, Inferno Tower healing change.",
-        "Oct 2017: Friendly battles for Builder Base, friends list online status, spectate.",
-        "Sep 2017: Builder Hall 7 (Drop Ship, Giant Cannon).",
-        "Jun 2017: Builder Hall 6 (Night Witch, Roaster).",
-        "May 2017: Builder Base introduced, gear up defences.",
-        "Jan 2017: Level 12 wall limit increased to 75.",
-        "Dec 2016: Barbarian King/Archer Queen max 45, level 12 walls (limit 50), events.",
-        "Oct 2016: Bomb Tower, friendly wars, army training revamp, Clash Friends.",
-        "May 2016: Baby Dragon, Miner, Clone Spell, Skeleton Spell.",
-        "Mar 2016: Bowler, Valkyrie behaviour, battle time 3 min, Poison Spell update.",
-        "Jan 2016: Treasury, Loot Cart, Daily Star Bonus.",
-        "Dec 2015: Town Hall 11 (Grand Warden, Eagle Artillery), spell requests, shield updates.",
-        "Jul 2015: Dark Spell Factory, Titan/Legends League.",
-        "Apr 2015: Air Sweeper, army preview before war attack.",
-        "Feb 2015: Clan experience and perks.",
-        "Dec 2014: Layout Editor, watch live attacks, Elixir wall upgrades from level 9, Dark Elixir Drills.",
-        "Oct 2014: Skeleton Trap, clan search filters.",
-        "Sep 2014: Lava Hound.",
-        "Jul 2014: Hero updates (abilities, tank/DPS roles), Jump Spell for all troops.",
-        "May 2014: Separate war/farming bases.",
-        "Apr 2014: Clan Wars introduced.",
-        "Jan 2014: Hero abilities, Co-leader role, gem boxes/obstacles.",
-        "Dec 2013: Inferno Tower multi-target mode, loot reduction for lower TH.",
-        "Sep 2013: Village Edit Mode.",
-        "Jul 2013: Witch.",
-        "Jun 2013: Freeze Spell, level 11 walls for TH10, second Inferno Tower, third X-Bow.",
-        "May 2013: Town Hall 10, Inferno Tower.",
-        "Apr 2013: Golem, leagues with loot bonuses.",
-        "Mar 2013: Dark Barracks, Dark Elixir troops (Minions, Hog Riders, Valkyries).",
-        "Feb 2013: Air Bomb, Seeking Air Mine, P.E.K.K.A Tesla damage.",
-        "Jan 2013: Heroes (Barbarian King, Archer Queen), Dark Elixir, Dark Elixir Storage/Drill, second X-Bow, level 9-10 walls.",
-        "Oct 2012: Town Hall 9, X-Bow, Jump Spell, clan trophy requirement.",
-        "Sep 2012: Spells introduced, replays.",
-        "Aug 2012: Clash of Clans released worldwide, max Town Hall 8."
-      ],
-      "verified": false,
-      "notes": "Timeline paraphrased from a community guide. Dates and contents are community-sourced and may be inaccurate; refer to the original guide for full detail."
     }
   ]
 }

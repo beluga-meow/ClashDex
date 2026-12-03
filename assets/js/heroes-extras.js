@@ -308,6 +308,9 @@
         ${Array.isArray(section.bullets) && section.bullets.length
           ? `<ul class="extras-list">${section.bullets.map(text => `<li>${esc(text)}</li>`).join("")}</ul>`
           : ""}
+        ${Array.isArray(section.links) && section.links.length
+          ? `<ul class="extras-links">${section.links.map(link => `<li><a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.name)}</a>${link.note ? ` <span class="pdx-note">— ${esc(link.note)}</span>` : ""}</li>`).join("")}</ul>`
+          : ""}
         ${guideTable(section.table)}
         ${section.notes ? `<p class="extras-guide__note">${esc(section.notes)}</p>` : ""}
       </section>`).join("");
