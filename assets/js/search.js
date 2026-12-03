@@ -4,15 +4,13 @@
   const esc = value => String(value == null ? "" : value)
     .replace(/[&<>\"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
-  const fold = (typeof window.PDXName === "object" && window.PDXName.foldValue)
-    ? window.PDXName.foldValue
-    : (v => String(v == null ? "" : v).toLowerCase());
+  const fold = window.PDXName.foldValue;
 
   const $ = (selector, root = document) => root.querySelector(selector);
 
   const TYPES = ["Hero", "Equipment", "Pet", "Troop", "Squad", "Base", "Army", "Guide", "Attack Guide"];
 
-  const state = { items: [], query: "", loading: true };
+  const state = { items: [], query: "" };
 
   async function fetchJSON(path) {
     const response = await fetch(path, { cache: "no-cache" });
@@ -125,7 +123,6 @@
 
     try {
       await buildIndex();
-      state.loading = false;
       render();
       if (input && !initial) input.focus();
     } catch (error) {
