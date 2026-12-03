@@ -273,7 +273,7 @@
           <span class="lib-flag">Link supplied with the project · not re-tested</span>
           <div class="lib-card__actions">
             <button type="button" class="pdx-btn pdx-btn--wood" data-open="${esc(record.id)}">View details</button>
-            <button type="button" class="pdx-btn pdx-btn--ghost" data-copy="${esc(record.id)}" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none">Copy base link</button>
+            ${record.link ? `<button type="button" class="pdx-btn pdx-btn--ghost" data-copy="${esc(record.id)}" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none">Copy base link</button>` : `<a class="pdx-btn pdx-btn--ghost" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none" href="${esc(record.sourceUrl || (isBuilder ? 'https://clashofclans-layouts.com/builder_hall_bases/' : 'https://clashofclans-layouts.com/plans/th_' + record.th + '/'))}" target="_blank" rel="noopener noreferrer">Browse source</a>`}
             <button type="button" class="pdx-btn pdx-btn--ghost lib-fav-btn" data-fav="${esc(record.id)}" aria-pressed="${isFav(record.id)}" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none">${isFav(record.id) ? "♥ Saved" : "♡ Save"}</button>
           </div>
         </div>
@@ -363,12 +363,17 @@
         </div>
         ${record.note ? `<div class="lib-block"><h4>About this layout</h4><p>${esc(record.note)}</p></div>` : ""}
         <div class="lib-block">
-          <h4>Copy Base link</h4>
-          <p>Open this on the phone that has Clash of Clans, or paste it into clan chat and tap it to import the layout.</p>
+          <h4>Copy Base link (Clash of Clans)</h4>
+          ${record.link ? `
+          <p>Open this on the phone that has Clash of Clans, or paste it into clan chat and tap it to import the layout. Marked unverified until tested in game.</p>
           <div class="lib-actions">
             <button type="button" class="pdx-btn pdx-btn--wood" data-copy="${esc(record.id)}">Copy base link</button>
             <a class="pdx-btn pdx-btn--ghost" style="color:var(--c-ink);border-color:var(--c-wood-500);text-shadow:none" href="${esc(record.link)}" target="_blank" rel="noopener noreferrer">Open link</a>
-          </div>
+          </div>` : `
+          <p>No Supercell copy-base link is on file for this layout, so nothing is invented. Browse verified community layouts for this Town Hall and copy one from there:</p>
+          <div class="lib-actions">
+            <a class="pdx-btn pdx-btn--wood" href="${esc(record.sourceUrl || (isBuilder ? 'https://clashofclans-layouts.com/builder_hall_bases/' : 'https://clashofclans-layouts.com/plans/th_' + record.th + '/'))}" target="_blank" rel="noopener noreferrer">Browse ${isBuilder ? 'BH' : 'TH'}${record[isBuilder ? 'bh' : 'th']} layouts on clashofclans-layouts.com</a>
+          </div>`}
         </div>
         <div class="lib-block">
           <h4>Verification</h4>
@@ -465,6 +470,7 @@
     if (!record) return;
     let text;
     if (page === "bases" || isBuilder) {
+      if (!record.link) { toast("No copy-base link is on file for this layout."); return; }
       text = record.link;
     } else {
       text = [

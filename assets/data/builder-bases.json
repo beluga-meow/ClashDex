@@ -3,7 +3,7 @@
   "verifiedOn": "2026-12-03",
   "lastChecked": "2026-12-03",
   "verification": "community-summary",
-  "note": "Builder Base layouts are browsed on the community source. PekkaDex does not host them and does not claim them as its own. Each entry keeps an in-game Copy Base link only when one is on file; Builder Hall entries without a verified link currently point to the source page instead of showing a placeholder.",
+  "note": "Each entry links to the Builder Hall listing on clashofclans-layouts.com for verified community layouts. Supercell copy-base links are shown only when a real code is on file and are marked unverified until tested in game.",
   "categories": [
     "War",
     "Farming",
