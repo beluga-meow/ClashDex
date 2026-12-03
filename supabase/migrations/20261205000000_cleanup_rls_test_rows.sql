@@ -8,8 +8,7 @@ delete from public.base_submissions
   where name like 'RLS test%';
 
 delete from public.base_reports
-  where base_id = 'test'
-    and reason = 'outdated';
+  where base_id = 'test';
 
 alter table public.base_submissions enable row level security;
 alter table public.base_reports enable row level security;
