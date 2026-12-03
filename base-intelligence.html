@@ -24,6 +24,7 @@
   </header>
   <script src="./assets/js/chrome.js?v=3a69e672"></script>
   <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
+  <script src="./assets/js/base-intelligence.js?v=462555c6" defer></script>
   <main class="encyclopedia" id="main">
     <section class="intro">
       <p class="eyebrow">BASE INTELLIGENCE</p>
@@ -41,6 +42,7 @@
         <button type="button" class="pdx-btn pdx-btn--wood" id="baseImageClear">Remove screenshot</button>
       </div>
       <p class="pdx-note" id="baseImageStatus">No verified base-image dataset is on file, so no match can be returned yet.</p>
+      <div id="baseMatchResults" class="lib-grid" style="margin-top:12px"></div>
     </section>
     <section class="paper-panel">
       <h2>What you can do instead</h2>
@@ -52,32 +54,5 @@
       <p><a class="pdx-btn" href="./planner.html">Open Attack Planner</a> <a class="pdx-btn pdx-btn--wood" href="./bases.html">Open Base Library</a></p>
     </section>
   </main>
-  <script>
-    (function () {
-      const input = document.getElementById('baseImageInput');
-      const preview = document.getElementById('baseImagePreview');
-      const img = document.getElementById('baseImageImg');
-      const info = document.getElementById('baseImageInfo');
-      const clear = document.getElementById('baseImageClear');
-      if (!input || !preview || !img || !clear) return;
-      input.addEventListener('change', function () {
-        const file = input.files && input.files[0];
-        if (!file) return;
-        const url = URL.createObjectURL(file);
-        img.onload = function () {
-          info.textContent = file.name + ' — ' + img.naturalWidth + ' x ' + img.naturalHeight + ' px';
-          URL.revokeObjectURL(url);
-        };
-        img.src = url;
-        preview.hidden = false;
-      });
-      clear.addEventListener('click', function () {
-        input.value = '';
-        img.removeAttribute('src');
-        preview.hidden = true;
-        info.textContent = '';
-      });
-    })();
-  </script>
 </body>
 </html>

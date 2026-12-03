@@ -1,0 +1,9 @@
+{
+  "schema": "pekka-base-previews/1",
+  "verifiedOn": "2026-12-03",
+  "lastChecked": "2026-12-03",
+  "source": "PekkaDex authorized base preview dataset",
+  "license": "Only images with explicit permission or PekkaDex ownership may be added.",
+  "note": "This dataset is intentionally empty until authorized base preview images are available. The matcher never claims an exact match.",
+  "previews": []
+}
