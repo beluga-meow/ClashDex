@@ -24,25 +24,503 @@
       "id": "squads",
       "name": "Squads",
       "eyebrow": "SQUAD BARRACKS",
-      "summary": "Squads give you a pre-built group of troops from the Squad Barracks.",
+      "summary": "Fixed groups of troops that deploy with a single tap, using less housing space than training them individually.",
       "paragraphs": [
-        "Squads become available once the Squad Barracks is built. The Squad Barracks unlocks at Town Hall 8, and it can be upgraded with each Town Hall level after that, unlocking one more squad each time.",
-        "Each squad deploys as a fixed group. The table below lists the squad levels whose contents were supplied."
+        "Squads become available at Town Hall 8 once the Squad Barracks is built. Each upgrade to the Squad Barracks unlocks one more squad, with one new squad available at each Town Hall level, up to 12 squads at Town Hall 19.",
+        "Troops inside a squad use the levels you have unlocked for their troop types. If you have not unlocked a troop yet, it still deploys at level 1. You can use both a squad and its individual troop types in the same army, but squads cannot be donated as Clan Castle reinforcements."
       ],
       "table": {
-        "caption": "Squad levels on file",
-        "head": ["Level", "Squad", "Contents"],
+        "caption": "Squads unlocked by Squad Barracks level",
+        "head": [
+          "Level",
+          "Squad",
+          "Contents",
+          "Housing space"
+        ],
         "rows": [
-          { "level": 1, "name": "", "contents": "" },
-          { "level": 2, "name": "Giant Wizard Squad", "contents": "3 Giants + 5 Wizards" },
-          { "level": 3, "name": "Wall Breaker Squad", "contents": "5 Wall Breakers" },
-          { "level": 4, "name": "Minion Squad", "contents": "8 Minions" },
-          { "level": 5, "name": "Balloon Squad", "contents": "4 Balloons" },
-          { "level": 6, "name": "", "contents": "" }
+          {
+            "level": 1,
+            "name": "Barch Squad",
+            "contents": "Barbarian x15 + Archer x15",
+            "housingSpace": "15 (30 as troops)",
+            "cells": [
+              1,
+              "Barch Squad",
+              "Barbarian x15 + Archer x15",
+              "15 (30 as troops)"
+            ]
+          },
+          {
+            "level": 2,
+            "name": "Giant Wizard Squad",
+            "contents": "Giant x3 + Wizard x5",
+            "housingSpace": "25 (35 as troops)",
+            "cells": [
+              2,
+              "Giant Wizard Squad",
+              "Giant x3 + Wizard x5",
+              "25 (35 as troops)"
+            ]
+          },
+          {
+            "level": 3,
+            "name": "Wall Breaker Squad",
+            "contents": "Wall Breaker x5",
+            "housingSpace": "8 (10 as troops)",
+            "cells": [
+              3,
+              "Wall Breaker Squad",
+              "Wall Breaker x5",
+              "8 (10 as troops)"
+            ]
+          },
+          {
+            "level": 4,
+            "name": "Minion Squad",
+            "contents": "Minion x8",
+            "housingSpace": "12 (16 as troops)",
+            "cells": [
+              4,
+              "Minion Squad",
+              "Minion x8",
+              "12 (16 as troops)"
+            ]
+          },
+          {
+            "level": 5,
+            "name": "Balloon Squad",
+            "contents": "Balloon x4",
+            "housingSpace": "16 (20 as troops)",
+            "cells": [
+              5,
+              "Balloon Squad",
+              "Balloon x4",
+              "16 (20 as troops)"
+            ]
+          },
+          {
+            "level": 6,
+            "name": "Golem Witch Squad",
+            "contents": "Golem x1 + Witch x4",
+            "housingSpace": "55 (78 as troops)",
+            "cells": [
+              6,
+              "Golem Witch Squad",
+              "Golem x1 + Witch x4",
+              "55 (78 as troops)"
+            ]
+          },
+          {
+            "level": 7,
+            "name": "Hog Rider Squad",
+            "contents": "Hog Rider x12",
+            "housingSpace": "48 (60 as troops)",
+            "cells": [
+              7,
+              "Hog Rider Squad",
+              "Hog Rider x12",
+              "48 (60 as troops)"
+            ]
+          },
+          {
+            "level": 8,
+            "name": "Miner Squad",
+            "contents": "Miner x10",
+            "housingSpace": "48 (60 as troops)",
+            "cells": [
+              8,
+              "Miner Squad",
+              "Miner x10",
+              "48 (60 as troops)"
+            ]
+          },
+          {
+            "level": 9,
+            "name": "Healer Squad",
+            "contents": "Healer x5 + Balloon x1",
+            "housingSpace": "70 (75 as troops)",
+            "cells": [
+              9,
+              "Healer Squad",
+              "Healer x5 + Balloon x1",
+              "70 (75 as troops)"
+            ]
+          },
+          {
+            "level": 10,
+            "name": "P.E.K.K.A Titan Squad",
+            "contents": "P.E.K.K.A x1 + Electro Titan x1",
+            "housingSpace": "46 (57 as troops)",
+            "cells": [
+              10,
+              "P.E.K.K.A Titan Squad",
+              "P.E.K.K.A x1 + Electro Titan x1",
+              "46 (57 as troops)"
+            ]
+          },
+          {
+            "level": 11,
+            "name": "Dragons Squad",
+            "contents": "Dragon x2 + Dragon Rider x2",
+            "housingSpace": "85 (90 as troops)",
+            "cells": [
+              11,
+              "Dragons Squad",
+              "Dragon x2 + Dragon Rider x2",
+              "85 (90 as troops)"
+            ]
+          },
+          {
+            "level": 12,
+            "name": "Baby Dragon Squad",
+            "contents": "Baby Dragon x3",
+            "housingSpace": "26 (30 as troops)",
+            "cells": [
+              12,
+              "Baby Dragon Squad",
+              "Baby Dragon x3",
+              "26 (30 as troops)"
+            ]
+          }
         ]
       },
-      "verified": true,
-      "notes": "Levels without supplied contents are blank rather than guessed."
+      "verified": false,
+      "notes": "Unlock order, contents and housing-space savings are compiled from a community guide and are not verified against the game."
+    },
+    {
+      "id": "squad-deployment",
+      "name": "Squad deployment",
+      "eyebrow": "SQUAD BARRACKS",
+      "summary": "Each squad has a fixed formation and timed waves.",
+      "paragraphs": [
+        "Although a squad deploys with a single tap, its troops are not all placed on one tile at once. Each squad has a predetermined formation with delays between waves, then the troops move towards their targets as usual."
+      ],
+      "table": {
+        "caption": "Deployment formations",
+        "head": [
+          "Squad",
+          "Troops",
+          "Formation & delay"
+        ],
+        "rows": [
+          {
+            "level": null,
+            "name": "Barch Squad",
+            "contents": "Barbarian x15",
+            "housingSpace": "Line across, 0s",
+            "cells": [
+              "Barch Squad",
+              "Barbarian x15",
+              "Line across, 0s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Barch Squad",
+            "contents": "Archer x15",
+            "housingSpace": "Line across, 0.4s",
+            "cells": [
+              "Barch Squad",
+              "Archer x15",
+              "Line across, 0.4s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Giant Wizard Squad",
+            "contents": "Giant x3",
+            "housingSpace": "Arc in front, 0s",
+            "cells": [
+              "Giant Wizard Squad",
+              "Giant x3",
+              "Arc in front, 0s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Giant Wizard Squad",
+            "contents": "Wizard x5",
+            "housingSpace": "Semi circle behind, 0.8s",
+            "cells": [
+              "Giant Wizard Squad",
+              "Wizard x5",
+              "Semi circle behind, 0.8s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Wall Breaker Squad",
+            "contents": "Wall Breaker x5",
+            "housingSpace": "0s, 2.4s, 2.464s, 2.528s, 2.592s",
+            "cells": [
+              "Wall Breaker Squad",
+              "Wall Breaker x5",
+              "0s, 2.4s, 2.464s, 2.528s, 2.592s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Minion Squad",
+            "contents": "Minion x8",
+            "housingSpace": "Line across, 0s",
+            "cells": [
+              "Minion Squad",
+              "Minion x8",
+              "Line across, 0s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Balloon Squad",
+            "contents": "Balloon x4",
+            "housingSpace": "0s, 0.064s, 0.128s, 0.192s",
+            "cells": [
+              "Balloon Squad",
+              "Balloon x4",
+              "0s, 0.064s, 0.128s, 0.192s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Golem Witch Squad",
+            "contents": "Golem x1",
+            "housingSpace": "Arc in front, 0s",
+            "cells": [
+              "Golem Witch Squad",
+              "Golem x1",
+              "Arc in front, 0s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Golem Witch Squad",
+            "contents": "Witch x4",
+            "housingSpace": "Arc behind, 0.8s",
+            "cells": [
+              "Golem Witch Squad",
+              "Witch x4",
+              "Arc behind, 0.8s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Hog Rider Squad",
+            "contents": "Hog Rider x12",
+            "housingSpace": "Line across, 0s",
+            "cells": [
+              "Hog Rider Squad",
+              "Hog Rider x12",
+              "Line across, 0s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Miner Squad",
+            "contents": "Miner x10",
+            "housingSpace": "Line across, 0s",
+            "cells": [
+              "Miner Squad",
+              "Miner x10",
+              "Line across, 0s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Healer Squad",
+            "contents": "Balloon x1",
+            "housingSpace": "In front, 0s",
+            "cells": [
+              "Healer Squad",
+              "Balloon x1",
+              "In front, 0s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Healer Squad",
+            "contents": "Healer x5",
+            "housingSpace": "Behind, 1s to 1.256s",
+            "cells": [
+              "Healer Squad",
+              "Healer x5",
+              "Behind, 1s to 1.256s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "P.E.K.K.A Titan Squad",
+            "contents": "P.E.K.K.A x1",
+            "housingSpace": "In front, 0s",
+            "cells": [
+              "P.E.K.K.A Titan Squad",
+              "P.E.K.K.A x1",
+              "In front, 0s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "P.E.K.K.A Titan Squad",
+            "contents": "Electro Titan x1",
+            "housingSpace": "Behind, 0.1s",
+            "cells": [
+              "P.E.K.K.A Titan Squad",
+              "Electro Titan x1",
+              "Behind, 0.1s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Dragons Squad",
+            "contents": "Dragon x2",
+            "housingSpace": "Line across, 0s",
+            "cells": [
+              "Dragons Squad",
+              "Dragon x2",
+              "Line across, 0s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Dragons Squad",
+            "contents": "Dragon Rider x2",
+            "housingSpace": "Line across, 1s",
+            "cells": [
+              "Dragons Squad",
+              "Dragon Rider x2",
+              "Line across, 1s"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Baby Dragon Squad",
+            "contents": "Baby Dragon x3",
+            "housingSpace": "Line across, 0s",
+            "cells": [
+              "Baby Dragon Squad",
+              "Baby Dragon x3",
+              "Line across, 0s"
+            ]
+          }
+        ]
+      },
+      "bullets": [
+        "Predictable deployment: troops always come out in the same order and pattern.",
+        "Squads appear as a single card on the army bar, reducing scrolling."
+      ],
+      "verified": false,
+      "notes": "Formations and delays are compiled from a community guide and are not verified against the game."
+    },
+    {
+      "id": "squad-abilities",
+      "name": "Squad abilities and upgrades",
+      "eyebrow": "SQUAD BARRACKS",
+      "summary": "Unlocked at Town Hall 19 with a level 17 Laboratory.",
+      "paragraphs": [
+        "Once you reach Town Hall 19 and upgrade your Laboratory to level 17, you can upgrade your unlocked squads. Level 2 unlocks a special ability; level 3 either improves that ability or reduces the squad's housing space."
+      ],
+      "table": {
+        "caption": "Special abilities",
+        "head": [
+          "Ability",
+          "Description",
+          "Squads"
+        ],
+        "rows": [
+          {
+            "level": null,
+            "name": "Splash Resistance",
+            "contents": "Splash damage affects only a few squad troops per blast",
+            "housingSpace": "Barch, Giant Wizard, Minion, Golem Witch",
+            "cells": [
+              "Splash Resistance",
+              "Splash damage affects only a few squad troops per blast",
+              "Barch, Giant Wizard, Minion, Golem Witch"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Stealthy Start",
+            "contents": "The squad is invisible for a brief time after deployment",
+            "housingSpace": "Wall Breaker",
+            "cells": [
+              "Stealthy Start",
+              "The squad is invisible for a brief time after deployment",
+              "Wall Breaker"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Trap Sense",
+            "contents": "The squad takes reduced damage from traps",
+            "housingSpace": "Balloon, Hog Rider, Miner",
+            "cells": [
+              "Trap Sense",
+              "The squad takes reduced damage from traps",
+              "Balloon, Hog Rider, Miner"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Shielded Start",
+            "contents": "The squad is invulnerable for a brief time after deployment",
+            "housingSpace": "Healer, Dragons",
+            "cells": [
+              "Shielded Start",
+              "The squad is invulnerable for a brief time after deployment",
+              "Healer, Dragons"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Focus Attack",
+            "contents": "The squad focuses on one target",
+            "housingSpace": "P.E.K.K.A Titan",
+            "cells": [
+              "Focus Attack",
+              "The squad focuses on one target",
+              "P.E.K.K.A Titan"
+            ]
+          },
+          {
+            "level": null,
+            "name": "Tantrum",
+            "contents": "Damage is increased by 100% when separated from other air units",
+            "housingSpace": "Baby Dragon",
+            "cells": [
+              "Tantrum",
+              "Damage is increased by 100% when separated from other air units",
+              "Baby Dragon"
+            ]
+          }
+        ]
+      },
+      "bullets": [
+        "Squads cannot be upgraded before Town Hall 19 (requires a level 17 Laboratory).",
+        "Upgrades are done in the Laboratory, like other troops and spells.",
+        "Power Potions boost the troops inside a squad but not the squad's own level."
+      ],
+      "verified": false,
+      "notes": "Abilities and upgrade rules are compiled from a community guide and are not verified against the game."
+    },
+    {
+      "id": "squad-faq",
+      "name": "Squad FAQ",
+      "eyebrow": "SQUAD BARRACKS",
+      "summary": "Common questions about squads.",
+      "paragraphs": [
+        "Squads offer a convenient, housing-space-efficient way to deploy groups of troops, with predictable deployment patterns and extra abilities at higher levels."
+      ],
+      "bullets": [
+        "Can squads be donated or received as Clan Castle reinforcements? No.",
+        "Can a squad's composition or deployment be customised? No, it is fixed per squad.",
+        "How are troop levels inside a squad determined? They use the same levels as the individual troop types.",
+        "What if you have not unlocked a troop in a squad? It still deploys, at level 1.",
+        "Can you use a squad and its individual troops in the same army? Yes.",
+        "Do squads have special abilities at level 1? No, they must be upgraded to level 2.",
+        "Can squads be upgraded before Town Hall 19? No, a level 17 Laboratory is required."
+      ],
+      "verified": false,
+      "notes": "FAQ answers are compiled from a community guide and are not verified against the game."
     },
     {
       "id": "blacksmith",
@@ -56,18 +534,298 @@
       ],
       "table": {
         "caption": "Blacksmith unlock order",
-        "head": ["Blacksmith level", "Unlocks"],
+        "head": [
+          "Blacksmith level",
+          "Unlocks"
+        ],
         "rows": [
-          { "level": 1, "name": "Earthquake Boots", "contents": "" },
-          { "level": 2, "name": "Giant Arrow", "contents": "" },
-          { "level": 3, "name": "Metal Pants and Vampstache", "contents": "" },
-          { "level": 4, "name": "Rage Gem", "contents": "" },
-          { "level": 5, "name": "Healer Puppet and Noble Iron", "contents": "" },
-          { "level": 6, "name": "Healing Tome", "contents": "" }
+          {
+            "level": 1,
+            "name": "Earthquake Boots",
+            "contents": ""
+          },
+          {
+            "level": 2,
+            "name": "Giant Arrow",
+            "contents": ""
+          },
+          {
+            "level": 3,
+            "name": "Metal Pants and Vampstache",
+            "contents": ""
+          },
+          {
+            "level": 4,
+            "name": "Rage Gem",
+            "contents": ""
+          },
+          {
+            "level": 5,
+            "name": "Healer Puppet and Noble Iron",
+            "contents": ""
+          },
+          {
+            "level": 6,
+            "name": "Healing Tome",
+            "contents": ""
+          }
         ]
       },
       "verified": true,
       "notes": "Unlock order from the owner's material. Equipment stats live in equipment.json and equipment-levels.json."
+    },
+    {
+      "id": "hero-equipment",
+      "name": "Hero Equipment",
+      "eyebrow": "HERO GEAR",
+      "summary": "Customise your Heroes by choosing the abilities they bring into battle.",
+      "paragraphs": [
+        "Hero Equipment lets you choose the abilities your Heroes have in battle, affecting both offensive and defensive capabilities. Equipment comes in two types: Active (triggered by tapping the Hero's icon, lasting a number of seconds) and Passive (affects the Hero for the whole attack). You can equip any combination, but two Active pieces activate together when you tap.",
+        "There are two rarities: Common (unlocked with the Hero or by upgrading the Blacksmith) and Epic (unlocked via events or bought from the Trader for Gems). Common equipment maxes at level 18 and Epic at level 27, gated by your Blacksmith level."
+      ],
+      "table": {
+        "caption": "Blacksmith unlock order (levels 7-10; levels 1-6 are in the verified Blacksmith section above)",
+        "head": ["Blacksmith level", "Unlocks"],
+        "rows": [
+          { "level": 7, "name": "Hog Rider Puppet", "contents": "", "cells": [7, "Hog Rider Puppet", ""] },
+          { "level": 8, "name": "Haste Vial", "contents": "", "cells": [8, "Haste Vial", ""] },
+          { "level": 9, "name": "(No new equipment)", "contents": "", "cells": [9, "(No new equipment)", ""] },
+          { "level": 10, "name": "Electro Fangs", "contents": "", "cells": [10, "Electro Fangs", ""] }
+        ]
+      },
+      "bullets": [
+        "The Blacksmith unlocks at Town Hall 8 and upgrades with each Town Hall level.",
+        "It also stores Ores, the resource used to upgrade Hero Equipment.",
+        "Upgrading Hero Equipment is instant; there are no upgrade times."
+      ],
+      "verified": false,
+      "notes": "Overview and unlock order are compiled from a community guide and are not verified against the game."
+    },
+    {
+      "id": "ores-and-upgrades",
+      "name": "Ores and upgrading",
+      "eyebrow": "HERO GEAR",
+      "summary": "How Ores work and how to upgrade equipment efficiently.",
+      "paragraphs": [
+        "Ores are a dedicated resource for upgrading Hero Equipment, earned through daily activity rather than farmed in a burst. There are three types: Shiny (common, used for all levels), Glowy (rarer, used every 3 levels) and Starry (rarest, used for Epic equipment milestones).",
+        "Sources include the daily Star Bonus, Clan Wars/CWL, the Trader (free, Gem, Raid Medal and Event Medal offers), in-game shop offers and direct Gem purchases."
+      ],
+      "bullets": [
+        "Complete the Daily Star Bonus each day (5 stars in Multiplayer Battles).",
+        "Participate in Clan Wars for Starry Ores, which are only needed for Epic equipment.",
+        "Buy the Event Pass and use Event Medals for the best Gem:Ore value.",
+        "Lower upgrade levels are cheap for a similar per-level boost; there is a value sweet spot around 50% of total cost for about 75% of maximum strength.",
+        "Every 3rd level is a major level requiring Glowy (and Starry for Epic) Ores."
+      ],
+      "verified": false,
+      "notes": "Ore sources and upgrade strategy are compiled from a community guide and are not verified against the game."
+    },
+    {
+      "id": "max-donation-levels",
+      "name": "Max level troops you can donate",
+      "eyebrow": "CLAN CASTLE",
+      "summary": "The maximum level of troops, spells, siege machines and super troops that can be donated depends on Town Hall level and Clan level.",
+      "paragraphs": [
+        "Donation levels are not simply your own troop levels. The Clan Castle can only receive troops up to a cap set by the recipient's Town Hall level, and a Clan level boost raises that cap further. A donated troop that is above the cap is downgraded to the cap when it arrives.",
+        "The guide separates two views: \"Your Village\" shows the donation caps for your current Town Hall and Clan level, while \"Maxed Town Hall\" shows the highest possible donation caps at a fully maxed Town Hall of a chosen level.",
+        "Icons in the original guide: a locked icon means the troop is locked but available at that Town Hall level; a max-level icon means it is the maximum level for that Town Hall; a green icon means you can donate the max level; and -1 means one level below the maximum."
+      ],
+      "bullets": [
+        "Troops, Dark Troops, Spells, Siege Machines and Super Troops each have their own caps.",
+        "Higher Clan levels grant a donation level boost (+0 to +4 levels depending on Clan level).",
+        "You can never donate above your own unlocked troop level."
+      ],
+      "verified": false,
+      "notes": "Concept and icon legend paraphrased from a community guide. Exact per-troop caps are not reproduced here; use the original guide's interactive table for your specific Town Hall and Clan level."
+    },
+    {
+      "id": "maxing-town-hall",
+      "name": "How long will it take to max a Town Hall level?",
+      "eyebrow": "PROGRESSION",
+      "summary": "Maxing a Town Hall level takes weeks to months depending on builders, resources and gems; the original guide calculates time, cost and gem cost per level.",
+      "paragraphs": [
+        "The time to max a Town Hall level depends on how many Builders you have, how much loot you collect or buy, and whether you use Magic Items or Gems to speed up upgrades. The original guide offers a calculator that shows per-level totals for a single Town Hall or a range of levels.",
+        "As a rule of thumb, more Builders means less wall time but the same total builder-time; the bottleneck is usually resources and builder availability, not the upgrades themselves."
+      ],
+      "bullets": [
+        "Select a single Town Hall level or a Start/End range to see totals.",
+        "Compare time, resource cost and Gem cost side by side.",
+        "Unlocking all 5 Builders for free (see the related guide) is the biggest single speed-up."
+      ],
+      "verified": false,
+      "notes": "Concept paraphrased from a community guide. Exact per-level time, resource and Gem totals are not reproduced here; use the original guide's calculator for your Town Hall range."
+    },
+    {
+      "id": "unlock-five-builders",
+      "name": "How to unlock 5 builders for free",
+      "eyebrow": "PROGRESSION",
+      "summary": "Save up free Gems from in-game sources to buy the 3rd, 4th and 5th builder huts without spending money.",
+      "paragraphs": [
+        "You start with 1 Builder and 500 Gems. The tutorial requires building the 2nd Builder Hut for 250 Gems, leaving 250 Gems if you wait for each construction to finish instead of spending Gems to speed it up. After the tutorial, the shop sells the remaining builder huts: the 3rd costs 500 Gems, the 4th costs 1000 Gems, and the 5th costs 2000 Gems.",
+        "A 6th builder (O.T.T.O) can be unlocked in the Builder Base, but only after meeting several prerequisites, so it usually takes months of play."
+      ],
+      "table": {
+        "caption": "Builder hut Gem costs",
+        "head": ["Builder hut", "Gem cost"],
+        "rows": [
+          { "level": null, "name": "2nd Builder Hut", "contents": "250", "cells": ["2nd Builder Hut", "250"] },
+          { "level": null, "name": "3rd Builder Hut", "contents": "500", "cells": ["3rd Builder Hut", "500"] },
+          { "level": null, "name": "4th Builder Hut", "contents": "1000", "cells": ["4th Builder Hut", "1000"] },
+          { "level": null, "name": "5th Builder Hut", "contents": "2000", "cells": ["5th Builder Hut", "2000"] }
+        ]
+      },
+      "bullets": [
+        "Completing achievements (Home Village and Builder Base) rewards Gems, from 2 up to 2000 per achievement.",
+        "Removing obstacles (trees, trunks, pumpkins) rewards up to 6 Gems on a fixed cycle, averaging about 2 Gems per obstacle; a rare Gem Box gives 25 Gems.",
+        "Sell excess Magic Items you cannot store for Gems; Season Challenge items can be sold too.",
+        "Clan Games reward tiers can include Gems or Magic Items.",
+        "In-game events sometimes offer Gems or Magic Items.",
+        "A fully upgraded Builder Base Gem Mine produces just under 5 Gems per day.",
+        "New-player offers (\"1 Time Kingly Offer\", \"Power Level\") sell 4000-5000 Gems for under 10% of the normal price, up to Town Hall 9."
+      ],
+      "verified": false,
+      "notes": "Gem costs and free-Gem sources are compiled from a community guide and are not verified against the game."
+    },
+    {
+      "id": "next-update",
+      "name": "When is the next update?",
+      "eyebrow": "UPDATES",
+      "summary": "Clash of Clans gets 3-4 major updates a year; the next major update is estimated for November 2026.",
+      "paragraphs": [
+        "Based on previous years' release schedules, the next major update is estimated for November 2026 (unconfirmed). It is expected to introduce Town Hall 19, new building, hero, troop and pet levels, battle modifier difficulty increases, and cost/time reductions for Town Halls 11-18.",
+        "Town Hall 19 can be configured between four modes: Original (no defending troops), Barbarian Hall (15 Barbarians), Archer Hall (15 Archers) and Wizard Hall (4 Wizards). Archer Hall unlocks once Archers reach level 15; Wizard Hall once Wizards reach level 15. The defending troops emerge when the first eligible attacker gets within 13 tiles, at your researched troop levels."
+      ],
+      "bullets": [
+        "New building levels: Air Defense 17, Multi-Archer Tower 5, Builder Hut 9, Ricochet Cannon 5, Multi-Gear Tower 4, Hidden Tesla 18, X-Bow 14, Air Bomb 14, Skeleton Trap 6, Spring Trap 14, Smasher 6-10, Clan Castle 15, Spell Factory 10, Lab 17, Hero Hall 13, Gold/Elixir Storage 20, Dark Elixir Storage 14, and more.",
+        "New hero levels at Town Hall 19: Barbarian King 111-115, Archer Queen 111-115, Minion Prince 96-100, Grand Warden 86-90, Royal Champion 56-60, Dragon Duke 26-30.",
+        "New troop levels at Town Hall 19 across Barbarians, Archers, Giants, Goblins, Wall Breakers, Balloons, Wizards, Healers, Dragons, P.E.K.K.A, Baby Dragons, Miners, Electro Dragons, Yetis, Dragon Riders, Electro Titans, Root Riders, Throwers, Meteor Golems, spells and dark troops.",
+        "New pet levels at Town Hall 18: Angry Jelly 11-15.",
+        "Cost and time reductions apply to many Town Hall 11-18 upgrades (Air Defense, Builder Huts, Bomb Towers, X-Bows, Inferno Towers, mortars, Army Camps, barracks, storages, troops, spells, siege machines and more)."
+      ],
+      "verified": false,
+      "notes": "Update contents and the cost/time reduction table are compiled from a community sneak-peek guide and are not verified against the game. The estimated release date is unconfirmed."
+    },
+    {
+      "id": "new-player-guide",
+      "name": "New Player Guide",
+      "eyebrow": "GETTING STARTED",
+      "summary": "An overview of Clash of Clans for new players: attacking, defending, upgrading and early strategy.",
+      "paragraphs": [
+        "Clash of Clans is a mobile strategy game where you attack other players to collect resources for upgrading your village. You unlock and upgrade troops and structures as you progress.",
+        "Three core mechanics: Attacking (train an army, search for an opponent, steal resources), Defending (build defences and walls to protect storages; design a layout), and Upgrading (increase offensive/defensive power and unlock new troops, heroes and levels)."
+      ],
+      "bullets": [
+        "Save your early 500 Gems toward unlocking additional builders (3rd = 500, 4th = 1000, 5th = 2000 Gems).",
+        "You start with 2 builders; up to 5 can be unlocked.",
+        "Early troops: Barbarian (1 space, melee), Archer (1 space, ranged, ground/air), Giant (5 space, tanks defences), Goblin (1 space, targets resources), Wall Breaker (2 space, 40x vs walls), Balloon (5 space, air, anti-defence), Wizard (4 space, splash, ground/air).",
+        "Early defences: Cannon (ground only), Archer Tower (ground/air), Mortar (ground splash, no close targets), Air Defence (air only), Wizard Tower (ground/air splash), Air Sweeper (pushes air units), Hidden Tesla (hidden until in range or 51% destroyed).",
+        "Early spells: Lightning (single-target area, immune storages/Town Hall/CC), Healing (5-tile area, 12s), Rage (5-tile damage/speed boost), Poison (4-tile anti-troop), Earthquake (4-tile walls/structures; 4 destroy walls).",
+        "Early army (up to TH5): ~30% Giants, 35% Barbarians, 35% Archers; add 6-8 Wall Breakers for higher-level walls. At TH5 replace some with 6-10 Wizards; at TH6 add Heal Spell for Giants.",
+        "Defend storages in the core, empty collectors before shield ends, request defending Clan Castle troops.",
+        "Join a clan for Clan Castle troops, Clan Games, Clan Wars/CWL and perks; casual/farming clans suit new players."
+      ],
+      "verified": false,
+      "notes": "Overview paraphrased from a community new-player guide. Troop/defence/spell descriptions are summaries; refer to the original guide for full detail."
+    },
+    {
+      "id": "history-of-updates",
+      "name": "History of Updates - What has changed?",
+      "eyebrow": "UPDATES",
+      "summary": "A reverse-chronological timeline of major Clash of Clans updates, newest first.",
+      "paragraphs": [
+        "Clash of Clans receives roughly 3-4 major updates per year plus smaller balance patches. The timeline below lists the headline changes for each major update; refer to the original guide for full detail."
+      ],
+      "bullets": [
+        "Nov 2026 (est.): Town Hall 19 with configurable Town Hall modes, new levels, cost/time reductions.",
+        "Sep 2026: Balancing (Thrower DPS/HP/move speed).",
+        "Aug 2026: Diggy 11-15, Monolith & Builder's Hut supercharge, Ruin Witch changes, new end-of-battle screen, QoL and bug fixes.",
+        "Jun 2026: Ruin Witch, Angry Spell, new building/hero levels, Hero Journey.",
+        "May 2026: Balance changes (Giant Arrow, Rocket Backpack, Fire Heart, Dragon Duke, Sky Wagon, Dragon Rider, Inferno Dragon, Lava Launcher, Air Bombs, Roaster).",
+        "Apr 2026: Logger guardian, Sky Wagon, new building/troop/spell levels, Legend League split, Ranked Mode changes, CWL leagues, many bug fixes.",
+        "Feb 2026: Dragon Duke, Greedy Raven, new building/troop/spell levels, Gold Pass rework, Prospector perk.",
+        "Jan 2026: Balance changes (Heroic Torch, Life Gem, Lavaloon Puppet, Hog Pupper, Wall Wrecker, Battle Drill, L.A.S.S.I, Druid, Electro Dragon, Super Witch, Big Boy, Super Valkyrie, Meteor Golem, Totem Spell, Longshot, Sneezy).",
+        "Nov 2025: Town Hall 18 (Revenge Tower, Super Wizard Tower, Guardians, Meteor Golem, Totem Spell), Crafted Defenses season 2, Ranked improvements.",
+        "Oct 2025: Ranked Battles, League rework, Battle Modifiers, Shield/Guard rework, Spring Trap rework.",
+        "Jun 2025: Crafted Defenses, Ice Block Spell, new levels, Cookbook, SCID guest accounts.",
+        "Mar 2025: Clash Anytime (no training/healing times), army recipes, Sneezy, Furnace, Noble Iron.",
+        "Feb 2025: Multi-Gear Tower, Troop Launcher, new levels, Hard Mode changes, resource changes.",
+        "Nov 2024: Town Hall 17 (Firespitter, Thrower, Revive Spell, Inferno Artillery, Giga Bomb), Hero Hall, Minion Prince.",
+        "Sep 2024: Supercharge levels, Magic Snacks, Clan Notice Board, economy changes, Hard Mode changes.",
+        "Jun 2024: Druid, Hard Mode, Tactical Overview, Apprentice Builder, cost/time reductions.",
+        "Apr 2024: Angry Jelly, new defense/building/troop/siege levels, Clan Chat/QoL improvements.",
+        "Mar 2024: Balance changes (Multi-Archer Tower, Root Rider, Apprentice Warden, Spirit Fox).",
+        "Feb 2024: Overgrowth Spell, Hog Rider Puppet, Haste Vial, new levels, Alchemist, training time reductions.",
+        "Dec 2023: Town Hall 16 (Ricochet Cannon, Multi-Archer Tower, Spirit Fox, Root Rider, Hero Equipment), Blacksmith.",
+        "Oct 2023: Clan Capital (Goblin Mines, Mega Sparky, Super Miner, Endless Haste, Goblin Thrower, Spear Trap), Work for Hire.",
+        "Sep 2023: Capital spells/defenses/troops balance, Home Village defense DPS reductions.",
+        "Jun 2023: Apprentice Warden, Super Hog Rider, new levels, cost reductions, Pet Potion.",
+        "May 2023: Builder Base 2.0 overhaul, new BH10 (X-Bow, Electrofire Wizard).",
+        "Jan 2023: Recall Spell capacity, Long Shot, Clan Capital skeleton count.",
+        "Dec 2022: Super Miner, Chief's Journey, Clan Capital (Skeleton Park, Inferno Dragon, Graveyard Spell, Mini-Minion Hive, Reflector), Monolith nerf.",
+        "Oct 2022: Town Hall 15 (Spell Towers, Monolith, Recall Spell, Electro Titan, Battle Drill, 4 pets).",
+        "Sep 2022: Royal Champion Seeking Shield nerf, Air Defense DPS buff.",
+        "Jun 2022: Removal of army training costs, wall upgrade with Gold/Elixir from TH5, Clan Castle Elixir upgrade, scenery randomiser.",
+        "May 2022: Clan Capital, Air Ship, The Forge, Trader rework.",
+        "Feb 2022: Hero Extra Life, Clan UI changes, Gold Pass warning.",
+        "Dec 2021: Flame Flinger, Super Dragon, cost/time reductions.",
+        "Sep 2021: Super Bowler, new defense/troop levels, QoL and bug fixes.",
+        "Jun 2021: Dragon Rider, Rocket Balloon, new defense/trap/troop levels, army composition sharing links.",
+        "Apr 2021: Town Hall 14 (Battle Builder Huts, Pets), Clan Castle donation caps, starter challenges.",
+        "Jan 2021: Balancing (Super Wizard, Bomb, Super Archer, Warden priority).",
+        "Dec 2020: Invisibility Spell, Log Launcher, Super Wizard, Ice Hound, Royal Champion 21-25.",
+        "Oct 2020: Super Valkyrie, Super Minion, new defense/troop/army camp levels, Super Troop cooldown removal.",
+        "Jun 2020: Headhunter, Inferno Dragon, Super Witch, new defense/troop/spell/hero levels, sceneries.",
+        "Apr 2020: Super Troops for TH11+, cost reductions, new collector/defense/troop/spell levels, Friendly Challenge CC troops.",
+        "Feb 2020: Spring Trap radius, Bomb Tower buffs, Cannon DPS nerf.",
+        "Jan 2020: Legends League exploit fix, Cannon HP buff, Yetimites no longer trigger traps.",
+        "Dec 2019: Town Hall 13 (Giga Inferno, Scattershot, Royal Champion, Yeti, Siege Barracks).",
+        "Oct 2019: Clan Recruitment tool, army quick train 6 slots, Season Challenges UI, Well Seasoned achievement.",
+        "Sep 2019: Balance changes (Golem, Dragon, Valkyrie, Hog Rider, Hog Glider, Inferno Tower, Hidden Tesla, Mortar).",
+        "Jun 2019: Builder Hall 9 (Lava Launcher, Hog Glider, O.T.T.O), Operation Blue Skies, Practice mode, new hero/spell levels.",
+        "Apr 2019: Season Challenges, new troop/structure levels, cost/time reductions, traps/defences auto-rearm.",
+        "Feb 2019: X-Bow/Mortar DPS buff, Cannon/Archer Tower DPS nerf, Barbarian/Goblin HP buff.",
+        "Jan 2019: Level 13 wall limit increased to 250.",
+        "Dec 2018: Ice Golem, Bat Spell, Stone Slammer, additional war base layouts.",
+        "Oct 2018: Clan War Leagues, League Medals, Hammers, 25 new single player maps.",
+        "Jun 2018: Town Hall 12 (Giga Tesla, Electro Dragon, Siege Machines), upgrade time reductions.",
+        "Mar 2018: Builder Hall 8 (Super P.E.K.K.A, Mega Tesla), Trader.",
+        "Dec 2017: Clan Games and Magic Items, Inferno Tower healing change.",
+        "Oct 2017: Friendly battles for Builder Base, friends list online status, spectate.",
+        "Sep 2017: Builder Hall 7 (Drop Ship, Giant Cannon).",
+        "Jun 2017: Builder Hall 6 (Night Witch, Roaster).",
+        "May 2017: Builder Base introduced, gear up defences.",
+        "Jan 2017: Level 12 wall limit increased to 75.",
+        "Dec 2016: Barbarian King/Archer Queen max 45, level 12 walls (limit 50), events.",
+        "Oct 2016: Bomb Tower, friendly wars, army training revamp, Clash Friends.",
+        "May 2016: Baby Dragon, Miner, Clone Spell, Skeleton Spell.",
+        "Mar 2016: Bowler, Valkyrie behaviour, battle time 3 min, Poison Spell update.",
+        "Jan 2016: Treasury, Loot Cart, Daily Star Bonus.",
+        "Dec 2015: Town Hall 11 (Grand Warden, Eagle Artillery), spell requests, shield updates.",
+        "Jul 2015: Dark Spell Factory, Titan/Legends League.",
+        "Apr 2015: Air Sweeper, army preview before war attack.",
+        "Feb 2015: Clan experience and perks.",
+        "Dec 2014: Layout Editor, watch live attacks, Elixir wall upgrades from level 9, Dark Elixir Drills.",
+        "Oct 2014: Skeleton Trap, clan search filters.",
+        "Sep 2014: Lava Hound.",
+        "Jul 2014: Hero updates (abilities, tank/DPS roles), Jump Spell for all troops.",
+        "May 2014: Separate war/farming bases.",
+        "Apr 2014: Clan Wars introduced.",
+        "Jan 2014: Hero abilities, Co-leader role, gem boxes/obstacles.",
+        "Dec 2013: Inferno Tower multi-target mode, loot reduction for lower TH.",
+        "Sep 2013: Village Edit Mode.",
+        "Jul 2013: Witch.",
+        "Jun 2013: Freeze Spell, level 11 walls for TH10, second Inferno Tower, third X-Bow.",
+        "May 2013: Town Hall 10, Inferno Tower.",
+        "Apr 2013: Golem, leagues with loot bonuses.",
+        "Mar 2013: Dark Barracks, Dark Elixir troops (Minions, Hog Riders, Valkyries).",
+        "Feb 2013: Air Bomb, Seeking Air Mine, P.E.K.K.A Tesla damage.",
+        "Jan 2013: Heroes (Barbarian King, Archer Queen), Dark Elixir, Dark Elixir Storage/Drill, second X-Bow, level 9-10 walls.",
+        "Oct 2012: Town Hall 9, X-Bow, Jump Spell, clan trophy requirement.",
+        "Sep 2012: Spells introduced, replays.",
+        "Aug 2012: Clash of Clans released worldwide, max Town Hall 8."
+      ],
+      "verified": false,
+      "notes": "Timeline paraphrased from a community guide. Dates and contents are community-sourced and may be inaccurate; refer to the original guide for full detail."
     }
   ]
 }

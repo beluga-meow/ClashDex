@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "verifiedOn": "2026-11-28",
-  "note": "Pet House facts and the L.A.S.S.I stat line come from the material supplied by the site owner. Every other pet is listed by name and unlock order only, because its stats could not be confirmed.",
+  "verifiedOn": "2026-12-03",
+  "note": "Pet House facts and the L.A.S.S.I stat line come from the material supplied by the site owner. Detailed per-pet stats, special abilities and recommended hero pairings below are compiled from a community pet guide and are marked unverified until checked against the game.",
   "petHouse": {
     "unlock": "Town Hall 14",
     "maxLevelByTh": [
@@ -16,6 +16,14 @@
       {
         "th": 16,
         "maxLevel": 10
+      },
+      {
+        "th": 17,
+        "maxLevel": 11
+      },
+      {
+        "th": 18,
+        "maxLevel": 12
       }
     ],
     "facts": [
@@ -47,7 +55,7 @@
     "verified": true,
     "notes": "Supplied by the site owner; not re-checked against the game this session.",
     "verification": "owner-supplied",
-    "lastChecked": "2026-11-28",
+    "lastChecked": "2026-12-03",
     "source": "Site owner",
     "sourceUrl": null
   },
@@ -57,6 +65,17 @@
     "unlock": "Town Hall 14",
     "order": 1,
     "verified": true,
+    "description": "The first pet unlocked with the Pet House. A very fast ground pet that jumps walls and deals the highest DPS of all pets, but can race ahead of its hero and draw fire.",
+    "preferredTarget": "Within 2.5 tiles of the hero",
+    "targets": "Ground",
+    "attackType": "Single target",
+    "hitpoints": "Moderate",
+    "damage": "High DPS",
+    "speed": "32",
+    "specialAbility": "High Jumper (jumps over walls)",
+    "recommendedHeroes": [
+      "royal-champion"
+    ],
     "facts": [
       {
         "label": "Movement",
@@ -90,8 +109,8 @@
     "notes": "Stat line supplied by the site owner. No level-by-level table is on file.",
     "art": null,
     "verification": "owner-supplied",
-    "lastChecked": "2026-11-28",
-    "source": "Site owner",
+    "lastChecked": "2026-12-03",
+    "source": "Site owner and community pet guide",
     "sourceUrl": null
   },
   "pets": [
@@ -101,12 +120,23 @@
       "unlock": "Town Hall 14",
       "order": 1,
       "verified": true,
+      "description": "The first pet unlocked with the Pet House. A very fast ground pet that jumps walls and deals the highest DPS of all pets, but can race ahead of its hero and draw fire.",
+      "preferredTarget": "Within 2.5 tiles of the hero",
+      "targets": "Ground",
+      "attackType": "Single target",
+      "hitpoints": "Moderate",
+      "damage": "High DPS",
+      "speed": "32",
+      "specialAbility": "High Jumper (jumps over walls)",
+      "recommendedHeroes": [
+        "royal-champion"
+      ],
       "detail": "Full stat line above.",
       "art": null,
       "artMissing": true,
       "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "lastChecked": "2026-12-03",
+      "source": "Site owner and community pet guide",
       "sourceUrl": null
     },
     {
@@ -115,12 +145,24 @@
       "unlock": "Town Hall 14",
       "order": 2,
       "verified": false,
-      "notes": "Name and unlock order only. Air/ranged behaviour and all stat values are not on file.",
+      "description": "A ranged air pet that attacks with chain lightning (one extra target at reduced damage) and matches its hero's target. Its attack range scales with the paired hero.",
+      "preferredTarget": "The hero's target",
+      "targets": "Ground and air",
+      "attackType": "Chain lightning (2 targets)",
+      "hitpoints": "Low",
+      "damage": "Moderate DPS",
+      "speed": "20",
+      "specialAbility": "High Voltage (chain lightning, 80% damage to the second target)",
+      "recommendedHeroes": [
+        "grand-warden",
+        "minion-prince"
+      ],
       "art": "./assets/pets/hero-pet-hv-electro-owl.webp",
       "artMissing": false,
-      "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+      "lastChecked": "2026-12-03",
+      "source": "Community pet guide",
       "sourceUrl": null
     },
     {
@@ -129,12 +171,24 @@
       "unlock": "Town Hall 14",
       "order": 3,
       "verified": false,
-      "notes": "Name and unlock order only; stats not on file.",
+      "description": "The tankiest pet with the lowest DPS, but a 20x damage multiplier against walls makes it a strong wall breaker for ground heroes pushing into compartments.",
+      "preferredTarget": "Within 7 tiles of the hero",
+      "targets": "Ground",
+      "attackType": "Single target",
+      "hitpoints": "High",
+      "damage": "Low DPS (20x wall damage)",
+      "speed": "20",
+      "specialAbility": "Wall Buster",
+      "recommendedHeroes": [
+        "barbarian-king",
+        "archer-queen"
+      ],
       "art": "./assets/pets/hero-pet-hv-mighty-yak-2-grass.webp",
       "artMissing": false,
-      "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+      "lastChecked": "2026-12-03",
+      "source": "Community pet guide",
       "sourceUrl": null
     },
     {
@@ -143,12 +197,24 @@
       "unlock": "Town Hall 14",
       "order": 4,
       "verified": false,
-      "notes": "Name and unlock order only; stats not on file.",
+      "description": "A ground-based healer that only heals its assigned hero (both ground and air heroes), can jump walls to follow, but has the lowest HP of all pets.",
+      "preferredTarget": "The hero",
+      "targets": "Ground and air",
+      "attackType": "Single target",
+      "hitpoints": "Low",
+      "damage": "High HPS (healing)",
+      "speed": "16",
+      "specialAbility": "Personal Healer",
+      "recommendedHeroes": [
+        "barbarian-king",
+        "archer-queen"
+      ],
       "art": "./assets/pets/hero-pet-hv-unicorn-2-grass.webp",
       "artMissing": false,
-      "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+      "lastChecked": "2026-12-03",
+      "source": "Community pet guide",
       "sourceUrl": null
     },
     {
@@ -157,12 +223,24 @@
       "unlock": "Town Hall 15",
       "order": 5,
       "verified": false,
-      "notes": "Name and unlock order only; stats not on file.",
+      "description": "A support pet that slows the defence it attacks and spawns Frostmites that prioritise the nearest defence, helping reduce incoming damage.",
+      "preferredTarget": "Within 4.5 tiles of the hero",
+      "targets": "Ground and air",
+      "attackType": "Single target",
+      "hitpoints": "Moderate",
+      "damage": "Low DPS",
+      "speed": "24",
+      "specialAbility": "Periodically spawns Frostmites; slows targets",
+      "recommendedHeroes": [
+        "barbarian-king",
+        "grand-warden"
+      ],
       "art": "./assets/pets/hero-pet-hv-frosty-3-grass.webp",
       "artMissing": false,
-      "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+      "lastChecked": "2026-12-03",
+      "source": "Community pet guide",
       "sourceUrl": null
     },
     {
@@ -171,12 +249,24 @@
       "unlock": "Town Hall 15",
       "order": 6,
       "verified": false,
-      "notes": "Name and unlock order only; stats not on file.",
+      "description": "A fast underground pet that attacks the same target as its hero and stuns it on the first hit, moving under walls like a Miner.",
+      "preferredTarget": "The hero's target",
+      "targets": "Ground",
+      "attackType": "Single target",
+      "hitpoints": "High",
+      "damage": "Moderate DPS",
+      "speed": "32",
+      "specialAbility": "Travels underground and stuns its target",
+      "recommendedHeroes": [
+        "royal-champion",
+        "minion-prince"
+      ],
       "art": "./assets/pets/hero-pet-hv-diggy-2.webp",
       "artMissing": false,
-      "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+      "lastChecked": "2026-12-03",
+      "source": "Community pet guide",
       "sourceUrl": null
     },
     {
@@ -185,12 +275,21 @@
       "unlock": "Town Hall 15",
       "order": 7,
       "verified": false,
-      "notes": "Name and unlock order only; stats not on file.",
+      "description": "A very fast pet that poisons nearby defending heroes and troops, slowing their movement and attack speed while dealing damage. Situational but powerful.",
+      "preferredTarget": "Heroes and troops",
+      "targets": "Ground and air",
+      "attackType": "Single target",
+      "hitpoints": "Low",
+      "damage": "Moderate DPS",
+      "speed": "36",
+      "specialAbility": "Poisons enemies",
+      "recommendedHeroes": [],
       "art": "./assets/pets/hero-pet-hv-poison-lizard-2.webp",
       "artMissing": false,
-      "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+      "lastChecked": "2026-12-03",
+      "source": "Community pet guide",
       "sourceUrl": null
     },
     {
@@ -199,12 +298,26 @@
       "unlock": "Town Hall 15",
       "order": 8,
       "verified": false,
-      "notes": "Name and unlock order only; stats not on file.",
+      "description": "Follows as an egg and revives its hero for a short invulnerable period after knockout, then stays on the field attacking nearby targets.",
+      "preferredTarget": "The hero's target",
+      "targets": "Ground and air",
+      "attackType": "Area splash",
+      "hitpoints": "Moderate",
+      "damage": "High DPS",
+      "speed": "16",
+      "specialAbility": "Revives a fallen hero for a limited time",
+      "recommendedHeroes": [
+        "barbarian-king",
+        "archer-queen",
+        "royal-champion",
+        "minion-prince"
+      ],
       "art": "./assets/pets/hero-pet-hv-phoenix-1-grass.webp",
       "artMissing": false,
-      "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+      "lastChecked": "2026-12-03",
+      "source": "Community pet guide",
       "sourceUrl": null
     },
     {
@@ -213,12 +326,25 @@
       "unlock": "Town Hall 16",
       "order": 9,
       "verified": false,
-      "notes": "Name and unlock order only; stats not on file.",
+      "description": "Every few seconds turns itself and its hero invisible, forcing defences and troops to retarget. Effective at protecting heroes from skeletons.",
+      "preferredTarget": "Within 4.5 tiles of the hero",
+      "targets": "Ground",
+      "attackType": "Single target",
+      "hitpoints": "Low",
+      "damage": "Moderate DPS",
+      "speed": "24",
+      "specialAbility": "Periodically turns itself and its hero invisible",
+      "recommendedHeroes": [
+        "barbarian-king",
+        "royal-champion",
+        "minion-prince"
+      ],
       "art": "./assets/pets/hero-pet-hv-spirit-fox-shadow.webp",
       "artMissing": false,
-      "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+      "lastChecked": "2026-12-03",
+      "source": "Community pet guide",
       "sourceUrl": null
     },
     {
@@ -227,12 +353,24 @@
       "unlock": "Town Hall 16",
       "order": 10,
       "verified": false,
-      "notes": "Name and unlock order only; stats not on file.",
+      "description": "For a short time after deployment the assigned hero targets defences and the Jelly cannot be damaged; afterwards it becomes a normal, targetable troop.",
+      "preferredTarget": "The hero's target",
+      "targets": "Ground and air",
+      "attackType": "Single target",
+      "hitpoints": "Low",
+      "damage": "Moderate DPS",
+      "speed": "16",
+      "specialAbility": "Its hero targets defences for a while after deployment",
+      "recommendedHeroes": [
+        "barbarian-king",
+        "grand-warden"
+      ],
       "art": "./assets/pets/hero-pet-hv-angry-jelly-03.webp",
       "artMissing": false,
-      "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+      "lastChecked": "2026-12-03",
+      "source": "Community pet guide",
       "sourceUrl": null
     },
     {
@@ -241,26 +379,52 @@
       "unlock": "Town Hall 17",
       "order": 11,
       "verified": false,
-      "notes": "Name and unlock order only; stats not on file.",
+      "description": "Follows the hero and spawns up to two Boogers that target buildings, replacing them when destroyed. Becomes enraged and attacks defences if the hero falls.",
+      "preferredTarget": "Defences",
+      "targets": "Ground and air",
+      "attackType": "Single target",
+      "hitpoints": "Moderate",
+      "damage": "Very high DPS",
+      "speed": "24",
+      "specialAbility": "Summons 2 Boogers at a time that target buildings",
+      "recommendedHeroes": [
+        "minion-prince",
+        "grand-warden"
+      ],
       "art": "./assets/pets/icon-hv-hero-pets-sneezy.webp",
       "artMissing": false,
-      "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+      "lastChecked": "2026-12-03",
+      "source": "Community pet guide",
       "sourceUrl": null
     },
     {
-      "id": "unconfirmed-th18",
-      "name": "Town Hall 18 pet",
+      "id": "greedy-raven",
+      "name": "Greedy Raven",
       "unlock": "Town Hall 18",
       "order": 12,
       "verified": false,
-      "notes": "The owner's material says Town Hall 18 adds one more pet, but its name is not confirmed, so it is left unnamed.",
+      "description": "Flies behind the hero targeting resource buildings for 5x damage. Behaves like a regular troop targeting resources if the hero is knocked out.",
+      "preferredTarget": "Resource buildings",
+      "targets": "Ground and air",
+      "attackType": "Single target",
+      "hitpoints": "Moderate",
+      "damage": "Low DPS (very high on resources)",
+      "speed": "28",
+      "specialAbility": "Deals 5x damage to resource buildings",
+      "recommendedHeroes": [
+        "archer-queen",
+        "minion-prince",
+        "grand-warden",
+        "dragon-duke"
+      ],
       "art": null,
       "artMissing": true,
-      "verification": "owner-supplied",
-      "lastChecked": "2026-11-28",
-      "source": "Site owner and PekkaDex pet summaries",
+      "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+      "lastChecked": "2026-12-03",
+      "source": "Community pet guide",
       "sourceUrl": null
     }
   ],
@@ -271,55 +435,78 @@
       {
         "hero": "barbarian-king",
         "petIds": [
-          "mighty-yak"
+          "mighty-yak",
+          "unicorn",
+          "frosty",
+          "phoenix",
+          "spirit-fox",
+          "angry-jelly"
         ],
-        "reason": "A tanking pet in front of the King spreads the damage he takes."
+        "reason": "Tanky, healing and support pets suit a ground tank who pushes through walls; invisibility and revival also help him survive deeper pushes."
       },
       {
         "hero": "archer-queen",
         "petIds": [
-          "lassi"
+          "mighty-yak",
+          "unicorn",
+          "diggy",
+          "phoenix",
+          "greedy-raven"
         ],
-        "reason": "A fast ground pet follows a walking Queen without lagging behind."
+        "reason": "A Queen benefits from wall breaking, healing and stunning; fast or resource-focused pets can also keep pace with her."
       },
       {
         "hero": "grand-warden",
         "petIds": [
-          "electro-owl"
+          "electro-owl",
+          "frosty",
+          "angry-jelly",
+          "sneezy",
+          "greedy-raven"
         ],
-        "reason": "An air pet stays with a support hero who often trails the main push."
+        "reason": "Ranged support heroes pair well with air pets that keep their distance and with pets that slow or boost early defence clearing."
       },
       {
         "hero": "royal-champion",
         "petIds": [
-          "unicorn",
-          "lassi"
+          "lassi",
+          "diggy",
+          "phoenix",
+          "spirit-fox"
         ],
-        "reason": "A pet with its own healing or speed suits a hero who hunts defences alone."
+        "reason": "A fast defence hunter benefits from fast pets that stun or protect her as she dives deep."
       },
       {
         "hero": "minion-prince",
         "petIds": [
-          "electro-owl"
+          "electro-owl",
+          "diggy",
+          "phoenix",
+          "spirit-fox",
+          "sneezy",
+          "greedy-raven"
         ],
-        "reason": "An air hero and an air pet keep the same path through the base."
+        "reason": "An air hero pairs well with air pets and with pets that stun or poison nearby defenders."
       },
       {
         "hero": "dragon-duke",
         "petIds": [
-          "mighty-yak",
-          "frosty"
+          "diggy",
+          "spirit-fox",
+          "greedy-raven"
         ],
-        "reason": "A melee hero benefits from a second body taking hits beside him."
+        "reason": "A melee brawler benefits from a second body taking hits and from protection while he fights alone."
       }
     ],
-    "verification": "community-summary",
-    "lastChecked": "2026-11-28",
-    "source": "PekkaDex community pairings",
+    "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+    "lastChecked": "2026-12-03",
+    "source": "Community pet guide",
     "sourceUrl": null
   },
-  "lastChecked": "2026-11-28",
-  "verification": "owner-supplied",
-  "source": "Site owner and PekkaDex pet summaries",
+  "lastChecked": "2026-12-03",
+  "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
+      "verification": "community",
+  "source": "Site owner and community pet guide",
   "sourceUrl": null
 }

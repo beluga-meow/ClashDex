@@ -106,7 +106,11 @@
       <span class="squad-card__icon"><img src="./${esc(squad.icon)}" alt="" width="72" height="72" loading="lazy" decoding="async"></span>
       <div class="squad-card__body">
         <h3>${esc(squad.name)}</h3>
-        <p class="pdx-note">Squad banner and info art from the archive. Squad rules and rewards are not published here.</p>
+        ${squad.composition ? `<p class="pdx-note"><b>Composition:</b> ${esc(squad.composition)}</p>` : ""}
+        ${squad.unlock ? `<p class="pdx-note"><b>Unlocks at:</b> Squad Barracks level ${esc(squad.unlock)}</p>` : ""}
+        ${squad.housingSpace ? `<p class="pdx-note"><b>Housing space:</b> ${esc(squad.housingSpace)}</p>` : ""}
+        ${squad.ability ? `<p class="pdx-note"><b>Ability:</b> ${esc(squad.ability)}</p>` : ""}
+        <p class="pdx-note">Squad banner and info art from the archive. Stats and rules are compiled from a community guide.</p>
       </div>
       <span class="squad-card__info"><img src="./${esc(squad.info)}" alt="${esc(squad.name)} info art" loading="lazy" decoding="async"></span>
     </article>`;

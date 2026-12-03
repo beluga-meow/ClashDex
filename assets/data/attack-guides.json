@@ -9,7 +9,7 @@
       "lede": "Send the Archer Queen in with Healers behind her, let her clear one side of the base, and keep the rest of your army for the core.",
       "hero": "archer-queen",
       "relatedArmy": "qc-hybrid",
-      "healers": "4–5 Healers for most Town Halls; add one more if the entry side has two air defences covering it.",
+      "healers": "4–5 Healers for most Town Halls; use 5 at TH10+ because Seeking Air Mines can take one or two out. Add one more if the entry side has two air defences covering it.",
       "equipment": "Anything that keeps her alive or extends her range. The exact best pair depends on the base and on what you own — see the Loadouts tab in the Heroes Encyclopedia for suggestions.",
       "spells": "Rage on the Healer cluster when she meets a defence, a Jump or Earthquake to open the next compartment, Freeze for a single-target Inferno Tower or a Scattershot.",
       "parts": [
@@ -18,21 +18,44 @@
           "paragraphs": [
             "A Queen Walk is the Archer Queen moving around the outside of an enemy village with several Healers behind her. The Healers replace the health she loses, so she can keep shooting instead of dying to the first defence that looks at her.",
             "It works with the Archer Queen specifically because of two things. She attacks at range, unlike the Barbarian King, so she can shoot over walls and never has to break them. And her damage is high, unlike the Grand Warden, whose job is support rather than damage. Those two traits together are what make a walking hero useful: she reaches defences that are tucked behind walls and removes them while the Healers undo the damage she takes.",
-            "The point of the walk is not the Queen's own score. It is the hole she leaves. Every defence she clears on one side is a defence your main army does not have to deal with when it enters from another."
+            "The Queen's attack range is 5 tiles, which lets her shoot over a wall and hit up to two rows of buildings behind it, depending on gaps and building sizes. Smaller buildings such as Inferno Towers and Hidden Teslas can fall just outside that range, so check the layout before you commit.",
+            "The point of the walk is not the Queen's own score. It is the hole she leaves. Every defence she clears on one side is a defence your main army does not have to deal with when it enters from another. At TH11 and above a walk is also a way to destroy a portion of the base without triggering the Eagle Artillery.",
+            "A Rage Spell helps when incoming damage outpaces the Healers: it boosts both the Healers' healing and the Queen's damage and movement speed. Place it so it covers the Healers first, then the Queen, and ahead of where she will walk next. Use it when she meets a defending hero, high-damage Clan Castle troops, or several high-damage defences at once.",
+            "The Royal Cloak ability is her get-out-of-jail card. Activating it makes defences lose target and hit the Archers she spawns instead, buying the Healers a few seconds to recover her health. Save it for a burst of damage the Queen cannot out-damage, such as a single-target Inferno Tower reaching flame stage three, and remember she can still take area damage while invisible.",
+            "This tactic is best with a mid to high level Queen; at TH9 it becomes viable from around level 10 upwards. Lower levels lack the HP to buffer peak damage and the DPS to clear Clan Castle troops and defences quickly."
           ]
         },
         {
-          "title": "Part 2 — Setting up the walk",
+          "title": "Part 2 — Threats and defending Clan Castle troops",
+          "paragraphs": [
+            "Air Defences are the main killer of Healers. The Queen cannot damage them if they are set back out of her range, but they still reach the Healers. Plan the route so she either takes them out or avoids them, and remember Healers cut corners when she turns, which can pull them into an Air Defence's range.",
+            "Defending Clan Castle troops are a core objective of the walk but also a major threat depending on composition. Keep a Poison Spell ready; specific strategies depend on the troops and are covered below.",
+            "Single-target Inferno Towers (TH10+) overwhelm the Healers after about 5 seconds on flame stage 3. Use the Royal Cloak to make the tower refocus, or a Freeze Spell to reset the flame stage. Avoid starting the walk next to an Inferno Tower; if unavoidable, use other troops to distract it.",
+            "Healers switch targets to the nearest friendly unit taking damage. If the Queen stops taking damage but nearby troops are, the Healers leave her and she dies quickly. Avoid deploying medium or high-HP troops near her path; send the main army from the other side of the base.",
+            "Defending heroes are a threat scaled by level difference. Against an equal-level Queen, yours wins (healing plus Royal Cloak). 5-10 levels higher needs a Rage Spell; 15-20+ levels needs the Royal Cloak. Watch the Queen's health bar on the deployment bar; drop Rage around 40% HP if she is losing faster than the defender. A spare Poison Spell also helps by slowing the defender's attack speed.",
+            "Multi-target Inferno Towers threaten Wall Breakers used to enter compartments. Plan an entry outside their range, or ensure the tower already has 5 targets (often the Queen and Healers) so the Wall Breakers reach the wall. Barbarians can briefly distract the tower first.",
+            "Dense clusters of single-target defences on a corner can be managed by deploying Giants on the opposite side to pull some fire away from the Queen.",
+            "Always take a Poison Spell for a Queen Walk. If your Clan Castle spell slot is available, take a max-level Poison there and use your own slot for an extra Elixir spell. The Poison damages defending troops and slows their movement and attack speed, giving the Queen more time and reducing incoming damage.",
+            "A danger is Healers luring the Clan Castle troops instead of the Queen: the defenders then target the Healers and destroy them before the Queen can react. Be ready to drop another troop on the Healers' path to distract them; as long as the Queen is in range she will aggro the defenders.",
+            "Valkyries: fast, high alpha damage; multiple can kill a Queen under level 20 in seconds. Drop Poison between the Queen and the Valkyries so its edge just touches the Queen. For lower-level Queens, add a Rage Spell when Valkyries enter the Poison. Often mixed with a Baby Dragon or Witch.",
+            "Witches: spawn skeletons to distract the Queen. Poison clears the skeletons and the Witches; delay dropping it until the Witches are within a few tiles so it lasts long enough. If they outlast the Poison, use a Baby Dragon or Wizard for splash, or the Royal Cloak.",
+            "Baby Dragon: common mixed defender; Poison slows and reduces damage. Multiple Baby Dragons are not a major threat because they lack the raged bonus (3 do the damage of 1.5 raged).",
+            "Electro Dragon: one of the biggest threats. High alpha and chain damage to 4 nearby units, high HP. Under level 24, the Queen dies in one hit. Its attack charges for 3.5 seconds (spikes on its back illuminate). Drop Poison between the Queen and the Electro Dragon so it is still in the Poison when it arrives. Under level 50, use Freeze or the Royal Cloak; above level 50 the Queen can usually survive one hit, but add Rage if other defences are also damaging her.",
+            "Balloons: high alpha, slow. Poison between the Queen and the Balloons by the Queen; watch the last few against lower-level Queens (under 20) and be ready with the Royal Cloak.",
+            "Lava Hound: low damage, high HP, distracts the Queen. Save Poison for after it pops and spawns Lava Pups, which do more damage. If paired with a Balloon, Poison the Balloon first (it moves slower). Lava Pups after the pop can be handled without Poison, or with a Baby Dragon or Wizard.",
+            "Wizards: usually part of a mixed group; mass Wizards can alpha the Queen. Poison slows them enough for the Queen to take them out.",
+            "P.E.K.K.A: slow, high HP, very high alpha; major threat under level 25 and dangerous above if the Queen is damaged. Poison in front of the Queen in its path. Level 40+ Queens can use Rage; lower levels should be ready with the Royal Cloak.",
+            "Dragon: Queen tanks it comfortably; if paired with Balloons, the Balloons are the threat, Poisoned in their path.",
+            "Ice Golem: not a damage threat, but its death freezes the Queen for several seconds while Healers keep healing. If incoming damage is too high, use Rage until she unfreezes."
+          ]
+        },
+        {
+          "title": "Part 3 — Setting up and running the attack",
           "paragraphs": [
             "Scout the air-targeting defences first. Air Defences, Inferno Towers set to air, Wizard Towers, Archer Towers and the Air Sweeper are what end a walk, because those are the buildings that can reach the Healers. Count how many of them cover the side you want to walk, and choose an entry where the number is low and where the sweepers are not aimed at you.",
             "Then choose the corner. Look for a side where the Queen can reach two or three defences without walking into the middle of the base, and where the buildings on the outside will not pull her away from the wall line you want her to follow.",
             "Decide the Healer count before you deploy. Too few and she dies to focused fire; too many and your main army has no support left. Four or five is the usual range, and a sixth is worth it only when the entry side is covered by multiple air defences.",
-            "Pick equipment that matches the job: survivability if the walk has to cross fire, or range and damage if the walk only needs to break one compartment open. Take one Rage for the Healer cluster, one Jump or Earthquake if she has to move inward, and a Freeze for whichever defence is most likely to kill her."
-          ]
-        },
-        {
-          "title": "Part 3 — Running the attack",
-          "paragraphs": [
+            "Pick equipment that matches the job: survivability if the walk has to cross fire, or range and damage if the walk only needs to break one compartment open. Take one Rage for the Healer cluster, one Jump or Earthquake if she has to move inward, and a Freeze for whichever defence is most likely to kill her.",
             "Place the Queen first, on the corner you chose, and put the Healers down immediately behind her so they lock onto her rather than drifting to another troop. Watch the Healer group, not only the Queen: if the Healers are taking fire, the walk is already over.",
             "Let her work along the edge. Rage the Healers when she meets a defence that out-damages them, and use her ability when a burst of damage lands rather than saving it for the end — the invisibility is what buys her the seconds to survive a Scattershot or an Inferno Tower.",
             "Bring the main army in from the opposite side once she has taken out two or three defences and the funnel is open. If the Queen is still alive when the main army reaches the core, keep her moving toward the Town Hall instead of letting her stall on a wall.",
@@ -49,7 +72,11 @@
       "practice": [
         "Walk one corner on a friendly challenge base and stop the walk after two defences. Repeat until you can judge when she is about to die.",
         "Count the air-targeting defences on the entry side before every attack and write the number down; comparing it to the result teaches the limit faster than any guide.",
-        "Practise deploying Queen and Healers in one motion, because the Healers must lock on before the first volley lands."
+        "Practise deploying Queen and Healers in one motion, because the Healers must lock on before the first volley lands.",
+        "Plan the route through the village beforehand and use funneling troops such as Baby Dragons or Wizards to steer her toward the defences you want.",
+        "Have a plan B for if she walks the wrong way or is knocked out before completing the objective.",
+        "Aim to deploy the main army within about a minute of the attack starting so you do not run out of time.",
+        "Use a Balloon to trigger known air traps before the Healers pass, and stagger Healer deployment when you are unsure where air traps are."
       ],
       "verified": true,
       "notes": "Strategy advice supplied by the site owner; troop and spell counts come from the linked army entry."

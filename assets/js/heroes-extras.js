@@ -162,43 +162,63 @@
     const houseFacts = (house.facts || []).map(fact => `
       <li><b>${esc(fact.label)}</b><span>${esc(fact.text)}</span></li>`).join("");
 
+    const statLine = (label, value) => value
+      ? `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`
+      : "";
+    const heroName = id => {
+      const hero = (heroes.heroes || []).find(item => item.id === id);
+      return hero ? hero.name : id;
+    };
+
     const featured = pets.featured;
     const featuredFacts = featured
       ? `<div class="pet-feature pdx-panel">
            <div>
              <p class="eyebrow">ON FILE</p>
              <h3>${esc(featured.name)}</h3>
-             <p class="pdx-note">${esc(featured.notes || "")}</p>
+             <p class="pdx-note">${esc(featured.description || featured.notes || "")}</p>
+             ${Array.isArray(featured.recommendedHeroes) && featured.recommendedHeroes.length
+               ? `<p class="pet-card__rec"><b>Recommended for:</b> ${featured.recommendedHeroes.map(id => (heroes.heroes || []).find(h => h.id === id)?.name || id).map(esc).join(", ")}</p>`
+               : ""}
            </div>
            <dl class="pdx-facts">${(featured.facts || []).map(fact => `
-             <div><dt>${esc(fact.label)}</dt><dd>${esc(fact.text)}</dd></div>`).join("")}</dl>
+             <div><dt>${esc(fact.label)}</dt><dd>${esc(fact.text)}</dd></div>`).join("")}
+             ${statLine("Special", featured.specialAbility)}</dl>
          </div>`
       : "";
 
-    const petsWithArt = (pets.pets || []).filter(pet => pet.art);
-    const petsWithoutArt = (pets.pets || []).filter(pet => !pet.art);
+    const allPets = pets.pets || [];
 
     /* Stacked cards instead of a five-column table: on a 360px phone the
        Details column used to be pushed off the edge of the screen. */
-    const cards = petsWithArt.map(pet => `
+    const cards = allPets.map(pet => `
       <article class="pdx-card pet-card">
-        <span class="pdx-card__media pet-card__art">
-          <img src="${esc(pet.art)}" alt="${esc(pet.name)} pet art" width="220" height="220" loading="lazy" decoding="async">
-        </span>
+        ${pet.art
+          ? `<span class="pdx-card__media pet-card__art">
+               <img src="${esc(pet.art)}" alt="${esc(pet.name)} pet art" width="220" height="220" loading="lazy" decoding="async">
+             </span>`
+          : `<span class="pdx-card__media pet-card__art pet-card__art--empty" aria-hidden="true">${esc(pet.name.charAt(0))}</span>`}
         <div class="pdx-card__body">
           <p class="pdx-card__meta">Pet ${esc(pet.order)} · ${esc(pet.unlock)}</p>
           <h3 class="pdx-card__title">${esc(pet.name)}</h3>
-          <p class="pet-card__status"><span class="pdx-note">${esc(pet.verification || "owner-supplied")} · community archive</span></p>
-          <p class="pdx-note">${esc(pet.detail || pet.notes || "Details are still being compiled for this pet.")}</p>
+          <p class="pdx-note pet-card__desc">${esc(pet.description || pet.detail || pet.notes || "")}</p>
+          <dl class="pdx-facts pet-card__stats">
+            ${statLine("Preferred target", pet.preferredTarget)}
+            ${statLine("Targets", pet.targets)}
+            ${statLine("Attack", pet.attackType)}
+            ${statLine("Hitpoints", pet.hitpoints)}
+            ${statLine("Damage", pet.damage)}
+            ${statLine("Speed", pet.speed)}
+            ${statLine("Special", pet.specialAbility)}
+          </dl>
+          ${Array.isArray(pet.recommendedHeroes) && pet.recommendedHeroes.length
+            ? `<p class="pet-card__rec"><b>Recommended for:</b> ${pet.recommendedHeroes.map(heroName).map(esc).join(", ")}</p>`
+            : ""}
+          <p class="pet-card__status"><span class="pdx-note">${esc(pet.verification || "community")} · community guide</span></p>
         </div>
       </article>`).join("");
 
-    const comingSoonBlock = petsWithoutArt.length
-      ? `<details class="coming-soon">
-           <summary>More coming soon (${petsWithoutArt.length})</summary>
-           <ul class="coming-soon__list">${petsWithoutArt.map(pet => `<li>${esc(pet.name)}</li>`).join("")}</ul>
-         </details>`
-      : "";
+    const comingSoonBlock = "";
 
     const heroById = new Map((heroes.heroes || []).map(hero => [hero.id, hero]));
     const petById = new Map((pets.pets || []).map(pet => [pet.id, pet]));
@@ -229,7 +249,7 @@
       </div>
       ${featuredFacts}
       <h3 class="extras-subhead">Every pet, in unlock order</h3>
-      <p class="pdx-note">Only L.A.S.S.I has a full stat line on file. The other pets are listed by name and unlock order, and their card says so instead of inventing numbers.</p>
+      <p class="pdx-note">Stats, special abilities and recommended hero pairings below are compiled from a community pet guide and are marked unverified. L.A.S.S.I's original stat line is owner-supplied. Nothing here is presented as an official game value.</p>
       <div class="pdx-grid pet-grid">${cards}</div>
       ${comingSoonBlock}
       <h3 class="extras-subhead">Which pet for which hero</h3>
@@ -243,8 +263,10 @@
     if (!table || !Array.isArray(table.rows)) return "";
     const head = (table.head || []).map(label => `<th scope="col">${esc(label)}</th>`).join("");
     const rows = table.rows.map(row => {
-      const cells = [row.level, row.name, row.contents].filter(value => value !== undefined);
-      return `<tr>${cells.map(value => `<td>${value === "" ? "" : esc(value)}</td>`).join("")}</tr>`;
+      const cells = Array.isArray(row.cells)
+        ? row.cells
+        : [row.level, row.name, row.contents].filter(value => value !== undefined);
+      return `<tr>${cells.map(value => `<td>${value === "" || value === null ? "" : esc(value)}</td>`).join("")}</tr>`;
     }).join("");
     return `<div class="tool-table-wrap">
       <table class="tool-table extras-table">

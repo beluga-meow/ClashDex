@@ -103,6 +103,30 @@
 .pet-facts b { color: var(--c-ink); }
 
 .pet-table td:last-child { white-space: normal; min-width: 220px; }
+
+.pet-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.pet-card { display: grid; gap: 0; }
+.pet-card__art {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  background: radial-gradient(circle at 50% 40%, #ffe58b, #bd7a2b 82%);
+  border-bottom: var(--line);
+}
+.pet-card__art img { width: 100%; max-width: 200px; height: auto; object-fit: contain; }
+.pet-card__art--empty {
+  font: 400 48px / 1 var(--font-display);
+  color: var(--c-wood-700);
+}
+.pet-card__body { display: grid; gap: var(--s-2); padding: var(--s-3); }
+.pet-card__desc { margin: 0; color: var(--c-ink-2); font-size: var(--fs-sm); line-height: var(--lh-body); }
+.pet-card__stats { margin: 0; }
+.pet-card__stats div { border-bottom: 1px dashed var(--c-paper-300); }
+.pet-card__stats dt { font-size: var(--fs-xs); }
+.pet-card__stats dd { font-size: var(--fs-sm); }
+.pet-card__rec { margin: 0; color: var(--c-ink-2); font-size: var(--fs-sm); }
+.pet-card__rec b { color: var(--c-ink); }
+.pet-card__status { margin: 0; }
 .pet-table tr.is-unverified td { background: rgba(220, 61, 46, .06); }
 
 .pairing-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
