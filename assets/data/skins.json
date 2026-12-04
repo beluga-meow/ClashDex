@@ -65,8 +65,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/barbarian-king-berserker-king.webp",
+      "thumb": "./assets/skins/barbarian-king-berserker-king.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -77,7 +77,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -91,8 +91,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/barbarian-king-bruiser-king.webp",
+      "thumb": "./assets/skins/barbarian-king-bruiser-king.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -103,7 +103,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -187,6 +187,33 @@
       "sourceUrl": null
     },
     {
+      "id": "barbarian-king-clashoween",
+      "name": "Clashoween",
+      "hero": "barbarian-king",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/barbarian-king-clashoween.webp",
+      "thumb": "./assets/skins/barbarian-king-clashoween.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
       "id": "barbarian-king-clockwork-king",
       "name": "Clockwork King",
       "hero": "barbarian-king",
@@ -239,6 +266,32 @@
       "sourceUrl": null
     },
     {
+      "id": "barbarian-king-dark-days",
+      "name": "Dark Days",
+      "hero": "barbarian-king",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/barbarian-king-dark-days.webp",
+      "thumb": "./assets/skins/barbarian-king-dark-days.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-11-25",
+      "sourceUrl": null
+    },
+    {
       "id": "barbarian-king-desert-king",
       "name": "Desert King",
       "hero": "barbarian-king",
@@ -247,8 +300,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": "./BarbarianKing_DesertNights_f41_6k.webp",
-      "thumb": "./BarbarianKing_DesertNights_f41_6k.webp",
+      "art": "./assets/skins/barbarian-king-desert-king.webp",
+      "thumb": "./assets/skins/barbarian-king-desert-king.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -351,8 +404,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": "./assets/skins/animefury-bk-01.webp",
-      "thumb": "./assets/skins/animefury-bk-01.webp",
+      "art": "./assets/skins/animefury-bk-king-01.webp",
+      "thumb": "./assets/skins/animefury-bk-king-01.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -499,6 +552,33 @@
       "sourceUrl": null
     },
     {
+      "id": "barbarian-king-grand-judge",
+      "name": "Grand Judge",
+      "hero": "barbarian-king",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/barbarian-king-grand-judge.webp",
+      "thumb": "./assets/skins/barbarian-king-grand-judge.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
       "id": "barbarian-king-ice-king-2",
       "name": "Ice King (2)",
       "hero": "barbarian-king",
@@ -575,6 +655,33 @@
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
+    },
+    {
+      "id": "barbarian-king-judgement-king",
+      "name": "Judgement King",
+      "hero": "barbarian-king",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/barbarian-king-judgement-king.webp",
+      "thumb": "./assets/skins/barbarian-king-judgement-king.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
     },
     {
       "id": "barbarian-king-jungle-king",
@@ -731,6 +838,33 @@
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
+    },
+    {
+      "id": "barbarian-king-mythology",
+      "name": "Mythology",
+      "hero": "barbarian-king",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/barbarian-king-mythology.webp",
+      "thumb": "./assets/skins/barbarian-king-mythology.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
     },
     {
       "id": "barbarian-king-painter-king",
@@ -1001,8 +1135,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/barbarian-king-stringshedder-king.webp",
+      "thumb": "./assets/skins/barbarian-king-stringshedder-king.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1013,7 +1147,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -1097,16 +1231,16 @@
       "sourceUrl": null
     },
     {
-      "id": "archer-queen-bassbow-queen",
-      "name": "Bassbow Queen",
+      "id": "archer-queen-anime-queen",
+      "name": "Anime Queen",
       "hero": "archer-queen",
       "season": null,
       "source": null,
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/archer-queen-anime-queen.webp",
+      "thumb": "./assets/skins/archer-queen-anime-queen.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1117,7 +1251,33 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-11-25",
+      "sourceUrl": null
+    },
+    {
+      "id": "archer-queen-bassbow-queen",
+      "name": "Bassbow Queen",
+      "hero": "archer-queen",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/archer-queen-bassbow-queen.webp",
+      "thumb": "./assets/skins/archer-queen-bassbow-queen.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -1131,8 +1291,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/archer-queen-blizzard-queen.webp",
+      "thumb": "./assets/skins/archer-queen-blizzard-queen.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1143,7 +1303,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -1225,6 +1385,33 @@
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
+    },
+    {
+      "id": "archer-queen-clashoween",
+      "name": "Clashoween",
+      "hero": "archer-queen",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/archer-queen-clashoween.webp",
+      "thumb": "./assets/skins/archer-queen-clashoween.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
     },
     {
       "id": "archer-queen-clockwork-queen",
@@ -1357,6 +1544,32 @@
       "sourceUrl": null
     },
     {
+      "id": "archer-queen-fury-queen",
+      "name": "Fury Queen",
+      "hero": "archer-queen",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/animefury-aq-queen-01.webp",
+      "thumb": "./assets/skins/animefury-aq-queen-01.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-11-25",
+      "sourceUrl": null
+    },
+    {
       "id": "archer-queen-fury-queen-2",
       "name": "Fury Queen (2)",
       "hero": "archer-queen",
@@ -1378,32 +1591,6 @@
       ],
       "released": null,
       "artMissing": true,
-      "verification": "art-only",
-      "lastChecked": "2026-11-25",
-      "sourceUrl": null
-    },
-    {
-      "id": "archer-queen-fury-queen",
-      "name": "Fury Queen",
-      "hero": "archer-queen",
-      "season": null,
-      "source": null,
-      "rarity": null,
-      "priceTier": null,
-      "obtainable": null,
-      "art": "./assets/skins/animefury-aq-01.webp",
-      "thumb": "./assets/skins/animefury-aq-01.webp",
-      "verified": false,
-      "unverified": [
-        "season",
-        "released",
-        "source",
-        "rarity",
-        "priceTier",
-        "obtainable"
-      ],
-      "released": null,
-      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -1591,6 +1778,33 @@
       "sourceUrl": null
     },
     {
+      "id": "archer-queen-japan",
+      "name": "Japan",
+      "hero": "archer-queen",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/archer-queen-japan.webp",
+      "thumb": "./assets/skins/archer-queen-japan.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
       "id": "archer-queen-jolly-queen",
       "name": "Jolly Queen",
       "hero": "archer-queen",
@@ -1651,8 +1865,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/archer-queen-lunar-queen.webp",
+      "thumb": "./assets/skins/archer-queen-lunar-queen.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1663,7 +1877,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -1747,16 +1961,16 @@
       "sourceUrl": null
     },
     {
-      "id": "archer-queen-p-e-q-q-a-queen",
-      "name": "PEQQA Queen",
+      "id": "archer-queen-olympian",
+      "name": "Olympian",
       "hero": "archer-queen",
       "season": null,
       "source": null,
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/archer-queen-olympian.webp",
+      "thumb": "./assets/skins/archer-queen-olympian.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -1767,10 +1981,11 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
       "verification": "art-only",
-      "lastChecked": "2026-11-25",
-      "sourceUrl": null
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
     },
     {
       "id": "archer-queen-painter-queen",
@@ -1820,6 +2035,32 @@
       ],
       "released": null,
       "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-11-25",
+      "sourceUrl": null
+    },
+    {
+      "id": "archer-queen-p-e-q-q-a-queen",
+      "name": "PEQQA Queen",
+      "hero": "archer-queen",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": null,
+      "thumb": null,
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": true,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -1989,8 +2230,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/archer-queen-renegade-queen.webp",
+      "thumb": "./assets/skins/archer-queen-renegade-queen.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -2001,7 +2242,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -2067,8 +2308,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": "./assets/skins/aq-skeleton-kingdom-pose-01.webp",
-      "thumb": "./assets/skins/aq-skeleton-kingdom-pose-01.webp",
+      "art": "./assets/skins/aq-skeleton-kingdom-queen-pose-01.webp",
+      "thumb": "./assets/skins/aq-skeleton-kingdom-queen-pose-01.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -2161,6 +2402,33 @@
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
+    },
+    {
+      "id": "archer-queen-ttrpg",
+      "name": "TTRPG",
+      "hero": "archer-queen",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/archer-queen-ttrpg.webp",
+      "thumb": "./assets/skins/archer-queen-ttrpg.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
     },
     {
       "id": "archer-queen-warrior-queen",
@@ -2293,6 +2561,32 @@
       "sourceUrl": null
     },
     {
+      "id": "grand-warden-dark-days",
+      "name": "Dark Days",
+      "hero": "grand-warden",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/grand-warden-dark-days.webp",
+      "thumb": "./assets/skins/grand-warden-dark-days.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-11-25",
+      "sourceUrl": null
+    },
+    {
       "id": "grand-warden-dragon-warden",
       "name": "Dragon Warden",
       "hero": "grand-warden",
@@ -2405,8 +2699,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": "./assets/skins/animefury-gw-02.webp",
-      "thumb": "./assets/skins/animefury-gw-02.webp",
+      "art": "./assets/skins/animefury-gw-warden-02.webp",
+      "thumb": "./assets/skins/animefury-gw-warden-02.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -2579,6 +2873,33 @@
       "sourceUrl": null
     },
     {
+      "id": "grand-warden-japan",
+      "name": "Japan",
+      "hero": "grand-warden",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/grand-warden-japan.webp",
+      "thumb": "./assets/skins/grand-warden-japan.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
       "id": "grand-warden-jolly-warden",
       "name": "Jolly Warden",
       "hero": "grand-warden",
@@ -2639,8 +2960,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/grand-warden-keystriker-warden.webp",
+      "thumb": "./assets/skins/grand-warden-keystriker-warden.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -2651,7 +2972,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -2951,8 +3272,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": "./assets/skins/GW_Skeleton_Kingdom_Pose_02_Purple_NS.webp",
-      "thumb": "./assets/skins/GW_Skeleton_Kingdom_Pose_02_Purple_NS.webp",
+      "art": "./assets/skins/GW_Skeleton_Kingdom_Warden_Pose_02_Purple_NS.webp",
+      "thumb": "./assets/skins/GW_Skeleton_Kingdom_Warden_Pose_02_Purple_NS.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -3021,6 +3342,60 @@
       "sourceUrl": null
     },
     {
+      "id": "grand-warden-titan",
+      "name": "Titan",
+      "hero": "grand-warden",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/grand-warden-titan.webp",
+      "thumb": "./assets/skins/grand-warden-titan.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
+      "id": "grand-warden-ttrpg",
+      "name": "TTRPG",
+      "hero": "grand-warden",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/grand-warden-ttrpg.webp",
+      "thumb": "./assets/skins/grand-warden-ttrpg.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
       "id": "grand-warden-warrior-warden",
       "name": "Warrior Warden",
       "hero": "grand-warden",
@@ -3047,6 +3422,33 @@
       "sourceUrl": null
     },
     {
+      "id": "grand-warden-wild-west",
+      "name": "Wild West",
+      "hero": "grand-warden",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/grand-warden-wild-west.webp",
+      "thumb": "./assets/skins/grand-warden-wild-west.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
       "id": "grand-warden-winter-warden",
       "name": "Winter Warden",
       "hero": "grand-warden",
@@ -3071,6 +3473,33 @@
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
+    },
+    {
+      "id": "royal-champion-anime-champion",
+      "name": "Anime Champion",
+      "hero": "royal-champion",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/royal-champion-anime-champion.webp",
+      "thumb": "./assets/skins/royal-champion-anime-champion.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
     },
     {
       "id": "royal-champion-champions-champion",
@@ -3177,6 +3606,32 @@
       "sourceUrl": null
     },
     {
+      "id": "royal-champion-dark-days",
+      "name": "Dark Days",
+      "hero": "royal-champion",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/royal-champion-dark-days.webp",
+      "thumb": "./assets/skins/royal-champion-dark-days.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-11-25",
+      "sourceUrl": null
+    },
+    {
       "id": "royal-champion-dragon-champion",
       "name": "Dragon Champion",
       "hero": "royal-champion",
@@ -3263,8 +3718,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/royal-champion-explorer-champion.webp",
+      "thumb": "./assets/skins/royal-champion-explorer-champion.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -3275,7 +3730,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -3289,8 +3744,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": "./assets/skins/AnimeFury_RC_01.webp",
-      "thumb": "./assets/skins/AnimeFury_RC_01.webp",
+      "art": "./assets/skins/AnimeFury_RC_Champion_01.webp",
+      "thumb": "./assets/skins/AnimeFury_RC_Champion_01.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -3489,6 +3944,33 @@
       "sourceUrl": null
     },
     {
+      "id": "royal-champion-japan",
+      "name": "Japan",
+      "hero": "royal-champion",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/royal-champion-japan.webp",
+      "thumb": "./assets/skins/royal-champion-japan.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
       "id": "royal-champion-jolly-champion",
       "name": "Jolly Champion",
       "hero": "royal-champion",
@@ -3539,6 +4021,33 @@
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
+    },
+    {
+      "id": "royal-champion-lunar-champion",
+      "name": "Lunar Champion",
+      "hero": "royal-champion",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/royal-champion-lunar-champion.webp",
+      "thumb": "./assets/skins/royal-champion-lunar-champion.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
     },
     {
       "id": "royal-champion-magic-champion",
@@ -3619,16 +4128,16 @@
       "sourceUrl": null
     },
     {
-      "id": "royal-champion-nomad-champion",
-      "name": "Nomad Champion",
+      "id": "royal-champion-mythology",
+      "name": "Mythology",
       "hero": "royal-champion",
       "season": null,
       "source": null,
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/royal-champion-mythology.webp",
+      "thumb": "./assets/skins/royal-champion-mythology.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -3639,7 +4148,34 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
+      "id": "royal-champion-nomad-champion",
+      "name": "Nomad Champion",
+      "hero": "royal-champion",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/royal-champion-nomad-champion.webp",
+      "thumb": "./assets/skins/royal-champion-nomad-champion.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -3827,6 +4363,60 @@
       "sourceUrl": null
     },
     {
+      "id": "royal-champion-royal-enchantress",
+      "name": "Royal Enchantress",
+      "hero": "royal-champion",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/royal-champion-royal-enchantress.webp",
+      "thumb": "./assets/skins/royal-champion-royal-enchantress.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Clash_of_Clans_Skin_Sets",
+      "notes": "Name taken from the Clash of Clans Wiki skin-set table (checked 2026-12-04); season, source, rarity, price tier and obtainability are still unconfirmed."
+    },
+    {
+      "id": "royal-champion-royal-screamstress",
+      "name": "Royal Screamstress",
+      "hero": "royal-champion",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/royal-champion-royal-screamstress.webp",
+      "thumb": "./assets/skins/royal-champion-royal-screamstress.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": "https://clashofclans.fandom.com/wiki/Clash_of_Clans_Skin_Sets",
+      "notes": "Name taken from the Clash of Clans Wiki skin-set table (checked 2026-12-04); season, source, rarity, price tier and obtainability are still unconfirmed."
+    },
+    {
       "id": "royal-champion-shadow-champion",
       "name": "Shadow Champion",
       "hero": "royal-champion",
@@ -3861,8 +4451,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": "./assets/skins/RC_Skeleton_Kingdom_Pose_01_NS.webp",
-      "thumb": "./assets/skins/RC_Skeleton_Kingdom_Pose_01_NS.webp",
+      "art": "./assets/skins/RC_Skeleton_Kingdom_Champion_Pose_01_NS.webp",
+      "thumb": "./assets/skins/RC_Skeleton_Kingdom_Champion_Pose_01_NS.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -3931,6 +4521,33 @@
       "sourceUrl": null
     },
     {
+      "id": "royal-champion-titan",
+      "name": "Titan",
+      "hero": "royal-champion",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/royal-champion-titan.webp",
+      "thumb": "./assets/skins/royal-champion-titan.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
       "id": "royal-champion-warrior-champion",
       "name": "Warrior Champion",
       "hero": "royal-champion",
@@ -3957,6 +4574,33 @@
       "sourceUrl": null
     },
     {
+      "id": "royal-champion-wild-west",
+      "name": "Wild West",
+      "hero": "royal-champion",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/royal-champion-wild-west.webp",
+      "thumb": "./assets/skins/royal-champion-wild-west.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
       "id": "royal-champion-winter-champion",
       "name": "Winter Champion",
       "hero": "royal-champion",
@@ -3981,6 +4625,33 @@
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
+    },
+    {
+      "id": "royal-champion-wwe",
+      "name": "WWE",
+      "hero": "royal-champion",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/royal-champion-wwe.webp",
+      "thumb": "./assets/skins/royal-champion-wwe.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
     },
     {
       "id": "royal-champion-yeti-champion",
@@ -4043,8 +4714,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/minion-prince-beatsmasher-prince.webp",
+      "thumb": "./assets/skins/minion-prince-beatsmasher-prince.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -4055,7 +4726,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -4147,8 +4818,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": "./assets/skins/animefury-mp-01.webp",
-      "thumb": "./assets/skins/animefury-mp-01.webp",
+      "art": "./assets/skins/animefury-mp-prince-01.webp",
+      "thumb": "./assets/skins/animefury-mp-prince-01.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -4217,6 +4888,59 @@
       "sourceUrl": null
     },
     {
+      "id": "minion-prince-league-prince",
+      "name": "League Prince",
+      "hero": "minion-prince",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/minion-prince-league-prince.webp",
+      "thumb": "./assets/skins/minion-prince-league-prince.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-11-25",
+      "sourceUrl": null
+    },
+    {
+      "id": "minion-prince-lunar-prince",
+      "name": "Lunar Prince",
+      "hero": "minion-prince",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/minion-prince-lunar-prince.webp",
+      "thumb": "./assets/skins/minion-prince-lunar-prince.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
       "id": "minion-prince-majestic-prince",
       "name": "Majestic Prince",
       "hero": "minion-prince",
@@ -4277,8 +5001,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
+      "art": "./assets/skins/minion-prince-nightmare-prince.webp",
+      "thumb": "./assets/skins/minion-prince-nightmare-prince.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -4289,7 +5013,7 @@
         "obtainable"
       ],
       "released": null,
-      "artMissing": true,
+      "artMissing": false,
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
@@ -4329,8 +5053,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": "./assets/skins/mp-skeleton-kingdom-pose-02-ns.webp",
-      "thumb": "./assets/skins/mp-skeleton-kingdom-pose-02-ns.webp",
+      "art": "./assets/skins/mp-skeleton-kingdom-prince-pose-02-ns.webp",
+      "thumb": "./assets/skins/mp-skeleton-kingdom-prince-pose-02-ns.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -4347,6 +5071,60 @@
       "sourceUrl": null
     },
     {
+      "id": "minion-prince-titan",
+      "name": "Titan",
+      "hero": "minion-prince",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/minion-prince-titan.webp",
+      "thumb": "./assets/skins/minion-prince-titan.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
+      "id": "minion-prince-wwe",
+      "name": "WWE",
+      "hero": "minion-prince",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/minion-prince-wwe.webp",
+      "thumb": "./assets/skins/minion-prince-wwe.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
+    },
+    {
       "id": "dragon-duke-fury-duke",
       "name": "Fury Duke",
       "hero": "dragon-duke",
@@ -4355,8 +5133,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": "./assets/skins/DD_AnimeFury.webp",
-      "thumb": "./assets/skins/DD_AnimeFury.webp",
+      "art": "./assets/skins/DD_AnimeFury_Duke.webp",
+      "thumb": "./assets/skins/DD_AnimeFury_Duke.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -4459,34 +5237,8 @@
       "rarity": null,
       "priceTier": null,
       "obtainable": null,
-      "art": null,
-      "thumb": null,
-      "verified": false,
-      "unverified": [
-        "season",
-        "released",
-        "source",
-        "rarity",
-        "priceTier",
-        "obtainable"
-      ],
-      "released": null,
-      "artMissing": true,
-      "verification": "art-only",
-      "lastChecked": "2026-11-25",
-      "sourceUrl": null
-    },
-    {
-      "id": "dragon-duke-skeleton-duke",
-      "name": "Skeleton Duke",
-      "hero": "dragon-duke",
-      "season": null,
-      "source": null,
-      "rarity": null,
-      "priceTier": null,
-      "obtainable": null,
-      "art": "./assets/skins/dd-skeleton-kingdom-pose-02-purple-shadow.webp",
-      "thumb": "./assets/skins/dd-skeleton-kingdom-pose-02-purple-shadow.webp",
+      "art": "./assets/skins/dragon-duke-showmaster-duke.webp",
+      "thumb": "./assets/skins/dragon-duke-showmaster-duke.webp",
       "verified": false,
       "unverified": [
         "season",
@@ -4501,6 +5253,59 @@
       "verification": "art-only",
       "lastChecked": "2026-11-25",
       "sourceUrl": null
+    },
+    {
+      "id": "dragon-duke-skeleton-duke",
+      "name": "Skeleton Duke",
+      "hero": "dragon-duke",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/dd-skeleton-kingdom-duke-pose-02-purple-shadow.webp",
+      "thumb": "./assets/skins/dd-skeleton-kingdom-duke-pose-02-purple-shadow.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-11-25",
+      "sourceUrl": null
+    },
+    {
+      "id": "dragon-duke-wwe",
+      "name": "WWE",
+      "hero": "dragon-duke",
+      "season": null,
+      "source": null,
+      "rarity": null,
+      "priceTier": null,
+      "obtainable": null,
+      "art": "./assets/skins/dragon-duke-wwe.webp",
+      "thumb": "./assets/skins/dragon-duke-wwe.webp",
+      "verified": false,
+      "unverified": [
+        "season",
+        "released",
+        "source",
+        "rarity",
+        "priceTier",
+        "obtainable"
+      ],
+      "released": null,
+      "artMissing": false,
+      "verification": "art-only",
+      "lastChecked": "2026-12-04",
+      "sourceUrl": null,
+      "notes": "Provisional entry kept from repository art: the name comes from the render's file name and has not been confirmed against an official skin list."
     }
   ],
   "lastChecked": "2026-11-25",

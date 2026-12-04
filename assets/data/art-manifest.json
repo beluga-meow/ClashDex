@@ -195,8 +195,16 @@
  },
  "skins": {
   "archer-queen": {
-   "animefury-aq-01": "./assets/skins/animefury-aq-01.webp",
-   "aq-skeleton-kingdom-pose-01": "./assets/skins/aq-skeleton-kingdom-pose-01.webp",
+   "animefury-aq-queen-01": "./assets/skins/animefury-aq-queen-01.webp",
+   "aq-skeleton-kingdom-queen-pose-01": "./assets/skins/aq-skeleton-kingdom-queen-pose-01.webp",
+   "archer-queen-anime-queen": "./assets/skins/archer-queen-anime-queen.webp",
+   "archer-queen-clashoween": "./assets/skins/archer-queen-clashoween.webp",
+   "archer-queen-cyber-clash": "./assets/skins/archer-queen-cyber-clash.webp",
+   "archer-queen-frost-age": "./assets/skins/archer-queen-frost-age.webp",
+   "archer-queen-japan": "./assets/skins/archer-queen-japan.webp",
+   "archer-queen-lunar-new-year": "./assets/skins/archer-queen-lunar-new-year.webp",
+   "archer-queen-olympian": "./assets/skins/archer-queen-olympian.webp",
+   "archer-queen-ttrpg": "./assets/skins/archer-queen-ttrpg.webp",
    "football-queen-05": "./assets/skins/hero-skin-aq-football-queen-05.webp",
    "gingerbread-queen-2-shadow": "./assets/skins/hero-skin-aq-gingerbread-queen-2-shadow.webp",
    "jungle-queen-1": "./assets/skins/hero-skin-aq-jungle-queen-1.webp",
@@ -210,8 +218,18 @@
    "summer-queen-2-shadow": "./assets/skins/hero-skin-aq-summer-queen-2-shadow.webp"
   },
   "barbarian-king": {
-   "animefury-bk-01": "./assets/skins/animefury-bk-01.webp",
+   "animefury-bk-king-01": "./assets/skins/animefury-bk-king-01.webp",
+   "barbarian-king-clashoween": "./assets/skins/barbarian-king-clashoween.webp",
+   "barbarian-king-dark-days": "./assets/skins/barbarian-king-dark-days.webp",
+   "barbarian-king-desert-king": "./assets/skins/barbarian-king-desert-king.webp",
+   "barbarian-king-ice-king-2": "./assets/skins/barbarian-king-ice-king-2.webp",
+   "barbarian-king-judgement-king": "./assets/skins/barbarian-king-judgement-king.webp",
    "barbarian-king-lny2025-skin": "./assets/skins/barbarian-king-lny2025-skin.webp",
+   "barbarian-king-lunar-new-year": "./assets/skins/barbarian-king-lunar-new-year.webp",
+   "barbarian-king-mythology": "./assets/skins/barbarian-king-mythology.webp",
+   "barbarian-king-panic-portal": "./assets/skins/barbarian-king-panic-portal.webp",
+   "barbarian-king-sound-of-clash": "./assets/skins/barbarian-king-sound-of-clash.webp",
+   "barbarian-king-wastelands": "./assets/skins/barbarian-king-wastelands.webp",
    "chess-king-1-shadow": "./assets/skins/hero-skin-bk-chess-king-1-shadow.webp",
    "clockwork-king-1-grass": "./assets/skins/hero-skin-bk-clockwork-king-1-grass.webp",
    "fierce-king-2-shadow": "./assets/skins/hero-skin-bk-fierce-king-2-shadow.webp",
@@ -226,19 +244,36 @@
    "space-king-1": "./assets/skins/hero-skin-bk-space-king-1.webp"
   },
   "dragon-duke": {
-   "dd-skeleton-kingdom-pose-02-purple-shadow": "./assets/skins/dd-skeleton-kingdom-pose-02-purple-shadow.webp"
+   "dd-skeleton-kingdom-duke-pose-02-purple-shadow": "./assets/skins/dd-skeleton-kingdom-duke-pose-02-purple-shadow.webp",
+   "dragon-duke-sound-of-clash": "./assets/skins/dragon-duke-sound-of-clash.webp",
+   "dragon-duke-wwe": "./assets/skins/dragon-duke-wwe.webp"
   },
   "grand-warden": {
-   "animefury-gw-02": "./assets/skins/animefury-gw-02.webp",
+   "animefury-gw-warden-02": "./assets/skins/animefury-gw-warden-02.webp",
    "dark-ages-warden-1-shadow": "./assets/skins/hero-skin-gw-dark-ages-warden-1-shadow.webp",
    "goblin-warden-4": "./assets/skins/hero-skin-gw-goblin-warden-4.webp",
+   "grand-warden-dark-days": "./assets/skins/grand-warden-dark-days.webp",
+   "grand-warden-grand-judge": "./assets/skins/grand-warden-grand-judge.webp",
+   "grand-warden-ice-warden-2": "./assets/skins/grand-warden-ice-warden-2.webp",
+   "grand-warden-japan": "./assets/skins/grand-warden-japan.webp",
+   "grand-warden-sound-of-clash": "./assets/skins/grand-warden-sound-of-clash.webp",
+   "grand-warden-titan": "./assets/skins/grand-warden-titan.webp",
+   "grand-warden-ttrpg": "./assets/skins/grand-warden-ttrpg.webp",
+   "grand-warden-wild-west": "./assets/skins/grand-warden-wild-west.webp",
    "jolly-warden-2": "./assets/skins/hero-skin-gw-jolly-warden-2.webp",
    "painter-warden-2-shadow": "./assets/skins/hero-skin-gw-painter-warden-2-shadow.webp",
    "pirate-warden-1": "./assets/skins/hero-skin-gw-pirate-warden-1.webp",
    "pixel-warden-shadow": "./assets/skins/hero-skin-gw-pixel-warden-shadow.webp"
   },
   "minion-prince": {
-   "animefury-mp-01": "./assets/skins/animefury-mp-01.webp"
+   "animefury-mp-prince-01": "./assets/skins/animefury-mp-prince-01.webp",
+   "minion-prince-league-prince": "./assets/skins/minion-prince-league-prince.webp",
+   "minion-prince-lunar-new-year": "./assets/skins/minion-prince-lunar-new-year.webp",
+   "minion-prince-panic-portal": "./assets/skins/minion-prince-panic-portal.webp",
+   "minion-prince-sound-of-clash": "./assets/skins/minion-prince-sound-of-clash.webp",
+   "minion-prince-titan": "./assets/skins/minion-prince-titan.webp",
+   "minion-prince-wwe": "./assets/skins/minion-prince-wwe.webp",
+   "mp-skeleton-kingdom-prince-pose-02-ns": "./assets/skins/mp-skeleton-kingdom-prince-pose-02-ns.webp"
   },
   "royal-champion": {
    "champions-champion-2-shadow": "./assets/skins/hero-skin-rc-champions-champion-2-shadow.webp",
@@ -250,7 +285,20 @@
    "painter-champion-1": "./assets/skins/hero-skin-rc-painter-champion-1.webp",
    "pixel-champion-shadow": "./assets/skins/hero-skin-rc-pixel-champion-shadow.webp",
    "primal-champion-2": "./assets/skins/hero-skin-rc-primal-champion-2.webp",
+   "royal-champion-anime-champion": "./assets/skins/royal-champion-anime-champion.webp",
+   "royal-champion-dark-days": "./assets/skins/royal-champion-dark-days.webp",
+   "royal-champion-enchantress": "./assets/skins/royal-champion-enchantress.webp",
+   "royal-champion-frost-age": "./assets/skins/royal-champion-frost-age.webp",
+   "royal-champion-ice-champion-2": "./assets/skins/royal-champion-ice-champion-2.webp",
    "royal-champion-ice-skin-01-noshadow": "./assets/skins/royal-champion-ice-skin-01-noshadow.webp",
+   "royal-champion-japan": "./assets/skins/royal-champion-japan.webp",
+   "royal-champion-lunar-new-year": "./assets/skins/royal-champion-lunar-new-year.webp",
+   "royal-champion-mythology": "./assets/skins/royal-champion-mythology.webp",
+   "royal-champion-sound-of-clash": "./assets/skins/royal-champion-sound-of-clash.webp",
+   "royal-champion-titan": "./assets/skins/royal-champion-titan.webp",
+   "royal-champion-wastelands": "./assets/skins/royal-champion-wastelands.webp",
+   "royal-champion-wild-west": "./assets/skins/royal-champion-wild-west.webp",
+   "royal-champion-wwe": "./assets/skins/royal-champion-wwe.webp",
    "summer-champion-1-shadow": "./assets/skins/hero-skin-rc-summer-champion-1-shadow.webp"
   }
  }
