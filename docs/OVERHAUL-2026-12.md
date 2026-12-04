@@ -97,7 +97,8 @@ New migration: `supabase/migrations/20261207000000_admin_moderation.sql`.
   `base_reports`. Admins can permanently delete spam instead of only marking
   it rejected or dismissed.
 - Adds `reviewer_id`, `reviewed_at` and (for reports) `reviewer_note` audit
-  columns.
+  columns, and the admin UPDATE check requires `reviewer_id = auth.uid()` so a
+  session cannot record another account as the reviewer.
 - Does not add an ordinary-user UPDATE policy, so submitters still cannot change
   status or reviewer notes.
 - Re-creates the anonymous/authenticated insert policies so the new reviewer

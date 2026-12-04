@@ -80,6 +80,41 @@ returning id, status, reviewer_note, reviewer_id, reviewed_at;
 -- Expected: predicate is true only for this admin claim
 select public.pdx_is_admin() as admin_predicate;
 
+-- Expected: RLS violation. An admin session must not be able to stamp the
+-- audit columns with someone else's id. The DO block catches the error so the
+-- rest of the script still runs; a silent success fails the test loudly.
+do $$
+begin
+  update public.base_submissions
+  set status = 'approved',
+      reviewer_id = '<USER_UUID>'::uuid,
+      reviewed_at = now()
+  where name = 'RLS admin test submission';
+  raise exception 'FAIL: admin wrote another user''s id into reviewer_id';
+exception
+  when insufficient_privilege then
+    raise notice 'blocked as expected: %', sqlerrm;
+end $$;
+
+do $$
+begin
+  update public.base_reports
+  set status = 'resolved',
+      reviewer_id = '<USER_UUID>'::uuid,
+      reviewed_at = now()
+  where base_id = 'test-admin-report';
+  raise exception 'FAIL: admin wrote another user''s id into reviewer_id';
+exception
+  when insufficient_privilege then
+    raise notice 'blocked as expected: %', sqlerrm;
+end $$;
+
+-- Expected: the blocked writes changed nothing
+select id, status, reviewer_id from public.base_submissions
+where name = 'RLS admin test submission';
+select id, status, reviewer_id from public.base_reports
+where base_id = 'test-admin-report';
+
 -- ---------------------------------------------------------------------------
 -- Anonymous: no queue visibility, no updates.
 -- ---------------------------------------------------------------------------

@@ -85,20 +85,22 @@ create policy "base_reports readable by admin"
   using ((select public.pdx_is_admin()));
 
 -- Admins can update status/reviewer fields. The WITH CHECK repeats the
--- predicate so a non-admin cannot inherit an admin update path.
+-- predicate so a non-admin cannot inherit an admin update path, and pins
+-- reviewer_id to the caller so a session cannot attribute its review to
+-- another admin (or ordinary user). The admin page already sends user.id.
 drop policy if exists "base_submissions updatable by admin" on public.base_submissions;
 create policy "base_submissions updatable by admin"
   on public.base_submissions for update
   to authenticated
   using ((select public.pdx_is_admin()))
-  with check ((select public.pdx_is_admin()));
+  with check ((select public.pdx_is_admin()) and reviewer_id = auth.uid());
 
 drop policy if exists "base_reports updatable by admin" on public.base_reports;
 create policy "base_reports updatable by admin"
   on public.base_reports for update
   to authenticated
   using ((select public.pdx_is_admin()))
-  with check ((select public.pdx_is_admin()));
+  with check ((select public.pdx_is_admin()) and reviewer_id = auth.uid());
 
 -- Admins can remove spam outright. Ordinary owners keep their own delete
 -- policies from 20261205; this adds a separate admin-only delete path.

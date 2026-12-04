@@ -28,6 +28,8 @@ not the same as a migration applied to Supabase.
   `reviewer_note` audit columns. Admin DELETE is a second path beside the
   existing owner delete policies, so spam can be removed rather than only
   marked rejected/dismissed.
+- Admin UPDATE pins `reviewer_id` to `auth.uid()` in the policy's check, so a
+  review cannot be attributed to another account.
 - Does not add ordinary-user update permissions.
 - Re-creates the `base_submissions`/`base_reports` insert policies so the new
   `reviewer_id`, `reviewed_at` and `reviewer_note` columns must stay null on
