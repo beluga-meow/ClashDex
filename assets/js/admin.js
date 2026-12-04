@@ -15,6 +15,9 @@
 
   const SUBMISSION_STATUSES = ["pending", "approved", "rejected"];
   const REPORT_STATUSES = ["open", "reviewed", "resolved", "dismissed"];
+  // RLS hides rows instead of erroring, so a 0-row write means the policy
+  // (not the network) refused it. Both save and delete report that hint.
+  const RLS_HINT = "Confirm 20261207000000_admin_moderation.sql is applied and this account still has app_metadata.role = 'admin'.";
 
   function gateMessage(message) {
     gate.innerHTML = `<b>Admin access required</b><p class="pdx-note">${esc(message)}</p>
@@ -121,7 +124,7 @@
       return;
     }
     if (!data || !data.length) {
-      statusEl.textContent = "Save failed: no row was updated. Confirm 20261207000000_admin_moderation.sql is applied and this account still has app_metadata.role = 'admin'.";
+      statusEl.textContent = "Save failed: no row was updated. " + RLS_HINT;
       return;
     }
     statusEl.textContent = "Review saved.";
@@ -141,7 +144,7 @@
       return;
     }
     if (!data || !data.length) {
-      statusEl.textContent = "Delete failed: no row was deleted. Confirm 20261207000000_admin_moderation.sql is applied and this account still has app_metadata.role = 'admin'.";
+      statusEl.textContent = "Delete failed: no row was deleted. " + RLS_HINT;
       return;
     }
     statusEl.textContent = "Deleted.";

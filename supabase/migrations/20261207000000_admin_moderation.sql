@@ -12,9 +12,8 @@
 --   4. Re-created insert policies that keep the new reviewer columns null.
 --   5. Review-queue indexes already exist from the earlier migration.
 --
--- Existing user insert policies remain unchanged: rows still enter as
--- pending/open with a null reviewer_note. An admin updates them afterwards.
--- Apply only after reviewing against the live schema.
+-- Submissions/reports still enter as pending/open; an admin updates them
+-- afterwards. Apply only after reviewing against the live schema.
 
 create or replace function public.pdx_is_admin()
 returns boolean
