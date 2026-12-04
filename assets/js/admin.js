@@ -60,6 +60,7 @@
           <select class="pdx-select" data-status>${statusOptions(SUBMISSION_STATUSES, row.status)}</select>
           <input class="pdx-input" data-note maxlength="500" value="${esc(row.reviewer_note || "")}" placeholder="Reviewer note">
           <button class="pdx-btn pdx-btn--sm" type="button" data-save-submission="${esc(row.id)}">Save review</button>
+          <button class="pdx-btn pdx-btn--danger pdx-btn--sm" type="button" data-delete-submission="${esc(row.id)}" data-label="submission ${esc(row.name)}">Delete</button>
         </td>
       </tr>`).join(""));
   }
@@ -70,7 +71,7 @@
     if (!root) return;
     root.innerHTML = '<p class="pdx-note">Loading reports…</p>';
     const { data, error } = await client.from("base_reports")
-      .select("id,base_id,reason,details,status,created_at")
+      .select("id,base_id,reason,details,status,reviewer_note,created_at")
       .eq("status", "open")
       .order("created_at", { ascending: true })
       .limit(50);
@@ -92,8 +93,9 @@
         <td>${esc(row.details || "—")}</td>
         <td>
           <select class="pdx-select" data-status>${statusOptions(REPORT_STATUSES, row.status)}</select>
-          <input class="pdx-input" data-note maxlength="500" placeholder="Reviewer note (optional)">
+          <input class="pdx-input" data-note maxlength="500" value="${esc(row.reviewer_note || "")}" placeholder="Reviewer note (optional)">
           <button class="pdx-btn pdx-btn--sm" type="button" data-save-report="${esc(row.id)}">Save review</button>
+          <button class="pdx-btn pdx-btn--danger pdx-btn--sm" type="button" data-delete-report="${esc(row.id)}" data-label="report on ${esc(row.base_id)}">Delete</button>
         </td>
       </tr>`).join(""));
   }
@@ -101,18 +103,48 @@
   async function save(tableName, id, row, button, statusEl) {
     button.disabled = true;
     statusEl.textContent = "Saving review…";
-    const { error } = await client.from(tableName).update({
+    const stamp = new Date().toISOString();
+    const changes = {
       status: row.status,
       reviewer_note: row.note || null,
       reviewer_id: user.id,
-      reviewed_at: new Date().toISOString()
-    }).eq("id", id);
+      reviewed_at: stamp
+    };
+    // base_submissions has an updated_at column but no trigger, so the review
+    // is the write that has to advance it.
+    if (tableName === "base_submissions") changes.updated_at = stamp;
+    const { data, error } = await client.from(tableName)
+      .update(changes).eq("id", id).select("id");
     button.disabled = false;
     if (error) {
       statusEl.textContent = "Save failed: " + error.message;
       return;
     }
+    if (!data || !data.length) {
+      statusEl.textContent = "Save failed: no row was updated. Confirm 20261207000000_admin_moderation.sql is applied and this account still has app_metadata.role = 'admin'.";
+      return;
+    }
     statusEl.textContent = "Review saved.";
+    if (tableName === "base_submissions") loadSubmissions();
+    else loadReports();
+  }
+
+  async function remove(tableName, id, label, button, statusEl) {
+    if (!window.confirm(`Delete ${label} permanently? This cannot be undone.`)) return;
+    button.disabled = true;
+    statusEl.textContent = "Deleting…";
+    const { data, error } = await client.from(tableName)
+      .delete().eq("id", id).select("id");
+    button.disabled = false;
+    if (error) {
+      statusEl.textContent = "Delete failed: " + error.message;
+      return;
+    }
+    if (!data || !data.length) {
+      statusEl.textContent = "Delete failed: no row was deleted. Confirm 20261207000000_admin_moderation.sql is applied and this account still has app_metadata.role = 'admin'.";
+      return;
+    }
+    statusEl.textContent = "Deleted.";
     if (tableName === "base_submissions") loadSubmissions();
     else loadReports();
   }
@@ -138,6 +170,16 @@
           status: row.querySelector("[data-status]").value,
           note: row.querySelector("[data-note]").value.trim()
         }, rep, $("adminReportStatus"));
+        return;
+      }
+      const delSub = target.closest("[data-delete-submission]");
+      if (delSub) {
+        remove("base_submissions", delSub.dataset.deleteSubmission, delSub.dataset.label, delSub, $("adminSubmissionStatus"));
+        return;
+      }
+      const delRep = target.closest("[data-delete-report]");
+      if (delRep) {
+        remove("base_reports", delRep.dataset.deleteReport, delRep.dataset.label, delRep, $("adminReportStatus"));
       }
     });
   }

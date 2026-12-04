@@ -32,6 +32,7 @@
       <p class="eyebrow">STAFF ONLY</p>
       <h1>Community moderation</h1>
       <p>Review base submissions and broken-layout reports. Access is enforced by Supabase RLS using <code>app_metadata.role = 'admin'</code>; this page is not a security boundary on its own.</p>
+      <p>Each queue row has a <b>Delete</b> action that permanently removes the row (after a confirmation prompt) — use it for spam instead of only marking it rejected or dismissed.</p>
     </section>
 
     <div id="adminGate" class="paper-panel" aria-live="polite">
@@ -60,6 +61,6 @@
     <p class="disclaimer">Moderation actions are written directly to Supabase under the admin's own authenticated session. No service-role key is used in the browser.</p>
   </main>
 
-  <script src="./assets/js/admin.js?v=607c149a"></script>
+  <script src="./assets/js/admin.js?v=424f2e0c"></script>
 </body>
 </html>

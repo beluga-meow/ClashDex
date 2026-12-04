@@ -11,6 +11,7 @@ not the same as a migration applied to Supabase.
 | `20261204000000_base_submissions_reports.sql` | base_submissions + base_reports tables + insert/select RLS | not applied | not applied | unknown (owner confirms) |
 | `20261205000000_cleanup_rls_test_rows.sql` | delete RLS test rows + owner delete policies | not applied | not applied | unknown (owner confirms) |
 | `20261206000000_rls_hardening_and_cleanup.sql` | enforce pending/open on insert, broaden cleanup, user_id indexes | not applied | not applied | not applied |
+| `20261207000000_admin_moderation.sql` | `pdx_is_admin()`, admin SELECT/UPDATE/DELETE policies, reviewer columns, reviewer-null insert guards | not applied | not applied | not applied |
 
 ## Notes
 
@@ -22,10 +23,18 @@ not the same as a migration applied to Supabase.
 
 - File: `supabase/migrations/20261207000000_admin_moderation.sql`
 - Adds `pdx_is_admin()` based on `app_metadata.role = 'admin'`.
-- Adds admin-only SELECT/UPDATE policies for `base_submissions` and
+- Adds admin-only SELECT/UPDATE/DELETE policies for `base_submissions` and
   `base_reports`, plus `reviewer_id`, `reviewed_at` and (for reports)
-  `reviewer_note` audit columns.
+  `reviewer_note` audit columns. Admin DELETE is a second path beside the
+  existing owner delete policies, so spam can be removed rather than only
+  marked rejected/dismissed.
 - Does not add ordinary-user update permissions.
+- Re-creates the `base_submissions`/`base_reports` insert policies so the new
+  `reviewer_id`, `reviewed_at` and `reviewer_note` columns must stay null on
+  insert.
+- Depends on `20261204000000_base_submissions_reports.sql` (tables) and
+  `20261206000000_rls_hardening_and_cleanup.sql` (pending/open insert guard).
+  Applying it alone fails because the tables/policies must already exist.
 - Status: **not applied**. Review and apply through the Supabase Dashboard SQL
   editor or `supabase db push`, then assign at least one admin via
   `app_metadata.role` and test the review queue.

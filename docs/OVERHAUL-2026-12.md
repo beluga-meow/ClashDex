@@ -93,17 +93,26 @@ New migration: `supabase/migrations/20261207000000_admin_moderation.sql`.
 
 - Adds `public.pdx_is_admin()` which reads `app_metadata.role = 'admin'` from
   the Supabase JWT. User metadata is not trusted for authorization.
-- Adds admin-only SELECT/UPDATE policies on `base_submissions` and
-  `base_reports`.
+- Adds admin-only SELECT/UPDATE/DELETE policies on `base_submissions` and
+  `base_reports`. Admins can permanently delete spam instead of only marking
+  it rejected or dismissed.
 - Adds `reviewer_id`, `reviewed_at` and (for reports) `reviewer_note` audit
   columns.
 - Does not add an ordinary-user UPDATE policy, so submitters still cannot change
   status or reviewer notes.
-- Existing owner read/delete policies and anonymous insert policies are kept.
+- Re-creates the anonymous/authenticated insert policies so the new reviewer
+  columns must be null on insert.
+- Existing owner read/delete policies are kept. It must run after the
+  base_submissions/base_reports and RLS-hardening migrations.
+- The moderation page writes `updated_at` itself for submissions, because that
+  column has no trigger.
 
 A matching secure moderation page is at `admin.html` (deliberately excluded
 from navigation and marked `noindex`). It shows the queue only when the signed-in
 account's `app_metadata.role` is `admin`; RLS still enforces every read/write.
+Each row has a Delete button (with a confirmation prompt) that removes the row
+permanently and reloads the queue; a zero-row delete is reported as a failure,
+the same silent-RLS case as a blocked update.
 
 Apply manually after reviewing against the live schema:
 
