@@ -109,10 +109,41 @@ exception
     raise notice 'blocked as expected: %', sqlerrm;
 end $$;
 
--- Expected: the blocked writes changed nothing
-select id, status, reviewer_id from public.base_submissions
+-- Expected: RLS violation. An admin session must not be able to post a
+-- backdated review timestamp in reviewed_at. Same DO-block pattern: catching
+-- the error keeps the script alive and fails loudly on a silent success.
+do $$
+begin
+  update public.base_submissions
+  set status = 'rejected',
+      reviewer_id = '<ADMIN_UUID>'::uuid,
+      reviewed_at = now() - interval '30 days',
+      updated_at = now()
+  where name = 'RLS admin test submission';
+  raise exception 'FAIL: admin backdated reviewed_at on a submission';
+exception
+  when insufficient_privilege then
+    raise notice 'blocked as expected: %', sqlerrm;
+end $$;
+
+do $$
+begin
+  update public.base_reports
+  set status = 'dismissed',
+      reviewer_id = '<ADMIN_UUID>'::uuid,
+      reviewed_at = now() - interval '30 days'
+  where base_id = 'test-admin-report';
+  raise exception 'FAIL: admin backdated reviewed_at on a report';
+exception
+  when insufficient_privilege then
+    raise notice 'blocked as expected: %', sqlerrm;
+end $$;
+
+-- Expected: the blocked writes changed nothing, and reviewed_at still holds
+-- the timestamp from the earlier successful review (not 30 days ago).
+select id, status, reviewer_id, reviewed_at from public.base_submissions
 where name = 'RLS admin test submission';
-select id, status, reviewer_id from public.base_reports
+select id, status, reviewer_id, reviewed_at from public.base_reports
 where base_id = 'test-admin-report';
 
 -- ---------------------------------------------------------------------------

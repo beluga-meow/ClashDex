@@ -85,22 +85,33 @@ create policy "base_reports readable by admin"
   using ((select public.pdx_is_admin()));
 
 -- Admins can update status/reviewer fields. The WITH CHECK repeats the
--- predicate so a non-admin cannot inherit an admin update path, and pins
+-- predicate so a non-admin cannot inherit an admin update path, pins
 -- reviewer_id to the caller so a session cannot attribute its review to
--- another admin (or ordinary user). The admin page already sends user.id.
+-- another admin (or ordinary user), and pins reviewed_at to roughly now()
+-- so a review cannot be written with a backdated (or future) audit stamp.
+-- The admin page sends its own ISO timestamp, so the window allows a few
+-- minutes of client clock skew; anything older than that fails the check.
 drop policy if exists "base_submissions updatable by admin" on public.base_submissions;
 create policy "base_submissions updatable by admin"
   on public.base_submissions for update
   to authenticated
   using ((select public.pdx_is_admin()))
-  with check ((select public.pdx_is_admin()) and reviewer_id = auth.uid());
+  with check (
+    (select public.pdx_is_admin())
+    and reviewer_id = auth.uid()
+    and reviewed_at between now() - interval '5 minutes' and now() + interval '5 minutes'
+  );
 
 drop policy if exists "base_reports updatable by admin" on public.base_reports;
 create policy "base_reports updatable by admin"
   on public.base_reports for update
   to authenticated
   using ((select public.pdx_is_admin()))
-  with check ((select public.pdx_is_admin()) and reviewer_id = auth.uid());
+  with check (
+    (select public.pdx_is_admin())
+    and reviewer_id = auth.uid()
+    and reviewed_at between now() - interval '5 minutes' and now() + interval '5 minutes'
+  );
 
 -- Admins can remove spam outright. Ordinary owners keep their own delete
 -- policies from 20261205; this adds a separate admin-only delete path.
@@ -124,8 +135,8 @@ comment on function public.pdx_is_admin() is
 comment on column public.base_submissions.reviewer_id is
   'Admin auth user who last reviewed the submission.';
 comment on column public.base_submissions.reviewed_at is
-  'When an admin last changed the submission status.';
+  'When an admin last changed the submission status; the admin UPDATE policy keeps it within 5 minutes of now().';
 comment on column public.base_reports.reviewer_id is
   'Admin auth user who last reviewed the report.';
 comment on column public.base_reports.reviewed_at is
-  'When an admin last changed the report status.';
+  'When an admin last changed the report status; the admin UPDATE policy keeps it within 5 minutes of now().';

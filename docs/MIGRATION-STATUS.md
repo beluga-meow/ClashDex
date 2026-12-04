@@ -29,7 +29,10 @@ not the same as a migration applied to Supabase.
   existing owner delete policies, so spam can be removed rather than only
   marked rejected/dismissed.
 - Admin UPDATE pins `reviewer_id` to `auth.uid()` in the policy's check, so a
-  review cannot be attributed to another account.
+  review cannot be attributed to another account, and requires `reviewed_at`
+  to fall within five minutes of `now()`, so a review cannot be written with a
+  backdated (or future) audit timestamp. Five minutes absorbs client clock
+  skew; the admin page sends its own ISO timestamp.
 - Does not add ordinary-user update permissions.
 - Re-creates the `base_submissions`/`base_reports` insert policies so the new
   `reviewer_id`, `reviewed_at` and `reviewer_note` columns must stay null on
