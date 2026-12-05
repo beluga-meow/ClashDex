@@ -104,6 +104,8 @@ const NAME_ALIASES = {
   metal: ["iron"],
   henchmen: ["henchman"],
   macha: ["mecha"],
+  /* The catalogs call the summoning gear a puppet; the renders say doll. */
+  puppet: ["doll"],
 };
 
 /* Hero identity markers. Short in-game codes and full names are decisive;
@@ -315,8 +317,21 @@ write(sceneriesFile, sceneries);
 const equipmentFile = "assets/data/equipment.json";
 const equipment = read(equipmentFile);
 const gearPool = images.filter(file => file.startsWith("assets/coc/hero-equipment/") || /equipment|gearg|hg_/i.test(path.basename(file)));
+/* Renders whose file name does not spell the item the catalog calls it, so the
+   hero guard or the name match above would reject them. Each pairing was
+   checked against the picture and stated here instead:
+   - the Giant Gauntlet is Barbarian King gear, but its render was saved under
+     an Archer Queen code ("Hero_Equipment_BQ_Giant_Gauntlet.webp");
+   - the Henchmen Puppet render is named "Henchman", without the Puppet. */
+const EQUIPMENT_ART = {
+  "giant-gauntlet": "assets/coc/hero-equipment/Hero_Equipment_BQ_Giant_Gauntlet.webp",
+  "henchmen-puppet": "assets/coc/hero-equipment/Hero_Equipment_MP_Henchman.webp",
+};
 for (const item of equipment.equipment) {
-  const art = find(item.name, { pool: gearPool.length ? gearPool : images, heroId: item.hero, prefer: ["equipment", "gearg", "hg"] });
+  const pinned = EQUIPMENT_ART[item.id];
+  const art = pinned
+    ? urlFor(pinned)
+    : find(item.name, { pool: gearPool.length ? gearPool : images, heroId: item.hero, prefer: ["equipment", "gearg", "hg"] });
   assign("gear", item, art);
   report.equipment[art ? 0 : 1]++;
 }
@@ -325,7 +340,9 @@ write(equipmentFile, equipment);
 /* ----------------------------------------------------------------- pets */
 const petsFile = "assets/data/pets.json";
 const pets = read(petsFile);
-const petPool = images.filter(file => /pet_|pet[ _-]|HV_/i.test(path.basename(file)));
+/* Pet art uses both "pet-" and hyphenated "hv-...-pet(s)" spellings, so the
+   separator has to include the hyphen and "pets" as well as "pet". */
+const petPool = images.filter(file => /pets?[ _-]|hv[ _-].*pet/i.test(path.basename(file)));
 for (const pet of pets.pets) {
   const name = pet.name.replace(/L\.A\.S\.S\.I/i, "LASSI");
   assign("pet", pet, find(name, { pool: petPool.length ? petPool : images, avoid: [] }));

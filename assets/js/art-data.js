@@ -295,7 +295,7 @@ window.PDX_ART = {
     "rage-vial": "./assets/coc/hero-equipment/Hero_Equipment_BK_Rage_Vial.webp",
     "earthquake-boots": "./assets/coc/hero-equipment/Hero_Equipment_BK_Earthquake_Boots.webp",
     "vampstache": "./assets/coc/hero-equipment/Hero_Equipment_BK_Vampstache.webp",
-    "giant-gauntlet": null,
+    "giant-gauntlet": "./assets/coc/hero-equipment/Hero_Equipment_BQ_Giant_Gauntlet.webp",
     "spiky-ball": null,
     "archer-puppet": null,
     "invisibility-vial": null,
@@ -311,11 +311,11 @@ window.PDX_ART = {
     "lavaloon-puppet": "./assets/coc/hero-equipment/Hero_Equipement_LavaloonPuppet.webp",
     "seeking-shield": "./assets/coc/hero-equipment/Hero_Equipment_RC_Seeking_Shield.webp",
     "royal-gem": "./assets/coc/hero-equipment/Hero_Equipment_RC_Royal_Gem.webp",
-    "hog-rider-puppet": null,
+    "hog-rider-puppet": "./assets/coc/hero-equipment/Hero_Equipment_RC_Hog_Rider_Doll.webp",
     "haste-vial": "./assets/coc/hero-equipment/Hero_Equipment_RC_Haste_Vial.webp",
     "rocket-spear": "./assets/coc/hero-equipment/HeroGear_RoyalChampion_RocketSpear_Equipment_02.webp",
     "electro-boots": "./assets/coc/hero-equipment/Hero_Equipment_RC_ElectroBoots.webp",
-    "henchmen-puppet": null,
+    "henchmen-puppet": "./assets/coc/hero-equipment/Hero_Equipment_MP_Henchman.webp",
     "dark-orb": "./assets/coc/hero-equipment/Hero_Equipment_MP_DarkOrb.webp",
     "metal-pants": "./assets/coc/hero-equipment/HeroEquipment_MP_IronPants.webp",
     "rocket-backpack": "./assets/coc/hero-equipment/HG_DD_Rocket_BackPack.webp",
@@ -333,7 +333,7 @@ window.PDX_ART = {
     "phoenix": "./assets/pets/hero-pet-hv-phoenix-1-grass.webp",
     "spirit-fox": "./assets/pets/hero-pet-hv-spirit-fox-shadow.webp",
     "angry-jelly": "./assets/pets/hero-pet-hv-angry-jelly-03.webp",
-    "sneezy": null,
+    "sneezy": "./assets/pets/icon-hv-hero-pets-sneezy.webp",
     "greedy-raven": "./assets/pets/pet-greedy-raven-3-grasspng.webp"
   }
 };

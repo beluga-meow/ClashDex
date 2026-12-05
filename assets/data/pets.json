@@ -418,8 +418,8 @@
         "grand-warden",
         "dragon-duke"
       ],
-      "art": null,
-      "artMissing": true,
+      "art": "./assets/pets/pet-greedy-raven-3-grasspng.webp",
+      "artMissing": false,
       "notes": "Stats, special ability and recommended hero pairings come from a community pet guide and are not verified against the game.",
       "verification": "community",
       "lastChecked": "2026-12-03",
