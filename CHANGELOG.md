@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-09 — Hero showcase shuffles by itself
+
+- **The hero card on the home page felt manual.** It waited 12 seconds and
+  moved in a fixed order, and on a phone the first tap could pause it for good
+  because a touch screen has no reliable pointer-leave and the tapped button
+  kept focus.
+- It now changes every 5.5 seconds from a shuffled bag: every skin shows once
+  before the bag refills, and the same skin never repeats back to back. The
+  arrows still work, and the Left/Right keys do too.
+- Hover pause is kept for mouse users only. The card still stops when the tab
+  is hidden, and it does not auto-play when the reader asks for reduced motion.
+- Service worker cache is `pekkadex-v67`.
+- Data unchanged.
+
 ## 2026-12-09 — Readable button labels and useful search errors
 
 - **Brown buttons showed a second, blurry copy of their label.** Page rules

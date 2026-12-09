@@ -268,7 +268,32 @@
     let paused = reduceMotion();
     let transitioning = false;
     const transitionMs = 1000;
-    const displayMs = 12000;
+    /* Short enough that a visitor sees the card move without waiting, long
+       enough to read the name. */
+    const displayMs = 5500;
+
+    /* A shuffled bag: every entry shows once before the bag refills, so the
+       order feels random and the same skin never repeats back to back. */
+    let bag = [];
+    const refillBag = () => {
+      bag = items.map((_, i) => i);
+      for (let i = bag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [bag[i], bag[j]] = [bag[j], bag[i]];
+      }
+    };
+    const pickNext = () => {
+      if (items.length < 2) return 0;
+      if (!bag.length) refillBag();
+      let candidate = bag.pop();
+      if (candidate === index) {
+        if (!bag.length) refillBag();
+        const spare = bag.pop();
+        bag.push(candidate);
+        candidate = spare;
+      }
+      return candidate;
+    };
     let activeImg = img;
     const nextImg = $("#heroShowcaseImgNext");
     const prev = $("#heroShowcasePrev");
@@ -334,7 +359,7 @@
       if (timer || paused || document.hidden || transitioning) return;
       timer = window.setTimeout(() => {
         timer = 0;
-        if (!paused && !document.hidden && !transitioning) show(index + 1);
+        if (!paused && !document.hidden && !transitioning) show(pickNext());
       }, displayMs);
     }
     const setPaused = value => {
@@ -365,13 +390,19 @@
     });
     if (next) next.addEventListener("click", () => {
       if (transitioning) return;
-      show(index + 1);
+      show(pickNext());
     });
-    showcase.addEventListener("pointerenter", stop);
-    showcase.addEventListener("pointerleave", startTimer);
-    showcase.addEventListener("focusin", stop);
-    showcase.addEventListener("focusout", event => {
-      if (!showcase.contains(event.relatedTarget)) startTimer();
+    /* Touch screens have no reliable pointerleave, and a tapped button keeps
+       focus, so pausing on hover only for mouse users avoids a card that
+       freezes after the first tap. */
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (canHover) {
+      showcase.addEventListener("pointerenter", stop);
+      showcase.addEventListener("pointerleave", startTimer);
+    }
+    showcase.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") { show(index - 1); }
+      else if (event.key === "ArrowRight") { show(index + 1); }
     });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stop();
