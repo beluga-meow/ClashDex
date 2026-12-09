@@ -160,21 +160,31 @@ button.pdx-card { cursor: pointer; font: inherit; padding: 0; }
   font: 400 var(--fs-md) var(--font-display);
   text-decoration: none;
   cursor: pointer;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .3);
   box-shadow: var(--sh-2);
 }
 .pdx-btn:hover { filter: brightness(1.05); }
 .pdx-btn:active { transform: translateY(2px); box-shadow: var(--sh-1); }
 .pdx-btn:focus-visible { outline: var(--focus); outline-offset: 2px; }
-.pdx-btn--wood { background: linear-gradient(var(--c-wood-400), var(--c-wood-500)); color: #fff; text-shadow: 0 2px 0 var(--c-wood-800); }
+.pdx-btn--wood { background: linear-gradient(var(--c-wood-400), var(--c-wood-500)); color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, .32); }
 /* Wood close buttons sit on wood bars, so their ring stays gold rather than ink. */
 .pdx-drawer .pdx-btn:focus-visible,
 .pdx-sheet__bar .pdx-btn:focus-visible,
 .pdx-lightbox__bar .pdx-btn:focus-visible { outline-color: var(--c-gold-300); }
-.pdx-btn--sky { background: linear-gradient(#6fb6f0, var(--c-blue-500) 55%, #2468b0); color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
-.pdx-btn--danger { background: linear-gradient(#ff8068, var(--c-danger) 60%, #b3281d); color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
+.pdx-btn--sky { background: linear-gradient(#6fb6f0, var(--c-blue-500) 55%, #2468b0); color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, .35); }
+.pdx-btn--danger { background: linear-gradient(#ff8068, var(--c-danger) 60%, #b3281d); color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, .35); }
 .pdx-btn--sm { min-height: var(--tap); padding: var(--s-1) var(--s-3); font-size: var(--fs-sm); box-shadow: var(--sh-1); }
 .pdx-btn--ghost { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(0, 0, 0, .55); text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+/* Page-level link colours ("body.home-page a", ".heroes-page a") outrank a
+   bare .pdx-btn/.button selector. Those rules exist to inherit the page text
+   colour, so a link that is a button lost its white label and read as blurry
+   brown text on a wood background. Restore the label on the button itself. */
+a.pdx-btn,
+a.pdx-btn:link,
+a.pdx-btn:visited,
+a.button,
+a.button:link,
+a.button:visited { color: #fff !important; }
 .pdx-btn--icon { width: var(--tap); min-width: var(--tap); padding: 0; }
 .pdx-btn[disabled] { opacity: .55; cursor: not-allowed; }
 
@@ -193,7 +203,7 @@ button.pdx-card { cursor: pointer; font: inherit; padding: 0; }
   background: linear-gradient(var(--c-wood-400), var(--c-wood-500));
   color: #fff;
   font: 400 var(--fs-md) var(--font-display);
-  text-shadow: 0 2px 0 var(--c-wood-800);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .32);
   box-shadow: var(--sh-1);
   cursor: pointer;
 }

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-09 — Readable button labels and useful search errors
+
+- **Brown buttons showed a second, blurry copy of their label.** Page rules
+  such as `body.home-page a { color: inherit }` outranked `.button`/`.pdx-btn`,
+  so a link that was a button inherited the ink colour, and its 2px hard text
+  shadow made the word look doubled. Link-buttons now keep a white label, and
+  the hard 2px shadow on small buttons, tabs and chips is a 1px soft shadow on
+  `home.css`, `components.css` and `profile.css`.
+- **Every search failure said "Something went wrong".** The finder now names
+  the cause: no answer from the service, a timeout, a rate limit, a refused
+  request or a server fault each get their own sentence, and unexpected errors
+  are logged to the console for a bug report.
+- Service worker cache is `pekkadex-v66`.
+- Data unchanged.
+
 ## 2026-12-09 — Season published through Supabase
 
 - **The season editor only reached one browser.** It now offers **Publish

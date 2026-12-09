@@ -42,7 +42,7 @@
 /* tabs */
 .profile-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .profile-tabs button{min-height:48px;padding:8px 6px;border:3px solid var(--c-wood-900);border-radius:13px;background:linear-gradient(var(--c-wood-400),var(--c-wood-500));
-  font:400 15px var(--font-display);text-shadow:0 2px 0 var(--c-wood-900);box-shadow:0 4px 0 var(--c-wood-900),inset 0 2px rgba(255,255,255,.22)}
+  font:400 15px var(--font-display);text-shadow:0 1px 1px rgba(0,0,0,.32);box-shadow:0 4px 0 var(--c-wood-900),inset 0 2px rgba(255,255,255,.22)}
 .profile-tabs button.is-active{background:linear-gradient(var(--c-gold-300),var(--c-gold-500));color:#fff;border-color:var(--c-wood-700);text-shadow:0 1px 0 rgba(0,0,0,.35);box-shadow:0 4px 0 #9b6810,inset 0 2px rgba(255,255,255,.6)}
 .profile-tabs button:focus-visible{outline:var(--focus);outline-offset:2px}
 

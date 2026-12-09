@@ -98,7 +98,20 @@
   class ApiError extends Error {
     constructor(code, message) { super(message); this.code = code; }
   }
-  const errText = e => (e instanceof ApiError ? e.message : "Something went wrong. Try again in a moment.");
+  /* Unexpected failures used to collapse into one vague sentence. Keep the
+     wording short, but say what the reader can do and record the real error. */
+  const errText = e => {
+    if (e instanceof ApiError) return e.message;
+    try { console.error("[PekkaDex] search failed:", e); } catch (_) {}
+    const message = String((e && e.message) || "");
+    if (/failed to fetch|networkerror|load failed|offline|err_internet/i.test(message)) {
+      return "The search service did not answer. Check your connection, then try again.";
+    }
+    if (/timeout|timed out|etimedout/i.test(message)) {
+      return "The search service took too long to answer. Try again.";
+    }
+    return "The search service had an unexpected problem. Try again in a moment, or report it from the menu if it keeps happening.";
+  };
 
   /* Returns { status, data }. Real calls need the secure Edge Function. */
   async function rawGet(path) {
@@ -136,7 +149,24 @@
     } catch (_) {
       throw new ApiError("offline", "Couldn't reach the search service. Check your connection and try again.");
     }
-    if (res.error || !res.data) {
+    if (res.error) {
+      /* functions.invoke hides the HTTP status inside the error context; read
+         it when it is there so a rate limit does not look like a broken site. */
+      const status = Number(
+        (res.error.context && res.error.context.status) || res.error.status || 0
+      );
+      if (status === 429) {
+        throw new ApiError("rate-limit", "Too many searches at once. Wait a minute, then try again.");
+      }
+      if (status === 401 || status === 403) {
+        throw new ApiError("auth", "The search service refused this request. Reload the page and try again.");
+      }
+      if (status >= 500) {
+        throw new ApiError("server", "The search service is having a problem right now. Try again in a moment.");
+      }
+      throw new ApiError("offline", "Couldn't reach the search service. Check your connection and try again.");
+    }
+    if (!res.data) {
       throw new ApiError("not-connected", "The search service didn't return a valid response. Check the coc Edge Function.");
     }
     if (typeof res.data.status !== "number") {
