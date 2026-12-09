@@ -299,6 +299,20 @@
   }
 
   /* ============ 7. Player + Clan finder ============ */
+  /* Favorites live at this scope because both the finder and the player card
+     read them. Keeping them inside the finder broke every View click. */
+  const FAV_KEY = "pdx.favPlayers";
+  function favLoad() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (_) { return []; } }
+  function favSave(list) { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (_) {} }
+  function favHas(tag) { return favLoad().some(f => f.tag === tag); }
+  function favAdd(tag, name) {
+    const list = favLoad();
+    if (list.some(f => f.tag === tag)) return;
+    list.unshift({ tag: tag, name: name || tag, savedAt: new Date().toISOString() });
+    favSave(list);
+  }
+  function favRemove(tag) { favSave(favLoad().filter(f => f.tag !== tag)); }
+
   const badge = c => {
     const u = c && c.badgeUrls && (c.badgeUrls.small || c.badgeUrls.medium);
     return (typeof u === "string" && u.indexOf("https://api-assets.clashofclans.com/") === 0)
@@ -401,17 +415,6 @@
     const pForm = $("#cxPlayerForm", box), cForm = $("#cxClanForm", box);
     const favsEl = $("#cxFavs", box);
     const compareEl = $("#cxCompare", box);
-    const FAV_KEY = "pdx.favPlayers";
-    function favLoad() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (_) { return []; } }
-    function favSave(list) { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (_) {} }
-    function favHas(tag) { return favLoad().some(f => f.tag === tag); }
-    function favAdd(tag, name) {
-      const list = favLoad();
-      if (list.some(f => f.tag === tag)) return;
-      list.unshift({ tag: tag, name: name || tag, savedAt: new Date().toISOString() });
-      favSave(list);
-    }
-    function favRemove(tag) { favSave(favLoad().filter(f => f.tag !== tag)); }
     function favNote(text) { say(text, "ok"); }
     function renderFavs() {
       const list = favLoad();

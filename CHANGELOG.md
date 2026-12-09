@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-09 — Player View opens again
+
+- **Every "View" button failed with "Something went wrong".** The player card
+  asked `favHas(...)` to label the Save button, but that helper was defined
+  inside the finder setup. The card code ran outside it, so each click threw a
+  `ReferenceError` before any stats were drawn.
+- The favorites helpers (`FAV_KEY`, `favLoad`, `favSave`, `favHas`, `favAdd`,
+  `favRemove`) now sit in the shared scope, so the card renders and Save works.
+- Verified with the player `#QJLQJ0P00`: stats, six heroes, Save, and the
+  Favorites tab all work, with no console errors.
+- Service worker cache is `pekkadex-v68`.
+- Data unchanged.
+
 ## 2026-12-09 — Hero showcase shuffles by itself
 
 - **The hero card on the home page felt manual.** It waited 12 seconds and
