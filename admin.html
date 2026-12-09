@@ -42,7 +42,7 @@
         <div><p class="eyebrow">SEASON</p><h2 id="seasonHeading">Season control</h2></div>
         <span class="pdx-chip">This browser only</span>
       </div>
-      <p class="pdx-note">Set the season name and window shown on the home page. The draft is saved in this browser. To publish it, copy the JSON below into <code>assets/data/season.json</code> and commit the file. PekkaDex is a static site, so no admin action reaches other visitors by itself.</p>
+      <p class="pdx-note"><b>Publish live</b> writes the season to Supabase for every visitor, using the existing admin-only policies. <b>Save draft</b> only previews the card in this browser. The JSON below is the offline fallback: paste it into <code>assets/data/season.json</code> so the home page still shows the season if Supabase is down.</p>
       <form class="season-form" id="seasonForm">
         <label>Season name
           <input id="seasonName" name="seasonName" type="text" maxlength="80" placeholder="e.g. Season of the Fire Horse" required>
@@ -60,14 +60,16 @@
         </label>
         <div class="season-form__actions">
           <button class="pdx-btn" type="submit">Save draft</button>
+          <button class="pdx-btn pdx-btn--wood" type="button" id="seasonPublish">Publish live</button>
           <button class="pdx-btn pdx-btn--wood" type="button" id="seasonReset">Remove draft</button>
           <button class="pdx-btn pdx-btn--wood" type="button" id="seasonCopy">Copy JSON</button>
         </div>
       </form>
       <p class="pdx-status" id="seasonStatus" role="status" aria-live="polite"></p>
+      <p class="season-hint" id="seasonSource">Checking where the current card comes from…</p>
       <div class="season-slot" data-season></div>
       <label class="season-hint" for="seasonOutput">JSON for <code>assets/data/season.json</code></label>
-      <textarea class="season-out" id="seasonOutput" readonly aria-label="Season JSON to publish"></textarea>
+      <textarea class="season-out" id="seasonOutput" readonly aria-label="Season JSON fallback for assets/data/season.json"></textarea>
     </section>
 
     <div id="adminGate" class="paper-panel" aria-live="polite">
@@ -96,8 +98,8 @@
     <p class="disclaimer">Moderation actions are written directly to Supabase under the admin's own authenticated session. No service-role key is used in the browser.</p>
   </main>
 
-  <script src="./assets/js/season.js?v=5c81ba37"></script>
-  <script src="./assets/js/admin-season.js?v=d2f6a90c"></script>
+  <script src="./assets/js/season.js?v=8f31c2a6"></script>
+  <script src="./assets/js/admin-season.js?v=b7e51c03"></script>
   <script src="./assets/js/admin.js?v=1bef149a"></script>
   <script src="./assets/js/motion.js?v=c5b2e841" defer></script>
 </body>

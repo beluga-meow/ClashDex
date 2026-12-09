@@ -1,7 +1,8 @@
 /* PekkaDex — current season.
-   Reads assets/data/season.json, then lets a staff member keep a local draft
-   in this browser. The draft never reaches other visitors on its own: the
-   admin page prints the JSON to paste into assets/data/season.json.
+   Source order: a local draft (staff preview) → Supabase table site_season →
+   assets/data/season.json (offline fallback). The season editor publishes to
+   Supabase; the JSON file keeps the site honest when the database is down or
+   no row has been written yet.
 
    Markup contract: any element with data-season renders the card. */
 (() => {
@@ -11,10 +12,12 @@
 
   const DATA_URL = "./assets/data/season.json";
   const STORAGE_KEY = "pdx:season:v1";
+  const TABLE = "site_season";
   const MINUTE = 60000;
 
   let base = null;
   let record = null;
+  let source = "none";
   const listeners = new Set();
 
   const esc = value => String(value == null ? "" : value)
@@ -31,9 +34,10 @@
 
   function normalize(value) {
     if (!value || typeof value !== "object") return null;
+    // The database uses snake_case; the JSON file and the UI use camelCase.
     const name = String(value.name || "").trim();
-    const startsAt = String(value.startsAt || "").trim();
-    const endsAt = String(value.endsAt || "").trim();
+    const startsAt = String(value.startsAt || value.starts_at || "").trim();
+    const endsAt = String(value.endsAt || value.ends_at || "").trim();
     const note = String(value.note || "").trim();
     if (!name && !startsAt && !endsAt) return null;
     const start = startsAt ? new Date(startsAt) : null;
@@ -43,7 +47,7 @@
       startsAt: start && !Number.isNaN(start.getTime()) ? start.toISOString() : "",
       endsAt: end && !Number.isNaN(end.getTime()) ? end.toISOString() : "",
       note,
-      checked: String(value.checked || "").slice(0, 10),
+      checked: String(value.checked || value.updated_at || "").slice(0, 10),
     };
   }
 
@@ -120,19 +124,25 @@
       slot.innerHTML = cardHtml(record, now);
     });
     listeners.forEach((fn) => {
-      try { fn(record, status(record)); } catch (_) {}
+      try { fn(record, status(record), source); } catch (_) {}
     });
   }
 
-  function save(next) {
-    const clean = normalize(next);
+  function validate(clean) {
     if (!clean) throw new Error("A season needs a name, a start date or an end date.");
     if (clean.startsAt && clean.endsAt && Date.parse(clean.endsAt) <= Date.parse(clean.startsAt)) {
       throw new Error("The end date must be after the start date.");
     }
+    return clean;
+  }
+
+  /* Local draft: a preview in this browser, never the published value. */
+  function save(next) {
+    const clean = validate(normalize(next));
     clean.checked = new Date().toISOString().slice(0, 10);
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
     record = clean;
+    source = "draft";
     renderAll();
     return clean;
   }
@@ -140,9 +150,12 @@
   function clear() {
     window.localStorage.removeItem(STORAGE_KEY);
     record = base;
+    source = base ? sourceOfBase : "none";
     renderAll();
     return record;
   }
+
+  let sourceOfBase = "file";
 
   function toJSON(next) {
     const value = normalize(next) || record || base;
@@ -150,29 +163,136 @@
     return JSON.stringify(value, null, 2);
   }
 
+  function friendlyError(error) {
+    const code = error && error.code;
+    const message = String((error && error.message) || error || "");
+    if (code === "42P01" || /relation .* does not exist/i.test(message)) {
+      return "The site_season table is missing. Apply supabase/migrations/20261209000000_site_season.sql first.";
+    }
+    if (code === "42501" || /row-level security|permission denied/i.test(message)) {
+      return "The database refused the write. Confirm this account has app_metadata.role = 'admin' and that the season migration is applied.";
+    }
+    if (code === "23514") return "The database rejected the dates. The end must be after the start.";
+    return message || "The season could not be saved.";
+  }
+
+  async function loadFromSupabase() {
+    const client = window.supabaseClient;
+    if (!client || !client.from) return null;
+    try {
+      const { data, error } = await client
+        .from(TABLE)
+        .select("name,starts_at,ends_at,note,updated_at")
+        .eq("id", 1)
+        .maybeSingle();
+      if (error) return null; // Missing table or RLS problem: keep the file data.
+      return normalize(data);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /* Publish to everybody. Returns { ok, record?, error? } and never throws. */
+  async function publish(next) {
+    let clean;
+    try {
+      clean = validate(normalize(next));
+    } catch (error) {
+      return { ok: false, error: error.message };
+    }
+    const client = window.supabaseClient;
+    if (!client || !client.from) {
+      return { ok: false, error: "The live season is stored in Supabase, but the client is not loaded on this page." };
+    }
+    let user = null;
+    try {
+      const { data } = await client.auth.getUser();
+      user = data ? data.user : null;
+    } catch (_) {
+      user = null;
+    }
+    if (!user) return { ok: false, error: "Sign in with an admin account before publishing." };
+
+    const row = {
+      id: 1,
+      name: clean.name,
+      starts_at: clean.startsAt || null,
+      ends_at: clean.endsAt || null,
+      note: clean.note || null,
+      updated_by: user.id,
+    };
+    try {
+      const { error } = await client.from(TABLE).upsert(row, { onConflict: "id" });
+      if (error) return { ok: false, error: friendlyError(error) };
+    } catch (error) {
+      return { ok: false, error: friendlyError(error) };
+    }
+
+    window.localStorage.removeItem(STORAGE_KEY);
+    base = normalize({ ...clean, checked: new Date().toISOString().slice(0, 10) });
+    record = base;
+    source = "supabase";
+    sourceOfBase = "supabase";
+    renderAll();
+    return { ok: true, record: base };
+  }
+
   const api = {
     ready: null,
     get: () => record,
+    source: () => source,
     status: () => status(record),
     save,
     clear,
+    publish,
     toJSON,
     renderAll,
+    reload: async () => {
+      const live = await loadFromSupabase();
+      if (live) {
+        base = live;
+        record = live;
+        source = "supabase";
+        sourceOfBase = "supabase";
+      }
+      renderAll();
+      return record;
+    },
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     remaining: () => (record ? remaining(record) : ""),
   };
   window.PDXSeason = api;
 
-  api.ready = fetch(DATA_URL, { cache: "no-store" })
-    .then((response) => (response.ok ? response.json() : null))
-    .catch(() => null)
-    .then((data) => {
-      base = normalize(data);
-      record = readDraft() ? normalize(readDraft()) : base;
+  api.ready = (async () => {
+    // The repository file answers first so the card is never blank.
+    let fileData = null;
+    try {
+      const response = await fetch(DATA_URL, { cache: "no-store" });
+      if (response.ok) fileData = await response.json();
+    } catch (_) {}
+    base = normalize(fileData);
+    sourceOfBase = base ? "file" : "none";
+
+    const draft = normalize(readDraft());
+    record = draft || base;
+    source = draft ? "draft" : sourceOfBase;
+    renderAll();
+
+    // Then ask the database; a published row is the real answer.
+    const live = await loadFromSupabase();
+    if (live) {
+      base = live;
+      if (!draft) {
+        record = live;
+        source = "supabase";
+      }
+      sourceOfBase = "supabase";
       renderAll();
-      window.setInterval(renderAll, MINUTE);
-      return record;
-    });
+    }
+
+    window.setInterval(renderAll, MINUTE);
+    return record;
+  })();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", renderAll, { once: true });

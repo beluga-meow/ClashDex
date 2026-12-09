@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-09 — Season published through Supabase
+
+- **The season editor only reached one browser.** It now offers **Publish
+  live**, which writes the single `public.site_season` row through the existing
+  `pdx_is_admin()` policies, so every visitor sees the same season.
+- The home page reads that row first, then falls back to
+  `assets/data/season.json` when the table is missing, empty or unreachable.
+  The editor still has **Save draft** for a private preview, and the JSON box
+  now exists for the offline fallback rather than as the only publish path.
+- Publishing names the caller (`updated_by = auth.uid()` is required by the
+  policy), and the database sets `updated_at` itself.
+- New migration `supabase/migrations/20261209000000_site_season.sql`, not
+  applied yet; the admin page names it in the error until it is.
+- Service worker cache is unchanged at `pekkadex-v65`; the season script is
+  re-stamped.
+
 ## 2026-12-09 — Motion, season control and encyclopedia filters
 
 - **The header search label showed as plain text on every page.** Its

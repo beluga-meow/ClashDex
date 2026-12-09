@@ -12,6 +12,7 @@ not the same as a migration applied to Supabase.
 | `20261205000000_cleanup_rls_test_rows.sql` | delete RLS test rows + owner delete policies | not applied | not applied | unknown (owner confirms) |
 | `20261206000000_rls_hardening_and_cleanup.sql` | enforce pending/open on insert, broaden cleanup, user_id indexes | not applied | not applied | not applied |
 | `20261207000000_admin_moderation.sql` | `pdx_is_admin()`, admin SELECT/UPDATE/DELETE policies, reviewer columns, reviewer-null insert guards | not applied | not applied | not applied |
+| `20261209000000_site_season.sql` | `site_season` singleton table, public SELECT, admin-only writes pinned to the caller, `updated_at` trigger | not applied | not applied | not applied |
 
 ## Notes
 
@@ -19,6 +20,26 @@ not the same as a migration applied to Supabase.
 - `20261206` hardening adds status/reviewer_note guards to insert policies and indexes on `user_id`.
 - Production application requires explicit owner approval. Do not mark complete until execution is confirmed.
 - Authenticated RLS testing is pending (no confirmed test account in this environment).
+## 2026-12-09 — site season
+
+- File: `supabase/migrations/20261209000000_site_season.sql`
+- Adds `public.site_season`, a single row (`id = 1`) holding `name`,
+  `starts_at`, `ends_at` and `note`, plus `updated_at` and `updated_by`.
+- RLS: `select` for `anon` and `authenticated` (the row is public), and
+  `insert`/`update`/`delete` for `authenticated` only when
+  `public.pdx_is_admin()` is true. Insert and update checks also require
+  `updated_by = auth.uid()`, so an admin cannot stamp another account.
+- A `before insert or update` trigger sets `updated_at = now()`; the client
+  value is ignored.
+- A check constraint keeps `ends_at` after `starts_at`, and another keeps the
+  table to one row.
+- Depends on `20261207000000_admin_moderation.sql` for `pdx_is_admin()`.
+- The site reads the table first and falls back to `assets/data/season.json`
+  when the table is missing, empty, or unreachable. The JSON file also stays as
+  the offline fallback for the installed app.
+- Status: **not applied**. Publish from admin.html returns a clear message that
+  names this file until it is applied.
+
 ## 2026-12-07 — admin moderation
 
 - File: `supabase/migrations/20261207000000_admin_moderation.sql`
