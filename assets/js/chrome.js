@@ -97,6 +97,11 @@
     news: "NEWS & UPDATES",
     store: "STORE & SEASON",
     "base-intelligence": "BASE INTELLIGENCE",
+    "builder-bases": "BUILDER BASE LIBRARY",
+    "capital-bases": "CLAN CAPITAL LIBRARY",
+    "army-builder": "ARMY BUILDER",
+    compare: "COMPARE",
+    admin: "MODERATION",
     search: "SEARCH",
   };
 

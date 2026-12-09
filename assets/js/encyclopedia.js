@@ -1,5 +1,5 @@
 /* PekkaDex — Game Encyclopedia hub.
-   Renders assets/data/encyclopedia.json as a category index. */
+   Renders assets/data/encyclopedia.json as a searchable category index. */
 (() => {
   "use strict";
   if (window.__pdxEncyclopedia) return;
@@ -17,17 +17,22 @@
     "art-only": "Art only",
   };
 
+  const state = { categories: [], query: "", verify: "all", sort: "records", lastChecked: "" };
+
   function statusClass(record) {
     if (record.verified === true) return "ref-status--verified";
     return "";
   }
 
+  function label(record) {
+    return VERIFIED_LABEL[record.verification] || record.verification || "Unverified";
+  }
+
   function card(record) {
-    const label = VERIFIED_LABEL[record.verification] || record.verification || "Unverified";
     return `<article class="ref-card">
       <div class="ref-card__head">
         <span class="ref-chip">${esc(record.records)} records</span>
-        <span class="ref-status${statusClass(record)}" title="Verification level for the underlying dataset.">${esc(label)}</span>
+        <span class="ref-status${statusClass(record)}" title="Verification level for the underlying dataset.">${esc(label(record))}</span>
       </div>
       <h3>${esc(record.title)}</h3>
       <p>${esc(record.description)}</p>
@@ -38,19 +43,104 @@
     </article>`;
   }
 
+  function visible() {
+    const query = state.query.trim().toLowerCase();
+    let rows = state.categories.filter((record) => {
+      if (state.verify !== "all" && label(record) !== state.verify) return false;
+      if (!query) return true;
+      const haystack = [record.title, record.description, record.dataset, record.page, label(record)]
+        .join(" ").toLowerCase();
+      return haystack.includes(query);
+    });
+    rows = rows.slice().sort((a, b) => {
+      if (state.sort === "title") return String(a.title).localeCompare(String(b.title));
+      if (state.sort === "status") {
+        const rank = r => (r.verified === true ? 0 : 1);
+        return rank(a) - rank(b) || String(a.title).localeCompare(String(b.title));
+      }
+      return (Number(b.records) || 0) - (Number(a.records) || 0);
+    });
+    return rows;
+  }
+
+  function paint() {
+    const content = $("#encContent");
+    const count = $("#encCount");
+    if (!content) return;
+    const rows = visible();
+    content.innerHTML = rows.length
+      ? rows.map(card).join("")
+      : `<div class="pdx-empty"><b>No categories match those filters</b>
+          <p class="pdx-note">Clear the search box or choose “All verification levels” to see every category.</p></div>`;
+    if (count) {
+      const total = state.categories.length;
+      count.textContent = rows.length === total
+        ? `${total} categories shown.`
+        : `${rows.length} of ${total} categories shown.`;
+    }
+  }
+
+  function buildControls() {
+    const host = $("#encTools");
+    if (!host || host.dataset.ready === "1") return;
+    host.dataset.ready = "1";
+    const levels = [...new Set(state.categories.map(label))].sort((a, b) => a.localeCompare(b));
+    host.innerHTML = `<div class="enc-controls">
+      <label class="enc-field">Search
+        <input id="encSearch" type="search" placeholder="Heroes, troops, spells…" maxlength="60" autocomplete="off">
+      </label>
+      <label class="enc-field">Verification
+        <select id="encVerify">
+          <option value="all">All verification levels</option>
+          ${levels.map(level => `<option value="${esc(level)}">${esc(level)}</option>`).join("")}
+        </select>
+      </label>
+      <label class="enc-field">Sort
+        <select id="encSort">
+          <option value="records">Most records first</option>
+          <option value="title">Title A–Z</option>
+          <option value="status">Verified first</option>
+        </select>
+      </label>
+    </div>`;
+    const search = $("#encSearch");
+    const verify = $("#encVerify");
+    const sort = $("#encSort");
+    let timer = 0;
+    search.addEventListener("input", () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        state.query = search.value;
+        paint();
+      }, 120);
+    });
+    verify.addEventListener("change", () => {
+      state.verify = verify.value;
+      paint();
+    });
+    sort.addEventListener("change", () => {
+      state.sort = sort.value;
+      paint();
+    });
+  }
+
   function render(data) {
     const content = $("#encContent");
     const stamp = $("#encStamp");
     if (!content) return;
-    const categories = Array.isArray(data.categories) ? data.categories : [];
-    content.innerHTML = categories.length
-      ? categories.map(card).join("")
-      : `<div class="pdx-empty"><b>No encyclopedia categories are on file</b>
-          <p class="pdx-note">The raw index is in <code>assets/data/encyclopedia.json</code>.</p></div>`;
+    state.categories = Array.isArray(data.categories) ? data.categories : [];
+    state.lastChecked = data.lastChecked || "";
+    buildControls();
     content.setAttribute("aria-busy", "false");
+    if (!state.categories.length) {
+      content.innerHTML = `<div class="pdx-empty"><b>No encyclopedia categories are on file</b>
+        <p class="pdx-note">The raw index is in <code>assets/data/encyclopedia.json</code>.</p></div>`;
+    } else {
+      paint();
+    }
     if (stamp) {
-      const total = categories.reduce((sum, item) => sum + (Number(item.records) || 0), 0);
-      stamp.textContent = `${categories.length} categories · ${total} records indexed · checked ${data.lastChecked || "not recorded"}.`;
+      const total = state.categories.reduce((sum, item) => sum + (Number(item.records) || 0), 0);
+      stamp.textContent = `${state.categories.length} categories · ${total} records indexed · checked ${data.lastChecked || "not recorded"}.`;
     }
   }
 

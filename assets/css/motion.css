@@ -1,0 +1,111 @@
+/* PekkaDex — shared motion layer.
+   Motion is decoration: every rule here is disabled by the "js-motion" class
+   when JavaScript is off, and by prefers-reduced-motion. Nothing hides content
+   that a reader needs. */
+
+/* Anchored sections must clear the sticky header. */
+:target,
+main [id] {
+  scroll-margin-top: 92px;
+}
+
+/* ---------- header that gets out of the way ---------- */
+.site-header {
+  transition: padding .22s ease, box-shadow .22s ease, background-color .22s ease;
+}
+.site-header.is-scrolled {
+  box-shadow: 0 6px 18px rgba(20, 12, 4, .35);
+}
+.site-header.is-scrolled .brand-mark {
+  transform: scale(.92);
+}
+.brand-mark { transition: transform .22s ease; }
+
+/* ---------- reveal on scroll ---------- */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s ease, transform .5s cubic-bezier(.2, .7, .3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.js-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ---------- hover and focus feedback ---------- */
+.ref-card,
+.quick-tile,
+.event-card,
+.lib-card,
+.hero-card {
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+@media (hover: hover) {
+  .ref-card:hover,
+  .quick-tile:hover,
+  .event-card:hover,
+  .lib-card:hover,
+  .hero-card:hover {
+    transform: translateY(-3px);
+  }
+  .ref-card:focus-within,
+  .quick-tile:focus-visible {
+    transform: translateY(-3px);
+  }
+}
+
+/* Images settle into place instead of snapping while a gallery loads. */
+.js-motion .ref-card img,
+.js-motion .lib-card img {
+  transition: transform .25s ease, opacity .25s ease;
+}
+@media (hover: hover) {
+  .js-motion .ref-card:hover img,
+  .js-motion .lib-card:hover img { transform: scale(1.03); }
+}
+
+/* ---------- page enter ---------- */
+.js-motion main { animation: pdx-page-in .32s ease both; }
+@keyframes pdx-page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- small live pulse used by season and timer chips ---------- */
+.pdx-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--c-green-500);
+  box-shadow: 0 0 0 0 rgba(98, 181, 44, .55);
+  animation: pdx-pulse 2.2s ease-out infinite;
+}
+@keyframes pdx-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(98, 181, 44, .55); }
+  70% { box-shadow: 0 0 0 8px rgba(98, 181, 44, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(98, 181, 44, 0); }
+}
+
+/* ---------- reduce ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js-motion [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .js-motion main { animation: none; }
+  .site-header,
+  .brand-mark,
+  .ref-card,
+  .quick-tile,
+  .event-card,
+  .lib-card,
+  .hero-card,
+  .js-motion .ref-card img,
+  .js-motion .lib-card img { transition: none; }
+  .pdx-live-dot { animation: none; }
+  @media (hover: hover) {
+    .ref-card:hover, .quick-tile:hover, .event-card:hover, .lib-card:hover, .hero-card:hover { transform: none; }
+  }
+}

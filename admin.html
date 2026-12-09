@@ -12,17 +12,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
-  <link rel="stylesheet" href="./assets/css/components.css?v=8e6e938b">
+  <link rel="stylesheet" href="./assets/css/components.css?v=3d7a90c1">
   <link rel="stylesheet" href="./assets/css/chrome.css?v=c7b57668">
   <link rel="stylesheet" href="./assets/css/heroes.css?v=a5865852">
   <link rel="stylesheet" href="./assets/css/library.css?v=76a6ede4">
+  <link rel="stylesheet" href="./assets/css/season.css?v=1a6d4f0b">
+  <link rel="stylesheet" href="./assets/css/motion.css?v=2b8e4d17">
 </head>
 <body class="heroes-page library-page" data-page="admin">
   <a class="pdx-skip" href="#main">Skip to content</a>
   <header class="site-header" data-chrome-header>
     <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
   </header>
-  <script src="./assets/js/chrome.js?v=23964866"></script>
+  <script src="./assets/js/chrome.js?v=4b9e17d2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/js/supabase-config.js?v=83382930"></script>
   <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
@@ -33,6 +35,39 @@
       <h1>Community moderation</h1>
       <p>Review base submissions and broken-layout reports. Access is enforced by Supabase RLS using <code>app_metadata.role = 'admin'</code>; this page is not a security boundary on its own.</p>
       <p>Each queue row has a <b>Delete</b> action that permanently removes the row (after a confirmation prompt) — use it for spam instead of only marking it rejected or dismissed.</p>
+    </section>
+
+    <section class="paper-panel" aria-labelledby="seasonHeading">
+      <div class="panel-heading">
+        <div><p class="eyebrow">SEASON</p><h2 id="seasonHeading">Season control</h2></div>
+        <span class="pdx-chip">This browser only</span>
+      </div>
+      <p class="pdx-note">Set the season name and window shown on the home page. The draft is saved in this browser. To publish it, copy the JSON below into <code>assets/data/season.json</code> and commit the file. PekkaDex is a static site, so no admin action reaches other visitors by itself.</p>
+      <form class="season-form" id="seasonForm">
+        <label>Season name
+          <input id="seasonName" name="seasonName" type="text" maxlength="80" placeholder="e.g. Season of the Fire Horse" required>
+        </label>
+        <div class="season-form__row">
+          <label>Starts
+            <input id="seasonStart" name="seasonStart" type="datetime-local">
+          </label>
+          <label>Ends
+            <input id="seasonEnd" name="seasonEnd" type="datetime-local">
+          </label>
+        </div>
+        <label>Note for visitors
+          <textarea id="seasonNote" name="seasonNote" maxlength="240" placeholder="e.g. Dates follow the announced window; the game can move them."></textarea>
+        </label>
+        <div class="season-form__actions">
+          <button class="pdx-btn" type="submit">Save draft</button>
+          <button class="pdx-btn pdx-btn--wood" type="button" id="seasonReset">Remove draft</button>
+          <button class="pdx-btn pdx-btn--wood" type="button" id="seasonCopy">Copy JSON</button>
+        </div>
+      </form>
+      <p class="pdx-status" id="seasonStatus" role="status" aria-live="polite"></p>
+      <div class="season-slot" data-season></div>
+      <label class="season-hint" for="seasonOutput">JSON for <code>assets/data/season.json</code></label>
+      <textarea class="season-out" id="seasonOutput" readonly aria-label="Season JSON to publish"></textarea>
     </section>
 
     <div id="adminGate" class="paper-panel" aria-live="polite">
@@ -61,6 +96,9 @@
     <p class="disclaimer">Moderation actions are written directly to Supabase under the admin's own authenticated session. No service-role key is used in the browser.</p>
   </main>
 
+  <script src="./assets/js/season.js?v=5c81ba37"></script>
+  <script src="./assets/js/admin-season.js?v=d2f6a90c"></script>
   <script src="./assets/js/admin.js?v=1bef149a"></script>
+  <script src="./assets/js/motion.js?v=c5b2e841" defer></script>
 </body>
 </html>

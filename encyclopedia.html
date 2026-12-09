@@ -20,10 +20,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
-  <link rel="stylesheet" href="./assets/css/components.css?v=8e6e938b">
+  <link rel="stylesheet" href="./assets/css/components.css?v=3d7a90c1">
   <link rel="stylesheet" href="./assets/css/chrome.css?v=c7b57668">
   <link rel="stylesheet" href="./assets/css/heroes.css?v=a5865852">
   <link rel="stylesheet" href="./assets/css/reference.css?v=b2647b7c">
+  <style>
+    /* Search and filter bar for the category index. */
+    .enc-controls { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: var(--s-3); }
+    .enc-field { display: grid; gap: var(--s-1); font: 700 var(--fs-sm)/1.2 var(--font-display); color: var(--c-ink); }
+    .enc-field input, .enc-field select {
+      min-height: var(--tap); padding: 0 var(--s-2);
+      border: var(--line-thin); border-radius: var(--r-sm);
+      background: var(--c-paper-50); color: var(--c-ink);
+      font: 400 var(--fs-md)/1.2 var(--font-body);
+    }
+    #encCount { margin: 0 0 var(--s-3); }
+  </style>
+  <link rel="stylesheet" href="./assets/css/motion.css?v=2b8e4d17">
 </head>
 <body class="heroes-page reference-page encyclopedia-page" data-guide="home" data-page="encyclopedia">
   <a class="pdx-skip" href="#main">Skip to content</a>
@@ -31,7 +44,7 @@
   <header class="site-header" data-chrome-header>
     <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
   </header>
-  <script src="./assets/js/chrome.js?v=23964866"></script>
+  <script src="./assets/js/chrome.js?v=4b9e17d2"></script>
   <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
 
   <main class="encyclopedia" id="main">
@@ -43,7 +56,9 @@
     </section>
 
     <section class="paper-panel ref-panel" id="encPanel" aria-labelledby="encHeading" tabindex="0">
-      <h2 id="encHeading" class="pdx-sr-only">Encyclopedia categories</h2>
+      <h2 id="encHeading" class="sr-only">Encyclopedia categories</h2>
+      <div id="encTools"></div>
+      <p class="pdx-note" id="encCount" aria-live="polite"></p>
       <div id="encContent" class="ref-grid" aria-busy="true"></div>
       <noscript>
         <div class="pdx-empty">
@@ -71,6 +86,7 @@
     <span>PEKKADEX · GAME ENCYCLOPEDIA</span>
   </footer>
 
-  <script src="./assets/js/encyclopedia.js?v=e791bb68"></script>
+  <script src="./assets/js/encyclopedia.js?v=0b7e5ac4"></script>
+  <script src="./assets/js/motion.js?v=c5b2e841" defer></script>
 </body>
 </html>

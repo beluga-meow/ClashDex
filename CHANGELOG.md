@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-09 — Motion, season control and encyclopedia filters
+
+- **The header search label showed as plain text on every page.** Its
+  `.sr-only` class was never defined, so "Search PekkaDex" sat beside the box.
+  The class now exists in `components.css`.
+- **Motion layer added.** `motion.css` and `motion.js` give every page a short
+  page enter, scroll reveals with a small stagger, card hover lifts, a compact
+  header once the page moves, and an anchor offset so a linked section is not
+  covered by the sticky header. Everything is off with JavaScript disabled and
+  with `prefers-reduced-motion: reduce`.
+- **Season control on the admin page.** Staff can set the season name, start,
+  end and note. The draft is stored in that browser and the page prints the
+  JSON to paste into `assets/data/season.json`; the home page then shows a
+  season card with a live status and progress bar. No season is published by
+  default, so the card says so instead of guessing dates.
+- **Encyclopedia index got search, verification filter and sort**, with a live
+  "x of y categories shown" count and an honest empty state.
+- **Compare page was printing raw JSON.** It now renders one aligned table of
+  the fields both records share, and says "Not on file" for empty values.
+- **New 404 page**, plus `robots.txt` and `sitemap.xml`.
+- Sharing tags and canonical URLs added to the pages that had none.
+- Service worker cache is `pekkadex-v65`.
+- Data unchanged: 6 heroes, 30 equipment, 203 skins, 73 sceneries, 18 bases,
+  22 armies, 52 gallery images, 42 troops, 0 warnings.
+
 ## 2026-12-02 — Phase 12: Player Profile
 
 - **The profile tabs ignored the arrow keys.** The hero, troop, meme and
