@@ -237,6 +237,42 @@
   color: var(--c-ink);
   opacity: .85;
 }
+/* Language buttons in the drawer: a picture of the flag, then its name. */
+.pdx-drawer .pdx-drawer__lang {
+  width: 100%;
+  font-family: var(--font-display);
+  cursor: pointer;
+  text-align: left;
+}
+.pdx-drawer .pdx-drawer__lang.is-on {
+  border-color: var(--c-gold-700);
+  background: linear-gradient(var(--c-gold-300), var(--c-gold-500));
+}
+.pdx-drawer .pdx-drawer__lang .drawer-flag {
+  width: 27px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin-top: 3px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .25);
+  object-fit: cover;
+}
+.header-actions .nav-flag {
+  width: 21px;
+  height: 14px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .3);
+  object-fit: cover;
+}
+/* The language chip stays visible on a phone even when the other chips hide. */
+@media (max-width: 620px) {
+  .header-actions .nav-app#langToggle {
+    display: inline-flex;
+    min-height: 38px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
 .pdx-drawer__link:hover { filter: brightness(1.04); }
 .pdx-drawer__link:focus-visible { outline: 3px solid var(--c-gold-300); outline-offset: 2px; }
 .pdx-drawer__link[aria-current="page"] { background: linear-gradient(var(--c-gold-300), var(--c-gold-500)); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.35); }

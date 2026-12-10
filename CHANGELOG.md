@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-10 — Compare, planner help, pets and language
+
+- **Compare page had no styles.** It loaded no page stylesheet, so the heading
+  fell back to a serif font and the table was clipped at the right edge. It now
+  loads `heroes.css` plus a new `compare.css`: display font, a green result
+  panel, a blue column for the left pick and a gold column for the right pick,
+  and no sideways page scroll.
+- **Compare is in the menu drawer.** It sits under Attack & planning, next to
+  the Attack Planner.
+- **The Attack Planner now explains itself.** A "How to use the planner" panel
+  gives four numbered steps before the board. The air and ground summary and
+  the army picks now have coloured backgrounds instead of plain paper.
+- **Pets tab:** the repeated "ON FILE" label is gone, and the phone layout pins
+  the art and the text to their own grid cells so the picture can no longer
+  cover the text.
+- **Language has pictures and reaches every screen.** The header chip shows a
+  flag and stays visible on a phone. The menu drawer has a Language group with
+  English and Filipino, each with its flag. The page `lang` also changes.
+- Service worker cache is `pekkadex-v69`.
+- Data unchanged.
+
 ## 2026-12-09 — Player View opens again
 
 - **Every "View" button failed with "Something went wrong".** The player card

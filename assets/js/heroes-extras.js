@@ -278,7 +278,6 @@
     const featuredFacts = featured
       ? `<div class="pet-feature pdx-panel">
            <div>
-             <p class="eyebrow">ON FILE</p>
              <h3>${esc(featured.name)}</h3>
              <p class="pdx-note">${esc(featured.description || "")}</p>
              ${Array.isArray(featured.recommendedHeroes) && featured.recommendedHeroes.length
@@ -360,7 +359,6 @@
     node.innerHTML = `
       <div class="pets-house pdx-panel">
         <div>
-          <p class="eyebrow">PET HOUSE</p>
           <h3>How pets work</h3>
           <p class="pdx-note">The Pet House unlocks at ${esc(house.unlock || "Town Hall 14")}. ${esc(pets.note || "")}</p>
         </div>

@@ -21,22 +21,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
   <link rel="stylesheet" href="./assets/css/components.css?v=f4a2d60e">
-  <link rel="stylesheet" href="./assets/css/chrome.css?v=c7b57668">
-  <style>
-    /* This page had no layout of its own: the panels sat against the left
-       edge of the window. Keep the same paper look, but centre it. */
-    .cmp-wrap { max-width: var(--page-max); margin: 0 auto; padding: var(--s-5) var(--s-4) var(--s-8); }
-    .cmp-controls { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: end; }
-    .cmp-controls label { display: grid; gap: var(--s-1); font: 700 var(--fs-sm)/1.2 var(--font-display); color: var(--c-ink); }
-    .cmp-controls select { min-height: var(--tap); padding: 0 var(--s-2); font: 400 var(--fs-md)/1 var(--font-body); border: var(--line-thin); border-radius: var(--r-sm); background: var(--c-paper-50); color: var(--c-ink); }
-    .cmp-panel { background: linear-gradient(145deg, var(--c-paper-100), var(--c-paper-200)); border: 5px solid var(--c-wood-500); border-radius: var(--r-xl); box-shadow: 0 6px 0 var(--c-wood-800), var(--sh-inset); padding: clamp(10px, 2vw, 18px); }
-    .cmp-scroll { overflow-x: auto; }
-    .cmp-table { width: 100%; min-width: 620px; border-collapse: collapse; text-align: left; }
-    .cmp-table th, .cmp-table td { padding: var(--s-2) var(--s-3); vertical-align: top; border-bottom: 2px solid var(--c-paper-300); }
-    .cmp-table thead th { font: 700 var(--fs-lg)/1.2 var(--font-display); color: var(--c-ink); }
-    .cmp-table tbody th { width: 22%; font: 700 var(--fs-sm)/1.3 var(--font-display); color: var(--c-ink-2); }
-    .cmp-table tbody tr:last-child th, .cmp-table tbody tr:last-child td { border-bottom: 0; }
-  </style>
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=3d9e5b71">
+  <link rel="stylesheet" href="./assets/css/heroes.css?v=8e4c1d62">
+  <link rel="stylesheet" href="./assets/css/compare.css?v=8a1c4f30">
   <link rel="stylesheet" href="./assets/css/motion.css?v=2b8e4d17">
 </head>
 <body data-page="compare" data-guide="home" class="heroes-page">
@@ -44,12 +31,12 @@
   <header class="site-header" data-chrome-header>
     <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./heroes.html">Heroes</a><a href="./armies.html">Armies</a></nav></noscript>
   </header>
-  <script src="./assets/js/chrome.js?v=4b9e17d2"></script>
+  <script src="./assets/js/chrome.js?v=7c1f2a90"></script>
   <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
   <main id="main" class="cmp-wrap">
-    <div class="section-heading">
+    <div class="cmp-head">
       <h1>Compare</h1>
-      <p class="section-subtitle">Put two armies or two heroes next to each other and read the difference.</p>
+      <p class="cmp-sub">Put two armies or two heroes next to each other and read the difference. The blue column is the left pick, the gold column is the right pick.</p>
     </div>
     <div class="pdx-panel cmp-controls">
       <label>Type
@@ -62,7 +49,7 @@
         <select id="cmpB"></select>
       </label>
     </div>
-    <div id="cmpResult" class="cmp-result" style="margin-top:var(--s-4)">
+    <div id="cmpResult" class="cmp-result">
       <p class="pdx-note">Loading the comparison data…</p>
     </div>
   </main>

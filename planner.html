@@ -21,10 +21,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
   <link rel="stylesheet" href="./assets/css/components.css?v=f4a2d60e">
-  <link rel="stylesheet" href="./assets/css/chrome.css?v=c7b57668">
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=3d9e5b71">
   <script src="./assets/js/media.js?v=603ecc81" defer></script>
-  <link rel="stylesheet" href="./assets/css/heroes.css?v=a5865852">
-  <link rel="stylesheet" href="./assets/css/planner.css?v=b1aeeb82">
+  <link rel="stylesheet" href="./assets/css/heroes.css?v=8e4c1d62">
+  <link rel="stylesheet" href="./assets/css/planner.css?v=c4d2e178">
   <link rel="stylesheet" href="./assets/css/motion.css?v=2b8e4d17">
 </head>
 <body class="heroes-page planner-page" data-guide="tools" data-page="planner">
@@ -33,7 +33,7 @@
   <header class="site-header" data-chrome-header>
     <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
   </header>
-  <script src="./assets/js/chrome.js?v=4b9e17d2"></script>
+  <script src="./assets/js/chrome.js?v=7c1f2a90"></script>
   <script src="./assets/js/supabase-config.js?v=83382930"></script>
   <script src="./assets/js/sync.js?v=dedc1d6e"></script>
   <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
@@ -44,6 +44,18 @@
       <h1>Attack Planner</h1>
       <p>Load a screenshot of the base you are facing, mark the defences you can see on the grid, and read which army on file fits the layout. It is a drawing board with a rough fit score — not image recognition, and not a prediction.</p>
       <p class="intro__stamp">Saved on this device only · no upload leaves your browser</p>
+    </section>
+
+    <section class="paper-panel planner-howto" aria-labelledby="plannerHowTo">
+      <p class="eyebrow">HOW TO USE THE PLANNER</p>
+      <h2 class="planner-subhead" id="plannerHowTo">Four steps, about one minute</h2>
+      <ol class="planner-steps">
+        <li><span class="planner-step__body"><b>Set the enemy Town Hall.</b><span>Use <em>Enemy Town Hall</em> in the toolbar. It filters the armies to the ones that fit your level range.</span></span></li>
+        <li><span class="planner-step__body"><b>Pick a defence.</b><span>Tap a token under <em>Defences</em>. It turns gold when it is ready to place. The number shows how many you can still place.</span></span></li>
+        <li><span class="planner-step__body"><b>Draw the base.</b><span>Tap each square that holds that defence. Tap a filled square again to remove it. Blue squares are air defences, gold are ground, yellow hit both.</span></span></li>
+        <li><span class="planner-step__body"><b>Read the plan.</b><span><em>What the counts say</em> shows your air and ground spread. <em>Armies that fit</em> ranks army guides by that spread. Then use <em>Copy the plan</em> to keep it.</span></span></li>
+      </ol>
+      <p class="pdx-note">Optional: add a base screenshot in <em>Vision board</em> to see it behind the grid. That picture is only drawn, it is never analysed or uploaded.</p>
     </section>
 
     <section class="paper-panel">

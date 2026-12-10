@@ -25,6 +25,7 @@
       items: [
         { href: "./attack-guides.html", icon: "spark", label: "Attack Guides", note: "Queen Walk and attack school" },
         { href: "./planner.html", icon: "bases", label: "Attack Planner", note: "Draw the base, read the plan" },
+        { href: "./compare.html", icon: "spark", label: "Compare", note: "Two armies or two heroes side by side" },
       ],
     },
     {
@@ -202,9 +203,32 @@
                 </li>`).join("")}
             </ul>
           </section>`).join("")}
+        ${languageBlock()}
       </div>`;
     document.body.appendChild(drawer);
     return drawer;
+  }
+
+  /* The language choice sits in the drawer too, so it is reachable on a phone
+     where the small header chip is hidden. */
+  function languageBlock() {
+    const lang = window.PDXLang;
+    if (!lang) return "";
+    const current = lang.get();
+    return `
+      <section class="pdx-drawer__group">
+        <h3 class="pdx-drawer__group-title">Language</h3>
+        <ul class="pdx-drawer__list">
+          ${lang.list.map(item => `
+            <li>
+              <button class="pdx-drawer__link pdx-drawer__lang${item.code === current ? " is-on" : ""}"
+                      type="button" data-lang="${item.code}" aria-pressed="${item.code === current}">
+                <img class="drawer-flag" src="${item.flag}" alt="" width="27" height="18" decoding="async">
+                <span>${item.label}<small>${item.code === current ? "Selected" : "Tap to switch"}</small></span>
+              </button>
+            </li>`).join("")}
+        </ul>
+      </section>`;
   }
 
   function isCurrent(href, page) {
@@ -213,6 +237,7 @@
     if (page === "attacks") return href === "./armies.html";
     if (page === "guides") return href === "./attack-guides.html";
     if (page === "planner") return href === "./planner.html";
+    if (page === "compare") return href === "./compare.html";
     if (page === "heroes") return href === "./heroes.html";
     if (page === "encyclopedia") return href === "./encyclopedia.html";
     if (page === "troops") return href === "./troops.html";
@@ -293,6 +318,19 @@
       if (target.closest("[data-drawer-open]")) { openDrawer(target.closest("[data-drawer-open]")); return; }
       if (target.closest("[data-drawer-close]")) { closeDrawer(); return; }
       if (drawer && !drawer.hidden && target === drawer) { closeDrawer(); return; }
+      const lang = target.closest("[data-lang]");
+      if (lang && window.PDXLang) {
+        window.PDXLang.set(lang.dataset.lang);
+        Array.from(document.querySelectorAll("[data-lang]")).forEach(button => {
+          const on = button.dataset.lang === lang.dataset.lang;
+          button.classList.toggle("is-on", on);
+          button.setAttribute("aria-pressed", String(on));
+          const note = button.querySelector("small");
+          if (note) note.textContent = on ? "Selected" : "Tap to switch";
+        });
+        closeDrawer();
+        return;
+      }
       const link = target.closest(".pdx-drawer__link");
       if (link) closeDrawer();
     });
@@ -541,20 +579,48 @@
   else boot();
 })();
 
-/* ---- Language toggle (i18n scaffold) ---- */
+/* ---- Language switch ----
+   Two languages, each shown with its flag picture so the choice does not need
+   English first. English is the default; Filipino is the second choice. */
 (() => {
   "use strict";
   const KEY = "pdx.lang";
-  function getLang() { try { return localStorage.getItem(KEY) || "en"; } catch (_) { return "en"; } }
-  function setLang(lang) {
-    try { localStorage.setItem(KEY, lang); } catch (_) {}
+  const LANGS = [
+    { code: "en", label: "English", htmlLang: "en", flag: "./assets/icons/flag-en.svg" },
+    { code: "tl", label: "Filipino", htmlLang: "fil", flag: "./assets/icons/flag-tl.svg" },
+  ];
+  const byCode = code => LANGS.find(item => item.code === code) || LANGS[0];
+
+  function getLang() { try { return byCode(localStorage.getItem(KEY) || "en").code; } catch (_) { return "en"; } }
+
+  function paintButton(lang) {
+    const item = byCode(lang);
     const btn = document.getElementById("langToggle");
-    if (btn) btn.textContent = lang.toUpperCase();
+    if (!btn) return;
+    btn.innerHTML = `<img class="nav-flag" src="${item.flag}" alt="" width="21" height="14" decoding="async"><span>${item.code.toUpperCase()}</span>`;
+    btn.setAttribute("aria-label", `Language: ${item.label}. Change language.`);
+    btn.setAttribute("title", `Language: ${item.label}`);
   }
+
+  function setLang(lang) {
+    const item = byCode(lang);
+    try { localStorage.setItem(KEY, item.code); } catch (_) {}
+    document.documentElement.lang = item.htmlLang;
+    paintButton(item.code);
+    document.dispatchEvent(new CustomEvent("pdx:lang", { detail: { lang: item.code } }));
+  }
+
+  window.PDXLang = { get: getLang, set: setLang, list: LANGS };
+
   function boot() {
     setLang(getLang());
     const btn = document.getElementById("langToggle");
-    if (btn) btn.addEventListener("click", () => setLang(getLang() === "en" ? "tl" : "en"));
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const now = LANGS.findIndex(item => item.code === getLang());
+        setLang(LANGS[(now + 1) % LANGS.length].code);
+      });
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
   else boot();
