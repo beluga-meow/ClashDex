@@ -509,6 +509,26 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", after, { once: true });
     else after();
     registerServiceWorker();
+    loadUpgrade();
+  }
+
+  /* Quick Find, the scroll progress bar, the card tilt and the CSS page
+     transitions live in their own two files, so a page pays for them once and
+     the chrome stays small. */
+  function loadUpgrade() {
+    if (!document.querySelector("link[data-pdx-upgrade]")) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "./assets/css/upgrade.css";
+      link.dataset.pdxUpgrade = "";
+      document.head.appendChild(link);
+    }
+    if (document.querySelector("script[data-pdx-upgrade]")) return;
+    const script = document.createElement("script");
+    script.src = "./assets/js/upgrade.js";
+    script.defer = true;
+    script.dataset.pdxUpgrade = "";
+    document.body.appendChild(script);
   }
 
   /* The header stub is directly above this script, so the header renders while

@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-10 — Quick Find, scroll progress, card tilt and page transitions
+
+- **The site had no fast way to jump to a tool.** A new `assets/js/upgrade.js`
+  adds a "⚡ Quick Find" button at the bottom left, above the bottom tabs. It
+  opens a dialog with Ctrl/Cmd+K or `/` (not while typing).
+- The dialog lists ten shortcuts: find a base, pick an army, learn to attack,
+  plan upgrades, player lookup, compare, troops, heroes, attack planner and
+  memes. Typing searches the names in `troops.json`, `heroes.json` and
+  `equipment.json`. Every result opens `search.html?q=NAME`, and a "Search
+  everything" row is always first. Arrow keys and Enter work.
+- The panel is dark navy `#120c2e` with violet `#8b5cf6` and cyan `#7ef0ff`
+  glow. The wood and gold pages are not repainted.
+- `assets/css/upgrade.css` adds a thin scroll progress bar, a slight 3D tilt on
+  small `article.pdx-card` cards (desktop, fine pointer only) and CSS
+  `@view-transition` page transitions. All motion stops when the user prefers
+  reduced motion.
+- `assets/js/chrome.js` loads both files once, after the page is ready.
+- `assets/js/supabase-config.js` now guards `createClient`, so a page no longer
+  throws when the Supabase CDN fails to load.
+- Service worker cache is `pekkadex-v81` and precaches the two new files.
+- Data unchanged.
+
 ## 2026-12-10 — Store, base intelligence, guides, army builder and base libraries in Filipino
 
 - **Six pages did not load the Filipino script.** `assets/js/i18n.js` now loads
