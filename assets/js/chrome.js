@@ -109,6 +109,143 @@
   /* Brand mark per page, matching the icon each page used before. */
   const BRAND_MARKS = { planner: "bases", memes: "palette" };
 
+  /* ------------------------------------------------------------ language
+     English is the source text. The Filipino column is the same meaning in
+     simple Tagalog. Only the menu and the page headings switch; data values
+     such as hero names stay as the game shows them. */
+  const TL = {
+    "Attack & planning": "Atake at pagpaplano",
+    "Attack Guides": "Mga Gabay sa Atake",
+    "Queen Walk and attack school": "Queen Walk at paaralan ng atake",
+    "Attack Planner": "Plano ng Atake",
+    "Draw the base, read the plan": "Iguhit ang base, basahin ang plano",
+    "Compare": "Paghambing",
+    "Two armies or two heroes side by side": "Dalawang hukbo o hero sa tabi-tabi",
+    "Archive": "Aklatan",
+    "Search": "Maghanap",
+    "One search across the whole site": "Isang paghahanap sa buong site",
+    "Game Encyclopedia": "Ensiklopedya ng Laro",
+    "All categories and sources": "Lahat ng kategorya at pinagmulan",
+    "Clash Heroes Encyclopedia": "Ensiklopedya ng Clash Heroes",
+    "Heroes, gear, skins, pets": "Heroes, gamit, skin, alaga",
+    "Equipment": "Kagamitan",
+    "Gear, levels and loadouts": "Gear, antas at loadout",
+    "Troops": "Mga Tropa",
+    "Troops and Super Troops": "Mga tropa at Super Troop",
+    "Memes & Emotes": "Memes at Emote",
+    "The community gallery": "Gallery ng komunidad",
+    "Game Reference": "Sanggunian ng Laro",
+    "Spells, buildings, achievements, mechanics": "Spells, gusali, achievements, mekanika",
+    "Sources & Licenses": "Pinagmulan at Lisensya",
+    "Where the facts come from": "Saan galing ang mga datos",
+    "Attack Videos": "Mga Video ng Atake",
+    "Verified strategy videos": "Mga beripikadong video ng estratehiya",
+    "News & Updates": "Balita at Update",
+    "Official sources and release notes": "Opisyal na pinagmulan at release notes",
+    "Store & Season": "Tindahan at Season",
+    "Official store links": "Opisyal na link ng tindahan",
+    "Base Intelligence": "Kaalaman sa Base",
+    "Screenshot matching status": "Kalagayan ng pagtutugma ng screenshot",
+    "Your village": "Iyong nayon",
+    "Village Tools": "Mga Kasangkapan sa Nayon",
+    "Time to max and tracker": "Oras para ma-max at tracker",
+    "Profile": "Profile",
+    "Your saved player tag": "Iyong naka-save na player tag",
+    "Help & feedback": "Tulong at puna",
+    "Report a problem": "Iulat ang problema",
+    "Tell us what to fix": "Sabihin kung ano ang ayusin",
+    "Suggest an improvement": "Magmungkahi ng pagbabago",
+    "Ideas for the archive": "Mga ideya para sa aklatan",
+    "Language": "Wika",
+    "Selected": "Napili",
+    "Tap to switch": "Pindutin para lumipat",
+    "Home, Players, Bases, Attack and Heroes stay in the main tabs. This menu holds the rest of the site.":
+      "Nasa pangunahing tab ang Home, Players, Bases, Attack at Heroes. Nandito ang iba pang bahagi ng site.",
+  };
+
+  const HEADINGS_TL = {
+    index: "Ang iyong nayon.",
+    armies: "Aklatan ng Hukbo",
+    "army-builder": "Tagabuo ng Hukbo",
+    "attack-guides": "Mga Gabay sa Atake at Queen Walk",
+    "base-intelligence": "Kalagayan ng pagtutugma ng screenshot",
+    bases: "Aklatan ng Base",
+    "builder-bases": "Aklatan ng Builder Base",
+    "capital-bases": "Aklatan ng Base ng Clan Capital",
+    compare: "Paghambing",
+    encyclopedia: "Lahat ng kategorya, isang tapat na index",
+    heroes: "Ensiklopedya ng Clash Heroes",
+    memes: "Memes at Emote",
+    news: "Opisyal na pinagmulan at mga tala ng PekkaDex",
+    planner: "Plano ng Atake",
+    profile: "Mag-sign in sa PekkaDex",
+    reference: "Spells, gusali, achievements at mekanika",
+    search: "Maghanap sa PekkaDex",
+    sources: "Saan galing ang mga datos",
+    store: "Opisyal na tindahan at impormasyon ng season",
+    troops: "Mga Tropa at Super Troop",
+    upgrades: "Mga Kasangkapan sa Nayon",
+    videos: "Mga beripikadong gabay sa atake",
+    "404": "Wala ang pahinang ito sa aklatan",
+    admin: "Moderation ng komunidad",
+  };
+
+  /* The home heading carries line breaks and a gold span, so it needs HTML. */
+  const HEADINGS_TL_HTML = {
+    index: "Ang iyong nayon.<br><span>Ang iyong estratehiya.</span><br>Ang iyong pamana.",
+  };
+
+  const SUBTITLES_TL = {
+    index: "KASAMA SA IYONG KAHARIAN",
+    heroes: "ENSIKLOPEDYA NG CLASH HEROES",
+    encyclopedia: "ENSIKLOPEDYA NG LARO",
+    bases: "AKLATAN NG BASE",
+    armies: "AKLATAN NG HUKBO",
+    "attack-guides": "MGA GABAY SA ATAKE",
+    planner: "PLANO NG ATAKE",
+    upgrades: "MGA KASANGKAPAN SA NAYON",
+    troops: "AKLATAN NG TROPA",
+    memes: "MEMES AT EMOTE",
+    profile: "IYONG PROFILE",
+    reference: "SANGGUNIAN NG LARO",
+    sources: "PINAGMULAN AT LISENSYA",
+    videos: "AKLATAN NG VIDEO NG ATAKE",
+    news: "BALITA AT UPDATE",
+    store: "TINDAHAN AT SEASON",
+    "base-intelligence": "KAALAMAN SA BASE",
+    "builder-bases": "AKLATAN NG BUILDER BASE",
+    "capital-bases": "AKLATAN NG CLAN CAPITAL",
+    "army-builder": "TAGABUO NG HUKBO",
+    compare: "PAGHAMBING",
+    admin: "MODERATION",
+    search: "MAGHANAP",
+  };
+
+  function currentLang() {
+    try { return localStorage.getItem("pdx.lang") === "tl" ? "tl" : "en"; } catch (_) { return "en"; }
+  }
+
+  /* Swaps every marked text node, the page h1 and the brand subtitle. */
+  function applyLang(lang) {
+    const tl = lang === "tl";
+    Array.from(document.querySelectorAll("[data-i18n]")).forEach(node => {
+      if (!node.dataset.en) node.dataset.en = node.textContent;
+      node.textContent = tl ? (TL[node.dataset.en] || node.dataset.en) : node.dataset.en;
+    });
+    const key = fileKey();
+    const h1 = document.querySelector("main h1");
+    if (h1) {
+      if (!h1.dataset.enHtml) h1.dataset.enHtml = h1.innerHTML;
+      if (tl) h1.innerHTML = HEADINGS_TL_HTML[key] || HEADINGS_TL[key] || h1.dataset.enHtml;
+      else h1.innerHTML = h1.dataset.enHtml;
+    }
+    const sub = document.querySelector(".brand small");
+    if (sub) {
+      if (!sub.dataset.en) sub.dataset.en = sub.textContent;
+      sub.textContent = tl ? (SUBTITLES_TL[key] || sub.dataset.en) : sub.dataset.en;
+    }
+  }
+
   const $ = (selector, root = document) => root.querySelector(selector);
   const icon = (name, size) => `<svg class="pdx-ico"${size ? ` width="${size}" height="${size}"` : ""} aria-hidden="true" focusable="false"><use href="${SPRITE}#i-${name}"></use></svg>`;
 
@@ -187,10 +324,10 @@
         </button>
       </div>
       <div class="pdx-drawer__scroll">
-        <p class="pdx-drawer__hint">Home, Players, Bases, Attack and Heroes stay in the main tabs. This menu holds the rest of the site.</p>
+        <p class="pdx-drawer__hint" data-i18n="Home, Players, Bases, Attack and Heroes stay in the main tabs. This menu holds the rest of the site.">Home, Players, Bases, Attack and Heroes stay in the main tabs. This menu holds the rest of the site.</p>
         ${MENU_GROUPS.map(group => `
           <section class="pdx-drawer__group">
-            <h3 class="pdx-drawer__group-title">${group.title}</h3>
+            <h3 class="pdx-drawer__group-title" data-i18n="${group.title}">${group.title}</h3>
             <ul class="pdx-drawer__list">
               ${group.items.map(item => `
                 <li>
@@ -198,7 +335,7 @@
                      ${item.external ? 'target="_blank" rel="noopener noreferrer"' : ""}
                      ${isCurrent(item.href, page) ? 'aria-current="page"' : ""}>
                     ${icon(item.icon)}
-                    <span>${item.label}<small>${item.note}</small></span>
+                    <span><span data-i18n="${item.label}">${item.label}</span><small data-i18n="${item.note}">${item.note}</small></span>
                   </a>
                 </li>`).join("")}
             </ul>
@@ -217,14 +354,14 @@
     const current = lang.get();
     return `
       <section class="pdx-drawer__group">
-        <h3 class="pdx-drawer__group-title">Language</h3>
+        <h3 class="pdx-drawer__group-title" data-i18n="Language">Language</h3>
         <ul class="pdx-drawer__list">
           ${lang.list.map(item => `
             <li>
               <button class="pdx-drawer__link pdx-drawer__lang${item.code === current ? " is-on" : ""}"
                       type="button" data-lang="${item.code}" aria-pressed="${item.code === current}">
                 <img class="drawer-flag" src="${item.flag}" alt="" width="27" height="18" decoding="async">
-                <span>${item.label}<small>${item.code === current ? "Selected" : "Tap to switch"}</small></span>
+                <span><span>${item.label}</span><small data-i18n="${item.code === current ? "Selected" : "Tap to switch"}">${item.code === current ? "Selected" : "Tap to switch"}</small></span>
               </button>
             </li>`).join("")}
         </ul>
@@ -258,6 +395,7 @@
 
   function openDrawer(trigger) {
     drawer = drawer || buildDrawer();
+    applyLang(currentLang());
     opener = trigger || document.activeElement;
     drawer.hidden = false;
     document.body.style.overflow = "hidden";
@@ -326,8 +464,12 @@
           button.classList.toggle("is-on", on);
           button.setAttribute("aria-pressed", String(on));
           const note = button.querySelector("small");
-          if (note) note.textContent = on ? "Selected" : "Tap to switch";
+          if (note) {
+            note.dataset.en = on ? "Selected" : "Tap to switch";
+            note.textContent = note.dataset.en;
+          }
         });
+        applyLang(currentLang());
         closeDrawer();
         return;
       }
@@ -341,6 +483,7 @@
     /* A hash click on the same page should close the drawer too, without
        waiting for a hashchange that never fires. */
     window.addEventListener("hashchange", closeDrawer);
+    document.addEventListener("pdx:lang", event => applyLang(event.detail && event.detail.lang));
     /* Mark the tab that matches the current page, including on home where the
        URL has no hash. */
     const page = currentPage();
@@ -362,7 +505,7 @@
 
   function boot() {
     renderHeader();
-    const after = () => { buildTabbar(); wire(); };
+    const after = () => { buildTabbar(); wire(); applyLang(currentLang()); };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", after, { once: true });
     else after();
     registerServiceWorker();

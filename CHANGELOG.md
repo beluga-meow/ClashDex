@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-10 — Language switch changes the words
+
+- **The switch only changed the flag and the code.** It now translates the
+  menu drawer and the page heading. The brand subtitle changes too.
+- The menu groups, every menu label and note, the drawer hint and the language
+  notes have Filipino text. The page `h1` and the header subtitle have a
+  Filipino line for every page.
+- The home heading keeps its line breaks and gold span when it switches.
+- Data values stay as the game shows them: hero names, player tags and numbers
+  are not translated.
+- Service worker cache is `pekkadex-v70`.
+- Data unchanged.
+
 ## 2026-12-10 — Compare, planner help, pets and language
 
 - **Compare page had no styles.** It loaded no page stylesheet, so the heading
