@@ -360,6 +360,8 @@
     "HEROES": "MGA HERO",
     "Heros": "Mga Hero",
     "HEROS": "MGA HERO",
+    "Armys": "Mga Hukbo",
+    "ARMYS": "MGA HUKBO",
     "EQUIPMENTS": "MGA KAGAMITAN",
     "PETS": "MGA ALAGA",
     "TROOPS": "MGA TROPA",
