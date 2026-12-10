@@ -274,22 +274,6 @@
       return hero ? hero.name : id;
     };
 
-    const featured = pets.featured;
-    const featuredFacts = featured
-      ? `<div class="pet-feature pdx-panel">
-           <div>
-             <h3>${esc(featured.name)}</h3>
-             <p class="pdx-note">${esc(featured.description || "")}</p>
-             ${Array.isArray(featured.recommendedHeroes) && featured.recommendedHeroes.length
-               ? `<p class="pet-card__rec"><b>Recommended for:</b> ${featured.recommendedHeroes.map(id => (heroes.heroes || []).find(h => h.id === id)?.name || id).map(esc).join(", ")}</p>`
-               : ""}
-           </div>
-           <dl class="pdx-facts">${(featured.facts || []).map(fact => `
-             <div><dt>${esc(fact.label)}</dt><dd>${esc(fact.text)}</dd></div>`).join("")}
-             ${statLine("Special", featured.specialAbility)}</dl>
-         </div>`
-      : "";
-
     const allPets = pets.pets || [];
     const favorites = readPetFavorites();
     const heroFilter = state.petsHero || "all";
@@ -365,7 +349,6 @@
         <dl class="pdx-facts">${levels}</dl>
         <ul class="pet-facts">${houseFacts}</ul>
       </div>
-      ${featuredFacts}
       ${petTools}
       <h3 class="extras-subhead">Every pet, in unlock order</h3>
       <p class="pdx-note">Stats, special abilities and recommended hero pairings below are compiled from a community pet guide and are marked unverified. L.A.S.S.I's original stat line is owner-supplied. Nothing here is presented as an official game value.</p>
