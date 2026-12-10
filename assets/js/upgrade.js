@@ -32,6 +32,9 @@
   ];
 
   const MAX_RESULTS = 8;
+  /* The small article cards across the site: library, home events and picks,
+     the video grid. Big panels are left flat. */
+  const CARD_SELECTOR = "article.pdx-card, article.lib-card, article.event-card, article.pick-card";
   const isTyping = (el) => {
     if (!el || !(el instanceof Element)) return false;
     const tag = el.tagName;
@@ -81,7 +84,7 @@
 
     document.addEventListener("pointermove", (event) => {
       if (!on()) return;
-      const target = event.target instanceof Element ? event.target.closest("article.pdx-card") : null;
+      const target = event.target instanceof Element ? event.target.closest(CARD_SELECTOR) : null;
       if (!target || target.offsetHeight > 460) {
         if (card) reset(card);
         card = null;
@@ -206,7 +209,7 @@
     };
 
     const showShortcuts = () => {
-      paint(SHORTCUTS.map((row) => ({ ...row, note: row.note })), "Jump to a tool");
+      paint(SHORTCUTS.map((row) => ({ ...row, name: row.label })), "Jump to a tool");
     };
 
     const showResults = (query) => {

@@ -131,6 +131,14 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 10px 8px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, .75) transparent;
+}
+.pdq__body::-webkit-scrollbar { width: 8px; }
+.pdq__body::-webkit-scrollbar-track { background: transparent; }
+.pdq__body::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(139, 92, 246, .7);
 }
 .pdq__hint {
   margin: 4px 10px 8px;
@@ -207,7 +215,10 @@
 
 /* --------------------------------------------------------------- card tilt */
 @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
-  article.pdx-card.pdq-tilt {
+  article.pdx-card.pdq-tilt,
+  article.lib-card.pdq-tilt,
+  article.event-card.pdq-tilt,
+  article.pick-card.pdq-tilt {
     transform: perspective(800px)
       rotateX(var(--pdq-rx, 0deg))
       rotateY(var(--pdq-ry, 0deg));
@@ -233,7 +244,10 @@
 @media (prefers-reduced-motion: reduce) {
   .pdq-fab { transition: none; }
   .pdq-fab:active { transform: none; }
-  article.pdx-card.pdq-tilt { transform: none !important; }
+  article.pdx-card.pdq-tilt,
+  article.lib-card.pdq-tilt,
+  article.event-card.pdq-tilt,
+  article.pick-card.pdq-tilt { transform: none !important; }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; }
 }

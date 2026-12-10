@@ -13,13 +13,16 @@
 - The panel is dark navy `#120c2e` with violet `#8b5cf6` and cyan `#7ef0ff`
   glow. The wood and gold pages are not repainted.
 - `assets/css/upgrade.css` adds a thin scroll progress bar, a slight 3D tilt on
-  small `article.pdx-card` cards (desktop, fine pointer only) and CSS
-  `@view-transition` page transitions. All motion stops when the user prefers
-  reduced motion.
+  the small article cards (`pdx-card`, `lib-card`, `event-card`, `pick-card`,
+  desktop and fine pointer only) and CSS `@view-transition` page transitions.
+  All motion stops when the user prefers reduced motion.
+- Live check fixed two things: the ten shortcut rows showed the word
+  "undefined" instead of their label, and the tilt only matched the video grid.
+  The dialog list now has a violet scrollbar too.
 - `assets/js/chrome.js` loads both files once, after the page is ready.
 - `assets/js/supabase-config.js` now guards `createClient`, so a page no longer
   throws when the Supabase CDN fails to load.
-- Service worker cache is `pekkadex-v81` and precaches the two new files.
+- Service worker cache is `pekkadex-v82` and precaches the two new files.
 - Data unchanged.
 
 ## 2026-12-10 — Store, base intelligence, guides, army builder and base libraries in Filipino
