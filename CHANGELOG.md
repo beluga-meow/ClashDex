@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10 — Store, base intelligence, guides, army builder and base libraries in Filipino
+
+- **Six pages did not load the Filipino script.** `assets/js/i18n.js` now loads
+  on store, base-intelligence, attack-guides, army-builder, builder-bases and
+  capital-bases.
+- Static text, filters, buttons, empty states and the card labels drawn by the
+  library, academy and army builder scripts have Filipino text.
+- Guide titles, guide steps, army names, base names, district names and file
+  paths stay as they are.
+- Service worker cache is `pekkadex-v79`.
+- Data unchanged.
+
 ## 2026-12-10 — Memes, reference, sources, videos and news in Filipino
 
 - **The Filipino switch stopped before the extra pages.** `assets/js/i18n.js`

@@ -789,6 +789,186 @@
     "See the homepage news list and CHANGELOG.md for PekkaDex release notes.":
       "Tingnan ang listahan ng balita sa homepage at ang CHANGELOG.md para sa release notes ng PekkaDex.",
     "Open homepage news": "Buksan ang balita sa homepage",
+
+    /* ---------- store ---------- */
+    "STORE AND SEASON": "TINDAHAN AT SEASON",
+    "PekkaDex does not sell anything and does not collect account credentials. Purchases, rewards, prices and season dates are controlled by Supercell.":
+      "Walang ibinebenta ang PekkaDex at hindi ito nangolekta ng account credential. Kontrolado ng Supercell ang purchase, reward, presyo at petsa ng season.",
+    "Open the official Supercell Store": "Buksan ang opisyal na Supercell Store",
+    "Prices, bundles and availability vary by region and change over time. PekkaDex lists no prices.":
+      "Nag-iiba ang presyo, bundle at availability ayon sa rehiyon at sa panahon. Walang presyo sa listahan ng PekkaDex.",
+    "Gold Pass and seasons": "Gold Pass at mga season",
+    "Gold Pass rewards, season dates and countdowns are only shown when a verified date is on file. None are currently verified in this repository, so no countdown is displayed.":
+      "Ipinapakita lang ang reward ng Gold Pass, petsa ng season at countdown kapag may verified na petsa sa file. Wala pang verified sa repository na ito, kaya walang countdown na nakalabas.",
+
+    /* ---------- base intelligence ---------- */
+    "BASE INTELLIGENCE": "INTELIHENSYA SA BASE",
+    "PekkaDex does not currently identify a base from a screenshot. There is no verified base-image dataset in this repository, and no recognition result is displayed unless a real comparison has been performed.":
+      "Wala pang nakikilalang base ang PekkaDex mula sa screenshot. Walang verified na dataset ng larawan ng base sa repository na ito, at walang recognition result na nakalabas maliban kung may tunay na paghahambing.",
+    "Try a screenshot locally": "Subukan ang screenshot sa device mo",
+    "The image stays in your browser. It is not uploaded unless you choose an external service yourself.":
+      "Nasa browser mo lang ang larawan. Hindi ito ina-upload maliban kung ikaw mismo ang pipili ng external service.",
+    "Base screenshot": "Screenshot ng base",
+    "Remove screenshot": "Alisin ang screenshot",
+    "No verified base-image dataset is on file, so no match can be returned yet.":
+      "Walang verified na dataset ng larawan ng base sa file, kaya wala pang match na maibabalik.",
+    "What you can do instead": "Ano ang puwede mong gawin sa halip",
+    "Use the Attack Planner to mark defences you can see and rank armies on file.":
+      "Gamitin ang Plano ng Atake para markahan ang depensang nakikita mo at i-rank ang mga hukbo sa file.",
+    "Browse the Base Library for verified Copy Base links.":
+      "Tingnan ang Aklatan ng Base para sa verified na Copy Base link.",
+    "Open the Attack Video Library for verified strategy videos.":
+      "Buksan ang Aklatan ng Video ng Atake para sa verified na video ng estratehiya.",
+    "Open Attack Planner": "Buksan ang Plano ng Atake",
+    "Open Base Library": "Buksan ang Aklatan ng Base",
+    "Analyzing uploaded image…": "Sinusuri ang naka-upload na larawan…",
+    "No authorized candidates are available.": "Walang available na awtorisadong kandidato.",
+    "No authorized preview could be compared.": "Walang awtorisadong preview na maihahambing.",
+    "No authorized base preview dataset is on file. Upload and preview still work, but no candidate can be returned.":
+      "Walang awtorisadong dataset ng preview ng base sa file. Gumagana pa rin ang upload at preview, pero walang kandidatong maibabalik.",
+    "The base preview dataset could not be loaded.": "Hindi nag-load ang dataset ng preview ng base.",
+    "View base details": "Tingnan ang detalye ng base",
+    "Open copy link": "Buksan ang copy link",
+    "Manual confirmation required. This is a visual estimate, not an exact match.":
+      "Kailangan ng manwal na kumpirmasyon. Tantya lang ito sa itsura, hindi eksaktong tugma.",
+    "not recorded": "hindi naka-record",
+
+    /* ---------- attack guides ---------- */
+    "MASTER THE BATTLEFIELD": "PAGKABIHASA SA LABANAN",
+    "The Queen Walk in three parts, then short guides for six armies. Troop counts, spells and step-by-step plans are read from the same Army Library data, so a composition is only written once.":
+      "Tatlong bahagi ang Queen Walk, tapos maikling gabay para sa anim na hukbo. Galing sa parehong datos ng Aklatan ng Hukbo ang bilang ng tropa, spell at sunod-sunod na plano, kaya isang beses lang isinusulat ang isang komposisyon.",
+    "ATTACK ACADEMY": "AKADEMYA SA ATAKE",
+    "Learn the attack in six stages": "Alamin ang atake sa anim na yugto",
+    "Start here": "Magsimula dito",
+    "A short path from reading a base to reviewing the replay. Every stage links to a guide or library that already exists on PekkaDex.":
+      "Maikling landas mula sa pagbasa ng base hanggang sa pagtingin muli ng replay. May link ang bawat yugto sa gabay o aklatan na nasa PekkaDex na.",
+    "Your Town Hall": "Ang Town Hall mo",
+    "KNOWLEDGE CENTER": "SENTRO NG KAALAMAN",
+    "Find the right guide": "Hanapin ang tamang gabay",
+    "Search, filter, save": "Maghanap, mag-filter, mag-save",
+    "Search guides": "Maghanap ng gabay",
+    "All categories": "Lahat ng kategorya",
+    "Beginner Guides": "Mga Gabay para sa Baguhan",
+    "Attack Strategies": "Mga Estratehiya sa Atake",
+    "Hero Strategies": "Mga Estratehiya sa Hero",
+    "Advanced Strategies": "Mga Advanced na Estratehiya",
+    "Difficulty": "Hirap",
+    "Any difficulty": "Kahit anong hirap",
+    "Easy": "Madali",
+    "Medium": "Katamtaman",
+    "Hard": "Mahirap",
+    "Saved only": "Naka-save lang",
+    "Clear filters": "Alisin ang filter",
+    "Loading guides…": "Naglo-load ang mga gabay…",
+    "Unofficial fan-made reference. Not affiliated with, endorsed, sponsored or specifically approved by Supercell.\n      Attack advice is opinion and can fall out of date after a balance change. Art is used under the":
+      "Hindi opisyal na fan-made na sanggunian. Hindi kaakibat, inendorso, isponsor o partikular na inaprubahan ng Supercell. Opinyon lang ang payo sa atake at puwede itong maluma kapag nagbago ang balance. Ginagamit ang art sa ilalim ng",
+    "PEKKADEX · ATTACK GUIDES": "PEKKADEX · MGA GABAY SA ATAKE",
+    "Common mistakes": "Karaniwang pagkakamali",
+    "Practice tips": "Payo sa pagsasanay",
+    "What matters most": "Ang pinakamahalaga",
+    "Related guides:": "Kaugnay na gabay:",
+    "Three-part guide": "Tatlong bahaging gabay",
+    "Short guide": "Maikling gabay",
+    "QUEEN WALK": "QUEEN WALK",
+    "ATTACK GUIDE": "GABAY SA ATAKE",
+    "☆ Save guide": "☆ I-save ang gabay",
+    "★ Saved": "★ Naka-save",
+    "No guide matches those filters": "Walang gabay na tugma sa mga filter na iyon",
+    "Try a shorter search, a different difficulty, or clear the filters.":
+      "Subukan ang mas maikling search, ibang hirap, o alisin ang filter.",
+    "The guides could not load": "Hindi nag-load ang mga gabay",
+    "The guide data file did not answer. Check your connection and reload, or read the Army Library in the meantime.":
+      "Walang sagot ang data file ng gabay. Tingnan ang koneksyon at i-reload, o basahin muna ang Aklatan ng Hukbo.",
+    "Open the Army Library": "Buksan ang Aklatan ng Hukbo",
+    "The learning path could not load": "Hindi nag-load ang learning path",
+    "The guide text below still works; reload to try again.":
+      "Gumagana pa rin ang gabay sa ibaba; i-reload para subukan muli.",
+
+    /* ---------- army builder ---------- */
+    "CUSTOM ARMIES": "SARILING HUKBO",
+    "Save your own army notes in this browser. Housing-space validation is not enabled because verified per-unit housing data is not on file.":
+      "I-save ang sarili mong tala sa hukbo sa browser na ito. Wala pang housing-space validation dahil walang verified na housing data kada unit sa file.",
+    "Army name": "Pangalan ng hukbo",
+    "Min TH": "Min TH",
+    "Max TH": "Max TH",
+    "Type": "Uri",
+    "Army": "Hukbo",
+    "Strategy": "Estratehiya",
+    "Save army": "I-save ang hukbo",
+    "Export all": "I-export lahat",
+    "Import": "I-import",
+    "No saved armies yet. Build one above and it stays in this browser.":
+      "Wala pang naka-save na hukbo. Gumawa sa itaas at mananatili ito sa browser na ito.",
+    "No troop list": "Walang listahan ng tropa",
+    "Copy": "Kopya",
+    "Edit": "I-edit",
+    "Duplicate": "Doblehin",
+    "Delete": "Alisin",
+    "Copied.": "Nakopya.",
+    "Copy failed. Select the text and copy it by hand.":
+      "Nabigo ang pagkopya. Piliin ang text at kopyahin nang manwal.",
+    "Deleted.": "Naalis.",
+    "Saved.": "Naka-save.",
+    "Saved changes.": "Naka-save ang mga pagbabago.",
+    "Check the name and Town Hall range. Min TH must be 1–19 and Max TH must be between Min TH and 19.":
+      "Tingnan ang pangalan at ang range ng Town Hall. Kailangang 1–19 ang Min TH at nasa pagitan ng Min TH at 19 ang Max TH.",
+    "Import failed: the file is not a valid PekkaDex army export.":
+      "Nabigo ang import: hindi valid na export ng hukbo ng PekkaDex ang file.",
+
+    /* ---------- builder base library ---------- */
+    "Every layout here is one that is actually on file with a Clash of Clans Copy Base link. Where no genuine link exists yet, the library says so instead of filling the gap with a placeholder.":
+      "Bawat layout dito ay may tunay na Copy Base link ng Clash of Clans sa file. Kung wala pang tunay na link, sinasabi ito ng aklatan kaysa punuan ng placeholder.",
+    "More community layouts": "Iba pang layout ng komunidad",
+    "Submit a base": "Magsumite ng base",
+    "Loading layouts…": "Naglo-load ang mga layout…",
+    "PekkaDex does not host these layouts and does not claim them as its own. Each Copy Base link is an in-game link: paste it in clan chat on your phone and tap it to import. Community libraries such as":
+      "Hindi naka-host sa PekkaDex ang mga layout na ito at hindi nito inaangkin ang mga ito. In-game link ang bawat Copy Base link: i-paste ito sa clan chat sa phone mo at i-tap para i-import. Ang mga community library tulad ng",
+    "are separate sites and are not checked by PekkaDex.":
+      "ay hiwalay na site at hindi sinusuri ng PekkaDex.",
+    "Unofficial fan-made reference. Not affiliated with, endorsed, sponsored or specifically approved by Supercell.\n      Base artwork is used under the":
+      "Hindi opisyal na fan-made na sanggunian. Hindi kaakibat, inendorso, isponsor o partikular na inaprubahan ng Supercell. Ginagamit ang art ng base sa ilalim ng",
+    "PEKKADEX · BASE LIBRARY": "PEKKADEX · AKLATAN NG BASE",
+    "Base details": "Detalye ng base",
+    "Back to Builder Base Library": "Bumalik sa Aklatan ng Builder Base",
+    "Recently viewed": "Mga huling tiningnan",
+    "All": "Lahat",
+    "View details": "Tingnan ang detalye",
+    "Copy base link": "Kopyahin ang copy link ng base",
+    "Copy army list": "Kopyahin ang listahan ng hukbo",
+    "Browse source": "Tingnan ang source",
+    "♥ Saved": "♥ Naka-save",
+    "♡ Save": "♡ I-save",
+    "Link supplied with the project · not re-tested":
+      "Link na kasama ng project · hindi pa nasubukan muli",
+    "Nothing here yet": "Wala pang laman",
+    "The library could not load": "Hindi nag-load ang aklatan",
+    "Reload": "I-reload",
+    "About this layout": "Tungkol sa layout na ito",
+    "Layout screenshot": "Screenshot ng layout",
+    "Data notes": "Tala sa datos",
+    "Hero equipment": "Kagamitan ng hero",
+    "Last data check": "Huling pagsuri ng datos",
+    "Saved to favorites.": "Naka-save sa mga paborito.",
+    "Removed from favorites.": "Naalis sa mga paborito.",
+    "Base link copied — paste it in clan chat and tap it to import.":
+      "Nakopya ang link ng base — i-paste sa clan chat at i-tap para i-import.",
+    "No copy-base link is on file for this layout.":
+      "Walang copy-base link sa file para sa layout na ito.",
+    "Couldn't copy automatically. Select the text and copy it by hand.":
+      "Hindi makopya nang awtomatiko. Piliin ang text at kopyahin nang manwal.",
+
+    /* ---------- clan capital ---------- */
+    "CLAN CAPITAL": "CLAN CAPITAL",
+    "Clan Capital layouts are sourced from the community. PekkaDex does not host layouts and does not fabricate them. Verified Supercell copy links will appear here only after they are checked in game. Until then, districts show an honest empty state.":
+      "Galing sa komunidad ang mga layout ng Clan Capital. Hindi nagho-host ng layout ang PekkaDex at hindi ito gumagawa ng huwad. Lalabas dito ang verified na copy link ng Supercell kapag nasuri na sa laro. Hanggang noon, walang laman na ang district at sinasabi ito.",
+    "Community layouts": "Mga layout ng komunidad",
+    "Home Village Library": "Aklatan ng Home Village",
+    "Capital Hall": "Capital Hall",
+    "Capital Hall levels 1–10 are supported for browsing community layouts. Select a level on the community site, then verify any copy link in game before relying on it.":
+      "Suportado ang Capital Hall level 1–10 para sa pagtingin ng layout ng komunidad. Pumili ng level sa community site, tapos i-verify sa laro ang copy link bago umasa dito.",
+    "No verified layouts on file yet.": "Wala pang verified na layout sa file.",
+    "Browse community sources for this district, then submit a verified layout with a genuine Supercell copy link.":
+      "Tingnan ang community source para sa district na ito, tapos magsumite ng verified na layout na may tunay na copy link ng Supercell.",
   };
 
   const PLACEHOLDERS = {
@@ -807,11 +987,27 @@
     "Name, category or effect": "Pangalan, kategorya o effect",
     "e.g. Archer Queen to level 60": "hal. Archer Queen hanggang level 60",
     "Name or clan": "Pangalan o clan",
+    "Queen Walk, LavaLoon, heroes…": "Queen Walk, LavaLoon, hero…",
   };
 
   /* Strings that carry a number or a date cannot sit in the dictionary as one
      exact key. These patterns rewrite them and keep the number as it is. */
   const PATTERNS = [
+    [/^(\d+) layouts$/, m => `${m[1]} layout`],
+    [/^BH: high to low$/, () => "BH: mataas hanggang mababa"],
+    [/^BH: low to high$/, () => "BH: mababa hanggang mataas"],
+    [/^(\d+) (army|armies) on file for Town Hall (\d+)\.$/, m => `${m[1]} hukbo sa file para sa Town Hall ${m[3]}.`],
+    [/^No army on file covers Town Hall (\d+) yet\.$/, m => `Wala pang hukbo sa file na sumasaklaw sa Town Hall ${m[1]}.`],
+    [/^Mix on file for this Town Hall: (.+)\. Community recommendations, not a tier list\.$/, m => `Halo sa file para sa Town Hall na ito: ${m[1]}. Rekomendasyon ng komunidad, hindi tier list.`],
+    [/^(\d+) guides shown( · data checked (.+))?\.$/, m => `${m[1]} gabay ang nakalabas${m[3] ? ` · sinuri ang datos ${m[3]}` : ""}.`],
+    [/^(\d+) of (\d+) guides match( the saved filter)?\.$/, m => `${m[1]} sa ${m[2]} gabay ang tugma${m[3] ? " sa naka-save na filter" : ""}.`],
+    [/^\. (\d+) linked layouts cover (.+?); no genuine link is on file yet for (.+)\.$/, m => `. ${m[1]} naka-link na layout ang sumasaklaw sa ${m[2]}; wala pang tunay na link sa file para sa ${m[3]}.`],
+    [/^(\d+) authorized preview\(s\) on file\. Matching is an estimate and requires manual confirmation\.$/, m => `${m[1]} awtorisadong preview sa file. Tantya lang ang matching at kailangan ng manwal na kumpirmasyon.`],
+    [/^(\d+)% visual estimate$/, m => `${m[1]}% tantyang biswal`],
+    [/^Source: (.+)$/, m => `Pinagmulan: ${m[1]}`],
+    [/^Editing “(.+)”\. Change the fields and save\.$/, m => `Ini-edit ang “${m[1]}”. Palitan ang field at i-save.`],
+    [/^Duplicated “(.+)”\.$/, m => `Nadoble ang “${m[1]}”.`],
+    [/^Imported (\d+) of (\d+) armies\. Invalid or duplicate records were skipped\.$/, m => `Na-import ang ${m[1]} sa ${m[2]} hukbo. Nilaktawan ang invalid o doble na record.`],
     [/^(\d+) memes · (\d+) emotes in the archive$/, m => `${m[1]} meme · ${m[2]} emote sa archive`],
     [/^(\d+) of (\d+) (memes|emotes) match “(.+)”\.$/, m => `${m[1]} sa ${m[2]} ${m[3] === "memes" ? "meme" : "emote"} ang tugma sa “${m[4]}”.`],
     [/^(\d+) (memes|emotes) shown\.$/, m => `${m[1]} ${m[2] === "memes" ? "meme" : "emote"} ang nakalabas.`],
