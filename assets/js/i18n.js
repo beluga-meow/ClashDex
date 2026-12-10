@@ -948,6 +948,10 @@
     "Data notes": "Tala sa datos",
     "Hero equipment": "Kagamitan ng hero",
     "Last data check": "Huling pagsuri ng datos",
+    "No curated layout is on file for this filter yet, so nothing is shown rather than a placeholder. Browse real layouts for this Town Hall on the community source, or clear the filters:":
+      "Wala pang na-curate na layout sa file para sa filter na ito, kaya walang nakalabas kaysa placeholder. Tingnan ang tunay na layout para sa Town Hall na ito sa community source, o alisin ang filter:",
+    "No army is on file for this filter yet. Clear a filter, or check the same category at a nearby Town Hall.":
+      "Wala pang hukbo sa file para sa filter na ito. Alisin ang isang filter, o tingnan ang parehong kategorya sa malapit na Town Hall.",
     "Saved to favorites.": "Naka-save sa mga paborito.",
     "Removed from favorites.": "Naalis sa mga paborito.",
     "Base link copied — paste it in clan chat and tap it to import.":
@@ -993,9 +997,11 @@
   /* Strings that carry a number or a date cannot sit in the dictionary as one
      exact key. These patterns rewrite them and keep the number as it is. */
   const PATTERNS = [
+    [/^Browse (.+) layouts on clashofclans-layouts\.com$/, m => `Tingnan ang mga layout ng ${m[1] === "this filter" ? "filter na ito" : m[1]} sa clashofclans-layouts.com`],
     [/^(\d+) layouts$/, m => `${m[1]} layout`],
     [/^BH: high to low$/, () => "BH: mataas hanggang mababa"],
     [/^BH: low to high$/, () => "BH: mababa hanggang mataas"],
+    [/^(army|armies) on file for Town Hall (\d+)\.$/, m => `hukbo sa file para sa Town Hall ${m[2]}.`],
     [/^(\d+) (army|armies) on file for Town Hall (\d+)\.$/, m => `${m[1]} hukbo sa file para sa Town Hall ${m[3]}.`],
     [/^No army on file covers Town Hall (\d+) yet\.$/, m => `Wala pang hukbo sa file na sumasaklaw sa Town Hall ${m[1]}.`],
     [/^Mix on file for this Town Hall: (.+)\. Community recommendations, not a tier list\.$/, m => `Halo sa file para sa Town Hall na ito: ${m[1]}. Rekomendasyon ng komunidad, hindi tier list.`],
