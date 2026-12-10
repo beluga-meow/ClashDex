@@ -327,6 +327,7 @@
     "Most records first": "Pinakamaraming record muna",
     "Title A–Z": "Pamagat A–Z",
     "Verified": "Verified",
+    "Verified first": "Verified muna",
     "Wiki-checked": "Wiki-checked",
     "Community summary": "Buod ng komunidad",
     "Owner-supplied": "Bigay ng may-ari",
@@ -402,6 +403,10 @@
     "The data is a static JSON file; reload the page to try again.":
       "Static JSON file ang datos; i-reload ang pahina para subukan muli.",
     "PEKKADEX · TROOP LIBRARY": "PEKKADEX · AKLATAN NG TROPA",
+    "Unofficial fan-made reference. Not affiliated with, endorsed, sponsored or specifically approved by Supercell. Roles and usage notes are PekkaDex summaries, not game values. Art is used under the":
+      "Hindi opisyal na fan-made na sanggunian. Hindi kaakibat, inendorso, isponsor o partikular na inaprubahan ng Supercell. Buod ng PekkaDex ang papel at gamit, hindi value ng laro. Ginagamit ang art sa ilalim ng",
+    "Unofficial fan-made tool. Not affiliated with, endorsed, sponsored or specifically approved by Supercell. All times and costs come from what you type in; PekkaDex stores them in this browser only.":
+      "Hindi opisyal na fan-made na tool. Hindi kaakibat, inendorso, isponsor o partikular na inaprubahan ng Supercell. Galing sa iyong tinype ang lahat ng oras at gastos; sa browser na ito lang iniimbak ng PekkaDex ang mga ito.",
 
     /* ---------- village tools ---------- */
     "PLAN THE GRIND": "PLANUHIN ANG PAGPAPATAGAL",
@@ -668,10 +673,10 @@
     [/^(\d+) of (\d+) categories shown\.$/, m => `${m[1]} sa ${m[2]} kategorya ang nakalabas.`],
     [/^(\d+) categories · ([\d,]+) records indexed · checked (.+)\.$/, m => `${m[1]} kategorya · ${m[2]} record ang naka-index · sinuri ${m[3]}.`],
     [/^(\d+) records$/, m => `${m[1]} record`],
+    [/^(\d+) troops · (\d+) Super Troops · (\d+) squads on file · checked (.+)$/, m => `${m[1]} tropa · ${m[2]} Super Troop · ${m[3]} squad sa file · sinuri ${m[4]}`],
     [/^(.+) · checked (.+)$/, m => `${m[1]} · sinuri ${m[2]}`],
     [/^(\d+) of (\d+) entries match “(.+)”\.$/, m => `${m[1]} sa ${m[2]} entry ang tugma sa “${m[3]}”.`],
     [/^(\d+) entries indexed\. Type to search\.$/, m => `${m[1]} entry ang naka-index. Mag-type para maghanap.`],
-    [/^(\d+) troops · (\d+) Super Troops · (\d+) squads on file · checked (.+)$/, m => `${m[1]} tropa · ${m[2]} Super Troop · ${m[3]} squad sa file · sinuri ${m[4]}`],
     [/^(\d+) of (\d+) (troops?|squads?) match “(.+)”\.$/, m => `${m[1]} sa ${m[2]} ${m[3].startsWith("troop") ? "tropa" : "squad"} ang tugma sa “${m[4]}”.`],
     [/^(\d+) (troops?|squads?) shown\.$/, m => `${m[1]} ${m[2].startsWith("troop") ? "tropa" : "squad"} ang nakalabas.`],
     [/^Replaces (.+)$/, m => `Pinalitan ang ${m[1]}`],
@@ -718,7 +723,8 @@
     const en = originals.get(node);
     const key = en.trim();
     if (!key) return;
-    const next = tl ? (DICT[key] || fromPattern(key)) : key;
+    const flat = key.replace(/\s+/g, " ");
+    const next = tl ? (DICT[key] || DICT[flat] || fromPattern(key)) : key;
     if (!next) return;
     const lead = en.match(/^\s*/)[0];
     const trail = en.match(/\s*$/)[0];
