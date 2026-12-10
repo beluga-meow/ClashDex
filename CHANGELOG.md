@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10 — Memes, reference, sources, videos and news in Filipino
+
+- **The Filipino switch stopped before the extra pages.** `assets/js/i18n.js`
+  now loads on memes, reference, sources, videos and news too.
+- Static text, labels, tabs, table headings, empty states and footer links have
+  Filipino text. Counts and dates such as "12 memes · 30 emotes in the archive"
+  or "5 datasets tracked · 6 source pages" use small patterns.
+- Brand names, wiki page titles, YouTube video titles, creator names and file
+  paths stay as they are.
+- Service worker cache is `pekkadex-v77`.
+- Data unchanged.
+
 ## 2026-12-10 — Encyclopedia, search, troops, tools and profile in Filipino
 
 - **The Filipino switch stopped at the main tabs.** `assets/js/i18n.js` now

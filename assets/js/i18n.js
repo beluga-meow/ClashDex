@@ -654,6 +654,141 @@
       "Naka-sign in ka — ilagay ang Player Tag sa ibaba para ma-load ang stats mo.",
     "Link a Player Tag in the Account tab to load Clash of Clans stats.":
       "I-link ang Player Tag sa Account tab para ma-load ang stats sa Clash of Clans.",
+
+    /* ---------- memes & emotes ---------- */
+    "THE COMMUNITY GALLERY": "ANG GALLERY NG KOMUNIDAD",
+    "Fan art and edits already in the PekkaDex archive, plus the hero emotes that ship with the game. Captions are ours. Tap any tile for the full-size picture.":
+      "Fan art at edit na nasa archive na ng PekkaDex, kasama ang hero emote na kasama sa laro. Amin ang caption. I-tap ang kahit anong tile para sa buong laki ng larawan.",
+    "Loading the gallery…": "Naglo-load ang gallery…",
+    "Memes": "Mga Meme",
+    "Emotes": "Mga Emote",
+    "Search the gallery": "Maghanap sa gallery",
+    "The gallery needs JavaScript": "Kailangan ng JavaScript ang gallery",
+        "Every picture lives in the repository: meme art at the project root, emotes in":
+      "Nasa repository ang bawat larawan: meme art sa root ng project, emotes sa",
+    "Fan art and edits collected in the PekkaDex archive; the original artists are not credited because the repository does not record them.\n      Emotes are in-game art used under the":
+      "Fan art at edit na nakolekta sa archive ng PekkaDex; hindi nakalagay ang pangalan ng orihinal na artist dahil hindi naitatala ito sa repository. In-game art ang emotes at ginagamit sa ilalim ng",
+    ".\n      Unofficial; not affiliated with or endorsed by Supercell.":
+      ". Hindi opisyal; hindi kaakibat o inendorso ng Supercell.",
+    "PEKKADEX · MEMES & EMOTES": "PEKKADEX · MEMES AT EMOTE",
+    "Gallery": "Gallery",
+    "Close the picture": "Isara ang larawan",
+    "Try a shorter word, or clear the box to see the whole meme wall.":
+      "Subukan ang mas maikling salita, o alisin ang nilagay sa box para makita ang buong meme wall.",
+    "Try a shorter word, or clear the box to see the whole emote set.":
+      "Subukan ang mas maikling salita, o alisin ang nilagay sa box para makita ang buong emote set.",
+    "The gallery could not load": "Hindi nag-load ang gallery",
+    "The picture index is a static JSON file; reload the page to try again.":
+      "Static JSON file ang index ng larawan; i-reload ang pahina para subukan muli.",
+
+    /* ---------- game reference ---------- */
+    "SOURCED GAME REFERENCE": "SANGGUNIAN NA MAY PINAGMULAN",
+    "Short, sourced entries for the parts of Clash of Clans that are easy to forget. Every card names its wiki source and check date. “Wiki-checked” means the name and explanation were checked against the cited page; it does not mean every live-game value is confirmed.":
+      "Maikli at may pinagmulang entry para sa mga bahagi ng Clash of Clans na madaling makalimutan. Isinasaad ng bawat card ang wiki source at petsa ng pagsusuri. Ang “Wiki-checked” ay nangangahulugang sinuri ang pangalan at paliwanag laban sa binanggit na pahina; hindi ito nangangahulugang kumpirmado ang bawat value sa live na laro.",
+    "Loading the sourced reference…": "Naglo-load ang sanggunian…",
+    "Spells": "Mga Spell",
+    "Buildings": "Mga Gusali",
+    "Achievements": "Mga Achievement",
+    "Mechanics": "Mga Mekanika",
+    "Search this section": "Maghanap sa seksyong ito",
+    "Verified": "Beripikado",
+    "Wiki-checked · not independently verified": "Sinuri sa wiki · hindi nakapag-iisang beripikado",
+    "The reference could not load": "Hindi nag-load ang sanggunian",
+    "Data did not load.": "Hindi nag-load ang datos.",
+    "Try a shorter word or clear the search box.":
+      "Subukan ang mas maikling salita o alisin ang nilagay sa search box.",
+    "Wiki-derived facts are credited on": "Nakatala ang mga faktang galing sa wiki sa",
+    ". Original summaries by PekkaDex.\n      The Clash of Clans Wiki is a Fandom community wiki; its text is licensed":
+      ". Orihinal na buod ng PekkaDex. Community wiki ng Fandom ang Clash of Clans Wiki; lisensyado ang text nito sa ilalim ng",
+    "Unofficial fan-made reference. Not affiliated with, endorsed, sponsored or specifically approved by Supercell.\n      Existing PekkaDex art remains under its prior terms; no Fandom images are reused here.":
+      "Hindi opisyal na fan-made na sanggunian. Hindi kaakibat, inendorso, isponsor o partikular na inaprubahan ng Supercell. Nasa dating tuntunin pa rin ang umiiral na art ng PekkaDex; walang Fandom image ang ginagamit dito.",
+    "Troop Library": "Aklatan ng Tropa",
+    "PEKKADEX · GAME REFERENCE": "PEKKADEX · SANGGUNIAN NG LARO",
+
+    /* ---------- sources & licenses ---------- */
+    "SOURCES & LICENSES": "MGA PINAGMULAN AT LISENSYA",
+    "This page records the pages PekkaDex consulted, the license that applies to wiki text, how attribution is given, and which datasets are complete, partial or still waiting for independent verification.":
+      "Nakatala sa pahinang ito ang mga pahinang tiningnan ng PekkaDex, ang lisensya para sa wiki text, kung paano ibinibigay ang attribution, at kung aling dataset ang kumpleto, bahagya, o naghihintay pa ng malayang verification.",
+    "Loading the source register…": "Naglo-load ang register ng pinagmulan…",
+    "The source register needs JavaScript": "Kailangan ng JavaScript ang register ng pinagmulan",
+    "The raw register is in": "Nasa",
+    "; coverage is in": "; ang coverage ay nasa",
+    "External references": "Mga panlabas na sanggunian",
+    "These links are for further reading and discovery. PekkaDex does not copy or republish their databases, and no third-party site is presented as officially affiliated with Supercell.":
+      "Para sa karagdagang pagbabasa at pagtuklas ang mga link na ito. Hindi kinokopya o inilalathala muli ng PekkaDex ang database nila, at walang third-party site na inilalabas na opisyal na kaakibat ng Supercell.",
+    "Game knowledge and data": "Kaalaman at datos ng laro",
+    "Player and clan statistics": "Estadistika ng player at clan",
+    "Official store": "Opisyal na tindahan",
+    "Base layout discovery": "Paghahanap ng layout ng base",
+    "Army composition and strategy discovery": "Paghahanap ng komposisyon at estratehiya ng hukbo",
+    "— community-maintained mechanics, troops, buildings, heroes, pets and equipment. Not an official Supercell source; cross-check important values.":
+      "— mekanika, tropa, gusali, hero, pet at equipment na pinapanatili ng komunidad. Hindi opisyal na pinagmulan ng Supercell; i-cross-check ang mahahalagang value.",
+    "— official announcements, updates and balance changes.":
+      "— opisyal na anunsyo, update at pagbabago sa balance.",
+    "— external player, clan and ranking reference. It is not treated as a public API; respect its access rules and terms.":
+      "— panlabas na sanggunian ng player, clan at ranking. Hindi ito itinuturing na public API; igalang ang rules at terms ng access nito.",
+    "— official store and offers. PekkaDex does not imitate checkout or claim access to private purchases.":
+      "— opisyal na tindahan at offer. Hindi ginagaya ng PekkaDex ang checkout at hindi nito sinasabing may access ito sa pribadong purchase.",
+    "— the source used for the per-Town-Hall browse links in the Base Library.":
+      "— ang pinagmulang ginamit para sa browse link kada Town Hall sa Aklatan ng Base.",
+    "— additional community layout discovery.": "— karagdagang paghahanap ng layout ng komunidad.",
+    "— community base finder.": "— base finder ng komunidad.",
+    "— community base links.": "— mga link ng base ng komunidad.",
+    "— community layouts.": "— mga layout ng komunidad.",
+    "— an open repository that may be useful for research; check its license before reusing anything.":
+      "— bukas na repository na maaaring makatulong sa research; tingnan ang lisensya bago gamitin ang kahit ano.",
+    "— community army compositions and strategy references.":
+      "— mga komposisyon ng hukbo at sanggunian sa estratehiya ng komunidad.",
+    "— inspiration for the attack-planning workflow; not copied.":
+      "— inspirasyon sa workflow ng pagpaplano ng atake; hindi kinopya.",
+    "Each community site has its own terms, licenses and attribution requirements. PekkaDex links out rather than importing or scraping their content without permission.":
+      "May sariling terms, lisensya at attribution requirement ang bawat community site. Naka-link lang ang PekkaDex sa labas kaysa mag-import o mag-scrape ng content nila nang walang pahintulot.",
+    "PekkaDex is an unofficial fan project. Clash of Clans and its trademarks belong to Supercell.\n      The Clash of Clans Wiki is a Fandom community wiki and is not affiliated with PekkaDex.":
+      "Hindi opisyal na fan project ang PekkaDex. Pag-aari ng Supercell ang Clash of Clans at ang mga trademark nito. Community wiki ng Fandom ang Clash of Clans Wiki at hindi ito kaakibat ng PekkaDex.",
+    "PEKKADEX · SOURCES & LICENSES": "PEKKADEX · MGA PINAGMULAN AT LISENSYA",
+    "Attribution": "Attribution",
+    "Licenses": "Mga Lisensya",
+    "Sources consulted": "Mga pinagmulan na tiningnan",
+    "Image policy": "Patakaran sa larawan",
+    "Dataset coverage": "Saklaw ng dataset",
+    "Page and authorship": "Pahina at may-akda",
+    "Used for": "Ginamit para sa",
+    "License": "Lisensya",
+    "Accessed": "Na-access",
+    "Read the license ↗": "Basahin ang lisensya ↗",
+    "Authors not recorded": "Walang nakatalang may-akda",
+    "Datasets": "Mga dataset",
+    "Complete coverage": "Kumpletong saklaw",
+    "Partial coverage": "Bahagyang saklaw",
+    "Independently verified": "Malayang beripikado",
+    "Awaiting verification": "Naghihintay ng verification",
+    "Dataset": "Dataset",
+    "Coverage and gaps": "Saklaw at kulang",
+    "Next step": "Susunod na hakbang",
+
+    /* ---------- attack videos ---------- */
+    "ATTACK VIDEO LIBRARY": "AKLATAN NG VIDEO NG ATAKE",
+    "These videos are linked with creator attribution. PekkaDex does not host or re-upload them. Town Hall filters are provided as labels; verify the current game version before copying an army.":
+      "Naka-link ang mga video na ito at may pangalan ng gumawa. Hindi naka-host o naka-upload muli sa PekkaDex ang mga ito. Label lang ang Town Hall filter; i-verify ang kasalukuyang bersyon ng laro bago kopyahin ang isang hukbo.",
+    "Watch on YouTube": "Panoorin sa YouTube",
+    "Video availability, titles and creator names can change. Links open the original YouTube pages.":
+      "Puwedeng magbago ang availability, title at pangalan ng gumawa ng video. Binubuksan ng link ang orihinal na pahina sa YouTube.",
+
+    /* ---------- news ---------- */
+    "NEWS AND UPDATES": "BALITA AT UPDATE",
+    "PekkaDex does not republish Supercell announcements as its own. Game balance changes, event dates, new troops, heroes, equipment and features come from Supercell. PekkaDex changes are listed separately below.":
+      "Hindi inilalathala muli ng PekkaDex ang anunsyo ng Supercell na parang sarili nito. Galing sa Supercell ang pagbabago sa balance, petsa ng event, bagong tropa, hero, equipment at feature. Hiwalay na nakalista sa ibaba ang pagbabago ng PekkaDex.",
+    "Official Clash of Clans sources": "Opisyal na pinagmulan ng Clash of Clans",
+    "Clash of Clans official site": "Opisyal na site ng Clash of Clans",
+    "Supercell Clash of Clans blog": "Blog ng Supercell Clash of Clans",
+    "Supercell news": "Balita ng Supercell",
+    "Official Clash of Clans YouTube channel": "Opisyal na YouTube channel ng Clash of Clans",
+    "Dates, rewards, balance numbers and availability are controlled by Supercell and may change without notice. PekkaDex does not guess them.":
+      "Kontrolado ng Supercell ang petsa, reward, numero ng balance at availability at puwedeng magbago nang walang abiso. Hindi hinuhulaan ng PekkaDex ang mga ito.",
+    "PekkaDex updates": "Mga update ng PekkaDex",
+    "See the homepage news list and CHANGELOG.md for PekkaDex release notes.":
+      "Tingnan ang listahan ng balita sa homepage at ang CHANGELOG.md para sa release notes ng PekkaDex.",
+    "Open homepage news": "Buksan ang balita sa homepage",
   };
 
   const PLACEHOLDERS = {
@@ -675,6 +810,21 @@
   /* Strings that carry a number or a date cannot sit in the dictionary as one
      exact key. These patterns rewrite them and keep the number as it is. */
   const PATTERNS = [
+    [/^(\d+) memes · (\d+) emotes in the archive$/, m => `${m[1]} meme · ${m[2]} emote sa archive`],
+    [/^(\d+) of (\d+) (memes|emotes) match “(.+)”\.$/, m => `${m[1]} sa ${m[2]} ${m[3] === "memes" ? "meme" : "emote"} ang tugma sa “${m[4]}”.`],
+    [/^(\d+) (memes|emotes) shown\.$/, m => `${m[1]} ${m[2] === "memes" ? "meme" : "emote"} ang nakalabas.`],
+    [/^(\d+) spells · (\d+) buildings · (\d+) achievements · (\d+) mechanics · checked (.+)$/, m => `${m[1]} spell · ${m[2]} gusali · ${m[3]} achievement · ${m[4]} mekanika · sinuri ${m[5]}`],
+    [/^Wiki source: (.+) ↗$/, m => `Pinagmulan sa wiki: ${m[1]} ↗`],
+    [/^Checked (.+)$/, m => `Sinuri ${m[1]}`],
+    [/^Tier (\d+)$/, m => `Tier ${m[1]}`],
+    [/^(\d+) XP · (\d+) Gems$/, m => `${m[1]} XP · ${m[2]} Gems`],
+    [/^No (spells|buildings|achievements|mechanics) match that search$/, m => `Walang ${({ spells: "spell", buildings: "gusali", achievements: "achievement", mechanics: "mekanika" })[m[1]]} na tugma sa paghahanap`],
+    [/^(\d+) (spells|buildings|achievements|mechanics) shown\.$/, m => `${m[1]} ${({ spells: "spell", buildings: "gusali", achievements: "achievement", mechanics: "mekanika" })[m[2]]} ang nakalabas.`],
+    [/^(\d+) of (\d+) (spells|buildings|achievements|mechanics) match\.$/, m => `${m[1]} sa ${m[2]} ${({ spells: "spell", buildings: "gusali", achievements: "achievement", mechanics: "mekanika" })[m[3]]} ang tugma.`],
+    [/^Accessed (.+)\. Source links open the exact wiki page used for that dataset\.$/, m => `Na-access ${m[1]}. Binubuksan ng source link ang eksaktong wiki page na ginamit para sa dataset na iyon.`],
+    [/^(\d+) datasets tracked · (\d+) source pages · updated (.+)\.$/, m => `${m[1]} dataset ang naka-track · ${m[2]} source page · na-update ${m[3]}.`],
+    [/^(.+) · (\d+) records$/, m => `${m[1]} · ${m[2]} record`],
+    [/^Creator: (.+) · Town Hall: (.+)$/, m => `Tagalikha: ${m[1]} · Town Hall: ${m[2]}`],
     [/^(\d+) categories shown\.$/, m => `${m[1]} kategorya ang nakalabas.`],
     [/^(\d+) of (\d+) categories shown\.$/, m => `${m[1]} sa ${m[2]} kategorya ang nakalabas.`],
     [/^(\d+) categories · ([\d,]+) records indexed · checked (.+)\.$/, m => `${m[1]} kategorya · ${m[2]} record ang naka-index · sinuri ${m[3]}.`],
