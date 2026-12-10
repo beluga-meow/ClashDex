@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10 — Encyclopedia, search, troops, tools and profile in Filipino
+
+- **The Filipino switch stopped at the main tabs.** `assets/js/i18n.js` now
+  loads on encyclopedia, search, troops, upgrades and profile too.
+- Static text, labels, buttons, empty states and footer links have Filipino
+  text. Counts and dates such as "18 categories shown" or "15 of 42 troops
+  match “dragon”" use small patterns, so the number stays and the words change.
+- Data stays as the game shows it: hero, troop, pet and base names,
+  descriptions and player tags are not translated.
+- Service worker cache is `pekkadex-v73`.
+- Data unchanged.
+
 ## 2026-12-10 — Page text switches to Filipino
 
 - **Only the menu and headings changed language.** A new `assets/js/i18n.js`

@@ -305,6 +305,344 @@
       "gamitin ang niranggo na hukbo sa ibaba pagkatapos markahan ang depensa.",
     "inspired the upload-preview-analyze workflow; PekkaDex does not copy its code or data.":
       "ang nagbigay ng ideya sa upload-preview-analyze na workflow; hindi kinokopya ng PekkaDex ang code o datos nito.",
+
+    /* ---------- encyclopedia ---------- */
+    "GAME ENCYCLOPEDIA": "ENSIKLOPEDYA NG LARO",
+    "This is the hub for the PekkaDex archive. Each card links to the page that already holds the data, and shows how many records are on file and how they are verified. Nothing here is invented to fill a gap.":
+      "Ito ang sentro ng archive ng PekkaDex. Bawat card ay may link sa pahinang may datos, at ipinapakita kung ilang record ang nasa file at paano ito na-verify. Walang inimbento dito para punan ang kulang.",
+    "Loading the encyclopedia index…": "Naglo-load ang index ng ensiklopedya…",
+    "The encyclopedia index needs JavaScript": "Kailangan ng JavaScript ang index ng ensiklopedya",
+    "The raw index is in": "Nasa",
+    "Encyclopedia categories": "Mga kategorya ng ensiklopedya",
+    "Data and verification status are tracked in": "Nakatala ang datos at kalagayan ng verification sa",
+    "Original PekkaDex summaries; see": "Orihinal na buod ng PekkaDex; tingnan ang",
+    "for the full dataset list.": "para sa buong listahan ng dataset.",
+    "Game Reference": "Sanggunian ng Laro",
+    "Clash Heroes Encyclopedia": "Ensiklopedya ng Clash Heroes",
+    "PEKKADEX · GAME ENCYCLOPEDIA": "PEKKADEX · ENSIKLOPEDYA NG LARO",
+    "Verification": "Verification",
+    "Sort": "Ayusin",
+    "Search": "Maghanap",
+    "All verification levels": "Lahat ng antas ng verification",
+    "Most records first": "Pinakamaraming record muna",
+    "Title A–Z": "Pamagat A–Z",
+    "Verified": "Verified",
+    "Wiki-checked": "Wiki-checked",
+    "Community summary": "Buod ng komunidad",
+    "Owner-supplied": "Bigay ng may-ari",
+    "Art only": "Art lang",
+    "Unverified": "Hindi verified",
+    "Open category ↗": "Buksan ang kategorya ↗",
+    "No categories match those filters": "Walang kategoryang tugma sa filter",
+    "Clear the search box or choose “All verification levels” to see every category.":
+      "Alisin ang laman ng search box o piliin ang “All verification levels” para makita ang lahat ng kategorya.",
+    "No encyclopedia categories are on file": "Walang kategorya ng ensiklopedya sa file",
+    "The encyclopedia index could not load": "Hindi nag-load ang index ng ensiklopedya",
+
+    /* ---------- search ---------- */
+    "ONE SEARCH, EVERY ARCHIVE": "ISANG HANAP, LAHAT NG AKLATAN",
+    "Heroes, equipment, pets, troops, bases, armies and guides — all in one place.":
+      "Mga hero, kagamitan, alaga, tropa, base, hukbo at gabay — nasa isang lugar.",
+    "Loading…": "Naglo-load…",
+    "Hero": "Hero",
+    "Equipments": "Mga Kagamitan",
+    "Pet": "Alaga",
+    "Troop": "Tropa",
+    "Troops": "Mga Tropa",
+    "Squad": "Squad",
+    "Squads": "Mga Squad",
+    "Base": "Base",
+    "Army": "Hukbo",
+    "Guide": "Gabay",
+    "Guides": "Mga Gabay",
+    "Attack Guide": "Gabay sa Atake",
+    "HEROES": "MGA HERO",
+    "EQUIPMENTS": "MGA KAGAMITAN",
+    "PETS": "MGA ALAGA",
+    "TROOPS": "MGA TROPA",
+    "SQUADS": "MGA SQUAD",
+    "BASES": "MGA BASE",
+    "ARMIES": "MGA HUKBO",
+    "GUIDES": "MGA GABAY",
+    "ATTACK GUIDES": "MGA GABAY SA ATAKE",
+    "Nothing matches that search": "Walang tugma sa paghahanap",
+    "Try a shorter word or a different spelling.": "Subukan ang mas maikling salita o ibang spelling.",
+    "The search index could not load. Check your connection and reload.":
+      "Hindi nag-load ang search index. Suriin ang koneksyon at i-reload.",
+    "PEKKADEX · SEARCH": "PEKKADEX · PAGHAHANAP",
+
+    /* ---------- troops ---------- */
+    "KNOW THE ARMY": "KILALANIN ANG HUKBO",
+    "What each troop is for, and which army in the library actually uses it. PekkaDex does not list housing space, levels or damage here — those change with balance updates and are not in the verified data set.":
+      "Para saan ang bawat tropa, at aling hukbo sa aklatan ang gumagamit nito. Hindi nakalista dito ang housing space, level o damage — nagbabago ang mga iyon sa balance update at wala sa verified data set.",
+    "Loading the troop library…": "Naglo-load ang aklatan ng tropa…",
+    "All": "Lahat",
+    "Elixir": "Elixir",
+    "Dark Elixir": "Dark Elixir",
+    "Super Troops": "Mga Super Troop",
+    "Search troops": "Maghanap ng tropa",
+    "The troop library needs JavaScript": "Kailangan ng JavaScript ang aklatan ng tropa",
+    "The data lives in": "Nasa",
+    "The Army Library lists every composition in plain HTML.":
+      "Nasa Aklatan ng Hukbo ang bawat komposisyon sa plain HTML.",
+    "Roles and usage notes are PekkaDex summaries, not game values. Art is used under the":
+      "Buod ng PekkaDex ang papel at gamit, hindi value ng laro. Ginagamit ang art sa ilalim ng",
+    "Super Troop": "Super Troop",
+    "Seen in": "Nakita sa",
+    "No composition on file lists this troop yet.": "Wala pang komposisyong nakalista ang tropang ito.",
+    "Community summary · not game values": "Buod ng komunidad · hindi value ng laro",
+    "Composition:": "Komposisyon:",
+    "Unlocks at:": "Naka-unlock sa:",
+    "Housing space:": "Housing space:",
+    "Ability:": "Kakayahan:",
+    "Squad banner and info art from the archive. Stats and rules are compiled from a community guide.":
+      "Nasa archive ang banner at info art ng squad. Ang stats at patakaran ay hinango sa gabay ng komunidad.",
+    "Try a shorter word, or switch to another tab.": "Subukan ang mas maikling salita, o lumipat ng tab.",
+    "The troop library could not load": "Hindi nag-load ang aklatan ng tropa",
+    "The data is a static JSON file; reload the page to try again.":
+      "Static JSON file ang datos; i-reload ang pahina para subukan muli.",
+    "PEKKADEX · TROOP LIBRARY": "PEKKADEX · AKLATAN NG TROPA",
+
+    /* ---------- village tools ---------- */
+    "PLAN THE GRIND": "PLANUHIN ANG PAGPAPATAGAL",
+    "Two tools that work on numbers you type in yourself. PekkaDex does not ship Town Hall cost or time tables, so nothing here is guessed — and nothing leaves your browser: both tools save to this device only.":
+      "Dalawang tool na gumagana sa numerong ikaw mismo ang nag-type. Walang Town Hall cost o time table ang PekkaDex, kaya walang hula dito — at walang lumalabas sa browser mo: sa device na ito lang nagsasave ang dalawang tool.",
+    "How long to max": "Gaano katagal ma-max",
+    "Upgrade Tracker": "Tracker ng Upgrade",
+    "CALCULATOR": "CALCULATOR",
+    "Your numbers only": "Sarili mong numero lang",
+    "Add every upgrade that is left, then set your builders and any boosts. Builder work is shared between builders; the Laboratory and anything in":
+      "Ilagay lahat ng natitirang upgrade, tapos itakda ang builder at anumang boost. Hinahati ang trabaho ng builder sa mga builder; ang Laboratory at anumang nasa",
+    "run in parallel with the builders, so the finish time is the slowest of the three.":
+      "ay tumatakbo kasabay ng mga builder, kaya ang finish time ang pinakamabagal sa tatlo.",
+    "Builders (1–6)": "Mga Builder (1–6)",
+    "Builder time saved %": "Porsyentong oras na natipid ng builder",
+    "Builder cost saved %": "Porsyentong gastos na natipid ng builder",
+    "Research time saved %": "Porsyentong oras ng research na natipid",
+    "Research cost saved %": "Porsyentong gastos ng research na natipid",
+    "Longest single builder upgrade (optional)": "Pinakamahabang upgrade ng isang builder (opsyonal)",
+    "Days": "Araw",
+    "Hours": "Oras",
+    "Minutes": "Minuto",
+    "Add upgrade row": "Magdagdag ng upgrade row",
+    "Load example numbers": "I-load ang halimbawang numero",
+    "Clear": "Alisin",
+    "The example button fills clearly labelled sample numbers so you can see how the maths works. Replace them with your own before trusting the result.":
+      "Nagdadagdag ang example button ng halimbawang numero na may malinaw na label para makita kung paano gumagana ang math. Palitan ang mga ito ng sarili mong numero bago magtiwala sa resulta.",
+    "TRACKER": "TRACKER",
+    "Saved on this device": "Naka-save sa device na ito",
+    "Add what you have queued or running, and the planner draws one lane per builder plus a laboratory lane. Times are counted from this device's clock, so a phone whose clock is wrong will show wrong countdowns.":
+      "Ilagay ang naka-queue o tumatakbo, at gumuguhit ang planner ng isang lane kada builder at isang laboratory lane. Galing sa orasan ng device na ito ang oras, kaya mali ang countdown kung mali ang orasan ng phone.",
+    "Upgrade name": "Pangalan ng upgrade",
+    "Queue": "Queue",
+    "Builder": "Builder",
+    "Laboratory": "Laboratory",
+    "Status": "Kalagayan",
+    "Queued": "Naka-queue",
+    "Running now": "Tumatakbo ngayon",
+    "Duration": "Tagal",
+    "Cost (optional)": "Gastos (opsyonal)",
+    "Resource": "Resource",
+    "Gold": "Gold",
+    "Add to tracker": "Idagdag sa tracker",
+    "Builders available": "Mga builder na available",
+    "Turn on notifications": "I-on ang notifications",
+    "Notifications on": "Naka-on ang notifications",
+    "Planner": "Planner",
+    "Queued items are placed on the builder lane that frees up first. Nothing is sent to the game — this is a drawing of your own plan.":
+      "Inilalagay ang naka-queue na item sa builder lane na unang mabubakante. Walang ipinapadala sa laro — guhit lang ito ng sarili mong plano.",
+    "Backup": "Backup",
+    "Send queue to the calculator": "Ipadala ang queue sa calculator",
+    "Copy backup JSON": "Kopyahin ang backup JSON",
+    "Download backup file": "I-download ang backup file",
+    "Import backup file": "I-import ang backup file",
+    "Restore from backup": "Ibalik mula sa backup",
+    "Clear tracker": "Alisin ang tracker",
+    "“Running now” starts the countdown immediately, so enter the time that is": "Agad nagsisimula ang “Running now”, kaya ilagay ang oras na",
+    "rather than the full upgrade time.": "sa halip na ang buong oras ng upgrade.",
+    "Paste a tracker backup": "I-paste ang tracker backup",
+    "Restore": "Ibalik",
+    "Notification alerts only fire while this page is open in a tab. Nothing runs in the background after you close it.":
+      "Tumutunog lang ang notification alert habang bukas ang pahinang ito sa tab. Walang tumatakbo sa background pagkatapos mong isara ito.",
+    "All times and costs come from what you type in; PekkaDex stores them in this browser only.":
+      "Galing sa iyong tinype ang lahat ng oras at gastos; sa browser na ito lang iniimbak ng PekkaDex ang mga ito.",
+    "PEKKADEX · VILLAGE TOOLS": "PEKKADEX · MGA KASANGKAPAN SA NAYON",
+    "No rows yet. Add an upgrade row, or load the example numbers to see how the calculator works.":
+      "Wala pang row. Magdagdag ng upgrade row, o i-load ang halimbawang numero para makita kung paano gumagana ang calculator.",
+    "What if you had a different number of builders?": "Paano kung iba ang bilang ng builder mo?",
+    "Builder time": "Oras ng builder",
+    "Estimated finish": "Tantyang pagtatapos",
+    "Add at least one upgrade time (or a longest single upgrade) and the totals will appear here.":
+      "Maglagay ng kahit isang oras ng upgrade (o pinakamahabang upgrade) at lalabas dito ang total.",
+    "Estimated time to finish everything": "Tantyang oras para matapos ang lahat",
+    "Laboratory (parallel)": "Laboratory (sabay)",
+    "Other queue (parallel)": "Iba pang queue (sabay)",
+    "Total resources after the discounts you entered": "Kabuuang resource pagkatapos ng discount na inilagay mo",
+    "Time per queue": "Oras kada queue",
+    "Raw time": "Oras bago ang boost",
+    "After boosts": "Pagkatapos ng boost",
+    "Other queue": "Iba pang queue",
+    "These rows are sample numbers, not real game data. Replace them with your own before trusting the result.":
+      "Halimbawang numero ang mga row na ito, hindi totoong datos ng laro. Palitan ng sarili mo bago magtiwala sa resulta.",
+    "Cleared. The example button fills clearly labelled sample numbers so you can see how the maths works.":
+      "Naalis. Nagdadagdag ang example button ng halimbawang numero na may malinaw na label para makita kung paano gumagana ang math.",
+    "Finished — ready to collect.": "Tapos — ready nang kunin.",
+    "Collect": "Kunin",
+    "Start now": "Simulan ngayon",
+    "No free slot yet": "Wala pang libreng slot",
+    "Start this upgrade now": "Simulan ang upgrade na ito ngayon",
+    "Nothing tracked yet": "Wala pang naka-track",
+    "Add an upgrade above. Queued items are drawn on the planner below and can be started once a slot frees up.":
+      "Magdagdag ng upgrade sa itaas. Iginuguhit ang naka-queue na item sa planner sa ibaba at masisimulan kapag may lumayang slot.",
+    "The planner appears as soon as you add an upgrade.": "Lalabas ang planner sa sandaling magdagdag ka ng upgrade.",
+    "now": "ngayon",
+    "The Laboratory is busy until the running research finishes.": "Abala ang Laboratory hanggang matapos ang tumatakbong research.",
+    "Every builder is busy. Free one up or wait for a lane to finish.":
+      "Abala lahat ng builder. Magbakante ng isa o hintayin matapos ang isang lane.",
+    "Give the upgrade a name first.": "Bigyan muna ng pangalan ang upgrade.",
+    "Add a duration of at least one minute.": "Maglagay ng tagal na kahit isang minuto.",
+    "Collected and removed from the tracker.": "Nakuha at naalis sa tracker.",
+    "Removed.": "Naalis.",
+    "This browser has no notification support. The countdowns still work while the page is open.":
+      "Walang suporta sa notification ang browser na ito. Gumagana pa rin ang countdown habang bukas ang pahina.",
+    "Notifications off.": "Patay ang notifications.",
+    "Notifications on. They only fire while this page is open.": "Naka-on ang notifications. Habang bukas lang ang pahinang ito tumutunog.",
+    "Notifications were blocked, so nothing will pop up. The countdowns still work.":
+      "Na-block ang notifications, kaya walang lalabas. Gumagana pa rin ang countdown.",
+    "Notifications could not be enabled in this browser.": "Hindi ma-on ang notifications sa browser na ito.",
+    "Backup JSON copied to the clipboard.": "Nakopya ang backup JSON sa clipboard.",
+    "Copying failed. Select the text in Restore from backup to copy it by hand.":
+      "Nabigo ang pagkopya. Piliin ang text sa Restore from backup para kopyahin nang manwal.",
+    "The backup has no items array, so nothing was restored.": "Walang items array ang backup, kaya walang naibalik.",
+    "That file is larger than 512 KB, so it was not read. Tracker backups are tiny JSON files.":
+      "Mas malaki sa 512 KB ang file na iyon, kaya hindi ito binasa. Maliit na JSON file lang ang tracker backup.",
+    "That file is not valid JSON, so nothing was restored.": "Hindi valid JSON ang file na iyon, kaya walang naibalik.",
+    "That is not valid JSON, so nothing was restored.": "Hindi valid JSON iyon, kaya walang naibalik.",
+    "Hide restore box": "Itago ang restore box",
+    "Tap again to clear everything": "Pindutin muli para alisin lahat",
+    "Press the same button again within four seconds to clear the tracker.":
+      "Pindutin muli ang parehong button sa loob ng apat na segundo para alisin ang tracker.",
+    "Tracker cleared. There is no undo, but you can restore a backup.":
+      "Naalis ang tracker. Walang undo, pero puwede mong ibalik ang backup.",
+    "The tracker is empty, so there is nothing to send.": "Walang laman ang tracker, kaya walang maipapadala.",
+    "Those items are already in the calculator.": "Nasa calculator na ang mga item na iyon.",
+    "PekkaDex upgrade finished": "Tapos na ang upgrade sa PekkaDex",
+
+    /* ---------- profile ---------- */
+    "Open your profile to see your Clash of Clans stats, your ranked and classic history and your account details.":
+      "Buksan ang profile mo para makita ang stats sa Clash of Clans, ang ranked at classic na history at ang detalye ng account.",
+    "Open with a game": "Buksan gamit ang laro",
+    "Log in with email": "Mag-log in gamit ang email",
+    "OR": "O",
+    "Player Tag": "Player Tag",
+    "Continue with Player Tag": "Magpatuloy gamit ang Player Tag",
+    "A Player Tag saves a profile on this device. Open with a game to link the tag and jump straight to your village in Clash of Clans.":
+      "Nagsasave ang Player Tag ng profile sa device na ito. Mag-open gamit ang laro para i-link ang tag at dumiretso sa nayon mo sa Clash of Clans.",
+    "CLASH OF CLANS ACCOUNT": "ACCOUNT SA CLASH OF CLANS",
+    "Local profile": "Lokal na profile",
+    "Refresh stats": "I-refresh ang stats",
+    "Heroes archive →": "Archive ng mga hero →",
+    "Profile sections": "Mga bahagi ng profile",
+    "Overview": "Pangkalahatan",
+    "Ranked": "Ranked",
+    "Classic": "Classic",
+    "Account": "Account",
+    "Heroes": "Mga Hero",
+    "Equipment owned": "Mga kagamitang pag-aari",
+    "Clan": "Clan",
+    "Ranked · Legend League": "Ranked · Legend League",
+    "Ranked battles you logged": "Mga ranked battle na na-log mo",
+    "Classic record": "Classic na record",
+    "Classic battles you logged": "Mga classic battle na na-log mo",
+    "Change linked Player Tag": "Palitan ang naka-link na Player Tag",
+    "New Player Tag": "Bagong Player Tag",
+    "Verify and save": "I-verify at i-save",
+    "Danger zone": "Delikadong bahagi",
+    "Sign out": "Mag-sign out",
+    "Signing out removes the saved profile from this device. Tracked battles stay in your browser.":
+      "Inaalis ng pag-sign out ang naka-save na profile sa device na ito. Nasa browser mo pa rin ang mga na-track na laban.",
+    "Fan-made companion. Not affiliated with, endorsed or sponsored by Supercell. Battle history is tracked by you; Clash of Clans does not publish a full match log.":
+      "Fan-made na kasama. Hindi kaakibat, inendorso o isponsor ng Supercell. Ikaw ang nagta-track ng history ng laban; walang buong match log ang Clash of Clans.",
+    "PEKKADEX · PLAYER PROFILE": "PEKKADEX · PROFILE NG PLAYER",
+    "Live · local profile": "Live · lokal na profile",
+    "Live stats": "Live na stats",
+    "Email account": "Email account",
+    "No player tag": "Walang player tag",
+    "Loading live Clash of Clans stats…": "Naglo-load ang live na stats sa Clash of Clans…",
+    "Saved on this device — open with a game to verify ownership.":
+      "Naka-save sa device na ito — mag-open gamit ang laro para ma-verify ang pagmamay-ari.",
+    "Live stats are not loaded yet.": "Wala pang nakaload na live stats.",
+    "Use": "Gamitin ang",
+    "to try again, or change the tag in the Account tab.": "para subukan muli, o palitan ang tag sa Account tab.",
+    "No hero data returned for this player yet.": "Walang hero data na bumalik para sa player na ito.",
+    "No equipment data returned for this account.": "Walang equipment data na bumalik para sa account na ito.",
+    "This account is not in a clan right now.": "Wala sa clan ang account na ito ngayon.",
+    "Stats come from the official Clash of Clans API each time you open or refresh this page.":
+      "Galing sa opisyal na Clash of Clans API ang stats tuwing bubuksan o ire-refresh mo ang pahinang ito.",
+    "Trophies": "Trophy",
+    "Best trophies": "Pinakamataas na trophy",
+    "Builder trophies": "Trophy sa Builder Base",
+    "War stars": "War star",
+    "Attack wins": "Panalo sa atake",
+    "Defence wins": "Panalo sa depensa",
+    "Experience": "Experience",
+    "Donated": "Naibigay",
+    "Received": "Natanggap",
+    "Clan capital": "Clan capital",
+    "This season": "Ngayong season",
+    "Previous season": "Nakaraang season",
+    "Best season": "Pinakamagandang season",
+    "Logged": "Naka-log",
+    "Wins": "Panalo",
+    "Losses": "Talo",
+    "Draws": "Draw",
+    "Average stars": "Karaniwang star",
+    "Average destruction": "Karaniwang destruction",
+    "Win streak": "Sunod-sunod na panalo",
+    "Result": "Resulta",
+    "Win": "Panalo",
+    "Loss": "Talo",
+    "Draw": "Draw",
+    "Stars": "Star",
+    "Destruction %": "Destruction %",
+    "Opponent": "Kalaban",
+    "(optional)": "(opsyonal)",
+    "Add battle": "Magdagdag ng laban",
+    "League": "League",
+    "Current trophies": "Kasalukuyang trophy",
+    "Legend rank": "Legend rank",
+    "Season trophies": "Trophy ng season",
+    "Unranked": "Walang rank",
+    "Legend League season data appears once the account finishes a Legend League season. Classic progress is on the Classic tab.":
+      "Lalabas ang datos ng Legend League season kapag natapos ng account ang isang Legend League season. Nasa Classic tab ang classic progress.",
+    "Town Hall": "Town Hall",
+    "Email sign-in": "Pag-sign in gamit ang email",
+    "Player tag": "Player tag",
+    "Account type": "Uri ng account",
+    "Profile name": "Pangalan sa profile",
+    "PekkaDex member since": "Miyembro ng PekkaDex mula",
+    "Signed in with Clash of Clans": "Naka-sign in gamit ang Clash of Clans",
+    "Signed in": "Naka-sign in",
+    "Not signed in with email": "Hindi naka-sign in gamit ang email",
+    "Not linked": "Hindi naka-link",
+    "Verified Clash of Clans account": "Verified na account sa Clash of Clans",
+    "Local profile (saved on this device)": "Lokal na profile (naka-save sa device na ito)",
+    "Unknown opponent": "Hindi kilalang kalaban",
+    "Delete battle": "Alisin ang laban",
+    "Could not load this player.": "Hindi ma-load ang player na ito.",
+    "Could not load that player.": "Hindi ma-load ang player na iyon.",
+    "Enter a valid player tag, for example #2PP.": "Ilagay ang valid na player tag, halimbawa #2PP.",
+    "Enter a valid player tag.": "Ilagay ang valid na player tag.",
+    "Couldn't link that tag.": "Hindi mai-link ang tag na iyon.",
+    "No player found with that tag.": "Walang player na may tag na iyon.",
+    "The Clash of Clans service is not connected on this page.": "Walang koneksyon sa Clash of Clans service sa pahinang ito.",
+    "Couldn't reach the Clash of Clans service. Try again in a moment.":
+      "Hindi maabot ang Clash of Clans service. Subukan muli mamaya.",
+    "The Clash of Clans API key isn't accepted right now.": "Hindi tinatanggap ang Clash of Clans API key ngayon.",
+    "You're signed in — add your Player Tag below to load your stats.":
+      "Naka-sign in ka — ilagay ang Player Tag sa ibaba para ma-load ang stats mo.",
+    "Link a Player Tag in the Account tab to load Clash of Clans stats.":
+      "I-link ang Player Tag sa Account tab para ma-load ang stats sa Clash of Clans.",
   };
 
   const PLACEHOLDERS = {
@@ -316,7 +654,53 @@
     "e.g. anti air, legend, FWA": "hal. anti air, legend, FWA",
     "e.g. lavaloon, farming, root rider": "hal. lavaloon, farming, root rider",
     "Name, role or Town Hall": "Pangalan, papel o Town Hall",
+    "Heroes, troops, spells…": "Mga hero, tropa, spell…",
+    "e.g. dragon, tank, wall": "hal. dragon, tank, pader",
+    "e.g. queen, lavaloon, pet house, squad": "hal. queen, lavaloon, pet house, squad",
+    "e.g. Archer Queen to level 60": "hal. Archer Queen hanggang level 60",
+    "Name or clan": "Pangalan o clan",
   };
+
+  /* Strings that carry a number or a date cannot sit in the dictionary as one
+     exact key. These patterns rewrite them and keep the number as it is. */
+  const PATTERNS = [
+    [/^(\d+) categories shown\.$/, m => `${m[1]} kategorya ang nakalabas.`],
+    [/^(\d+) of (\d+) categories shown\.$/, m => `${m[1]} sa ${m[2]} kategorya ang nakalabas.`],
+    [/^(\d+) categories · ([\d,]+) records indexed · checked (.+)\.$/, m => `${m[1]} kategorya · ${m[2]} record ang naka-index · sinuri ${m[3]}.`],
+    [/^(\d+) records$/, m => `${m[1]} record`],
+    [/^(.+) · checked (.+)$/, m => `${m[1]} · sinuri ${m[2]}`],
+    [/^(\d+) of (\d+) entries match “(.+)”\.$/, m => `${m[1]} sa ${m[2]} entry ang tugma sa “${m[3]}”.`],
+    [/^(\d+) entries indexed\. Type to search\.$/, m => `${m[1]} entry ang naka-index. Mag-type para maghanap.`],
+    [/^(\d+) troops · (\d+) Super Troops · (\d+) squads on file · checked (.+)$/, m => `${m[1]} tropa · ${m[2]} Super Troop · ${m[3]} squad sa file · sinuri ${m[4]}`],
+    [/^(\d+) of (\d+) (troops?|squads?) match “(.+)”\.$/, m => `${m[1]} sa ${m[2]} ${m[3].startsWith("troop") ? "tropa" : "squad"} ang tugma sa “${m[4]}”.`],
+    [/^(\d+) (troops?|squads?) shown\.$/, m => `${m[1]} ${m[2].startsWith("troop") ? "tropa" : "squad"} ang nakalabas.`],
+    [/^Replaces (.+)$/, m => `Pinalitan ang ${m[1]}`],
+    [/^Squad Barracks level (\d+)$/, m => `level ${m[1]} ng Squad Barracks`],
+    [/^Finish around (.+) — if every upgrade stays queued back to back\.$/, m => `Matatapos sa paligid ng ${m[1]} — kung tuloy-tuloy na naka-queue ang lahat ng upgrade.`],
+    [/^Builders · (\d+) at a time$/, m => `Builder · ${m[1]} nang sabay`],
+    [/^Builder (\d+)$/, m => `Builder ${m[1]}`],
+    [/^plan ends (.+)$/, m => `tatapos ang plano ${m[1]}`],
+    [/^Finishes (.+) · (.+) left$/, m => `Matatapos ${m[1]} · ${m[2]} ang natitira`],
+    [/^Queued · (.+) · starts when a Laboratory slot is free$/, m => `Naka-queue · ${m[1]} · magsisimula kapag may libreng Laboratory slot`],
+    [/^Queued · (.+) · starts when a builder is free$/, m => `Naka-queue · ${m[1]} · magsisimula kapag may libreng builder`],
+    [/^(\d+) items? added to the calculator\.$/, m => `${m[1]} item ang naidagdag sa calculator.`],
+    [/^Restored (\d+) items? from the backup\.$/, m => `Naibalik ang ${m[1]} item mula sa backup.`],
+    [/^Backup file downloaded with (\d+) items?\.$/, m => `Na-download ang backup file na may ${m[1]} item.`],
+    [/^No (ranked|classic) battles logged yet\. Add one above and this record fills itself in\.$/, m => `Wala pang naka-log na ${m[1] === "ranked" ? "Ranked" : "Classic"} na laban. Magdagdag sa itaas at mapupuno ang record na ito.`],
+    [/^Looking up (.+)…$/, m => `Hinahanap ang ${m[1]}…`],
+    [/^Checking (.+)…$/, m => `Sinusuri ang ${m[1]}…`],
+    [/^Linked (.+) \((.+)\)\.$/, m => `Naka-link ang ${m[1]} (${m[2]}).`],
+    [/^Rank ([\d,]+)$/, m => `Ranggo ${m[1]}`],
+    [/^([\d,]+) trophies$/, m => `${m[1]} trophy`],
+  ];
+
+  function fromPattern(key) {
+    for (const [re, fn] of PATTERNS) {
+      const match = key.match(re);
+      if (match) return fn(match);
+    }
+    return "";
+  }
 
   const SKIP = new Set(["SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA", "NOSCRIPT"]);
   const originals = new WeakMap();
@@ -334,7 +718,7 @@
     const en = originals.get(node);
     const key = en.trim();
     if (!key) return;
-    const next = tl ? DICT[key] : key;
+    const next = tl ? (DICT[key] || fromPattern(key)) : key;
     if (!next) return;
     const lead = en.match(/^\s*/)[0];
     const trail = en.match(/\s*$/)[0];
