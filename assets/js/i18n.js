@@ -313,6 +313,9 @@
     "Find a Player (enter Name or #Tag)": "Hanapin ang Player (ilagay ang Pangalan o #Tag)",
     "Find a Clan (enter Name or #Tag)": "Hanapin ang Clan (ilagay ang Pangalan o #Tag)",
     "#ABC123": "#ABC123",
+    "e.g. anti air, legend, FWA": "hal. anti air, legend, FWA",
+    "e.g. lavaloon, farming, root rider": "hal. lavaloon, farming, root rider",
+    "Name, role or Town Hall": "Pangalan, papel o Town Hall",
   };
 
   const SKIP = new Set(["SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA", "NOSCRIPT"]);
