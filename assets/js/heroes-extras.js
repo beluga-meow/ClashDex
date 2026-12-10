@@ -1,8 +1,10 @@
 /* PekkaDex — Heroes Encyclopedia extras (heroes.html)
-   Three lazily-loaded tabs that sit beside Heroes / Equipment / Cosmetics:
+   Two lazily-loaded tabs that sit beside Heroes / Equipment / Cosmetics:
 
-     #loadouts[/hero-id]   suggested two-piece equipment pairings
-     #pets                 Pet House facts, the pet list and pairings
+     #equipment[/hero-id]  the saved loadout list and the suggested pairs. This
+                           block now lives inside the Equipment tab, under the
+                           gear cards; heroes.js calls render() for it.
+     #pets                 Pet House facts, the pet list, levels and pairings
      #guides[/topic]       supercharge, squads and Blacksmith notes
 
    heroes.js owns the tab routing and calls window.pdxHeroExtras.render() once
@@ -195,6 +197,7 @@
         <div class="pdx-card__body">
           <div class="loadout-card__chips">${chip("Suggestion")}${hero ? chip(hero.name, true) : ""}</div>
           <h3 class="pdx-card__title">${esc(entry.name)}</h3>
+          <p class="loadout-card__best"><b>Best attack:</b> ${esc(entry.attack || entry.bestFor)}</p>
           <p class="loadout-card__best"><b>Best for:</b> ${esc(entry.bestFor)}</p>
           <p class="pdx-note">${esc(entry.reason)}</p>
           <div class="loadout-card__actions">
@@ -210,7 +213,7 @@
       <section class="pdx-panel loadout-manager" aria-labelledby="loadoutManagerTitle">
         <div class="loadout-manager__head">
           <div><p class="eyebrow">MY LOADOUTS</p><h3 id="loadoutManagerTitle">Build and save a two-slot loadout</h3></div>
-          <p class="pdx-note">Saved in this browser. The Equipment tab uses the same two-slot selection.</p>
+          <p class="pdx-note">Saved in this browser. It uses the same two slots as the planner above.</p>
         </div>
         <form class="loadout-form" id="pdxLoadoutForm">
           <input type="hidden" id="pdxLoadoutEditId" value="${editing ? esc(editing.id) : ""}">
@@ -275,6 +278,21 @@
     };
 
     const allPets = pets.pets || [];
+    /* Level caps differ per pet: group them so the page states the rule once. */
+    const petCapsLine = () => {
+      const groups = new Map();
+      allPets.forEach(pet => {
+        const cap = pet.levels && pet.levels.max;
+        if (!cap) return;
+        if (!groups.has(cap)) groups.set(cap, []);
+        groups.get(cap).push(pet.name);
+      });
+      if (!groups.size) return "";
+      return "Level caps: " + [...groups.entries()]
+        .sort((a, b) => a[0] - b[0])
+        .map(([cap, names]) => `level ${cap} for ${names.join(", ")}`)
+        .join("; ") + ".";
+    };
     const favorites = readPetFavorites();
     const heroFilter = state.petsHero || "all";
     const needle = String(state.petsQuery || "").trim().toLowerCase();
@@ -303,7 +321,7 @@
              </span>`
           : `<span class="pdx-card__media pet-card__art pet-card__art--empty" aria-hidden="true">${esc(pet.name.charAt(0))}</span>`}
         <div class="pdx-card__body">
-          <p class="pdx-card__meta">Pet ${esc(pet.order)} · ${esc(pet.unlock)}</p>
+          <p class="pdx-card__meta">Pet ${esc(pet.order)} · ${esc(pet.unlock)}${pet.levels && pet.levels.max ? ` · Max level ${esc(pet.levels.max)}` : ""}</p>
           <h3 class="pdx-card__title">${esc(pet.name)}</h3>
           <p class="pdx-note pet-card__desc">${esc(pet.description || "")}</p>
           <dl class="pdx-facts pet-card__stats">
@@ -315,6 +333,16 @@
             ${statLine("Speed", pet.speed)}
             ${statLine("Special", pet.specialAbility)}
           </dl>
+          ${pet.levels && pet.levels.max
+            ? `<dl class="pdx-facts pet-card__levels">
+                 ${statLine("Levels", `1 to ${pet.levels.max}`)}
+                 ${statLine("Upgrades to max", String(pet.levels.upgradesToMax))}
+                 ${statLine("Upgrades per level", String(pet.levels.upgradesPerLevel || 1))}
+                 ${statLine("Upgrade cost", pet.levels.resource)}
+                 ${statLine("Needs", pet.levels.gatedBy)}
+               </dl>
+               <p class="pdx-note">Level data is community data and is not checked against the game. Only one pet can upgrade in the Pet House at a time.</p>`
+            : ""}
           ${Array.isArray(pet.recommendedHeroes) && pet.recommendedHeroes.length
             ? `<p class="pet-card__rec"><b>Recommended for:</b> ${pet.recommendedHeroes.map(heroName).map(esc).join(", ")}</p>`
             : ""}
@@ -353,6 +381,7 @@
       <h3 class="extras-subhead">Every pet, in unlock order</h3>
       <p class="pdx-note">Stats, special abilities and recommended hero pairings below are compiled from a community pet guide and are marked unverified. L.A.S.S.I's original stat line is owner-supplied. Nothing here is presented as an official game value.</p>
       <div class="pdx-grid pet-grid">${cards || `<div class="pdx-empty"><b>No pet matches those filters</b><p class="pdx-note">Try a shorter search, another hero, or clear the filters.</p></div>`}</div>
+      <p class="pdx-note">${esc(petCapsLine())}</p>
       <h3 class="extras-subhead">Which pet for which hero</h3>
       <p class="pdx-note">Suggestions, not a tier list. ${esc(pets.pairings?.note || "")}</p>
       <div class="pdx-grid pairing-grid">${pairings}</div>
@@ -430,7 +459,9 @@
   /* ---------------------------------------------------------------- router */
   function render(tab, extra) {
     state.tab = tab;
-    const titles = { loadouts: "Loadouts — PekkaDex Heroes", pets: "Hero Pets — PekkaDex Heroes", guides: "Building Notes — PekkaDex Army Library" };
+    /* The loadout block now sits inside the Equipment tab, so heroes.js owns
+       that page title. Only the tabs this file still shows set their own. */
+    const titles = { pets: "Hero Pets — PekkaDex Heroes", guides: "Building Notes — PekkaDex Army Library" };
     if (titles[tab]) document.title = titles[tab];
     if (tab === "loadouts") {
       const hero = extra && extra.hero ? extra.hero : state.hero;
@@ -578,7 +609,7 @@
       if (heroPick) {
         state.hero = heroPick.dataset.loadoutHero;
         state.loadoutEditId = null;
-        const next = `#loadouts/${state.hero}`;
+        const next = `#equipment/${state.hero}`;
         if (location.hash === next) renderLoadouts(state.hero);
         else location.hash = next;
         return;

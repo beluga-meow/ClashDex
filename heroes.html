@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="./assets/css/chrome.css?v=721adf96">
   <script src="./assets/js/media.js?v=603ecc81" defer></script>
   <link rel="stylesheet" href="./assets/css/heroes.css?v=e52ac9ce">
-  <link rel="stylesheet" href="./assets/css/heroes-extras.css?v=41d51795">
+  <link rel="stylesheet" href="./assets/css/heroes-extras.css?v=3f2ad4fe">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,7 +60,6 @@
       <button class="pdx-tab" id="tab-heroes" type="button" role="tab" aria-selected="true" aria-controls="heroArea" tabindex="0" data-main="heroes">Heroes</button>
       <button class="pdx-tab" id="tab-equipment" type="button" role="tab" aria-selected="false" aria-controls="equipmentArea" tabindex="-1" data-main="equipment">Equipment</button>
       <button class="pdx-tab" id="tab-cosmetics" type="button" role="tab" aria-selected="false" aria-controls="cosmeticsArea" tabindex="-1" data-main="cosmetics">Cosmetics</button>
-      <button class="pdx-tab" id="tab-loadouts" type="button" role="tab" aria-selected="false" aria-controls="loadoutsArea" tabindex="-1" data-main="loadouts">Loadouts</button>
       <button class="pdx-tab" id="tab-pets" type="button" role="tab" aria-selected="false" aria-controls="petsArea" tabindex="-1" data-main="pets">Pets</button>
     </nav>
 
@@ -94,7 +93,7 @@
       </div>
     </section>
 
-    <!-- EQUIPMENT -->
+    <!-- EQUIPMENT (includes the loadout builder and the suggested pairs) -->
     <section id="equipmentArea" class="paper-panel" role="tabpanel" aria-labelledby="tab-equipment" tabindex="0" hidden>
       <div class="panel-heading">
         <div>
@@ -103,7 +102,55 @@
         </div>
         <p class="panel-heading__meta">Commons max at level 18 · Epics at 27</p>
       </div>
+
+      <div class="eq-guide">
+        <section class="eq-guide__block">
+          <h3>How equipment works</h3>
+          <ul class="extras-list">
+            <li>Each hero has two equipment slots. You can equip two pieces at the same time.</li>
+            <li>Equipment belongs to one hero. A piece made for the Archer Queen cannot go on the Barbarian King.</li>
+            <li>Most pieces change or add to the hero's special ability. The hero uses the ability in battle as usual.</li>
+            <li>Every piece has levels. Each level makes its effect stronger.</li>
+            <li>You upgrade equipment at the Blacksmith with ore. The level cap depends on the rarity of the piece and on your Blacksmith level.</li>
+          </ul>
+        </section>
+        <section class="eq-guide__block">
+          <h3>How to use this tab</h3>
+          <ol class="extras-list extras-list--steps">
+            <li><b>Pick a hero</b> in the row below. The gear list and the planner change to that hero.</li>
+            <li><b>Read a piece</b> before you spend ore. Each card shows the effect, the level range and the ore needed to reach max level.</li>
+            <li><b>Try two pieces</b> in the planner. Choose slot 1 and slot 2 to see both effects side by side.</li>
+            <li><b>Check the suggested pairs</b> lower down. Each pair says which attack it suits.</li>
+            <li><b>Save a loadout</b> with your own name, so you can find the same pair again.</li>
+          </ol>
+        </section>
+        <section class="eq-guide__block">
+          <h3>Words you will see</h3>
+          <dl class="pdx-facts eq-terms">
+            <div><dt>Common</dt><dd>Gear rarity with a lower level cap. Commons reach level 18.</dd></div>
+            <div><dt>Epic</dt><dd>Gear rarity with a longer upgrade path. Epics reach level 27.</dd></div>
+            <div><dt>Max level</dt><dd>The last level a piece can reach. Upgrades after that stop.</dd></div>
+            <div><dt>Loadout</dt><dd>The pair of pieces a hero carries into battle.</dd></div>
+            <div><dt>Ore</dt><dd>Shiny Ore and Glowy Ore are the materials for equipment upgrades.</dd></div>
+            <div><dt>Blacksmith</dt><dd>The building where you upgrade equipment. Its own level limits how far a piece can go.</dd></div>
+            <div><dt>Ability</dt><dd>The special move a hero uses in battle. Equipment can change it.</dd></div>
+          </dl>
+        </section>
+        <section class="eq-guide__block">
+          <h3>Level caps and upgrades</h3>
+          <dl class="pdx-facts">
+            <div><dt>Common</dt><dd>Level 1 to 18 · 17 upgrades</dd></div>
+            <div><dt>Epic</dt><dd>Level 1 to 27 · 26 upgrades</dd></div>
+            <div><dt>Upgrades</dt><dd>One upgrade per level. Cost and time rise with each level.</dd></div>
+          </dl>
+          <p class="pdx-note">Ore totals in the cards are summed from the wiki level tables in <code>equipment-levels.js</code>. They cover level 1 to max and do not include the cost of the first level.</p>
+        </section>
+      </div>
+
       <div id="equipmentContent" class="content-area"></div>
+
+      <!-- Filled by heroes-extras.js: saved loadouts and suggested pairs -->
+      <div id="loadoutsContent" class="content-area"></div>
     </section>
 
     <!-- COSMETICS -->
@@ -124,18 +171,6 @@
       <div id="skinFilters" class="filter-bar" aria-label="Filter cosmetics"></div>
       <p class="pdx-status" id="cosmeticStatus" role="status" aria-live="polite"></p>
       <div id="cosmeticContent" class="content-area" aria-busy="true"></div>
-    </section>
-
-    <!-- LOADOUTS -->
-    <section id="loadoutsArea" class="paper-panel" role="tabpanel" aria-labelledby="tab-loadouts" tabindex="0" hidden>
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">EQUIPMENT</p>
-          <h2>Hero loadouts</h2>
-        </div>
-        <p class="panel-heading__meta">Suggestions · not a tier list</p>
-      </div>
-      <div id="loadoutsContent" class="content-area"></div>
     </section>
 
     <!-- PETS -->
@@ -202,8 +237,8 @@
       location.replace("./armies.html" + location.hash);
     }
   </script>
-  <script src="./assets/js/heroes-extras.js?v=e1657a5c"></script>
-  <script src="./assets/js/heroes.js?v=c9b43661"></script>
+  <script src="./assets/js/heroes-extras.js?v=6083fe49"></script>
+  <script src="./assets/js/heroes.js?v=e198ef33"></script>
   <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
 </body>
 </html>

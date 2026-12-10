@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-12-10 — Quick Find removed; equipment and loadouts are one tab; pet levels
+
+- **Quick Find is gone.** The button, the dialog, the `/` and Ctrl/Cmd+K keys and
+  all their CSS were removed. `assets/js/upgrade.js` now holds only the scroll
+  progress bar and the card tilt. Page transitions stay in `upgrade.css`.
+- **The Loadouts tab is gone too.** Equipment and loadouts were the same
+  subject, so the hero page now has one Equipment tab. It holds the how-to
+  guide, the hero gear, the two-slot planner, your saved loadouts and the
+  suggested pairs. Old `#loadouts/<hero>` links open the Equipment tab.
+- The Equipment tab now opens with four guide blocks: how equipment works, a
+  five-step how-to, a word list (Common, Epic, max level, loadout, ore,
+  Blacksmith, ability) and the level caps: Common 1–18 (17 upgrades), Epic
+  1–27 (26 upgrades), one upgrade per level.
+- Every gear card has more detail. Below the effect it now lists the number of
+  levels and upgrades, the total Shiny Ore and Glowy Ore for all upgrades, and
+  the highest Blacksmith level the piece needs. These totals are summed from
+  the wiki tables in `equipment-levels.js`; the full per-level table is still
+  one tap away.
+- The gear list has a search box and rarity buttons, with a live count, so a
+  hero with many pieces is quicker to read.
+- Each suggested pair now says which attack it suits, e.g. "Queen Walk" or
+  "Hog Rider Raid: fast dive into one compartment". The attack line comes from
+  `assets/data/loadouts.json` and is advice, not a measured result.
+- **Pets have levels.** Each pet card shows its level range, how many upgrades
+  it takes to reach max, that each level is one upgrade, that upgrades cost Dark
+  Elixir, and that the Pet House level gates them. A line under the grid groups
+  the pets by cap: level 15 for the first seven pets and the Angry Jelly, level
+  10 for Phoenix, Spirit Fox, Sneezy and the Greedy Raven. This level data is
+  community data and is labelled unverified.
+- Service worker cache is `pekkadex-v83`.
+
 ## 2026-12-10 — Quick Find, scroll progress, card tilt and page transitions
 
 - **The site had no fast way to jump to a tool.** A new `assets/js/upgrade.js`

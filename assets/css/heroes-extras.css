@@ -214,8 +214,9 @@
   .pet-table td { padding: var(--s-1) 6px; font-size: var(--fs-xs); }
 }
 
-/* Saved loadout manager: same two-slot equipment choices as the Equipment tab. */
-.loadout-manager{margin-bottom:18px}
+/* Saved loadout manager: same two-slot equipment choices as the Equipment tab.
+   It now sits under the gear grid, so it needs its own separation. */
+.loadout-manager{margin:var(--s-6) 0 18px;padding-top:var(--s-4);border-top:var(--line)}
 .loadout-manager__head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
 .loadout-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end;margin:12px 0}
 .loadout-form .pdx-field{margin:0}
@@ -232,3 +233,39 @@
 .pet-tools{display:grid;grid-template-columns:2fr 1fr auto auto;gap:10px;align-items:end;margin:12px 0}
 .pet-tools .pdx-field{margin:0}
 @media(max-width:640px){.pet-tools{grid-template-columns:1fr 1fr}.pet-tools .pdx-field:first-child{grid-column:1/-1}}
+
+/* Equipment tab: the how-to blocks, the filter row and the level facts.
+   The loadout builder and the suggested pairs live here too now. */
+.eq-guide {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-3) 0 var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.eq-guide__block {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: var(--line-thin);
+  border-radius: var(--r-lg);
+  background: var(--c-paper-100);
+}
+.eq-guide__block h3 {
+  margin: 0;
+  color: var(--c-ink);
+  font: 400 var(--fs-md) / 1.2 var(--font-display);
+}
+.eq-terms div { align-items: flex-start; }
+.eq-terms dd { text-align: right; font-weight: 400; }
+.extras-list--steps { padding-left: 20px; }
+.extras-list--steps li::marker { color: var(--c-wood-600); font-weight: 900; }
+
+.eq-tools { display: grid; gap: var(--s-2); margin: var(--s-3) 0 var(--s-2); }
+.eq-rarity { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.eq-card__levels { margin: var(--s-2) 0; }
+.eq-card__levels dt,
+.eq-card__levels dd { font-size: var(--fs-xs); }
+.pet-card__levels { margin: var(--s-1) 0; }
+.pet-card__levels dt,
+.pet-card__levels dd { font-size: var(--fs-xs); }

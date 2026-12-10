@@ -1,16 +1,12 @@
-/* PekkaDex — Quick Find, scroll progress, card tilt and page transitions.
+/* PekkaDex — scroll progress, card tilt and page transitions.
 
-   The wood and gold identity stays. These parts add a dark navy panel with
-   violet and cyan glow, so the tools read as the "futuristic" layer of the
-   site without repainting the pages. */
+   The wood and gold identity stays. These parts add a violet and cyan line,
+   so the tools read as the "futuristic" layer of the site without repainting
+   the pages. There is no Quick Find panel any more. */
 
 :root {
-  --pdq-navy: #120c2e;
-  --pdq-navy-2: #0c0820;
   --pdq-violet: #8b5cf6;
   --pdq-cyan: #7ef0ff;
-  --pdq-ink: #eaf6ff;
-  --pdq-line: rgba(126, 240, 255, .28);
 }
 
 /* --------------------------------------------------------- scroll progress */
@@ -29,188 +25,6 @@
   transform-origin: 0 50%;
   background: linear-gradient(90deg, var(--pdq-violet), var(--pdq-cyan));
   box-shadow: 0 0 10px rgba(126, 240, 255, .65);
-}
-
-/* -------------------------------------------------------------- quick find */
-.pdq-fab {
-  position: fixed;
-  left: 12px;
-  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
-  z-index: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 2px solid rgba(126, 240, 255, .5);
-  border-radius: var(--r-pill, 999px);
-  background: linear-gradient(135deg, #1d1245, var(--pdq-navy) 65%);
-  color: var(--pdq-ink);
-  font: 400 15px/1 var(--font-display);
-  letter-spacing: .02em;
-  cursor: pointer;
-  box-shadow:
-    0 0 0 1px rgba(139, 92, 246, .4),
-    0 6px 18px rgba(18, 12, 46, .5),
-    0 0 22px rgba(139, 92, 246, .35);
-  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-}
-.pdq-fab:hover,
-.pdq-fab:focus-visible {
-  border-color: var(--pdq-cyan);
-  box-shadow:
-    0 0 0 1px rgba(139, 92, 246, .6),
-    0 8px 22px rgba(18, 12, 46, .55),
-    0 0 28px rgba(126, 240, 255, .45);
-}
-.pdq-fab:active { transform: translateY(1px) scale(.99); }
-.pdq-fab__bolt { font-size: 17px; line-height: 1; }
-
-.pdq {
-  width: min(560px, calc(100vw - 24px));
-  max-height: min(72vh, 560px);
-  padding: 0;
-  border: 1px solid var(--pdq-line);
-  border-radius: 18px;
-  background: var(--pdq-navy);
-  color: var(--pdq-ink);
-  overflow: hidden;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, .6),
-    0 0 0 1px rgba(139, 92, 246, .35),
-    0 0 44px rgba(139, 92, 246, .3);
-}
-.pdq::backdrop {
-  background: rgba(8, 5, 20, .62);
-  backdrop-filter: blur(3px);
-}
-.pdq[open] { display: flex; flex-direction: column; }
-
-.pdq__head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 12px 12px 16px;
-  border-bottom: 1px solid rgba(126, 240, 255, .16);
-  background: linear-gradient(180deg, rgba(139, 92, 246, .18), transparent);
-}
-.pdq__bolt { font-size: 18px; line-height: 1; }
-.pdq__input {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid rgba(126, 240, 255, .22);
-  border-radius: 10px;
-  background: var(--pdq-navy-2);
-  color: var(--pdq-ink);
-  font: 400 16px/1.2 var(--font-body);
-}
-.pdq__input::placeholder { color: rgba(234, 246, 255, .5); }
-.pdq__input:focus-visible {
-  outline: 2px solid var(--pdq-cyan);
-  outline-offset: 1px;
-  border-color: var(--pdq-cyan);
-}
-.pdq__close {
-  flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(126, 240, 255, .22);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--pdq-ink);
-  font: 400 16px/1 var(--font-body);
-  cursor: pointer;
-}
-.pdq__close:hover { border-color: var(--pdq-cyan); }
-
-.pdq__body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 10px 8px 12px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(139, 92, 246, .75) transparent;
-}
-.pdq__body::-webkit-scrollbar { width: 8px; }
-.pdq__body::-webkit-scrollbar-track { background: transparent; }
-.pdq__body::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgba(139, 92, 246, .7);
-}
-.pdq__hint {
-  margin: 4px 10px 8px;
-  color: rgba(234, 246, 255, .62);
-  font: 600 11px/1.2 var(--font-body);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.pdq__list { display: grid; gap: 2px; }
-
-.pdq-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  border-left: 2px solid transparent;
-  color: var(--pdq-ink);
-  text-decoration: none;
-}
-.pdq-item:hover,
-.pdq-item:focus-visible,
-.pdq-item.is-active {
-  background: rgba(139, 92, 246, .22);
-  border-left-color: var(--pdq-cyan);
-  outline: none;
-}
-.pdq-item__ico {
-  flex: 0 0 auto;
-  width: 28px;
-  text-align: center;
-  color: var(--pdq-cyan);
-  font-size: 16px;
-}
-.pdq-item__text { display: grid; gap: 2px; min-width: 0; }
-.pdq-item__name {
-  font: 400 15px/1.2 var(--font-display);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.pdq-item__meta {
-  color: rgba(234, 246, 255, .6);
-  font: 400 12px/1.2 var(--font-body);
-}
-.pdq-item__go {
-  margin-left: auto;
-  color: rgba(126, 240, 255, .7);
-  font-size: 13px;
-}
-
-.pdq__foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 8px 16px 12px;
-  border-top: 1px solid rgba(126, 240, 255, .14);
-  color: rgba(234, 246, 255, .55);
-  font: 400 11px/1.4 var(--font-body);
-}
-.pdq__foot kbd {
-  display: inline-block;
-  min-width: 18px;
-  margin-right: 2px;
-  padding: 1px 4px;
-  border: 1px solid rgba(126, 240, 255, .25);
-  border-radius: 4px;
-  background: var(--pdq-navy-2);
-  color: var(--pdq-ink);
-  font: 600 10px/1.4 var(--font-body);
-  text-align: center;
 }
 
 /* --------------------------------------------------------------- card tilt */
@@ -242,17 +56,10 @@
 
 /* ------------------------------------------------------------ reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .pdq-fab { transition: none; }
-  .pdq-fab:active { transform: none; }
   article.pdx-card.pdq-tilt,
   article.lib-card.pdq-tilt,
   article.event-card.pdq-tilt,
   article.pick-card.pdq-tilt { transform: none !important; }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; }
-}
-
-@media (max-width: 420px) {
-  .pdq-fab { padding: 0 13px; font-size: 14px; }
-  .pdq { width: calc(100vw - 16px); max-height: 78vh; }
 }

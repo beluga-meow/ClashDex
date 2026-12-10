@@ -6,8 +6,9 @@
      #heroes                      hero index
      #hero/barbarian-king         hero detail (legacy #barbarian-king works too)
      #hero/barbarian-king/skins   hero detail with a tab open
-     #equipment                   equipment tab (optionally #equipment/<hero>)
-     #loadouts[/hero-id]          suggested equipment pairings (heroes-extras.js)
+     #equipment[/hero-id]         equipment, the loadout planner, saved loadouts,
+                                  suggested pairs and the level details
+     #loadouts[/hero-id]          old link; now opens the equipment tab
      #pets                        Pet House facts and pets (heroes-extras.js)
      #guides[/topic]              supercharge, squads, Blacksmith (heroes-extras.js)
      #cosmetics                   cosmetics (optionally #cosmetics/sceneries)
@@ -34,6 +35,8 @@
     filters: { hero: "all", artOnly: true, favoritesOnly: false },
     loadout: {},
     slotTarget: null,
+    eqQuery: "",
+    eqRarity: "all",
   };
 
   const LOADOUT_KEY = "pdx.equipment.v1";
@@ -164,8 +167,9 @@
       return { main: "cosmetics", cosmetic: parts[1] === "sceneries" ? "sceneries" : "skins" };
     }
     if (parts[0] === "loadouts") {
+      /* Loadouts and equipment are one tab now. Keep old links working. */
       const hero = parts[1] ? findHero(parts[1]) : null;
-      return { main: "loadouts", extra: { hero: hero ? hero.id : null } };
+      return { main: "equipment", eqHero: hero ? hero.id : null };
     }
     if (parts[0] === "pets") return { main: "pets" };
     if (parts[0] === "heroes" || parts[0] === "hero") parts.shift();
@@ -215,8 +219,8 @@
     if (state.main === "heroes") renderHeroes();
     if (state.main === "equipment") renderEquipmentTab();
     if (state.main === "cosmetics") renderCosmetics();
-    if (state.main === "loadouts" || state.main === "pets") {
-      /* heroes-extras.js owns these three panels and fetches their JSON lazily. */
+    if (state.main === "pets") {
+      /* heroes-extras.js owns the pets panel and fetches its JSON lazily. */
       if (window.pdxHeroExtras) window.pdxHeroExtras.render(state.main, state.extra);
     }
   }
@@ -231,7 +235,6 @@
       heroes: "#heroArea",
       equipment: "#equipmentArea",
       cosmetics: "#cosmeticsArea",
-      loadouts: "#loadoutsArea",
       pets: "#petsArea",
     };
     Object.keys(panels).forEach(key => {
@@ -487,10 +490,49 @@
     </details>`;
   }
 
+  /* Ore and Blacksmith facts summed from the wiki level extract. They make
+     the card useful for planning, and they are read from data only. */
+  function levelFacts(item) {
+    const data = window.PDX_EQ_LEVELS && window.PDX_EQ_LEVELS.items
+      ? window.PDX_EQ_LEVELS.items[item.name]
+      : null;
+    const rows = data && Array.isArray(data.rows) ? data.rows : [];
+    const columns = data && Array.isArray(data.columns) ? data.columns : [];
+    if (!rows.length) return "";
+    const toNumber = value => {
+      const n = Number(String(value == null ? "" : value).replace(/,/g, ""));
+      return Number.isFinite(n) ? n : null;
+    };
+    const total = name => {
+      const i = columns.indexOf(name);
+      if (i < 0) return null;
+      let sum = null;
+      rows.forEach(row => { const n = toNumber(row[i]); if (n != null) sum = (sum || 0) + n; });
+      return sum;
+    };
+    const highest = name => {
+      const i = columns.indexOf(name);
+      if (i < 0) return null;
+      let top = null;
+      rows.forEach(row => { const n = toNumber(row[i]); if (n != null && (top == null || n > top)) top = n; });
+      return top;
+    };
+    const fmt = n => Number(n).toLocaleString("en-GB");
+    const shiny = total("Shiny Ore");
+    const glowy = total("Glowy Ore");
+    const smith = highest("Blacksmith Level Required");
+    const parts = [];
+    parts.push(`<div><dt>Levels</dt><dd>1 to ${esc(item.maxLevel)} · ${Number(item.maxLevel) - 1} upgrades</dd></div>`);
+    if (shiny != null) parts.push(`<div><dt>Shiny Ore, all upgrades</dt><dd>${fmt(shiny)}</dd></div>`);
+    if (glowy != null) parts.push(`<div><dt>Glowy Ore, all upgrades</dt><dd>${fmt(glowy)}</dd></div>`);
+    if (smith != null) parts.push(`<div><dt>Blacksmith level needed</dt><dd>up to ${esc(smith)}</dd></div>`);
+    return `<dl class="pdx-facts eq-card__levels">${parts.join("")}</dl>`;
+  }
+
   function equipmentCard(item, hero) {
     const picked = (state.loadout[hero.id] || []).includes(item.id);
     const full = (state.loadout[hero.id] || []).length >= 2 && !picked;
-    return `<article class="pdx-card eq-card" data-rarity="${esc(item.rarity)}">
+    return `<article class="pdx-card eq-card" data-rarity="${esc(item.rarity)}" data-eq-name="${esc(item.name.toLowerCase())}">
       <span class="pdx-card__media eq-card__media">
         ${artMarkup(item.art, `${item.name} icon`, 240, 180)}
       </span>
@@ -499,6 +541,7 @@
         <h3 class="pdx-card__title">${esc(item.name)}</h3>
         <p class="pdx-note">${esc(item.effect.text)}</p>
         <p class="pdx-card__meta">Lv 1–${esc(item.maxLevel)} · ${esc(hero.name)} · ${esc(item.verification || "wiki-checked")}</p>
+        ${levelFacts(item)}
         ${levelTable(item)}
         <button class="pdx-btn ${picked ? "" : "pdx-btn--wood"}" type="button"
           data-pick="${esc(item.id)}" data-pick-hero="${esc(hero.id)}"
@@ -648,20 +691,38 @@
     reload: () => { state.loadout = readSavedLoadout(); applyRoute(); }
   };
 
+  function eqFilter(list) {
+    const needle = state.eqQuery.trim().toLowerCase();
+    return list.filter(item => {
+      if (state.eqRarity !== "all" && item.rarity !== state.eqRarity) return false;
+      if (!needle) return true;
+      return `${item.name} ${item.effect.text} ${item.rarity}`.toLowerCase().includes(needle);
+    });
+  }
+
+  function renderEqGrid(hero) {
+    const grid = $("#eqGrid");
+    if (!grid) return;
+    /* Every piece is listed, with a labelled silhouette when the art is not on
+       file yet, so a hero's full gear list is always readable. */
+    const gear = equipmentFor(hero.id);
+    const shown = eqFilter(gear);
+    grid.innerHTML = shown.length
+      ? shown.map(item => equipmentCard(item, hero)).join("")
+      : `<div class="pdx-empty"><b>No piece matches that filter</b>
+          <p class="pdx-note">Try a shorter search, choose “All rarities”, or pick another hero.</p></div>`;
+    const count = $("#eqCount");
+    if (count) count.textContent = `${shown.length} of ${gear.length} pieces shown.`;
+    paintLoadout(hero.id);
+  }
+
   function renderEquipmentTab() {
     document.title = "Hero Equipment — PekkaDex Heroes";
     const hero = heroById(state.eqHero) || state.data.heroes[0];
     if (!hero) return;
     state.eqHero = hero.id;
     const heroGear = equipmentFor(hero.id);
-    const gearWithArt = heroGear.filter(item => item.art);
-    const gearWithoutArt = heroGear.filter(item => !item.art);
-    const comingSoonBlock = gearWithoutArt.length
-      ? `<details class="coming-soon">
-           <summary>More coming soon (${gearWithoutArt.length})</summary>
-           <ul class="coming-soon__list">${gearWithoutArt.map(item => `<li>${esc(item.name)}</li>`).join("")}</ul>
-         </details>`
-      : "";
+    const rarities = Array.from(new Set(heroGear.map(item => item.rarity))).sort();
     $("#equipmentContent").innerHTML = `
       <div class="hero-picker" role="group" aria-label="Choose a hero">
         ${state.data.heroes.map(entry => `
@@ -672,9 +733,21 @@
           </button>`).join("")}
       </div>
       ${plannerMarkup(hero)}
-      <div class="eq-grid">${gearWithArt.map(item => equipmentCard(item, hero)).join("")}</div>
-      ${comingSoonBlock}`;
-    paintLoadout(hero.id);
+      <div class="eq-tools">
+        <label class="pdx-field">
+          <span>Search ${esc(hero.name)} gear</span>
+          <input class="pdx-input" id="eqSearch" type="search" value="${esc(state.eqQuery)}"
+            placeholder="Name, effect or rarity" autocomplete="off" maxlength="50">
+        </label>
+        <div class="eq-rarity" role="group" aria-label="Filter by rarity">
+          <button class="hero-chip" type="button" data-eq-rarity="all" aria-pressed="${state.eqRarity === "all"}">All rarities</button>
+          ${rarities.map(rarity => `<button class="hero-chip" type="button" data-eq-rarity="${esc(rarity)}" aria-pressed="${state.eqRarity === rarity}">${esc(rarity)}</button>`).join("")}
+        </div>
+      </div>
+      <p class="pdx-status" id="eqCount" role="status" aria-live="polite"></p>
+      <div class="eq-grid" id="eqGrid"></div>`;
+    renderEqGrid(hero);
+    if (window.pdxHeroExtras) window.pdxHeroExtras.render("loadouts", { hero: hero.id });
   }
 
   /* ------------------------------------------------------------- cosmetics */
@@ -1008,7 +1081,18 @@
       }
 
       const eqHero = target.closest("[data-eq-hero]");
-      if (eqHero) { state.slotTarget = null; go("equipment/" + eqHero.dataset.eqHero); return; }
+      if (eqHero) { state.slotTarget = null; state.eqQuery = ""; state.eqRarity = "all"; go("equipment/" + eqHero.dataset.eqHero); return; }
+
+      const eqRarity = target.closest("[data-eq-rarity]");
+      if (eqRarity) {
+        state.eqRarity = eqRarity.dataset.eqRarity;
+        $$("[data-eq-rarity]").forEach(button => {
+          button.setAttribute("aria-pressed", String(button.dataset.eqRarity === state.eqRarity));
+        });
+        const hero = heroById(state.eqHero) || state.data.heroes[0];
+        if (hero) renderEqGrid(hero);
+        return;
+      }
 
       const eqSlot = target.closest("[data-eq-slot]");
       if (eqSlot) {
@@ -1083,6 +1167,15 @@
       if (input.id === "heroSearch") {
         state.heroQuery = input.value;
         renderHeroIndexOnly();
+        return;
+      }
+      if (input.id === "eqSearch") {
+        state.eqQuery = input.value;
+        const pos = input.selectionStart;
+        const hero = heroById(state.eqHero) || state.data.heroes[0];
+        if (hero) renderEqGrid(hero);
+        const again = $("#eqSearch");
+        if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (_) {} }
         return;
       }
       if (input.id !== "filterQuery") return;

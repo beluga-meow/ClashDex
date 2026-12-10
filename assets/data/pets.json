@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "verifiedOn": "2026-12-03",
-  "note": "Pet House facts and the L.A.S.S.I stat line come from the material supplied by the site owner. Detailed per-pet stats, special abilities and recommended hero pairings below are compiled from a community pet guide and are marked unverified until checked against the game.",
+  "note": "Pet House facts and the L.A.S.S.I stat line come from the material supplied by the site owner. Detailed per-pet stats, special abilities and recommended hero pairings below are compiled from a community pet guide and are marked unverified until checked against the game. Pet max levels and the number of upgrades below come from community pet guides and are marked unverified.",
   "petHouse": {
     "unlock": "Town Hall 14",
     "maxLevelByTh": [
@@ -111,7 +111,16 @@
     "verification": "owner-supplied",
     "lastChecked": "2026-12-03",
     "source": "Site owner and community pet guide",
-    "sourceUrl": null
+    "sourceUrl": null,
+    "levels": {
+      "max": 15,
+      "upgradesToMax": 14,
+      "upgradesPerLevel": 1,
+      "resource": "Dark Elixir",
+      "gatedBy": "Pet House level",
+      "verified": false,
+      "source": "Community pet guides, December 2026"
+    }
   },
   "pets": [
     {
@@ -136,7 +145,16 @@
       "verification": "owner-supplied",
       "lastChecked": "2026-12-03",
       "source": "Site owner and community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 15,
+        "upgradesToMax": 14,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     },
     {
       "id": "electro-owl",
@@ -162,7 +180,16 @@
       "verification": "community",
       "lastChecked": "2026-12-03",
       "source": "Community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 15,
+        "upgradesToMax": 14,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     },
     {
       "id": "mighty-yak",
@@ -188,7 +215,16 @@
       "verification": "community",
       "lastChecked": "2026-12-03",
       "source": "Community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 15,
+        "upgradesToMax": 14,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     },
     {
       "id": "unicorn",
@@ -214,7 +250,16 @@
       "verification": "community",
       "lastChecked": "2026-12-03",
       "source": "Community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 15,
+        "upgradesToMax": 14,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     },
     {
       "id": "frosty",
@@ -240,7 +285,16 @@
       "verification": "community",
       "lastChecked": "2026-12-03",
       "source": "Community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 15,
+        "upgradesToMax": 14,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     },
     {
       "id": "diggy",
@@ -266,7 +320,16 @@
       "verification": "community",
       "lastChecked": "2026-12-03",
       "source": "Community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 15,
+        "upgradesToMax": 14,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     },
     {
       "id": "poison-lizard",
@@ -289,7 +352,16 @@
       "verification": "community",
       "lastChecked": "2026-12-03",
       "source": "Community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 15,
+        "upgradesToMax": 14,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     },
     {
       "id": "phoenix",
@@ -317,7 +389,16 @@
       "verification": "community",
       "lastChecked": "2026-12-03",
       "source": "Community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 10,
+        "upgradesToMax": 9,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     },
     {
       "id": "spirit-fox",
@@ -344,7 +425,16 @@
       "verification": "community",
       "lastChecked": "2026-12-03",
       "source": "Community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 10,
+        "upgradesToMax": 9,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     },
     {
       "id": "angry-jelly",
@@ -370,7 +460,16 @@
       "verification": "community",
       "lastChecked": "2026-12-03",
       "source": "Community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 15,
+        "upgradesToMax": 14,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     },
     {
       "id": "sneezy",
@@ -396,7 +495,16 @@
       "verification": "community",
       "lastChecked": "2026-12-03",
       "source": "Community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 10,
+        "upgradesToMax": 9,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     },
     {
       "id": "greedy-raven",
@@ -424,7 +532,16 @@
       "verification": "community",
       "lastChecked": "2026-12-03",
       "source": "Community pet guide",
-      "sourceUrl": null
+      "sourceUrl": null,
+      "levels": {
+        "max": 10,
+        "upgradesToMax": 9,
+        "upgradesPerLevel": 1,
+        "resource": "Dark Elixir",
+        "gatedBy": "Pet House level",
+        "verified": false,
+        "source": "Community pet guides, December 2026"
+      }
     }
   ],
   "pairings": {
