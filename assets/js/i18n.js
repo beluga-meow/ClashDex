@@ -746,7 +746,7 @@
     "PekkaDex is an unofficial fan project. Clash of Clans and its trademarks belong to Supercell.\n      The Clash of Clans Wiki is a Fandom community wiki and is not affiliated with PekkaDex.":
       "Hindi opisyal na fan project ang PekkaDex. Pag-aari ng Supercell ang Clash of Clans at ang mga trademark nito. Community wiki ng Fandom ang Clash of Clans Wiki at hindi ito kaakibat ng PekkaDex.",
     "PEKKADEX · SOURCES & LICENSES": "PEKKADEX · MGA PINAGMULAN AT LISENSYA",
-    "Attribution": "Attribution",
+    "Attribution": "Pagbibigay ng kredito",
     "Licenses": "Mga Lisensya",
     "Sources consulted": "Mga pinagmulan na tiningnan",
     "Image policy": "Patakaran sa larawan",
@@ -803,6 +803,8 @@
     "Heroes, troops, spells…": "Mga hero, tropa, spell…",
     "e.g. dragon, tank, wall": "hal. dragon, tank, pader",
     "e.g. queen, lavaloon, pet house, squad": "hal. queen, lavaloon, pet house, squad",
+    "e.g. queen, war, poster": "hal. queen, war, poster",
+    "Name, category or effect": "Pangalan, kategorya o effect",
     "e.g. Archer Queen to level 60": "hal. Archer Queen hanggang level 60",
     "Name or clan": "Pangalan o clan",
   };
@@ -824,6 +826,7 @@
     [/^Accessed (.+)\. Source links open the exact wiki page used for that dataset\.$/, m => `Na-access ${m[1]}. Binubuksan ng source link ang eksaktong wiki page na ginamit para sa dataset na iyon.`],
     [/^(\d+) datasets tracked · (\d+) source pages · updated (.+)\.$/, m => `${m[1]} dataset ang naka-track · ${m[2]} source page · na-update ${m[3]}.`],
     [/^(.+) · (\d+) records$/, m => `${m[1]} · ${m[2]} record`],
+    [/^Creator: (.+) · Town Hall: all levels$/, m => `Tagalikha: ${m[1]} · Town Hall: lahat ng level`],
     [/^Creator: (.+) · Town Hall: (.+)$/, m => `Tagalikha: ${m[1]} · Town Hall: ${m[2]}`],
     [/^(\d+) categories shown\.$/, m => `${m[1]} kategorya ang nakalabas.`],
     [/^(\d+) of (\d+) categories shown\.$/, m => `${m[1]} sa ${m[2]} kategorya ang nakalabas.`],
