@@ -973,6 +973,160 @@
     "No verified layouts on file yet.": "Wala pang verified na layout sa file.",
     "Browse community sources for this district, then submit a verified layout with a genuine Supercell copy link.":
       "Tingnan ang community source para sa district na ito, tapos magsumite ng verified na layout na may tunay na copy link ng Supercell.",
+
+    /* ---------- heroes: merged Equipment tab ---------- */
+    "HERO GEAR": "GAMIT NG HERO",
+    "Hero Equipment": "Kagamitan ng Hero",
+    "Commons max at level 18 · Epics at 27": "Hanggang level 18 ang Common · level 27 ang Epic",
+    "How equipment works": "Paano gumagana ang kagamitan",
+    "Each hero has two equipment slots. You can equip two pieces at the same time.":
+      "May dalawang slot ng kagamitan ang bawat hero. Puwedeng magsuot ng dalawang piraso nang sabay.",
+    "Equipment belongs to one hero. A piece made for the Archer Queen cannot go on the Barbarian King.":
+      "Para sa isang hero lang ang bawat kagamitan. Ang piraso para sa Archer Queen ay hindi mailalagay sa Barbarian King.",
+    "Most pieces change or add to the hero's special ability. The hero uses the ability in battle as usual.":
+      "Karamihan sa mga piraso ay nagbabago o nagdadagdag sa espesyal na kakayahan ng hero. Ginagamit pa rin ng hero ang kakayahan sa laban.",
+    "Every piece has levels. Each level makes its effect stronger.":
+      "May level ang bawat piraso. Bawat level ay pinapalakas ang epekto.",
+    "You upgrade equipment at the Blacksmith with ore. The level cap depends on the rarity of the piece and on your Blacksmith level.":
+      "Ina-upgrade ang kagamitan sa Blacksmith gamit ang ore. Ang pinakamataas na level ay depende sa rarity ng piraso at sa level ng Blacksmith mo.",
+    "How to use this tab": "Paano gamitin ang tab na ito",
+    "Pick a hero": "Pumili ng hero",
+    "in the row below. The gear list and the planner change to that hero.":
+      "sa hilera sa ibaba. Nagbabago ang listahan ng gamit at ang planner para sa hero na iyon.",
+    "Read a piece": "Basahin ang piraso",
+    "before you spend ore. Each card shows the effect, the level range and the ore needed to reach max level.":
+      "bago gumastos ng ore. Ipinapakita ng bawat card ang epekto, ang saklaw ng level at ang ore na kailangan para umabot sa pinakamataas na level.",
+    "Try two pieces": "Subukan ang dalawang piraso",
+    "in the planner. Choose slot 1 and slot 2 to see both effects side by side.":
+      "sa planner. Piliin ang slot 1 at slot 2 para makita ang dalawang epekto nang magkatabi.",
+    "Check the suggested pairs": "Tingnan ang mga mungkahing pares",
+    "lower down. Each pair says which attack it suits.":
+      "sa ibaba. Sinasabi ng bawat pares kung aling atake ito bagay.",
+    "Save a loadout": "I-save ang loadout",
+    "with your own name, so you can find the same pair again.":
+      "gamit ang sariling pangalan, para mahanap muli ang parehong pares.",
+    "Words you will see": "Mga salitang makikita mo",
+    "Gear rarity with a lower level cap. Commons reach level 18.":
+      "Rarity ng gamit na mas mababa ang level cap. Umaabot sa level 18 ang Common.",
+    "Gear rarity with a longer upgrade path. Epics reach level 27.":
+      "Rarity ng gamit na mas mahaba ang upgrade. Umaabot sa level 27 ang Epic.",
+    "Max level": "Pinakamataas na level",
+    "The last level a piece can reach. Upgrades after that stop.":
+      "Ang huling level na maaabot ng piraso. Titigil ang upgrade pagkatapos nito.",
+    "Loadout": "Loadout",
+    "The pair of pieces a hero carries into battle.":
+      "Ang pares ng piraso na dala ng hero sa laban.",
+    "Ore": "Ore",
+    "Shiny Ore and Glowy Ore are the materials for equipment upgrades.":
+      "Ang Shiny Ore at Glowy Ore ang materyal para sa upgrade ng kagamitan.",
+    "Blacksmith": "Blacksmith",
+    "The building where you upgrade equipment. Its own level limits how far a piece can go.":
+      "Ang gusali kung saan ina-upgrade ang kagamitan. Ang level nito ang naglilimita kung hanggang saan aabot ang piraso.",
+    "The special move a hero uses in battle. Equipment can change it.":
+      "Ang espesyal na galaw ng hero sa laban. Puwedeng baguhin ito ng kagamitan.",
+    "Level caps and upgrades": "Mga level cap at upgrade",
+    "Level 1 to 18 · 17 upgrades": "Level 1 hanggang 18 · 17 upgrade",
+    "Level 1 to 27 · 26 upgrades": "Level 1 hanggang 27 · 26 upgrade",
+    "One upgrade per level. Cost and time rise with each level.":
+      "Isang upgrade kada level. Tumataas ang gastos at oras sa bawat level.",
+    "Ore totals in the cards are summed from the wiki level tables in":
+      "Ang kabuuang ore sa mga card ay pinagsama mula sa level table ng wiki sa",
+    ". They cover level 1 to max and do not include the cost of the first level.":
+      ". Saklaw nito ang level 1 hanggang max at hindi kasama ang gastos ng unang level.",
+    "All rarities": "Lahat ng rarity",
+    "No piece matches that filter": "Walang piraso na tugma sa filter na iyon",
+    "Try a shorter search, choose “All rarities”, or pick another hero.":
+      "Maghanap ng mas maikling salita, piliin ang “Lahat ng rarity”, o pumili ng ibang hero.",
+    "Loadout planner": "Planner ng loadout",
+    "Empty slot": "Walang laman",
+    "Choose a compatible piece.": "Pumili ng bagay na piraso.",
+    "Choose equipment": "Pumili ng kagamitan",
+    "Replace": "Palitan",
+    "Remove": "Alisin",
+    "Nothing picked yet": "Wala pang napili",
+    "Add one or two pieces to see their effects listed together.":
+      "Magdagdag ng isa o dalawang piraso para makita ang mga epekto nang magkasama.",
+    "Both effects belong to the same hero. Effect wording is an archive summary, not a damage formula. Your choice is saved on this device.":
+      "Iisang hero ang may-ari ng dalawang epekto. Buod lang ng archive ang salita ng epekto, hindi damage formula. Naka-save sa device na ito ang pinili mo.",
+    "Cancel": "Kanselahin",
+    "In the loadout": "Nasa loadout",
+    "Add to loadout": "Idagdag sa loadout",
+    "Levels": "Mga level",
+    "Shiny Ore, all upgrades": "Shiny Ore, lahat ng upgrade",
+    "Glowy Ore, all upgrades": "Glowy Ore, lahat ng upgrade",
+    "Blacksmith level needed": "Kailangang level ng Blacksmith",
+    "The per-level table for this piece is not in the wiki extract yet, so only its level range is shown.":
+      "Wala pa sa wiki extract ang level table ng pirasong ito, kaya level range lang ang nakalabas.",
+    "Source:": "Pinagmulan:",
+    "A dash means the level costs no ore of that type.":
+      "Ang gitling ay nangangahulugang walang ore ng ganitong uri ang level.",
+
+    /* ---------- heroes: saved loadouts and suggested pairs ---------- */
+    "MY LOADOUTS": "AKING MGA LOADOUT",
+    "Build and save a two-slot loadout": "Gumawa at mag-save ng loadout na may dalawang slot",
+    "Saved in this browser. It uses the same two slots as the planner above.":
+      "Naka-save sa browser na ito. Gamit nito ang parehong dalawang slot ng planner sa itaas.",
+    "Loadout name": "Pangalan ng loadout",
+    "Save loadout": "I-save ang loadout",
+    "Save changes": "I-save ang pagbabago",
+    "Clear form": "I-clear ang form",
+    "No saved loadouts yet": "Wala pang naka-save na loadout",
+    "Build one with the two slots above. Saved loadouts stay in this browser.":
+      "Gumawa gamit ang dalawang slot sa itaas. Nananatili sa browser na ito ang mga naka-save na loadout.",
+    "Favorite": "Paborito",
+    "★ Favorited": "★ Paborito",
+    "☆ Favorite": "☆ Paborito",
+    "Use this loadout": "Gamitin ang loadout na ito",
+    "Duplicate": "Kopyahin",
+    "Suggestion": "Mungkahi",
+    "Best attack:": "Pinakabagay na atake:",
+    "Best for:": "Bagay para sa:",
+    "Read the attack guide": "Basahin ang gabay sa atake",
+    "Community note": "Tala ng komunidad",
+    "No suggested loadouts for that hero yet": "Wala pang mungkahing loadout para sa hero na iyon",
+    "The loadout file has no suggestions for this hero.":
+      "Walang mungkahi sa loadout file para sa hero na ito.",
+    "Pick a hero to see suggested two-piece pairs. These are opinions about what a pair is good for, not a tier list, and they use only the equipment that has an entry in this archive.":
+      "Pumili ng hero para makita ang mga mungkahing pares. Opinyon lang ang mga ito tungkol sa kung saan bagay ang pares, hindi tier list, at gamit lang nito ang kagamitan na may entry sa archive.",
+    "Give the loadout a name.": "Bigyan ng pangalan ang loadout.",
+    "Choose a hero.": "Pumili ng hero.",
+    "Choose equipment for both slots.": "Pumili ng kagamitan para sa dalawang slot.",
+    "Each slot needs a different piece of equipment.":
+      "Kailangan ng magkaibang piraso sa bawat slot.",
+    "That equipment is not compatible with the chosen hero.":
+      "Hindi bagay sa napiling hero ang kagamitang iyon.",
+    "That loadout no longer exists.": "Wala na ang loadout na iyon.",
+    "Loadout saved.": "Naka-save ang loadout.",
+    "Loadout updated.": "Na-update ang loadout.",
+    "Editing a saved loadout.": "Ini-edit ang naka-save na loadout.",
+    "Loadout deleted.": "Naalis ang loadout.",
+    "Loadout duplicated.": "Nakopya ang loadout.",
+    "That piece was in the other slot, so it was cleared there.":
+      "Nasa kabilang slot ang pirasong iyon, kaya inalis doon.",
+    "This tab could not load": "Hindi nag-load ang tab na ito",
+    "The loadout data did not answer. Check your connection and retry.":
+      "Walang sagot ang datos ng loadout. Tingnan ang koneksyon at subukan muli.",
+    "The pet data did not answer. Check your connection and retry.":
+      "Walang sagot ang datos ng alaga. Tingnan ang koneksyon at subukan muli.",
+    "Try again": "Subukan muli",
+
+    /* ---------- heroes: pet levels ---------- */
+    "Upgrades to max": "Upgrade hanggang max",
+    "Upgrades per level": "Upgrade kada level",
+    "Upgrade cost": "Gastos sa upgrade",
+    "Needs": "Kailangan",
+    "Pet House level": "level ng Pet House",
+    "Level data is community data and is not checked against the game. Only one pet can upgrade in the Pet House at a time.":
+      "Datos ng komunidad ang mga level at hindi ito nasuri sa laro. Isang alaga lang ang pwedeng i-upgrade sa Pet House nang sabay.",
+    "☆ Save pet": "☆ I-save ang alaga",
+    "★ Saved": "★ Naka-save",
+    "One at a time": "Isa-isa lang",
+    "Instant finish": "Agad na tapos",
+    "Speed up": "Pabilisin",
+    "Pets added per Town Hall": "Mga alagang idinagdag kada Town Hall",
+    "Heroes only": "Para sa hero lang",
+    "Stats, special abilities and recommended hero pairings below are compiled from a community pet guide and are marked unverified. L.A.S.S.I's original stat line is owner-supplied. Nothing here is presented as an official game value.":
+      "Ang stats, espesyal na kakayahan at mungkahing hero sa ibaba ay pinagsama mula sa gabay ng komunidad at may markang hindi pa nasuri. Ang orihinal na stat line ni L.A.S.S.I ay mula sa may-ari ng site. Walang ipinapakita dito bilang opisyal na halaga ng laro.",
   };
 
   const PLACEHOLDERS = {
@@ -992,6 +1146,8 @@
     "e.g. Archer Queen to level 60": "hal. Archer Queen hanggang level 60",
     "Name or clan": "Pangalan o clan",
     "Queen Walk, LavaLoon, heroes…": "Queen Walk, LavaLoon, hero…",
+    "Name, effect or rarity": "Pangalan, epekto o rarity",
+    "e.g. Queen Charge War": "hal. Queen Charge War",
   };
 
   /* Strings that carry a number or a date cannot sit in the dictionary as one
@@ -1058,6 +1214,26 @@
     [/^Linked (.+) \((.+)\)\.$/, m => `Naka-link ang ${m[1]} (${m[2]}).`],
     [/^Rank ([\d,]+)$/, m => `Ranggo ${m[1]}`],
     [/^([\d,]+) trophies$/, m => `${m[1]} trophy`],
+
+    /* Equipment tab and pet levels: these lines carry a name or a number. */
+    [/^Search (.+) gear$/, m => `Maghanap ng gamit ng ${m[1]}`],
+    [/^(\d+) of (\d+) pieces shown\.$/, m => `${m[1]} sa ${m[2]} piraso ang nakalabas.`],
+    [/^Choose two pieces for (.+)\. The panel shows both effects together; it does not add their numbers, because the game's exact stacking is not published here\.$/,
+      m => `Pumili ng dalawang piraso para sa ${m[1]}. Ipinapakita ng panel ang dalawang epekto nang magkasama; hindi nito pinagsasama ang numero, dahil wala sa archive ang eksaktong stacking sa laro.`],
+    [/^(.+) · (\d+) of 2 pieces$/, m => `${m[1]} · ${m[2]} sa 2 piraso`],
+    [/^Choose slot (\d+) equipment$/, m => `Pumili ng kagamitan para sa slot ${m[1]}`],
+    [/^(Common|Epic) · Lv 1–(\d+)( · in the other slot)?$/, m => `${m[1]} · Lv 1–${m[2]}${m[3] ? " · nasa kabilang slot" : ""}`],
+    [/^Lv 1–(\d+) · (.+) · (.+)$/, m => `Lv 1–${m[1]} · ${m[2]} · ${({ "wiki-checked": "sinuri sa wiki", "community": "komunidad", "owner-supplied": "mula sa may-ari" })[m[3]] || m[3]}`],
+    [/^1 to (\d+) · (\d+) upgrades$/, m => `1 hanggang ${m[1]} · ${m[2]} upgrade`],
+    [/^1 to (\d+)$/, m => `1 hanggang ${m[1]}`],
+    [/^up to (\d+)$/, m => `hanggang ${m[1]}`],
+    [/^DPS, boosts & ore per level \((\d+) levels\)$/, m => `DPS, boost at ore kada level (${m[1]} level)`],
+    [/^Suggested pairs for (.+)$/, m => `Mga mungkahing pares para sa ${m[1]}`],
+    [/^Pet (\d+) · (.+) · Max level (\d+)$/, m => `Alaga ${m[1]} · ${m[2]} · Pinakamataas na level ${m[3]}`],
+    [/^Level caps: level (\d+) for (.+); level (\d+) for (.+)\.$/, m => `Mga level cap: level ${m[1]} para sa ${m[2]}; level ${m[3]} para sa ${m[4]}.`],
+    [/^(.+) · community guide$/, m => `${({ "community": "komunidad", "owner-supplied": "mula sa may-ari" })[m[1]] || m[1]} · gabay ng komunidad`],
+    [/^Suggestions, not a tier list\. (.+)$/, m => `Mga mungkahi, hindi tier list. ${m[1]}`],
+    [/^The Pet House unlocks at (.+)\. (.+)$/, m => `Nag-a-unlock ang Pet House sa ${m[1]}. ${m[2]}`],
   ];
 
   function fromPattern(key) {

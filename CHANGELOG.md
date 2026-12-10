@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-10 — Filipino text for the Equipment tab and the pet levels
+
+- **The new Equipment and Pets text stayed English with the Filipino switch on.**
+  `assets/js/i18n.js` now covers the four guide blocks (how equipment works,
+  the five steps, the word list and the level caps), the tab labels, the search
+  and rarity buttons, the planner, the saved loadouts and the suggested pairs.
+- Numbered lines are translated with patterns, so the numbers stay as they are:
+  "6 of 6 pieces shown", "Lv 1–18 · Barbarian King · wiki-checked",
+  "1 to 18 · 17 upgrades", "up to 7", "DPS, boosts & ore per level (18 levels)".
+- Pet cards now translate the level labels and values ("Mga level", "Upgrade
+  hanggang max", "Upgrade kada level", "Gastos sa upgrade", "level ng Pet
+  House"), the "Max level" line in the card meta and the level-cap sentence
+  under the grid.
+- Game names, item names, hero names and the advice sentences that come from
+  the JSON files stay in English, the same as the rest of the data text.
+- Service worker cache is `pekkadex-v84`.
+- Data unchanged.
+
 ## 2026-12-10 — Quick Find removed; equipment and loadouts are one tab; pet levels
 
 - **Quick Find is gone.** The button, the dialog, the `/` and Ctrl/Cmd+K keys and

@@ -383,7 +383,7 @@
       <div class="pdx-grid pet-grid">${cards || `<div class="pdx-empty"><b>No pet matches those filters</b><p class="pdx-note">Try a shorter search, another hero, or clear the filters.</p></div>`}</div>
       <p class="pdx-note">${esc(petCapsLine())}</p>
       <h3 class="extras-subhead">Which pet for which hero</h3>
-      <p class="pdx-note">Suggestions, not a tier list. ${esc(pets.pairings?.note || "")}</p>
+      <p class="pdx-note">${esc(pets.pairings?.note || "Suggestions, not a tier list.")}</p>
       <div class="pdx-grid pairing-grid">${pairings}</div>
       <p class="extras-flag"><span class="pdx-note">Community advice</span> <span>Pairing suggestions are opinions, not official game rules.</span></p>`;
   }
