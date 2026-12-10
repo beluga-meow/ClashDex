@@ -43,6 +43,7 @@
     "Install": "I-install",
     "Welcome to PekkaDex — your kingdom companion.": "Maligayang pagdating sa PekkaDex — ang kasama mo sa kaharian.",
     "Search a player →": "Maghanap ng player →",
+    "Search a player": "Maghanap ng player",
     "Browse base layouts": "Tingnan ang mga layout ng base",
     "Fan-made & free": "Fan-made at libre",
     "Upgrade tracker": "Tracker ng upgrade",
