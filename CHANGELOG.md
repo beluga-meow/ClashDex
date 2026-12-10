@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10 — Page text switches to Filipino
+
+- **Only the menu and headings changed language.** A new `assets/js/i18n.js`
+  now swaps the visible text on the main pages: home, bases, armies, heroes,
+  compare and planner.
+- It matches whole text nodes, so links and bold words keep their markup. It
+  also watches for text that pages draw later, such as the Compare table.
+- Game names, player tags and numbers are not in the dictionary, so they stay
+  as the game shows them.
+- Service worker cache is `pekkadex-v72`.
+- Data unchanged.
+
 ## 2026-12-10 — Language switch changes the words
 
 - **The switch only changed the flag and the code.** It now translates the
