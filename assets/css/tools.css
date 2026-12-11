@@ -363,3 +363,34 @@
   .tool-actions .pdx-btn { flex: 1 1 100%; }
   .tool-tracker-bar .pdx-field { max-width: none; }
 }
+
+/* Your Town Hall line on the tools page */
+.tools-th {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: var(--s-3) 0 0;
+  padding: var(--s-3) var(--s-4);
+  border: 2px solid var(--c-wood-300);
+  border-radius: var(--r-md);
+  background: var(--c-paper, #fff8e6);
+}
+.tools-th b {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+.tools-th__text { flex: 1 1 200px; font-size: var(--fs-sm); opacity: .8; }
+.tools-th__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tools-th .pdx-btn { padding: 6px 12px; font-size: var(--fs-sm); }
+
+@media (max-width: 560px) {
+  .tools-th { flex-direction: column; align-items: flex-start; }
+  .tools-th__text { flex: none; }
+  .tools-th__actions { flex: none; width: 100%; }
+}

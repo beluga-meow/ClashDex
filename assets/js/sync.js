@@ -13,6 +13,13 @@
     "pdx.planner.v1",
     "pdx.academy.th",
     "pdx.wishlist",
+    /* Loadouts, gear picks, saved guides and pets, and the Town Hall choice.
+       Losing these on a new phone was the reason they were added. */
+    "pdx.equipment.v1",
+    "pdx.loadouts.v1",
+    "pdx.guideFavorites",
+    "pdx.petFavorites",
+    "pdx.th",
   ]);
 
   const DEBOUNCE_MS = 1500;

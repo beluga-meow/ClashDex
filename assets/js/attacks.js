@@ -183,7 +183,13 @@
     sec.dataset.pdxAttacks = "1";
 
     const available = n => ARMIES.filter(a => n >= a.minTh && n <= a.maxTh);
+    /* Start on the Town Hall saved by the header picker, so the picks on the
+       home page match the rest of the site. 15 stays the fallback. */
     let th = 15;
+    try {
+      const saved = Number(window.localStorage.getItem("pdx.th"));
+      if (Number.isInteger(saved) && saved >= 1 && saved <= 19) th = saved;
+    } catch (_) { /* storage can be blocked */ }
     let armyId = "";
     let trait = "balanced";
 

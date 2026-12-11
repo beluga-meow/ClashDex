@@ -340,10 +340,31 @@
                 </li>`).join("")}
             </ul>
           </section>`).join("")}
+        ${thBlock()}
         ${languageBlock()}
       </div>`;
     document.body.appendChild(drawer);
     return drawer;
+  }
+
+  /* The small header chip is hidden on a phone, so the drawer carries a Town
+     Hall entry that opens the same picker. */
+  function thBlock() {
+    let th = "";
+    try { th = localStorage.getItem("pdx.th") || ""; } catch (_) { th = ""; }
+    if (!/^(1[0-9]|[1-9])$/.test(th)) th = "";
+    return `
+      <section class="pdx-drawer__group">
+        <h3 class="pdx-drawer__group-title" data-i18n="Your Town Hall">Your Town Hall</h3>
+        <ul class="pdx-drawer__list">
+          <li>
+            <button class="pdx-drawer__link" type="button" data-th-open>
+              ${icon("gear")}
+              <span><span data-i18n="Town Hall">Town Hall</span><small>${th ? "TH " + th : "Set your level"}</small></span>
+            </button>
+          </li>
+        </ul>
+      </section>`;
   }
 
   /* The language choice sits in the drawer too, so it is reachable on a phone
@@ -455,6 +476,13 @@
       if (!(target instanceof Element)) return;
       if (target.closest("[data-drawer-open]")) { openDrawer(target.closest("[data-drawer-open]")); return; }
       if (target.closest("[data-drawer-close]")) { closeDrawer(); return; }
+      const thOpen = target.closest("[data-th-open]");
+      if (thOpen) {
+        const trigger = thOpen;
+        closeDrawer();
+        setTimeout(() => { if (window.PDXTh) window.PDXTh.open(trigger); }, 0);
+        return;
+      }
       if (drawer && !drawer.hidden && target === drawer) { closeDrawer(); return; }
       const lang = target.closest("[data-lang]");
       if (lang && window.PDXLang) {
@@ -670,13 +698,24 @@
 (() => {
   "use strict";
   const KEY = "pdx.th";
-  const ASKED = "pdx.th.asked";
+  const HALLS = Array.from({ length: 19 }, (_, index) => index + 1);
 
   function getTh() { try { return localStorage.getItem(KEY) || ""; } catch (_) { return ""; } }
+
+  /* An empty value clears the choice, which puts every library back on
+     "All levels". A value outside 1–19 is ignored rather than saved. */
   function setTh(value) {
-    try { localStorage.setItem(KEY, String(value)); } catch (_) {}
+    const n = Number(value);
+    const clean = Number.isInteger(n) && n >= 1 && n <= 19 ? String(n) : "";
+    try {
+      if (clean) localStorage.setItem(KEY, clean);
+      else localStorage.removeItem(KEY);
+    } catch (_) { /* storage can be blocked */ }
     updateChip();
-    document.dispatchEvent(new CustomEvent("pdx:th", { detail: { th: value } }));
+    paintSheet();
+    const label = document.querySelector('#pdxDrawer [data-th-open] small');
+    if (label) label.textContent = clean ? "TH " + clean : "Set your level";
+    document.dispatchEvent(new CustomEvent("pdx:th", { detail: { th: clean } }));
   }
 
   function updateChip() {
@@ -684,38 +723,101 @@
     if (!btn) return;
     const th = getTh();
     btn.textContent = th ? "TH " + th : "Set TH";
+    btn.setAttribute("aria-label", th ? `Town Hall ${th}. Change your Town Hall level.` : "Set your Town Hall level");
+    btn.classList.toggle("is-set", !!th);
   }
 
-  function openPicker() {
+  let sheet = null;
+  let opener = null;
+
+  function buildSheet() {
+    const wrap = document.createElement("div");
+    wrap.className = "pdx-sheet pdx-thsheet";
+    wrap.hidden = true;
+    wrap.innerHTML = `
+      <button class="pdx-sheet__scrim" type="button" data-th-close aria-label="Close the Town Hall picker"></button>
+      <div class="pdx-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="thPickerTitle" tabindex="-1">
+        <div class="pdx-sheet__bar">
+          <strong id="thPickerTitle">Your Town Hall</strong>
+          <button class="pdx-btn pdx-btn--wood pdx-btn--icon" type="button" data-th-close aria-label="Close the Town Hall picker">×</button>
+        </div>
+        <div class="pdx-sheet__body">
+          <p class="pdx-note">The Base Library, Army Library and planner use this level. PekkaDex keeps the choice on this device, and in your account when you sign in.</p>
+          <div class="pdx-thgrid" role="group" aria-label="Town Hall level">
+            ${HALLS.map(n => `<button class="pdx-thgrid__btn" type="button" data-th-pick="${n}" aria-pressed="false" aria-label="Town Hall ${n}"><b>${n}</b><small>TH</small></button>`).join("")}
+          </div>
+          <div class="pdx-thgrid__foot">
+            <button class="pdx-btn pdx-btn--wood" type="button" data-th-clear>Show all levels</button>
+            <button class="pdx-btn" type="button" data-th-close>Done</button>
+          </div>
+        </div>
+      </div>`;
+    wrap.addEventListener("click", event => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("[data-th-close]")) { closePicker(); return; }
+      if (target.closest("[data-th-clear]")) { setTh(""); return; }
+      const pick = target.closest("[data-th-pick]");
+      if (pick) setTh(pick.dataset.thPick);
+    });
+    wrap.addEventListener("keydown", event => {
+      if (event.key === "Escape") { closePicker(); return; }
+      if (event.key !== "Tab") return;
+      const items = Array.from(wrap.querySelectorAll("button")).filter(node => node.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+    document.body.appendChild(wrap);
+    return wrap;
+  }
+
+  function paintSheet() {
+    if (!sheet) return;
     const current = getTh();
-    const choice = window.prompt("What's your Town Hall level? (1-19)", current || "");
-    if (choice === null) return;
-    const n = Number(String(choice).trim());
-    if (!Number.isInteger(n) || n < 1 || n > 19) { alert("Please enter a number from 1 to 19."); return; }
-    setTh(n);
+    sheet.querySelectorAll("[data-th-pick]").forEach(btn => {
+      const on = btn.dataset.thPick === current;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
   }
 
-  function maybePrompt() {
-    let th = "";
-    let asked = false;
-    try { th = localStorage.getItem(KEY) || ""; asked = localStorage.getItem(ASKED) === "1"; } catch (_) {}
-    if (!th && !asked) {
-      try { localStorage.setItem(ASKED, "1"); } catch (_) {}
-      // delay so page renders
-      setTimeout(() => {
-        const choice = window.prompt("Welcome, Chief! What's your Town Hall level? (1-19)", "");
-        if (choice === null) return;
-        const n = Number(String(choice).trim());
-        if (Number.isInteger(n) && n >= 1 && n <= 19) setTh(n);
-      }, 600);
-    }
+  function openPicker(trigger) {
+    sheet = sheet || buildSheet();
+    sheet.hidden = false;
+    opener = trigger || document.activeElement;
+    document.body.style.overflow = "hidden";
+    paintSheet();
+    const target = sheet.querySelector('[data-th-pick][aria-pressed="true"]') || sheet.querySelector("[data-th-pick]");
+    if (target) target.focus({ preventScroll: true });
   }
+
+  function closePicker() {
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    document.body.style.overflow = "";
+    if (opener && typeof opener.focus === "function") opener.focus({ preventScroll: true });
+    opener = null;
+  }
+
+  /* The public hook other scripts use to open the picker from their own
+     "change Town Hall" button. */
+  window.PDXTh = { get: getTh, set: setTh, open: openPicker };
 
   function boot() {
     updateChip();
     const btn = document.getElementById("thChip");
-    if (btn) btn.addEventListener("click", openPicker);
-    maybePrompt();
+    if (btn) btn.addEventListener("click", () => openPicker(btn));
+    /* Signing in pulls pdx.th from the account; the chip and any open list
+       should follow it without a reload. */
+    document.addEventListener("pdx:synced", event => {
+      const keys = (event.detail && event.detail.keys) || [];
+      if (!keys.includes(KEY)) return;
+      updateChip();
+      document.dispatchEvent(new CustomEvent("pdx:th", { detail: { th: getTh() } }));
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });

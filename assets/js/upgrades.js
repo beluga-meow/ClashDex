@@ -1190,3 +1190,38 @@ document.addEventListener("pdx:synced", (event) => {
     window.location.reload();
   }
 });
+
+/* ---- Your Town Hall on the tools page ----
+   The tools use your own numbers, so the saved Town Hall cannot fill a table.
+   It does label the plan and link to the Base and Army libraries already
+   filtered to that level. */
+(() => {
+  "use strict";
+  const host = document.getElementById("thPlan");
+  if (!host) return;
+
+  const getTh = () => { try { return localStorage.getItem("pdx.th") || ""; } catch (_) { return ""; } };
+
+  function paint() {
+    const th = /^(1[0-9]|[1-9])$/.test(getTh()) ? getTh() : "";
+    host.hidden = false;
+    host.innerHTML = th
+      ? `<b>Town Hall ${th}</b>
+         <span class="tools-th__text">Bases and armies open at this level.</span>
+         <span class="tools-th__actions">
+           <a class="pdx-btn pdx-btn--wood" href="./bases.html?th=${th}">TH ${th} bases</a>
+           <a class="pdx-btn pdx-btn--wood" href="./armies.html?th=${th}">TH ${th} armies</a>
+           <button class="pdx-btn" type="button" data-th-open>Change</button>
+         </span>`
+      : `<b>No Town Hall set</b>
+         <span class="tools-th__text">Pick your level and the libraries open filtered.</span>
+         <span class="tools-th__actions"><button class="pdx-btn" type="button" data-th-open>Set Town Hall</button></span>`;
+  }
+
+  host.addEventListener("click", event => {
+    const button = event.target.closest("[data-th-open]");
+    if (button && window.PDXTh) window.PDXTh.open(button);
+  });
+  document.addEventListener("pdx:th", paint);
+  paint();
+})();

@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-11 — A real Town Hall picker, and saved loadouts on your account
+
+- **The Town Hall chip opens a picker.** The old `window.prompt` was replaced by
+  a sheet with all 19 levels. The choice is saved in `pdx.th`, the chip shows
+  `TH 13`, and "Show all levels" clears it. The picker is keyboard-usable, closes
+  with Escape, and the first-visit prompt is gone. The header chip is hidden
+  on a phone, so the menu gets a "Your Town Hall" entry that opens the same
+  picker.
+- **The choice filters the site.** The Base Library, the Army Library and the
+  Builder Base Library read `pdx.th` when they load (they already did) and now
+  also react at once to a new pick, without a reload. The home page attack picks
+  and the planner start on the saved level instead of TH15.
+- The Village Tools page shows "Town Hall 13" with links to the bases and armies
+  for that level and a Change button. The tools still use your own numbers; the
+  Town Hall only labels the plan and links the libraries.
+- **Loadouts, gear picks, saved guides, saved pets and the Town Hall choice now
+  sync.** They were missing from the `user_state` allow-list in
+  `assets/js/sync.js`, so a new phone lost them even when signed in. The chip
+  also updates when the account state arrives.
+- Filipino text covers the picker, the tools line and the new link labels.
+- Service worker cache is `pekkadex-v87`.
+- Data unchanged.
+
 ## 2026-12-10 — Pet cost table total row
 
 - **The pet cost table now ends with a total.** A last row, "Total to level 15"

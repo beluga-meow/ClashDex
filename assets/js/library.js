@@ -645,6 +645,18 @@
       if (summary) summary.remove();
       render();
 
+      /* A Town Hall picked in the header sheet should filter this list at once,
+         without a reload. Builder Base stops at 10, so a higher Home Village
+         level leaves the Builder Base list showing all of its halls. */
+      document.addEventListener("pdx:th", event => {
+        const value = String((event.detail && event.detail.th) || "");
+        const valid = /^(1[0-9]|[1-9])$/.test(value) && !(isBuilder && Number(value) > 10);
+        state.th = valid ? value : "";
+        renderThs();
+        render();
+        writeUrl();
+      });
+
       root.addEventListener("click", event => {
         const th = event.target.closest("[data-th]");
         if (th) {
