@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10 — Pet cost table total row
+
+- **The pet cost table now ends with a total.** A last row, "Total to level 15"
+  (or 10), adds up the Dark Elixir and the upgrade time of every row above it,
+  so the full cost to reach max level is one line. It is worked out from the
+  same `pet-levels.json` rows, not stored as a separate number.
+- The note under the table says the total is the sum of the rows and that the
+  data is community data, not checked in the game.
+- Filipino text covers the total row and the note.
+- Service worker cache is `pekkadex-v86`.
+- Data unchanged.
+
 ## 2026-12-10 — Pet upgrade cost and time per level
 
 - **Pet cards now show what each level costs.** Every pet has a closed line,

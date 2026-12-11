@@ -268,13 +268,33 @@
       return;
     }
     const rows = entry.rows.map(row => `<tr><td>${esc(row[0])}</td><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join("");
+    /* The total is the sum of the rows above, not a separate number. */
+    const number = value => Number(String(value == null ? "" : value).replace(/[^\d]/g, "")) || 0;
+    const hours = value => {
+      const text = String(value == null ? "" : value);
+      const days = text.match(/(\d+)\s*d/i);
+      const rest = text.match(/(\d+)\s*h/i);
+      return (days ? Number(days[1]) * 24 : 0) + (rest ? Number(rest[1]) : 0);
+    };
+    const totalCost = entry.rows.reduce((sum, row) => sum + number(row[1]), 0);
+    const totalHours = entry.rows.reduce((sum, row) => sum + hours(row[2]), 0);
+    const totalDays = Math.floor(totalHours / 24);
+    const totalRest = totalHours % 24;
+    const totalTime = totalDays
+      ? `${totalDays}d${totalRest ? " " + totalRest + "h" : ""}`
+      : `${totalRest}h`;
     body.innerHTML = `<div class="tool-table-wrap">
         <table class="pet-costs__table">
           <thead><tr><th scope="col">Level</th><th scope="col">Dark Elixir</th><th scope="col">Time</th></tr></thead>
           <tbody>${rows}</tbody>
+          <tfoot><tr class="pet-costs__total">
+            <th scope="row">Total to level ${esc(entry.maxLevel)}</th>
+            <td>${esc(totalCost.toLocaleString("en-GB"))}</td>
+            <td>${esc(totalTime)}</td>
+          </tr></tfoot>
         </table>
       </div>
-      <p class="pdx-note">Level 1 unlocks the pet and costs nothing. Community data, not checked in the game.</p>`;
+      <p class="pdx-note">Level 1 unlocks the pet and costs nothing. The total is the sum of the rows above. Community data, not checked in the game.</p>`;
   }
 
   async function renderPets() {

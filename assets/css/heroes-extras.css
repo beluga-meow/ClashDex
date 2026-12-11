@@ -309,3 +309,11 @@
 .pet-costs__table th:nth-child(2),
 .pet-costs__table th:nth-child(3) { text-align: right; }
 .pet-costs__table tbody tr:last-child td { border-bottom: 0; }
+.pet-costs__total th,
+.pet-costs__total td {
+  padding-top: 6px;
+  border-top: 2px solid var(--c-wood-500);
+  border-bottom: 0;
+  color: var(--c-ink);
+  font-weight: 900;
+}
