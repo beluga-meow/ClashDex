@@ -40,6 +40,8 @@
     petsQuery: "",
     petsHero: "all",
     petsFavoritesOnly: false,
+    petCosts: null,
+    petCostsPending: null,
   };
 
   const HERO_ORDER = ["barbarian-king", "archer-queen", "grand-warden", "royal-champion", "minion-prince", "dragon-duke"];
@@ -239,6 +241,42 @@
   }
 
   /* ----------------------------------------------------------------- pets */
+  /* Per-level Dark Elixir cost and time lives in its own file. It is fetched
+     only when a pet card's cost block is opened, so the first paint of the
+     Pets tab stays light on a phone. */
+  function loadPetCosts() {
+    if (state.petCosts) return Promise.resolve(state.petCosts);
+    if (!state.petCostsPending) {
+      state.petCostsPending = fetchJSON("./assets/data/pet-levels.json")
+        .then(data => { state.petCosts = data; return data; })
+        .catch(() => null);
+    }
+    return state.petCostsPending;
+  }
+
+  async function paintPetCosts(box) {
+    if (!box || box.dataset.loaded) return;
+    box.dataset.loaded = "1";
+    const body = box.querySelector("[data-pet-costs-body]");
+    if (!body) return;
+    const data = await loadPetCosts();
+    const petId = box.dataset.petCosts;
+    const entry = data && data.items ? data.items[petId] : null;
+    if (!entry || !Array.isArray(entry.rows) || !entry.rows.length) {
+      box.dataset.loaded = "";
+      body.innerHTML = `<p class="pdx-note">The cost table did not load. Check your connection and open this again.</p>`;
+      return;
+    }
+    const rows = entry.rows.map(row => `<tr><td>${esc(row[0])}</td><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join("");
+    body.innerHTML = `<div class="tool-table-wrap">
+        <table class="pet-costs__table">
+          <thead><tr><th scope="col">Level</th><th scope="col">Dark Elixir</th><th scope="col">Time</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <p class="pdx-note">Level 1 unlocks the pet and costs nothing. Community data, not checked in the game.</p>`;
+  }
+
   async function renderPets() {
     const node = panel("pets");
     if (!node) return;
@@ -342,6 +380,12 @@
                  ${statLine("Needs", pet.levels.gatedBy)}
                </dl>
                <p class="pdx-note">Level data is community data and is not checked against the game. Only one pet can upgrade in the Pet House at a time.</p>`
+            : ""}
+          ${pet.levels && pet.levels.max
+            ? `<details class="pet-costs" data-pet-costs="${esc(pet.id)}">
+                 <summary>Dark Elixir cost and time, level 2 to ${esc(pet.levels.max)}</summary>
+                 <div class="pet-costs__body" data-pet-costs-body><p class="pdx-note">Loading the cost table…</p></div>
+               </details>`
             : ""}
           ${Array.isArray(pet.recommendedHeroes) && pet.recommendedHeroes.length
             ? `<p class="pet-card__rec"><b>Recommended for:</b> ${pet.recommendedHeroes.map(heroName).map(esc).join(", ")}</p>`
@@ -612,6 +656,15 @@
         const next = `#equipment/${state.hero}`;
         if (location.hash === next) renderLoadouts(state.hero);
         else location.hash = next;
+        return;
+      }
+
+      const costSummary = target.closest("[data-pet-costs] summary");
+      if (costSummary) {
+        /* The details opens after the click, so read its state on the next
+           task and fill the table only the first time. */
+        const box = costSummary.parentElement;
+        if (box) window.setTimeout(() => { if (box.open) paintPetCosts(box); }, 0);
         return;
       }
 

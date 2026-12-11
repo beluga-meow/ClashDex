@@ -1120,6 +1120,12 @@
       "Datos ng komunidad ang mga level at hindi ito nasuri sa laro. Isang alaga lang ang pwedeng i-upgrade sa Pet House nang sabay.",
     "☆ Save pet": "☆ I-save ang alaga",
     "★ Saved": "★ Naka-save",
+    "Time": "Oras",
+    "Loading the cost table…": "Naglo-load ang cost table…",
+    "The cost table did not load. Check your connection and open this again.":
+      "Hindi nag-load ang cost table. Tingnan ang koneksyon at buksan muli.",
+    "Level 1 unlocks the pet and costs nothing. Community data, not checked in the game.":
+      "Walang gastos ang level 1 dahil ito ang unlock level ng alaga. Datos ng komunidad, hindi nasuri sa laro.",
     "One at a time": "Isa-isa lang",
     "Instant finish": "Agad na tapos",
     "Speed up": "Pabilisin",
@@ -1234,6 +1240,7 @@
     [/^(.+) · community guide$/, m => `${({ "community": "komunidad", "owner-supplied": "mula sa may-ari" })[m[1]] || m[1]} · gabay ng komunidad`],
     [/^Suggestions, not a tier list\. (.+)$/, m => `Mga mungkahi, hindi tier list. ${m[1]}`],
     [/^The Pet House unlocks at (.+)\. (.+)$/, m => `Nag-a-unlock ang Pet House sa ${m[1]}. ${m[2]}`],
+    [/^Dark Elixir cost and time, level 2 to (\d+)$/, m => `Dark Elixir na gastos at oras, level 2 hanggang ${m[1]}`],
   ];
 
   function fromPattern(key) {

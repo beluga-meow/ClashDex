@@ -269,3 +269,43 @@
 .pet-card__levels { margin: var(--s-1) 0; }
 .pet-card__levels dt,
 .pet-card__levels dd { font-size: var(--fs-xs); }
+
+/* Pet cards: the per-level cost block. It is closed by default and only its
+   summary is drawn, so a phone paints one short line per pet. */
+.pet-costs {
+  margin: var(--s-1) 0;
+  padding-top: var(--s-2);
+  border-top: 2px dashed var(--c-paper-300);
+}
+.pet-costs summary {
+  cursor: pointer;
+  color: var(--c-ink);
+  font-size: var(--fs-sm);
+  font-weight: 900;
+}
+.pet-costs summary:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.pet-costs__body { margin-top: var(--s-2); }
+.pet-costs__table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--c-ink);
+  font-size: var(--fs-xs);
+}
+.pet-costs__table th {
+  color: var(--c-ink-2);
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.pet-costs__table th,
+.pet-costs__table td {
+  padding: 4px 6px;
+  border-bottom: 1px dashed var(--c-paper-300);
+  white-space: nowrap;
+}
+.pet-costs__table td:nth-child(2),
+.pet-costs__table td:nth-child(3),
+.pet-costs__table th:nth-child(2),
+.pet-costs__table th:nth-child(3) { text-align: right; }
+.pet-costs__table tbody tr:last-child td { border-bottom: 0; }

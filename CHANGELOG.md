@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-10 — Pet upgrade cost and time per level
+
+- **Pet cards now show what each level costs.** Every pet has a closed line,
+  "Dark Elixir cost and time, level 2 to 15" (10 for the pets that stop there).
+  Opening it shows a table with the level, the Dark Elixir cost and the upgrade
+  time.
+- The numbers come from `assets/data/pet-levels.json`, built by the new
+  `tools/fetch-pet-levels.py` from the community pet pages on cocwiki.com. They
+  are marked as community data, like the pet levels above them, and are not
+  checked in the game.
+- The table is fetched only when a pet's line is opened, and only that card is
+  drawn. The Pets tab still paints 12 short cards on a phone, with no extra
+  request and no extra table until you ask for one.
+- Filipino text covers the line, the table headings and both notes.
+- Service worker cache is `pekkadex-v85`.
+- Data: new `pet-levels.json` (12 pets, 148 level rows), listed in
+  `data-manifest.json`.
+
 ## 2026-12-10 — Filipino text for the Equipment tab and the pet levels
 
 - **The new Equipment and Pets text stayed English with the Filipino switch on.**
