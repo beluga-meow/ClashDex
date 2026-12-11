@@ -125,3 +125,16 @@
   .battle-del{grid-area:del;align-self:center}
   .tag-form .pdx-btn{width:100%}
 }
+
+/* Player tools strip — links the profile to the new village tools. */
+.profile-tools{margin-top:14px}
+.profile-tools__head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 16px;margin-bottom:10px}
+.profile-tools__head .block-title{margin:0}
+.profile-tools__collection{margin:0;padding:4px 10px;border:2px solid var(--c-paper-300);border-radius:999px;background:var(--c-paper-50);font-size:12.5px;font-weight:800;color:var(--c-ink-2)}
+.profile-tools__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.profile-tool{display:grid;gap:3px;padding:12px;border:3px solid var(--c-paper-300);border-radius:14px;background:var(--c-paper-50);color:var(--c-ink);text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.profile-tool:hover{border-color:var(--c-gold-500);transform:translateY(-2px)}
+.profile-tool:focus-visible{outline:var(--focus);outline-offset:2px}
+.profile-tool b{font:400 17px/1.2 var(--font-display);color:var(--c-wood-700)}
+.profile-tool span{font-size:12.5px;line-height:1.45;color:var(--c-ink-2)}
+@media (prefers-reduced-motion:reduce){.profile-tool{transition:none}}

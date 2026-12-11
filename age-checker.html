@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17202b">
+  <meta name="description" content="PekkaDex Account Age Checker — look up a player or clan and see the age evidence that can be proven, with a shareable result card.">
+  <title>Account Age Checker — PekkaDex</title>
+  <link rel="canonical" href="https://beluga-meow.github.io/ClashDex/age-checker.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PekkaDex">
+  <meta property="og:title" content="Account Age Checker — PekkaDex">
+  <meta property="og:description" content="Check a player or clan and see an honest account age answer, with the method and confidence shown.">
+  <meta property="og:url" content="https://beluga-meow.github.io/ClashDex/age-checker.html">
+  <meta property="og:image" content="https://beluga-meow.github.io/ClashDex/assets/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
+  <link rel="stylesheet" href="./assets/css/components.css?v=85333c73">
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=70d536bc">
+  <link rel="stylesheet" href="./assets/css/hub.css?v=1a523ece">
+  <link rel="stylesheet" href="./assets/css/motion.css?v=bb5a80fc">
+  <script src="./assets/js/media.js?v=603ecc81" defer></script>
+</head>
+<body class="hub-page" data-page="age">
+  <a class="pdx-skip" href="#main">Skip to content</a>
+  <header class="site-header" data-chrome-header>
+    <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
+  </header>
+  <script src="./assets/js/chrome.js?v=57df079a"></script>
+  <script src="./assets/js/i18n.js?v=44d62bd6"></script>
+
+  <main class="hub-shell" id="main">
+    <section class="hub-hero">
+      <p class="eyebrow">HOW OLD IS THE VILLAGE?</p>
+      <h1>Account Age Checker</h1>
+      <p>Look up a player or a clan. Supercell does not publish an account creation date or a clan founding date, so PekkaDex shows the live facts and only the age evidence it can prove. It never prints a made-up date.</p>
+      <span class="hub-stamp">No reliable date? It says so.</span>
+    </section>
+
+    <section class="hub-panel" aria-labelledby="ageTitle">
+      <h2 id="ageTitle">Check a tag</h2>
+      <div class="hub-chips" role="group" aria-label="Player or clan">
+        <button class="hub-chip" type="button" data-age-mode="player" aria-pressed="true">Player</button>
+        <button class="hub-chip" type="button" data-age-mode="clan" aria-pressed="false">Clan</button>
+      </div>
+      <form class="hub-form" id="ageForm" novalidate>
+        <label class="pdx-field" for="ageTag">
+          <span id="ageLabel">Player tag</span>
+          <input class="pdx-input" id="ageTag" type="text" maxlength="15" placeholder="#2PP8YQ" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        </label>
+        <button class="pdx-btn" type="submit" id="ageGo">Check</button>
+      </form>
+      <p class="hub-status" id="ageStatus" role="status" aria-live="polite"></p>
+      <div id="ageEmpty"></div>
+    </section>
+
+    <div id="ageResult" hidden>
+      <section class="hub-panel">
+        <div class="hub-row" id="ageHead" style="align-items:flex-start"></div>
+        <div id="ageFacts" style="margin-top:12px"></div>
+        <div class="age-answer" id="ageAnswer"></div>
+      </section>
+
+      <section class="hub-panel age-conf" id="ageEvidence" aria-labelledby="evidenceTitle">
+        <h3 id="evidenceTitle" style="margin-top:0">Add evidence</h3>
+      </section>
+
+      <section class="hub-panel" aria-labelledby="ageCardTitle">
+        <div class="hub-head">
+          <div>
+            <h2 id="ageCardTitle">Result card</h2>
+            <p class="hub-meta">A PNG you can download or share</p>
+          </div>
+          <span class="hub-badge">1080 × 1350</span>
+        </div>
+        <div class="studio-canvas-wrap">
+          <canvas id="ageCanvas" width="1080" height="1350" aria-label="Account age result card preview"></canvas>
+        </div>
+        <div class="hub-row" style="margin-top:10px">
+          <button class="pdx-btn" type="button" id="ageDownload" disabled>⬇ Download PNG</button>
+          <button class="pdx-btn pdx-btn--ghost" type="button" id="ageShare" disabled>↗ Share</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="hub-panel" aria-labelledby="methodTitle">
+      <h2 id="methodTitle">How the answer is made</h2>
+      <dl class="hub-facts" style="margin-top:10px">
+        <div><dt>Creation date</dt><dd>Not published by the official Clash of Clans API. A player object has no creation field, and a clan object has no founding field.</dd></div>
+        <div><dt>First seen</dt><dd>On the first check, PekkaDex records the date it saw the tag. That proves the account existed on that date. It may be older.</dd></div>
+        <div><dt>Your date</dt><dd>If you remember the start month, you can type it. The answer then says "Self-reported" and never claims Supercell verified it.</dd></div>
+        <div><dt>Confidence</dt><dd>No evidence, First seen here, or Self-reported. There is no third-party guess and no invented estimate.</dd></div>
+      </dl>
+      <p class="hub-note">Sources: the <a href="https://developer.clashofclans.com/" target="_blank" rel="noopener noreferrer">official Clash of Clans API documentation ↗</a> for the fields that exist, and Supercell's
+        <a href="https://supercell.com/en/fan-content-policy/" target="_blank" rel="noopener noreferrer">Fan Content Policy ↗</a>. PekkaDex is an unofficial fan project.</p>
+    </section>
+
+    <footer class="hub-foot">
+      <a href="./index.html">← Return to PekkaDex</a>
+      <a href="./analysis.html">Village Analysis</a>
+      <a href="./collection.html">Collection</a>
+      <a href="./card-studio.html">Card Studio</a>
+      <span>PEKKADEX · ACCOUNT AGE</span>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
+  <script src="./assets/js/supabase-config.js?v=49cead41"></script>
+  <script src="./assets/js/sync.js?v=705b3fa9"></script>
+  <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
+  <script src="./assets/js/coc-client.js?v=e370cfa2"></script>
+  <script src="./assets/js/card-studio.js?v=29b65c25"></script>
+  <script src="./assets/js/age.js?v=574e1864"></script>
+  <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
+</body>
+</html>

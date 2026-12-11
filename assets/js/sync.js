@@ -20,6 +20,12 @@
     "pdx.guideFavorites",
     "pdx.petFavorites",
     "pdx.th",
+    /* Collection ticks, manual upgrade tracking, Card Studio settings and the
+       age evidence dates. All private, all owner-only in user_state. */
+    "pdx.collection.v1",
+    "pdx.analysis.v1",
+    "pdx.cards.v1",
+    "pdx.age.v1",
   ]);
 
   const DEBOUNCE_MS = 1500;

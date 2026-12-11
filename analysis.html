@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17202b">
+  <meta name="description" content="PekkaDex Village Analysis — live Home Village and Builder Base progression, category percentages, upgrade priorities, manual tracking and clan war totals.">
+  <title>Village Analysis — PekkaDex</title>
+  <link rel="canonical" href="https://beluga-meow.github.io/ClashDex/analysis.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PekkaDex">
+  <meta property="og:title" content="Village Analysis — PekkaDex">
+  <meta property="og:description" content="See your live village progress by category, find upgrade priorities and track what the API cannot see.">
+  <meta property="og:url" content="https://beluga-meow.github.io/ClashDex/analysis.html">
+  <meta property="og:image" content="https://beluga-meow.github.io/ClashDex/assets/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
+  <link rel="stylesheet" href="./assets/css/components.css?v=85333c73">
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=70d536bc">
+  <link rel="stylesheet" href="./assets/css/hub.css?v=1a523ece">
+  <link rel="stylesheet" href="./assets/css/motion.css?v=bb5a80fc">
+  <script src="./assets/js/media.js?v=603ecc81" defer></script>
+</head>
+<body class="hub-page" data-page="analysis">
+  <a class="pdx-skip" href="#main">Skip to content</a>
+  <header class="site-header" data-chrome-header>
+    <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
+  </header>
+  <script src="./assets/js/chrome.js?v=57df079a"></script>
+  <script src="./assets/js/i18n.js?v=44d62bd6"></script>
+
+  <main class="hub-shell" id="main">
+    <section class="hub-hero">
+      <p class="eyebrow">READ YOUR VILLAGE</p>
+      <h1>Village Analysis</h1>
+      <p>Load a player tag. PekkaDex reads the official Clash of Clans API, counts every troop, hero, spell, pet and piece of gear against its Town Hall maximum, and shows the categories, the gaps and the next upgrades. Buildings, walls, traps and the rest of Builder Base are tracked by you, because the API does not send their levels.</p>
+      <span class="hub-stamp">API data and your notes are marked separately</span>
+    </section>
+
+    <section class="hub-panel" aria-labelledby="analysisTitle">
+      <h2 id="analysisTitle">Load a village</h2>
+      <form class="hub-form" id="analysisForm" novalidate>
+        <label class="pdx-field" for="analysisTag">
+          <span>Player tag</span>
+          <input class="pdx-input" id="analysisTag" type="text" maxlength="15" placeholder="#2PP8YQ" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        </label>
+        <button class="pdx-btn" type="submit" id="analysisGo">Analyse</button>
+      </form>
+      <p class="hub-status" id="analysisStatus" role="status" aria-live="polite"></p>
+      <div id="analysisEmpty" hidden></div>
+    </section>
+
+    <div id="analysisResult" hidden>
+      <section class="hub-panel">
+        <div class="analysis-summary" id="villageHead"></div>
+      </section>
+
+      <nav class="analysis-tabs" role="tablist" aria-label="Village Analysis sections">
+        <button type="button" role="tab" data-atab="home" aria-selected="true" aria-controls="tabHome" tabindex="0">Home Village</button>
+        <button type="button" role="tab" data-atab="builder" aria-selected="false" aria-controls="tabBuilder" tabindex="-1">Builder Base</button>
+        <button type="button" role="tab" data-atab="progress" aria-selected="false" aria-controls="tabProgress" tabindex="-1">Progress</button>
+        <button type="button" role="tab" data-atab="war" aria-selected="false" aria-controls="tabWar" tabindex="-1">War &amp; CWL</button>
+      </nav>
+
+      <!-- HOME VILLAGE -->
+      <section id="tabHome" role="tabpanel" aria-label="Home Village">
+        <section class="hub-panel">
+          <div class="hub-head">
+            <div>
+              <h2>Home Village progression</h2>
+              <p class="hub-meta">Each card counts the levels the API reports against the max for this Town Hall.</p>
+            </div>
+            <span class="hub-badge hub-badge--api">Official API</span>
+          </div>
+
+          <div class="hub-filters">
+            <label class="pdx-field" for="itemSearch">
+              <span>Search items</span>
+              <input class="pdx-input" id="itemSearch" type="search" placeholder="Name, for example queen" autocomplete="off">
+            </label>
+            <label class="pdx-field" for="itemFilter">
+              <span>Show</span>
+              <select class="pdx-select" id="itemFilter">
+                <option value="all">All items</option>
+                <option value="maxed">Maxed only</option>
+                <option value="unmaxed">Not maxed only</option>
+              </select>
+            </label>
+            <label class="pdx-field" for="itemSort">
+              <span>Sort</span>
+              <select class="pdx-select" id="itemSort">
+                <option value="category">Category order</option>
+                <option value="remaining">Most levels left</option>
+                <option value="level">Highest level</option>
+                <option value="name">Name A to Z</option>
+              </select>
+            </label>
+          </div>
+          <p class="hub-meta" id="itemCount" role="status" aria-live="polite"></p>
+
+          <div id="homeCats"></div>
+        </section>
+
+        <section class="hub-panel" aria-labelledby="homeManualTitle">
+          <div class="hub-head">
+            <div>
+              <h2 id="homeManualTitle">Buildings, defenses, walls and traps</h2>
+              <p class="hub-meta">The API does not send building levels, so these rows are yours.</p>
+            </div>
+            <span class="hub-badge hub-badge--manual">Your notes</span>
+          </div>
+          <p class="hub-note">Add a building with its level, max level and how many copies you own. PekkaDex multiplies by the quantity, so walls and defenses count correctly. Nothing is filled in for you. Squads are army compositions, not upgradeable items, so they are not counted.</p>
+          <form class="manual-form" id="homeManualForm" novalidate>
+            <label class="pdx-field" for="homeManualName">
+              <span>Item</span>
+              <input class="pdx-input" id="homeManualName" list="homeBuildingNames" type="text" maxlength="40" placeholder="e.g. Cannon" autocomplete="off">
+              <datalist id="homeBuildingNames"></datalist>
+            </label>
+            <label class="pdx-field" for="homeManualCategory">
+              <span>Category</span>
+              <select class="pdx-select" id="homeManualCategory">
+                <option value="Defenses">Defenses</option>
+                <option value="Walls">Walls</option>
+                <option value="Traps">Traps</option>
+                <option value="Army">Army</option>
+                <option value="Economy">Economy</option>
+                <option value="Facilities">Buildings &amp; facilities</option>
+              </select>
+            </label>
+            <label class="pdx-field" for="homeManualLevel">
+              <span>Level</span>
+              <input class="pdx-input" id="homeManualLevel" type="number" min="0" max="99" step="1" placeholder="1">
+            </label>
+            <label class="pdx-field" for="homeManualMax">
+              <span>Max level</span>
+              <input class="pdx-input" id="homeManualMax" type="number" min="1" max="99" step="1" placeholder="12">
+            </label>
+            <label class="pdx-field" for="homeManualQty">
+              <span>Quantity</span>
+              <input class="pdx-input" id="homeManualQty" type="number" min="1" max="999" step="1" value="1">
+            </label>
+            <button class="pdx-btn" type="submit">Add item</button>
+          </form>
+          <p class="hub-status" id="homeManualStatus" role="status" aria-live="polite"></p>
+          <div id="homeManualCats"></div>
+        </section>
+      </section>
+
+      <!-- BUILDER BASE -->
+      <section id="tabBuilder" role="tabpanel" aria-label="Builder Base" hidden>
+        <section class="hub-panel">
+          <div class="hub-head">
+            <div>
+              <h2>Builder Base</h2>
+              <p class="hub-meta">Separate from the Home Village. The two totals are never mixed.</p>
+            </div>
+            <span class="hub-badge hub-badge--api">Official API</span>
+          </div>
+          <div class="hub-grid hub-grid--4" id="bbKpis"></div>
+          <p class="hub-note">The API sends the Builder Hall, trophies, best trophies, versus wins and league. It also sends Builder Base troop and hero levels, shown below. It does not send building, trap or wall levels, so those rows are yours.</p>
+          <div id="bbApiCats"></div>
+        </section>
+
+        <section class="hub-panel" aria-labelledby="bbManualTitle">
+          <div class="hub-head">
+            <div>
+              <h2 id="bbManualTitle">Builder Base tracker</h2>
+              <p class="hub-meta">Buildings, traps and walls, saved per player tag.</p>
+            </div>
+            <span class="hub-badge hub-badge--manual">Your notes</span>
+          </div>
+          <form class="manual-form" id="bbManualForm" novalidate>
+            <label class="pdx-field" for="bbManualName">
+              <span>Item</span>
+              <input class="pdx-input" id="bbManualName" list="bbBuildingNames" type="text" maxlength="40" placeholder="e.g. Double Cannon" autocomplete="off">
+              <datalist id="bbBuildingNames"></datalist>
+            </label>
+            <label class="pdx-field" for="bbManualCategory">
+              <span>Category</span>
+              <select class="pdx-select" id="bbManualCategory">
+                <option value="Troops">Troops</option>
+                <option value="Heroes">Heroes</option>
+                <option value="Buildings">Buildings</option>
+                <option value="Defenses">Defenses</option>
+                <option value="Traps">Traps</option>
+                <option value="Walls">Walls</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label class="pdx-field" for="bbManualLevel">
+              <span>Level</span>
+              <input class="pdx-input" id="bbManualLevel" type="number" min="0" max="99" step="1" placeholder="1">
+            </label>
+            <label class="pdx-field" for="bbManualMax">
+              <span>Max level</span>
+              <input class="pdx-input" id="bbManualMax" type="number" min="1" max="99" step="1" placeholder="10">
+            </label>
+            <label class="pdx-field" for="bbManualQty">
+              <span>Quantity</span>
+              <input class="pdx-input" id="bbManualQty" type="number" min="1" max="999" step="1" value="1">
+            </label>
+            <button class="pdx-btn" type="submit">Add item</button>
+          </form>
+          <p class="hub-status" id="bbManualStatus" role="status" aria-live="polite"></p>
+          <div id="bbManualCats"></div>
+        </section>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="tabProgress" role="tabpanel" aria-label="Progress" hidden>
+        <section class="hub-panel">
+          <div class="hub-head">
+            <div>
+              <h2>Overall progress</h2>
+              <p class="hub-meta">One formula, shown in full below.</p>
+            </div>
+            <span class="hub-badge hub-badge--api">API + your notes</span>
+          </div>
+          <div class="hub-grid hub-grid--4" id="overallKpis"></div>
+          <div id="progressBars" style="margin-top:14px"></div>
+          <details style="margin-top:10px">
+            <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">How the percentage and tier are calculated</summary>
+            <div class="hub-note" id="formulaNote"></div>
+          </details>
+        </section>
+
+        <section class="hub-panel" aria-labelledby="priorityTitle">
+          <div class="hub-head">
+            <div>
+              <h2 id="priorityTitle">Upgrade priorities</h2>
+              <p class="hub-meta">Ranked from the real level gaps. The order is a rule, not a guess.</p>
+            </div>
+            <span class="hub-badge">Rule-based</span>
+          </div>
+          <div class="hub-chips" id="priorityFilters" role="group" aria-label="Filter priorities"></div>
+          <div class="hub-list" id="priorityList"></div>
+          <p class="hub-note">Score = levels left × category weight × (1 + levels left ÷ max level). Heroes weigh most because they lead every attack. The explanation on each row says why it is there.</p>
+        </section>
+
+        <section class="hub-panel">
+          <div class="hub-head">
+            <div>
+              <h2>Save and reset</h2>
+              <p class="hub-meta">Manual rows save on this device and sync to your PekkaDex account when signed in.</p>
+            </div>
+          </div>
+          <div class="hub-row">
+            <button class="pdx-btn pdx-btn--ghost" type="button" id="recalculate">↻ Recalculate from API</button>
+            <button class="pdx-btn pdx-btn--danger" type="button" id="resetManual">Reset my manual rows</button>
+          </div>
+          <p class="hub-status" id="resetStatus" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <!-- WAR -->
+      <section id="tabWar" role="tabpanel" aria-label="War and Clan War League" hidden>
+        <section class="hub-panel">
+          <div class="hub-head">
+            <div>
+              <h2>War record</h2>
+              <p class="hub-meta">Only the totals the API sends. No invented history.</p>
+            </div>
+            <span class="hub-badge hub-badge--api">Official API</span>
+          </div>
+          <div class="hub-grid hub-grid--4" id="warPlayer"></div>
+          <h3>Clan war totals</h3>
+          <div id="warClan"></div>
+          <div id="warChart" style="margin-top:12px"></div>
+        </section>
+
+        <section class="hub-panel">
+          <div class="hub-head">
+            <div>
+              <h2>Clan War League</h2>
+              <p class="hub-meta">League name and clan level only.</p>
+            </div>
+            <span class="hub-badge hub-badge--warn">Limited</span>
+          </div>
+          <div id="warLeague"></div>
+          <h3>Not available from this API setup</h3>
+          <ul class="analysis-note-list">
+            <li>Full clan war log and each war's result. The API proxy allows player and clan lookups only, and a clan can keep its war log private.</li>
+            <li>Attack-by-attack performance and defence logs. The API does not publish a player match log.</li>
+            <li>CWL group, rounds, stars and medals. These need the league-group endpoint, which this proxy does not expose.</li>
+            <li>Time-series charts. PekkaDex has no verified history to draw, so it shows the real aggregate bar instead.</li>
+          </ul>
+        </section>
+      </section>
+    </div>
+
+    <p class="hub-disclaimer">
+      Fan-made analysis. Not affiliated with, endorsed or sponsored by Supercell. Live values come from the official Clash of Clans API through PekkaDex's server.
+      No upgrade time is shown unless PekkaDex holds checked upgrade data for that item. Manual rows are marked and never presented as API data.
+    </p>
+
+    <footer class="hub-foot">
+      <a href="./index.html">← Return to PekkaDex</a>
+      <a href="./profile.html">Your profile</a>
+      <a href="./collection.html">Collection</a>
+      <a href="./card-studio.html">Card Studio</a>
+      <a href="./upgrades.html">Village Tools</a>
+      <span>PEKKADEX · VILLAGE ANALYSIS</span>
+    </footer>
+  </main>
+
+  <div class="hub-lightbox" id="itemView" hidden>
+    <div class="hub-lightbox__panel" role="dialog" aria-modal="true" aria-labelledby="itemViewTitle">
+      <div class="hub-lightbox__bar">
+        <strong id="itemViewTitle">Item</strong>
+        <button class="pdx-btn pdx-btn--wood pdx-btn--icon" type="button" id="itemViewClose" aria-label="Close item details">✕</button>
+      </div>
+      <div class="hub-lightbox__art" id="itemViewArt"></div>
+      <div class="hub-lightbox__body" id="itemViewBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
+  <script src="./assets/js/supabase-config.js?v=49cead41"></script>
+  <script src="./assets/js/sync.js?v=705b3fa9"></script>
+  <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
+  <script src="./assets/js/coc-client.js?v=e370cfa2"></script>
+  <script src="./assets/js/analysis.js?v=d00c83cd"></script>
+  <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
+</body>
+</html>

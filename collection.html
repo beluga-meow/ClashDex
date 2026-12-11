@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17202b">
+  <meta name="description" content="PekkaDex Collection — mark the hero skins and sceneries you own, see your completion and preview the art.">
+  <title>Collection — PekkaDex</title>
+  <link rel="canonical" href="https://beluga-meow.github.io/ClashDex/collection.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PekkaDex">
+  <meta property="og:title" content="Collection — PekkaDex">
+  <meta property="og:description" content="Track your hero skins and sceneries, see completion and preview the art.">
+  <meta property="og:url" content="https://beluga-meow.github.io/ClashDex/collection.html">
+  <meta property="og:image" content="https://beluga-meow.github.io/ClashDex/assets/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
+  <link rel="stylesheet" href="./assets/css/components.css?v=85333c73">
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=70d536bc">
+  <link rel="stylesheet" href="./assets/css/hub.css?v=1a523ece">
+  <link rel="stylesheet" href="./assets/css/motion.css?v=bb5a80fc">
+  <script src="./assets/js/media.js?v=603ecc81" defer></script>
+</head>
+<body class="hub-page" data-page="collection">
+  <a class="pdx-skip" href="#main">Skip to content</a>
+  <header class="site-header" data-chrome-header>
+    <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
+  </header>
+  <script src="./assets/js/chrome.js?v=57df079a"></script>
+  <script src="./assets/js/i18n.js?v=44d62bd6"></script>
+
+  <main class="hub-shell" id="main">
+    <section class="hub-hero">
+      <p class="eyebrow">YOUR COSMETICS</p>
+      <h1>Collection</h1>
+      <p>Mark the hero skins and Home Village sceneries you own. PekkaDex counts your progress and shows the art on file. The archive does not know your account, so every tick is one you make.</p>
+      <div class="hub-hero__actions">
+        <a class="pdx-btn pdx-btn--sm" href="./card-studio.html">Make a collection card →</a>
+        <a class="pdx-btn pdx-btn--sm pdx-btn--ghost" href="./heroes.html">Browse the heroes archive</a>
+      </div>
+      <span class="hub-stamp">Saved on this device · syncs when signed in</span>
+    </section>
+
+    <section class="hub-panel" aria-labelledby="progressTitle">
+      <div class="hub-head">
+        <div>
+          <h2 id="progressTitle">Your progress</h2>
+          <p class="hub-meta" id="progressSummary">Loading the collection…</p>
+        </div>
+        <p class="hub-meta" id="collectionMeta"></p>
+      </div>
+      <div class="hub-grid hub-grid--4" id="collectionKpis"></div>
+      <div style="margin-top:16px" id="skinProgress"></div>
+      <div id="sceneryProgress"></div>
+      <details style="margin-top:10px">
+        <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Progress by hero</summary>
+        <div style="margin-top:10px" id="heroProgress"></div>
+      </details>
+      <p class="hub-note" id="collectionStat"></p>
+    </section>
+
+    <section class="hub-panel" aria-labelledby="browseTitle">
+      <div class="hub-head">
+        <div>
+          <h2 id="browseTitle">Browse the collection</h2>
+          <p class="hub-meta">Tap a picture to preview it. Tap the button to mark an item owned or missing.</p>
+        </div>
+        <p class="hub-meta" id="collectionCount" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="pdx-tabs" role="tablist" aria-label="Collection type">
+        <button class="pdx-tab" type="button" role="tab" data-tab="skins" aria-selected="true" tabindex="0" aria-controls="collectionCards">Hero skins</button>
+        <button class="pdx-tab" type="button" role="tab" data-tab="sceneries" aria-selected="false" tabindex="-1" aria-controls="collectionCards">Sceneries</button>
+      </div>
+
+      <div class="hub-filters" style="margin-top:12px">
+        <label class="pdx-field" for="collectionSearch">
+          <span>Search</span>
+          <input class="pdx-input" id="collectionSearch" type="search" placeholder="Skin or hero name" autocomplete="off">
+        </label>
+        <label class="pdx-field" for="ownedFilter">
+          <span>Show</span>
+          <select class="pdx-select" id="ownedFilter">
+            <option value="all">All items</option>
+            <option value="owned">Owned only</option>
+            <option value="missing">Missing only</option>
+          </select>
+        </label>
+        <label class="pdx-field" for="sort">
+          <span>Sort</span>
+          <select class="pdx-select" id="sort">
+            <option value="name">Name A to Z</option>
+            <option value="hero">Hero</option>
+            <option value="owned">Owned first</option>
+            <option value="missing">Missing first</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="heroFilterWrap">
+        <p class="hub-meta" style="margin:14px 0 0">Filter by hero</p>
+        <div class="hub-chips" id="heroChips" role="group" aria-label="Filter skins by hero"></div>
+      </div>
+
+      <div class="hub-cards" id="collectionCards" aria-busy="true"></div>
+    </section>
+
+    <p class="hub-disclaimer">
+      Fan-made collection tracker. Not affiliated with, endorsed or sponsored by Supercell. Art is used under the
+      <a href="https://supercell.com/en/fan-content-policy/" target="_blank" rel="noopener noreferrer">Supercell Fan Content Policy</a>.
+      Names and art come from the PekkaDex archive; release dates, prices and sources are shown only when they were verified.
+    </p>
+
+    <footer class="hub-foot">
+      <a href="./index.html">← Return to PekkaDex</a>
+      <a href="./analysis.html">Village Analysis</a>
+      <a href="./card-studio.html">Card Studio</a>
+      <a href="./age-checker.html">Account Age</a>
+      <span>PEKKADEX · COLLECTION</span>
+    </footer>
+  </main>
+
+  <div class="hub-lightbox" id="itemView" hidden>
+    <div class="hub-lightbox__panel" role="dialog" aria-modal="true" aria-labelledby="itemViewTitle">
+      <div class="hub-lightbox__bar">
+        <strong id="itemViewTitle">Item</strong>
+        <button class="pdx-btn pdx-btn--wood pdx-btn--icon" type="button" id="itemViewClose" aria-label="Close preview">✕</button>
+      </div>
+      <div class="hub-lightbox__art" id="itemViewArt"></div>
+      <div class="hub-lightbox__body" id="itemViewBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
+  <script src="./assets/js/supabase-config.js?v=49cead41"></script>
+  <script src="./assets/js/sync.js?v=705b3fa9"></script>
+  <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
+  <script src="./assets/js/coc-client.js?v=e370cfa2"></script>
+  <script src="./assets/js/collection.js?v=6599a3f8"></script>
+  <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
+</body>
+</html>

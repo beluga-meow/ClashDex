@@ -48,8 +48,12 @@
     {
       title: "Your village",
       items: [
-        { href: "./upgrades.html", icon: "gear", label: "Village Tools", note: "Time to max and tracker" },
         { href: "./profile.html", icon: "user", label: "Profile", note: "Your saved player tag" },
+        { href: "./analysis.html", icon: "bases", label: "Village Analysis", note: "Live levels, clan stats and your tracker" },
+        { href: "./collection.html", icon: "heroes", label: "Collection", note: "Skins and sceneries you own" },
+        { href: "./card-studio.html", icon: "palette", label: "Card Studio", note: "Make a shareable card" },
+        { href: "./age-checker.html", icon: "spark", label: "Account Age", note: "The evidence that can be proven" },
+        { href: "./upgrades.html", icon: "gear", label: "Village Tools", note: "Time to max and tracker" },
       ],
     },
     {
@@ -104,6 +108,10 @@
     compare: "COMPARE",
     admin: "MODERATION",
     search: "SEARCH",
+    collection: "COLLECTION",
+    analysis: "VILLAGE ANALYSIS",
+    cards: "CARD STUDIO",
+    age: "ACCOUNT AGE",
   };
 
   /* Brand mark per page, matching the icon each page used before. */
@@ -127,6 +135,14 @@
     "Game Encyclopedia": "Ensiklopedya ng Laro",
     "All categories and sources": "Lahat ng kategorya at pinagmulan",
     "Clash Heroes Encyclopedia": "Ensiklopedya ng Clash Heroes",
+    "Village Analysis": "Pagsusuri ng Nayon",
+    "Live levels, clan stats and your tracker": "Totoong level, stats ng clan at iyong tracker",
+    "Collection": "Koleksyon",
+    "Skins and sceneries you own": "Mga skin at scenery na pag-aari mo",
+    "Card Studio": "Card Studio",
+    "Make a shareable card": "Gumawa ng card na maibabahagi",
+    "Account Age": "Edad ng Account",
+    "The evidence that can be proven": "Ang ebidensyang mapapatunayan",
     "Heroes, gear, skins, pets": "Heroes, gamit, skin, alaga",
     "Equipment": "Kagamitan",
     "Gear, levels and loadouts": "Gear, antas at loadout",
@@ -408,6 +424,10 @@
     if (page === "news") return href === "./news.html";
     if (page === "store") return href === "./store.html";
     if (page === "base-intelligence") return href === "./base-intelligence.html";
+    if (page === "collection") return href === "./collection.html";
+    if (page === "analysis") return href === "./analysis.html";
+    if (page === "cards") return href === "./card-studio.html";
+    if (page === "age") return href === "./age-checker.html";
     return false;
   }
 
@@ -889,4 +909,67 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
   else boot();
+})();
+
+/* ---------------------------------------------------------------- images
+   One small loader for every page. It adds native lazy loading to images
+   below the first screen, fades them in, and marks a broken image instead of
+   leaving a broken icon. Pages that already set loading/decoding keep their
+   choice. New nodes (filters, grids) are picked up by the observer. */
+(() => {
+  if (window.__pdxImageLoader) return;
+  window.__pdxImageLoader = true;
+
+  const CSS = `
+  img.pdx-img{opacity:0;transition:opacity .3s ease}
+  img.pdx-img.pdx-img-in{opacity:1}
+  img.pdx-img-broken{opacity:.35}
+  @media (prefers-reduced-motion:reduce){img.pdx-img{transition:none;opacity:1}}
+  `;
+
+  function style() {
+    if (document.getElementById("pdxImageLoaderStyle")) return;
+    const tag = document.createElement("style");
+    tag.id = "pdxImageLoaderStyle";
+    tag.textContent = CSS;
+    document.head.appendChild(tag);
+  }
+
+  function prep(img, index) {
+    if (!img || img.dataset.pdxImg === "1") return;
+    img.dataset.pdxImg = "1";
+    if (!img.hasAttribute("loading")) img.loading = index < 2 ? "eager" : "lazy";
+    if (!img.hasAttribute("decoding")) img.decoding = "async";
+    img.classList.add("pdx-img");
+    const show = () => img.classList.add("pdx-img-in");
+    if (img.complete && img.naturalWidth) show();
+    else img.addEventListener("load", show, { once: true });
+    img.addEventListener("error", () => {
+      img.classList.add("pdx-img-broken", "pdx-img-in");
+    }, { once: true });
+  }
+
+  function scan() {
+    document.querySelectorAll("img").forEach((img, index) => prep(img, index));
+  }
+
+  function start() {
+    style();
+    scan();
+    try {
+      const observer = new MutationObserver(records => {
+        for (const record of records) {
+          record.addedNodes.forEach(node => {
+            if (node.nodeType !== 1) return;
+            if (node.tagName === "IMG") prep(node, 99);
+            else node.querySelectorAll && node.querySelectorAll("img").forEach(img => prep(img, 99));
+          });
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    } catch (_) {}
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
 })();

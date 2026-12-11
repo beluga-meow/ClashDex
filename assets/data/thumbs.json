@@ -1,0 +1,1599 @@
+{
+ "schema": 1,
+ "note": "Small WebP copies made from the archive art. Sizes are the real thumbnail pixels.",
+ "items": {
+  "barbarian-king-beast-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-beast-king.webp",
+   "full": "./assets/skins/Hero_Skin_BK_Beast_King_2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-berserker-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-berserker-king.webp",
+   "full": "./assets/skins/barbarian-king-berserker-king.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-bruiser-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-bruiser-king.webp",
+   "full": "./assets/skins/barbarian-king-bruiser-king.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-champion-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-champion-king.webp",
+   "full": "./assets/skins/Hero_Skin_BK_Champion_King_1_no_flame.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-chess-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-chess-king.webp",
+   "full": "./assets/skins/hero-skin-bk-chess-king-1-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-clashoween": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-clashoween.webp",
+   "full": "./assets/skins/barbarian-king-clashoween.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-clockwork-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-clockwork-king.webp",
+   "full": "./assets/skins/hero-skin-bk-clockwork-king-1-grass.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-dark-days": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-dark-days.webp",
+   "full": "./assets/skins/barbarian-king-dark-days.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-desert-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-desert-king.webp",
+   "full": "./assets/skins/barbarian-king-desert-king.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-dragon-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-dragon-king.webp",
+   "full": "./assets/skins/Hero_Skin_BK_Dragon_King_2_shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-fury-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-fury-king.webp",
+   "full": "./assets/skins/animefury-bk-king-01.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-future-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-future-king.webp",
+   "full": "./assets/skins/hero-skin-bk-future-king-3-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-ghost-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-ghost-king.webp",
+   "full": "./assets/skins/hero-skin-bk-ghost-king-1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-gingerbread-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-gingerbread-king.webp",
+   "full": "./assets/skins/Hero_Skin_BK_Gingerbread_King_3_shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-goblin-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-goblin-king.webp",
+   "full": "./assets/skins/Hero_Skin_BK_Goblin_King_1_BG.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-grand-judge": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-grand-judge.webp",
+   "full": "./assets/skins/barbarian-king-grand-judge.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-ice-king-2": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-ice-king-2.webp",
+   "full": "./assets/skins/barbarian-king-ice-king-2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-judgement-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-judgement-king.webp",
+   "full": "./assets/skins/barbarian-king-judgement-king.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-jungle-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-jungle-king.webp",
+   "full": "./assets/skins/Hero_Skin_BK_Jungle_King_1_grass.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-king-of-the-north": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-king-of-the-north.webp",
+   "full": "./assets/skins/hero-skin-bk-king-of-the-north-1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-lunar-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-lunar-king.webp",
+   "full": "./assets/skins/hero-skin-bk-lunar-king-2-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-magic-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-magic-king.webp",
+   "full": "./assets/skins/hero-skin-bk-magic-king-2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-mythology": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-mythology.webp",
+   "full": "./assets/skins/barbarian-king-mythology.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-painter-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-painter-king.webp",
+   "full": "./assets/skins/Hero_Skin_BK_Painter_King_4.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-pixel-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-pixel-king.webp",
+   "full": "./assets/skins/Hero_Skin_BK_Pixel_King_shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-shadow-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-shadow-king.webp",
+   "full": "./assets/skins/Hero_Skin_BK_Shadow_King_1_grass.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 258,
+   "version": 1
+  },
+  "barbarian-king-skeleton-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-skeleton-king.webp",
+   "full": "./assets/skins/BK_Skeleton_Kingdom_Pose_01_Purple_NS.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-space-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-space-king.webp",
+   "full": "./assets/skins/hero-skin-bk-space-king-1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-stringshedder-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-stringshedder-king.webp",
+   "full": "./assets/skins/barbarian-king-stringshedder-king.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "barbarian-king-summer-king": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/barbarian-king-summer-king.webp",
+   "full": "./assets/skins/Hero_Skin_BK_Summer_King_2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-anime-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-anime-queen.webp",
+   "full": "./assets/skins/archer-queen-anime-queen.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 345,
+   "version": 1
+  },
+  "archer-queen-bassbow-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-bassbow-queen.webp",
+   "full": "./assets/skins/archer-queen-bassbow-queen.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-blizzard-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-blizzard-queen.webp",
+   "full": "./assets/skins/archer-queen-blizzard-queen.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-champion-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-champion-queen.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Champion_Queen_1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 371,
+   "version": 1
+  },
+  "archer-queen-chess-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-chess-queen.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Chess_Queen_2_shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-clashoween": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-clashoween.webp",
+   "full": "./assets/skins/archer-queen-clashoween.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-dragon-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-dragon-queen.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Dragon_Queen_1_shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-fury-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-fury-queen.webp",
+   "full": "./assets/skins/animefury-aq-queen-01.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-future-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-future-queen.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Future_Queen_2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-ghost-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-ghost-queen.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Ghost_Queen_1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-gingerbread-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-gingerbread-queen.webp",
+   "full": "./assets/skins/hero-skin-aq-gingerbread-queen-2-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-heart-hunter-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-heart-hunter-queen.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Heart_Hunter_Queen_1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-ice-queen-2": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-ice-queen-2.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Ice_Queen_2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-japan": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-japan.webp",
+   "full": "./assets/skins/archer-queen-japan.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-jolly-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-jolly-queen.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Jolly_Queen_2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-jungle-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-jungle-queen.webp",
+   "full": "./assets/skins/hero-skin-aq-jungle-queen-1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-lunar-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-lunar-queen.webp",
+   "full": "./assets/skins/archer-queen-lunar-queen.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-magic-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-magic-queen.webp",
+   "full": "./assets/skins/hero-skin-aq-magic-queen-1-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-olympian": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-olympian.webp",
+   "full": "./assets/skins/archer-queen-olympian.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-party-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-party-queen.webp",
+   "full": "./assets/skins/hero-skin-aq-party-queen-1-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-pixel-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-pixel-queen.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Pixel_Queen_1_shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-primal-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-primal-queen.webp",
+   "full": "./assets/skins/hero-skin-aq-primal-queen-1.webp",
+   "fallback": "",
+   "w": 299,
+   "h": 400,
+   "version": 1
+  },
+  "archer-queen-queen-of-the-north": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-queen-of-the-north.webp",
+   "full": "./assets/skins/hero-skin-aq-queen-of-the-north-2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-renegade-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-renegade-queen.webp",
+   "full": "./assets/skins/archer-queen-renegade-queen.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-shadow-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-shadow-queen.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Shadow_Queen_2_grass.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-skeleton-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-skeleton-queen.webp",
+   "full": "./assets/skins/aq-skeleton-kingdom-queen-pose-01.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-space-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-space-queen.webp",
+   "full": "./assets/skins/hero-skin-aq-space-queen-1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-spooky-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-spooky-queen.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Spooky_Queen_2_shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-summer-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-summer-queen.webp",
+   "full": "./assets/skins/hero-skin-aq-summer-queen-2-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-ttrpg": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-ttrpg.webp",
+   "full": "./assets/skins/archer-queen-ttrpg.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "archer-queen-warrior-queen": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/archer-queen-warrior-queen.webp",
+   "full": "./assets/skins/Hero_Skin_AQ_Warrior_Queen_1_grass.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-clockwork-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-clockwork-warden.webp",
+   "full": "./assets/skins/Hero_Skin_GW_Clockwork_Warden_1_grass.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-dark-ages-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-dark-ages-warden.webp",
+   "full": "./assets/skins/hero-skin-gw-dark-ages-warden-1-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-dark-days": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-dark-days.webp",
+   "full": "./assets/skins/grand-warden-dark-days.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-dragon-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-dragon-warden.webp",
+   "full": "./assets/skins/Hero_Skin_GW_Dragon_Warden_3.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 387,
+   "version": 1
+  },
+  "grand-warden-egypt-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-egypt-warden.webp",
+   "full": "./assets/skins/Hero_Skin_GW_Egypt_Warden_2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-fury-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-fury-warden.webp",
+   "full": "./assets/skins/animefury-gw-warden-02.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-ghost-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-ghost-warden.webp",
+   "full": "./assets/skins/Hero_Skin_GW_Ghost_Warden_2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-gingerbread-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-gingerbread-warden.webp",
+   "full": "./assets/skins/Hero_Skin_GW_Gingerbread_Warden_1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-ice-warden-2": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-ice-warden-2.webp",
+   "full": "./assets/skins/grand-warden-ice-warden-2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-japan": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-japan.webp",
+   "full": "./assets/skins/grand-warden-japan.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-jolly-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-jolly-warden.webp",
+   "full": "./assets/skins/hero-skin-gw-jolly-warden-2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-keystriker-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-keystriker-warden.webp",
+   "full": "./assets/skins/grand-warden-keystriker-warden.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-painter-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-painter-warden.webp",
+   "full": "./assets/skins/hero-skin-gw-painter-warden-2-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-pirate-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-pirate-warden.webp",
+   "full": "./assets/skins/hero-skin-gw-pirate-warden-1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-pixel-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-pixel-warden.webp",
+   "full": "./assets/skins/hero-skin-gw-pixel-warden-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-skeleton-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-skeleton-warden.webp",
+   "full": "./assets/skins/GW_Skeleton_Kingdom_Warden_Pose_02_Purple_NS.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-space-warden": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-space-warden.webp",
+   "full": "./assets/skins/Hero_Skin_GW_Space_Warden_2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-titan": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-titan.webp",
+   "full": "./assets/skins/grand-warden-titan.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-ttrpg": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-ttrpg.webp",
+   "full": "./assets/skins/grand-warden-ttrpg.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "grand-warden-wild-west": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/grand-warden-wild-west.webp",
+   "full": "./assets/skins/grand-warden-wild-west.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-anime-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-anime-champion.webp",
+   "full": "./assets/skins/royal-champion-anime-champion.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 373,
+   "version": 1
+  },
+  "royal-champion-champions-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-champions-champion.webp",
+   "full": "./assets/skins/hero-skin-rc-champions-champion-2-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-dark-ages-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-dark-ages-champion.webp",
+   "full": "./assets/skins/Hero_Skin_RC_Dark_Ages_Champion_3.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-dark-days": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-dark-days.webp",
+   "full": "./assets/skins/royal-champion-dark-days.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-dragon-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-dragon-champion.webp",
+   "full": "./assets/skins/Hero_Skin_RC_Dragon_Champion_3.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-explorer-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-explorer-champion.webp",
+   "full": "./assets/skins/royal-champion-explorer-champion.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-fury-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-fury-champion.webp",
+   "full": "./assets/skins/AnimeFury_RC_Champion_01.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-future-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-future-champion.webp",
+   "full": "./assets/skins/hero-skin-rc-future-champion-2-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-ghost-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-ghost-champion.webp",
+   "full": "./assets/skins/Hero_Skin_RC_Ghost_Champion_1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-gingerbread-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-gingerbread-champion.webp",
+   "full": "./assets/skins/hero-skin-rc-gingerbread-champion-2-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-gladiator-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-gladiator-champion.webp",
+   "full": "./assets/skins/hero-skin-rc-gladiator-champion-2-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 288,
+   "version": 1
+  },
+  "royal-champion-goblin-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-goblin-champion.webp",
+   "full": "./assets/skins/Hero_Skin_RC_Goblin_Champion_3_shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-ice-champion-2": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-ice-champion-2.webp",
+   "full": "./assets/skins/royal-champion-ice-champion-2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-japan": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-japan.webp",
+   "full": "./assets/skins/royal-champion-japan.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-jolly-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-jolly-champion.webp",
+   "full": "./assets/skins/Hero_Skin_RC_Jolly_Champion_1_shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-jungle-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-jungle-champion.webp",
+   "full": "./assets/skins/hero-skin-rc-jungle-champion-1-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-lunar-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-lunar-champion.webp",
+   "full": "./assets/skins/royal-champion-lunar-champion.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-magic-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-magic-champion.webp",
+   "full": "./assets/skins/hero-skin-rc-magic-champion-1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-mythology": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-mythology.webp",
+   "full": "./assets/skins/royal-champion-mythology.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-nomad-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-nomad-champion.webp",
+   "full": "./assets/skins/royal-champion-nomad-champion.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-painter-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-painter-champion.webp",
+   "full": "./assets/skins/hero-skin-rc-painter-champion-1.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-party-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-party-champion.webp",
+   "full": "./assets/skins/Hero_Skin_RC_Party_Champion_1_shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-pirate-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-pirate-champion.webp",
+   "full": "./assets/skins/Hero_Skin_RC_Pirate_Champion_2_shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-pixel-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-pixel-champion.webp",
+   "full": "./assets/skins/hero-skin-rc-pixel-champion-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-primal-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-primal-champion.webp",
+   "full": "./assets/skins/hero-skin-rc-primal-champion-2.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-royal-enchantress": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-royal-enchantress.webp",
+   "full": "./assets/skins/royal-champion-royal-enchantress.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-royal-screamstress": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-royal-screamstress.webp",
+   "full": "./assets/skins/royal-champion-royal-screamstress.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-skeleton-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-skeleton-champion.webp",
+   "full": "./assets/skins/RC_Skeleton_Kingdom_Champion_Pose_01_NS.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-space-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-space-champion.webp",
+   "full": "./assets/skins/Hero_Skin_RC_Space_Champion_3.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-summer-champion": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-summer-champion.webp",
+   "full": "./assets/skins/hero-skin-rc-summer-champion-1-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-titan": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-titan.webp",
+   "full": "./assets/skins/royal-champion-titan.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-wild-west": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-wild-west.webp",
+   "full": "./assets/skins/royal-champion-wild-west.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "royal-champion-wwe": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/royal-champion-wwe.webp",
+   "full": "./assets/skins/royal-champion-wwe.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "minion-prince-beatsmasher-prince": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/minion-prince-beatsmasher-prince.webp",
+   "full": "./assets/skins/minion-prince-beatsmasher-prince.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "minion-prince-frost-prince": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/minion-prince-frost-prince.webp",
+   "full": "./assets/skins/MinionPrince_FrostAge_f60_3k_noGroundshadows.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "minion-prince-fury-prince": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/minion-prince-fury-prince.webp",
+   "full": "./assets/skins/animefury-mp-prince-01.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "minion-prince-league-prince": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/minion-prince-league-prince.webp",
+   "full": "./assets/skins/minion-prince-league-prince.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "minion-prince-lunar-prince": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/minion-prince-lunar-prince.webp",
+   "full": "./assets/skins/minion-prince-lunar-prince.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "minion-prince-nightmare-prince": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/minion-prince-nightmare-prince.webp",
+   "full": "./assets/skins/minion-prince-nightmare-prince.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "minion-prince-skeleton-prince": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/minion-prince-skeleton-prince.webp",
+   "full": "./assets/skins/mp-skeleton-kingdom-prince-pose-02-ns.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "minion-prince-titan": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/minion-prince-titan.webp",
+   "full": "./assets/skins/minion-prince-titan.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "minion-prince-wwe": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/minion-prince-wwe.webp",
+   "full": "./assets/skins/minion-prince-wwe.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "dragon-duke-fury-duke": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/dragon-duke-fury-duke.webp",
+   "full": "./assets/skins/DD_AnimeFury_Duke.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "dragon-duke-showmaster-duke": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/dragon-duke-showmaster-duke.webp",
+   "full": "./assets/skins/dragon-duke-showmaster-duke.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "dragon-duke-skeleton-duke": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/dragon-duke-skeleton-duke.webp",
+   "full": "./assets/skins/dd-skeleton-kingdom-duke-pose-02-purple-shadow.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "dragon-duke-wwe": {
+   "kind": "skins",
+   "thumb": "./assets/thumbs/skins/dragon-duke-wwe.webp",
+   "full": "./assets/skins/dragon-duke-wwe.webp",
+   "fallback": "",
+   "w": 320,
+   "h": 320,
+   "version": 1
+  },
+  "10th-clashiversary": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/10th-clashiversary.webp",
+   "full": "./assets/sceneries/scenery-ingame-10th-clashiversary.webp",
+   "fallback": "",
+   "w": 463,
+   "h": 360,
+   "version": 1
+  },
+  "9th-clashiversary": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/9th-clashiversary.webp",
+   "full": "./assets/sceneries/scenery-ingame-9th-clashiversary.webp",
+   "fallback": "",
+   "w": 371,
+   "h": 360,
+   "version": 1
+  },
+  "anime-fury": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/anime-fury.webp",
+   "full": "./assets/sceneries/anime-fury-scenery.webp",
+   "fallback": "",
+   "w": 480,
+   "h": 342,
+   "version": 1
+  },
+  "anime": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/anime.webp",
+   "full": "./assets/sceneries/anime-scenery.webp",
+   "fallback": "",
+   "w": 323,
+   "h": 360,
+   "version": 1
+  },
+  "books-of-clash": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/books-of-clash.webp",
+   "full": "./assets/sceneries/scenery-icon-books-of-clash.webp",
+   "fallback": "",
+   "w": 327,
+   "h": 360,
+   "version": 1
+  },
+  "chess": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/chess.webp",
+   "full": "./assets/sceneries/scenery-ingame-chess.webp",
+   "fallback": "",
+   "w": 306,
+   "h": 360,
+   "version": 1
+  },
+  "clash-a-rama": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/clash-a-rama.webp",
+   "full": "./assets/sceneries/scenery-clasharama.webp",
+   "fallback": "",
+   "w": 480,
+   "h": 323,
+   "version": 1
+  },
+  "clash-fest": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/clash-fest.webp",
+   "full": "./assets/sceneries/scenery-ingame-clash-fest.webp",
+   "fallback": "",
+   "w": 332,
+   "h": 360,
+   "version": 1
+  },
+  "clash-games": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/clash-games.webp",
+   "full": "./assets/sceneries/clashgames-scenery-2024.webp",
+   "fallback": "",
+   "w": 393,
+   "h": 360,
+   "version": 1
+  },
+  "clashy-constructs": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/clashy-constructs.webp",
+   "full": "./assets/sceneries/scenery-ingame-clashy-constructs.webp",
+   "fallback": "",
+   "w": 356,
+   "h": 360,
+   "version": 1
+  },
+  "classic-meteor": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/classic-meteor.webp",
+   "full": "./assets/sceneries/01-classic-meteor-scenery.webp",
+   "fallback": "",
+   "w": 395,
+   "h": 360,
+   "version": 1
+  },
+  "classic": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/classic.webp",
+   "full": "./assets/sceneries/scenery-ingame-classic.webp",
+   "fallback": "",
+   "w": 394,
+   "h": 360,
+   "version": 1
+  },
+  "cosmic": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/cosmic.webp",
+   "full": "./assets/sceneries/scenery-cosmiccurse-portalpanic.webp",
+   "fallback": "",
+   "w": 296,
+   "h": 360,
+   "version": 1
+  },
+  "cyber": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/cyber.webp",
+   "full": "./assets/sceneries/scenery-screenshot-cyberclash.webp",
+   "fallback": "",
+   "w": 312,
+   "h": 360,
+   "version": 1
+  },
+  "dark-ages": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/dark-ages.webp",
+   "full": "./assets/sceneries/darkages-23-scenery.webp",
+   "fallback": "",
+   "w": 323,
+   "h": 360,
+   "version": 1
+  },
+  "dark-days": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/dark-days.webp",
+   "full": "./assets/sceneries/darkdays-25-scenery.webp",
+   "fallback": "",
+   "w": 360,
+   "h": 360,
+   "version": 1
+  },
+  "desert-nights": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/desert-nights.webp",
+   "full": "./assets/sceneries/clash-desert-nights-scenery.webp",
+   "fallback": "",
+   "w": 480,
+   "h": 260,
+   "version": 1
+  },
+  "egypt": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/egypt.webp",
+   "full": "./assets/sceneries/scenery-ingame-hv-egypt-scenery.webp",
+   "fallback": "",
+   "w": 292,
+   "h": 360,
+   "version": 1
+  },
+  "epic-jungle": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/epic-jungle.webp",
+   "full": "./assets/sceneries/scenery-ingame-epic-jungle.webp",
+   "fallback": "",
+   "w": 379,
+   "h": 360,
+   "version": 1
+  },
+  "epic-magic": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/epic-magic.webp",
+   "full": "./assets/sceneries/scenery-ingame-epic-magic.webp",
+   "fallback": "",
+   "w": 317,
+   "h": 360,
+   "version": 1
+  },
+  "epic-winter": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/epic-winter.webp",
+   "full": "./assets/sceneries/scenery-ingame-epic-winter.webp",
+   "fallback": "",
+   "w": 377,
+   "h": 360,
+   "version": 1
+  },
+  "fire-and-ice": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/fire-and-ice.webp",
+   "full": "./assets/sceneries/scenery-fire-and-ice.webp",
+   "fallback": "",
+   "w": 463,
+   "h": 360,
+   "version": 1
+  },
+  "frost-age": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/frost-age.webp",
+   "full": "./assets/sceneries/scenery-frostage-screenshot.webp",
+   "fallback": "",
+   "w": 360,
+   "h": 360,
+   "version": 1
+  },
+  "future": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/future.webp",
+   "full": "./assets/sceneries/scenery-ingame-future.webp",
+   "fallback": "",
+   "w": 323,
+   "h": 360,
+   "version": 1
+  },
+  "ghost": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/ghost.webp",
+   "full": "./assets/sceneries/scenery-ingame-ghost.webp",
+   "fallback": "",
+   "w": 330,
+   "h": 360,
+   "version": 1
+  },
+  "gingerbread": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/gingerbread.webp",
+   "full": "./assets/sceneries/scenery-ingame-gingerbread.webp",
+   "fallback": "",
+   "w": 302,
+   "h": 360,
+   "version": 1
+  },
+  "goblin-caves": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/goblin-caves.webp",
+   "full": "./assets/sceneries/scenery-ingame-goblin-caves.webp",
+   "fallback": "",
+   "w": 360,
+   "h": 360,
+   "version": 1
+  },
+  "hog-mountain": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/hog-mountain.webp",
+   "full": "./assets/sceneries/scenery-ingame-hog-mountain.webp",
+   "fallback": "",
+   "w": 378,
+   "h": 360,
+   "version": 1
+  },
+  "jolly": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/jolly.webp",
+   "full": "./assets/sceneries/scenery-icon-jolly.webp",
+   "fallback": "",
+   "w": 360,
+   "h": 360,
+   "version": 1
+  },
+  "jungle": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/jungle.webp",
+   "full": "./assets/sceneries/scenery-ingame-jungle.webp",
+   "fallback": "",
+   "w": 401,
+   "h": 360,
+   "version": 1
+  },
+  "justice": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/justice.webp",
+   "full": "./assets/sceneries/justice-scenery.webp",
+   "fallback": "",
+   "w": 294,
+   "h": 360,
+   "version": 1
+  },
+  "magic-theatre": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/magic-theatre.webp",
+   "full": "./assets/sceneries/scenery-ingame-magic-theatre.webp",
+   "fallback": "",
+   "w": 310,
+   "h": 360,
+   "version": 1
+  },
+  "magic": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/magic.webp",
+   "full": "./assets/sceneries/scenery-ingame-magic.webp",
+   "fallback": "",
+   "w": 465,
+   "h": 360,
+   "version": 1
+  },
+  "painter": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/painter.webp",
+   "full": "./assets/sceneries/scenery-ingame-painter.webp",
+   "fallback": "",
+   "w": 324,
+   "h": 360,
+   "version": 1
+  },
+  "pirate": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/pirate.webp",
+   "full": "./assets/sceneries/scenery-ingame-pirate.webp",
+   "fallback": "",
+   "w": 372,
+   "h": 360,
+   "version": 1
+  },
+  "pixel": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/pixel.webp",
+   "full": "./assets/sceneries/scenery-ingame-pixel.webp",
+   "fallback": "",
+   "w": 360,
+   "h": 360,
+   "version": 1
+  },
+  "primal": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/primal.webp",
+   "full": "./assets/sceneries/scenery-ingame-primal.webp",
+   "fallback": "",
+   "w": 367,
+   "h": 360,
+   "version": 1
+  },
+  "pumpkin-graveyard": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/pumpkin-graveyard.webp",
+   "full": "./assets/sceneries/scenery-ingame-pumpkin-graveyard-original.webp",
+   "fallback": "",
+   "w": 344,
+   "h": 360,
+   "version": 1
+  },
+  "royale": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/royale.webp",
+   "full": "./assets/sceneries/scenery-ingame-royale.webp",
+   "fallback": "",
+   "w": 302,
+   "h": 360,
+   "version": 1
+  },
+  "shadow": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/shadow.webp",
+   "full": "./assets/sceneries/scenery-ingame-shadow.webp",
+   "fallback": "",
+   "w": 331,
+   "h": 360,
+   "version": 1
+  },
+  "skeleton-kingdom": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/skeleton-kingdom.webp",
+   "full": "./assets/sceneries/scenery-skeleton-kingdom.webp",
+   "fallback": "",
+   "w": 480,
+   "h": 259,
+   "version": 1
+  },
+  "snow-day": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/snow-day.webp",
+   "full": "./assets/sceneries/scenery-ingame-snow-day.webp",
+   "fallback": "",
+   "w": 305,
+   "h": 360,
+   "version": 1
+  },
+  "sound-of-clash": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/sound-of-clash.webp",
+   "full": "./assets/sceneries/coc-scenery-sound-of-clash.webp",
+   "fallback": "",
+   "w": 480,
+   "h": 259,
+   "version": 1
+  },
+  "space": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/space.webp",
+   "full": "./assets/sceneries/scenery-ingame-space-scenery.webp",
+   "fallback": "",
+   "w": 302,
+   "h": 360,
+   "version": 1
+  },
+  "spooky": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/spooky.webp",
+   "full": "./assets/sceneries/scenery-ingame-spooky.webp",
+   "fallback": "",
+   "w": 328,
+   "h": 360,
+   "version": 1
+  },
+  "summer": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/summer.webp",
+   "full": "./assets/sceneries/scenery-ingame-summer.webp",
+   "fallback": "",
+   "w": 316,
+   "h": 360,
+   "version": 1
+  },
+  "the-awesome-quest": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/the-awesome-quest.webp",
+   "full": "./assets/sceneries/the-awesome-quest-scenery.webp",
+   "fallback": "",
+   "w": 480,
+   "h": 299,
+   "version": 1
+  },
+  "tiger-mountain": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/tiger-mountain.webp",
+   "full": "./assets/sceneries/scenery-ingame-tiger-mountain.webp",
+   "fallback": "",
+   "w": 302,
+   "h": 360,
+   "version": 1
+  },
+  "wasteland": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/wasteland.webp",
+   "full": "./assets/sceneries/11-wastelands-25-scenery.webp",
+   "fallback": "",
+   "w": 307,
+   "h": 360,
+   "version": 1
+  },
+  "wild-west": {
+   "kind": "sceneries",
+   "thumb": "./assets/thumbs/sceneries/wild-west.webp",
+   "full": "./assets/sceneries/scenery-wild-west-ingame-scenery.webp",
+   "fallback": "",
+   "w": 459,
+   "h": 360,
+   "version": 1
+  }
+ }
+}

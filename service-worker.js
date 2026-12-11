@@ -1,6 +1,6 @@
 /* Network-first navigations, cache-first static assets, full offline fallback.
    Cache versioning preserved: bump CACHE on every deploy. */
-const CACHE = "pekkadex-v87";
+const CACHE = "pekkadex-v89";
 const PRECACHE = [
   "./armies.html",
   "./compare.html",
@@ -78,6 +78,7 @@ const PRECACHE = [
   "./assets/css/heroes-extras.css",
   "./assets/css/heroes.css",
   "./assets/css/home.css",
+  "./assets/css/hub.css",
   "./assets/css/library.css",
   "./assets/css/memes.css",
   "./assets/css/planner.css",
@@ -102,6 +103,8 @@ const PRECACHE = [
   "./assets/data/loadouts.json",
   "./assets/data/memes.json",
   "./assets/data/pets.json",
+  "./assets/data/progression.json",
+  "./assets/data/thumbs.json",
   "./assets/data/coverage.json",
   "./assets/data/data-manifest.json",
   "./assets/data/encyclopedia.json",
@@ -153,6 +156,12 @@ const PRECACHE = [
   "./assets/js/attacks.js",
   "./assets/js/auth.js",
   "./assets/js/chrome.js",
+  "./assets/js/coc-client.js",
+  "./assets/js/collection.js",
+  "./assets/js/analysis.js",
+  "./assets/js/card-studio.js",
+  "./assets/js/age.js",
+  "./assets/js/profile-tools.js",
   "./assets/js/compare.js",
   "./assets/js/share-card.js",
   "./assets/js/streak.js",
@@ -204,7 +213,11 @@ const PRECACHE = [
   "./assets/villager/Villager_info.webp",
   "./assets/villager/Villager_pleading.webp",
   "./attack-guides.html",
+  "./analysis.html",
+  "./age-checker.html",
   "./bases.html",
+  "./card-studio.html",
+  "./collection.html",
   "./capital-bases.html",
   "./encyclopedia.html",
   "./heroes.html",

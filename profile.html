@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="./assets/css/chrome.css?v=70d536bc">
   <script src="./assets/js/media.js?v=603ecc81" defer></script>
   <link rel="stylesheet" href="./assets/css/heroes.css?v=e52ac9ce">
-  <link rel="stylesheet" href="./assets/css/profile.css?v=ec92b6ee">
+  <link rel="stylesheet" href="./assets/css/profile.css?v=e164d978">
   <link rel="stylesheet" href="./assets/css/villager.css?v=395c0f34">
   <link rel="stylesheet" href="./assets/css/motion.css?v=bb5a80fc">
 </head>
@@ -34,7 +34,7 @@
   <header class="site-header" data-chrome-header>
     <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
   </header>
-  <script src="./assets/js/chrome.js?v=b58ceb84"></script>
+  <script src="./assets/js/chrome.js?v=57df079a"></script>
 
   <main class="profile-shell" id="main">
     <!-- SIGN-IN GATE -->
@@ -74,6 +74,34 @@
         <div class="profile-head-actions">
           <button class="pdx-btn pdx-btn--sm" id="refreshProfile" type="button">↻ Refresh stats</button>
           <a class="pdx-btn pdx-btn--sm" href="./heroes.html">Heroes archive →</a>
+        </div>
+      </section>
+
+      <section class="paper-panel profile-tools" aria-labelledby="profileToolsTitle">
+        <div class="profile-tools__head">
+          <div>
+            <h2 class="block-title" id="profileToolsTitle">Your player tools</h2>
+            <p class="profile-sub" id="profileToolsTag">Your tools open on your saved player tag.</p>
+          </div>
+          <p class="profile-tools__collection" id="profileCollectionLine">No items marked yet.</p>
+        </div>
+        <div class="profile-tools__grid">
+          <a class="profile-tool" data-tool-link="./analysis.html" href="./analysis.html">
+            <b>Village Analysis</b>
+            <span>Hero, troop and gear levels, Builder Base, clan stats and your upgrade tracker.</span>
+          </a>
+          <a class="profile-tool" data-tool-link="./collection.html" href="./collection.html">
+            <b>Collection</b>
+            <span>Mark the hero skins and sceneries you own and see completion.</span>
+          </a>
+          <a class="profile-tool" data-tool-link="./card-studio.html" href="./card-studio.html">
+            <b>Card Studio</b>
+            <span>Make a profile, progress or collection card and download the PNG.</span>
+          </a>
+          <a class="profile-tool" href="./age-checker.html">
+            <b>Account Age</b>
+            <span>See what age evidence can be proven, and what Supercell does not publish.</span>
+          </a>
         </div>
       </section>
 
@@ -141,10 +169,12 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/js/supabase-config.js?v=49cead41"></script>
-  <script src="./assets/js/sync.js?v=709144fe"></script>
+  <script src="./assets/js/sync.js?v=705b3fa9"></script>
   <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
-  <script src="./assets/js/i18n.js?v=db3fda2d"></script>
+  <script src="./assets/js/i18n.js?v=44d62bd6"></script>
   <script src="./assets/js/profile.js?v=e558f73c"></script>
+  <script src="./assets/js/coc-client.js?v=e370cfa2"></script>
+  <script src="./assets/js/profile-tools.js?v=197cea1b"></script>
   <script src="./assets/js/villager.js?v=dd6d3a2a"></script>
   <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
 </body>

@@ -1,5 +1,63 @@
 # Changelog
 
+## 2026-12-11 — Village Analysis v2 and fast images
+
+- **Four sections.** Home Village, Builder Base, Progress and War & CWL now sit
+  in a sticky tab bar under a player summary: avatar, name, tag, Town Hall,
+  last-updated date, overall percentage and a documented progress tier.
+- **Category breakdowns with item grids.** Ground Troops, Air Troops, Siege
+  Machines, Spells, Heroes, Pets and Hero Equipment are counted from the API
+  against each item's Town Hall max. Every card shows the percentage, current
+  and maximum levels, levels left and a collapsible icon grid with level
+  badges, maxed marks and a detail view. Search, maxed filtering and sorting
+  work across the grids.
+- **Buildings, defenses, walls and traps are manual rows.** The API does not
+  send their levels, so PekkaDex asks for level, max and quantity instead of
+  inventing them. Quantity multiplies both sides, so walls count correctly.
+  Builder Base has its own tracker and is never mixed with the Home Village.
+- **One documented formula.** Completion = current total levels ÷ maximum
+  possible levels × 100; remaining = maximum − current. The Progress tab shows
+  the formula, the tier bands, API-only and manual totals apart, a rule-based
+  priority list with explanations, recalculate and reset.
+- **War & CWL uses only what the API sends.** War stars, attack and defence
+  wins, clan war totals, win streak, war league and capital league are real.
+  The war log, attack log and CWL history are named as unavailable.
+- **Fast images.** 177 skin and scenery thumbnails were generated (2.9 MB
+  total instead of 274 MB). The collection and the heroes gallery now load the
+  small WebP files and keep the full art for the preview. A shared loader adds
+  native lazy loading, async decoding, fade-in and a broken-image mark to every
+  page, including new grids.
+- `assets/data/progression.json` and `assets/data/thumbs.json` are generated
+  from existing archive data by `tools/build-progression.mjs` and
+  `tools/build-thumbnails.py`.
+- Service worker cache is `pekkadex-v89`.
+
+## 2026-12-11 — Collection, Village Analysis, Card Studio and Account Age
+
+- **Collection (`collection.html`).** Every hero skin and Home Village scenery
+  in the archive can be marked owned. Progress is counted for all items and per
+  hero, with search, hero filters, owned/missing filters and four sort orders.
+  A preview shows the art and only the facts on file. Items without art use a
+  letter tile, never a stand-in picture.
+- **Village Analysis (`analysis.html`).** A player tag loads live API data:
+  Town Hall, experience, trophies, heroes, troops, spells, siege machines,
+  pets, equipment, levels against each item's max, the biggest gaps, Builder
+  Base fields and clan statistics. API blocks and your own notes carry
+  different badges. Manual upgrade tracking counts what you mark done.
+- **Card Studio (`card-studio.html`).** Six card types, three layouts and five
+  backgrounds at 1080 × 1350. Live player and clan stats, collection counts and
+  featured skin or scenery art; PNG download and the phone share sheet when
+  available. Missing data stays empty.
+- **Account Age Checker (`age-checker.html`).** Player and clan lookup. The
+  page states that Supercell publishes no creation or founding date, records
+  the first date PekkaDex saw a tag as a proven lower bound, and accepts a
+  self-reported month that is labelled as such. Result cards download or share.
+- The four tools are linked from the menu, the profile page and each other.
+  Collection ticks, upgrade notes, card settings and age dates sync through the
+  existing owner-only `user_state` table; no new table or policy is needed.
+- Filipino text covers the new headings, filters and buttons.
+- Service worker cache is `pekkadex-v88`.
+
 ## 2026-12-11 — A real Town Hall picker, and saved loadouts on your account
 
 - **The Town Hall chip opens a picker.** The old `window.prompt` was replaced by

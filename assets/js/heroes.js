@@ -111,12 +111,17 @@
     state.status = "loading";
     render();
     try {
-      const [heroes, equipment, skins, sceneries] = await Promise.all([
+      const [heroes, equipment, skins, sceneries, thumbs] = await Promise.all([
         fetchJSON("./assets/data/heroes.json"),
         fetchJSON("./assets/data/equipment.json"),
         fetchJSON("./assets/data/skins.json"),
         fetchJSON("./assets/data/sceneries.json"),
+        /* Small WebP copies for the card grid. The lightbox keeps the full art. */
+        fetch("./assets/data/thumbs.json", { cache: "no-cache" })
+          .then(r => r.ok ? r.json() : { items: {} })
+          .catch(() => ({ items: {} })),
       ]);
+      state.thumbs = (thumbs && thumbs.items) || {};
       state.data = {
         heroes: heroes.heroes || [],
         equipment: equipment.equipment || [],
@@ -863,12 +868,17 @@
     renderCosmetics();
   }
 
+  function thumbFor(item) {
+    const small = state.thumbs && state.thumbs[item.id];
+    return small ? small.thumb : item.thumb;
+  }
+
   function skinCard(skin, hero) {
     const owner = hero || heroById(skin.hero);
     const owned = state.wishlist.has("skin:" + skin.id);
     return `<button class="pdx-card skin-card" type="button" data-skin="${esc(skin.id)}">
       <span class="pdx-card__media">
-        ${artMarkup(skin.thumb, `${skin.name} skin art`)}
+        ${artMarkup(thumbFor(skin), `${skin.name} skin art`, 320, 400)}
         <span class="skin-wish" role="button" tabindex="0" data-wishlist="skin" data-wishlist-id="${esc(skin.id)}" aria-pressed="${owned}" aria-label="${owned ? "Remove from favorites" : "Save to favorites"}">${heartMarkup()}</span>
       </span>
       <span class="pdx-card__body">
@@ -890,7 +900,7 @@
     const owned = state.wishlist.has("scenery:" + scenery.id);
     return `<button class="pdx-card scenery-card" type="button" data-scenery="${esc(scenery.id)}">
       <span class="pdx-card__media">
-        ${artMarkup(scenery.thumb, `${scenery.name} scenery`, 320, 200)}
+        ${artMarkup(thumbFor(scenery), `${scenery.name} scenery`, 480, 360)}
         <span class="skin-wish" role="button" tabindex="0" data-wishlist="scenery" data-wishlist-id="${esc(scenery.id)}" aria-pressed="${owned}" aria-label="${owned ? "Remove from favorites" : "Save to favorites"}">${heartMarkup()}</span>
       </span>
       <span class="pdx-card__body">

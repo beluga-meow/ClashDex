@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17202b">
+  <meta name="description" content="PekkaDex Card Studio — make a player profile, village progress, skin collection, scenery collection, achievement or clan card and save it as a PNG.">
+  <title>Card Studio — PekkaDex</title>
+  <link rel="canonical" href="https://beluga-meow.github.io/ClashDex/card-studio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PekkaDex">
+  <meta property="og:title" content="Card Studio — PekkaDex">
+  <meta property="og:description" content="Build a shareable Clash card with real stats, your collection and your own art picks.">
+  <meta property="og:url" content="https://beluga-meow.github.io/ClashDex/card-studio.html">
+  <meta property="og:image" content="https://beluga-meow.github.io/ClashDex/assets/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
+  <link rel="stylesheet" href="./assets/css/components.css?v=85333c73">
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=70d536bc">
+  <link rel="stylesheet" href="./assets/css/hub.css?v=1a523ece">
+  <link rel="stylesheet" href="./assets/css/motion.css?v=bb5a80fc">
+  <script src="./assets/js/media.js?v=603ecc81" defer></script>
+</head>
+<body class="hub-page" data-page="cards">
+  <a class="pdx-skip" href="#main">Skip to content</a>
+  <header class="site-header" data-chrome-header>
+    <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
+  </header>
+  <script src="./assets/js/chrome.js?v=57df079a"></script>
+  <script src="./assets/js/i18n.js?v=44d62bd6"></script>
+
+  <main class="hub-shell" id="main">
+    <section class="hub-hero">
+      <p class="eyebrow">MAKE SOMETHING SHAREABLE</p>
+      <h1>Card Studio</h1>
+      <p>Pick a card type, a layout and a background. Load a player or clan tag for live numbers, or use the collection you marked. The preview changes as you choose, and the PNG saves at 1080 × 1350.</p>
+      <span class="hub-stamp">Real API stats only · nothing filled in</span>
+    </section>
+
+    <div class="studio-layout">
+      <section class="hub-panel studio-controls" id="cardStudio" aria-labelledby="controlsTitle">
+        <h2 id="controlsTitle">Card settings</h2>
+
+        <label class="pdx-field" for="cardType">
+          <span>Card type</span>
+          <select class="pdx-select" id="cardType"></select>
+        </label>
+
+        <div class="hub-grid hub-grid--2">
+          <label class="pdx-field" for="cardLayout">
+            <span>Layout</span>
+            <select class="pdx-select" id="cardLayout">
+              <option value="poster">Poster — art on top</option>
+              <option value="split">Split — art on the side</option>
+              <option value="banner">Banner — art behind</option>
+            </select>
+          </label>
+          <label class="pdx-field" for="cardBg">
+            <span>Background</span>
+            <select class="pdx-select" id="cardBg"></select>
+          </label>
+        </div>
+
+        <form class="hub-form hub-form--stack" id="studioPlayerForm" novalidate>
+          <label class="pdx-field" for="studioPlayerTag">
+            <span>Load a player (tag)</span>
+            <input class="pdx-input" id="studioPlayerTag" type="text" maxlength="15" placeholder="#2PP8YQ" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </label>
+          <button class="pdx-btn" type="submit" id="studioLoadPlayer">Load player stats</button>
+        </form>
+
+        <form class="hub-form hub-form--stack" id="studioClanForm" novalidate>
+          <label class="pdx-field" for="studioClanTag">
+            <span>Load a clan (tag)</span>
+            <input class="pdx-input" id="studioClanTag" type="text" maxlength="15" placeholder="#2PP8YQ" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </label>
+          <button class="pdx-btn pdx-btn--ghost" type="submit" id="studioLoadClan">Load clan stats</button>
+        </form>
+
+        <div id="artRow">
+          <label class="pdx-field" for="studioArt">
+            <span>Featured skin or scenery</span>
+            <select class="pdx-select" id="studioArt"></select>
+          </label>
+          <p class="hub-note">Items you marked owned come first. Nothing marked yet? The full archive is listed instead.</p>
+        </div>
+
+        <div id="studioTitleRow" hidden>
+          <label class="pdx-field" for="studioTitle">
+            <span>Card title</span>
+            <input class="pdx-input" id="studioTitle" type="text" maxlength="60" placeholder="My collection" autocomplete="off">
+          </label>
+        </div>
+
+        <div id="studioSubtitleRow" hidden>
+          <label class="pdx-field" for="studioSubtitle">
+            <span>Achievement text</span>
+            <input class="pdx-input" id="studioSubtitle" type="text" maxlength="90" placeholder="A line about your village" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="hub-row">
+          <button class="pdx-btn" type="button" id="studioDownload" disabled>⬇ Download PNG</button>
+          <button class="pdx-btn pdx-btn--ghost" type="button" id="studioShare" disabled>↗ Share</button>
+        </div>
+        <p class="hub-status" id="studioStatus" role="status" aria-live="polite"></p>
+        <p class="hub-note">Share uses your phone's share sheet when the browser supports image files. Else the PNG downloads and the text is copied.</p>
+      </section>
+
+      <section class="hub-panel studio-preview" aria-labelledby="previewTitle">
+        <div class="hub-head">
+          <div>
+            <h2 id="previewTitle">Live preview</h2>
+            <p class="hub-meta" id="canvasCaption">Waiting for data</p>
+          </div>
+          <span class="hub-badge">1080 × 1350</span>
+        </div>
+        <div class="studio-canvas-wrap">
+          <canvas id="cardCanvas" width="1080" height="1350" aria-label="Card preview"></canvas>
+        </div>
+        <p class="studio-hint">The card only prints numbers from the API, from your saved collection, or from the text you type. Empty data stays empty.</p>
+      </section>
+    </div>
+
+    <p class="hub-disclaimer">
+      Fan-made card maker. Not affiliated with, endorsed or sponsored by Supercell. Cards made here are unofficial and must follow the
+      <a href="https://supercell.com/en/fan-content-policy/" target="_blank" rel="noopener noreferrer">Supercell Fan Content Policy</a>.
+      PekkaDex does not add a copyright notice to art it does not own.
+    </p>
+
+    <footer class="hub-foot">
+      <a href="./index.html">← Return to PekkaDex</a>
+      <a href="./collection.html">Collection</a>
+      <a href="./analysis.html">Village Analysis</a>
+      <a href="./age-checker.html">Account Age</a>
+      <span>PEKKADEX · CARD STUDIO</span>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
+  <script src="./assets/js/supabase-config.js?v=49cead41"></script>
+  <script src="./assets/js/sync.js?v=705b3fa9"></script>
+  <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
+  <script src="./assets/js/coc-client.js?v=e370cfa2"></script>
+  <script src="./assets/js/card-studio.js?v=29b65c25"></script>
+  <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
+</body>
+</html>

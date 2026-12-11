@@ -1,0 +1,797 @@
+/* PekkaDex — Village Analysis.
+
+   Real progression from the official Clash of Clans API, through the "coc"
+   Edge Function. The API sends levels and max levels for troops, heroes,
+   spells, pets and equipment. It does not send building, wall, trap or Builder
+   Base item levels, so those are manual rows that the user adds. The two
+   sources are always labelled and never mixed silently.
+
+   Completion % = current total levels / maximum possible levels × 100
+   Remaining    = maximum possible levels − current total levels
+   Levels are multiplied by quantity, so walls and multiple defenses count. */
+(() => {
+  "use strict";
+  if (window.__pdxAnalysis) return;
+  window.__pdxAnalysis = true;
+
+  const { esc, num, normTag, validTag } = window.PDXCoC;
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+  const state = {
+    player: null,
+    clan: null,
+    tag: "",
+    busy: false,
+    data: null,
+    tab: "home",
+    search: "",
+    filter: "all",
+    sort: "category",
+    priorityFilter: "all",
+    manual: { home: [], bb: [] },
+    expanded: new Set(["ground", "air", "heroes", "equipment", "spells", "pets", "siege", "bb-troops", "bb-heroes"]),
+    detail: null,
+  };
+
+  const SIEGES = new Set(["Wall Wrecker", "Battle Blimp", "Stone Slammer", "Siege Barracks", "Log Launcher", "Flame Flinger", "Battle Drill", "Troop Launcher"]);
+  const isSiege = name => SIEGES.has(String(name || ""));
+  const AIR = new Set(["Balloon", "Minion", "Dragon", "Baby Dragon", "Dragon Rider", "Lava Hound", "Electro Dragon", "Inferno Dragon", "Super Minion", "Super Dragon", "Super Inferno Dragon", "Rocket Balloon", "Super Ice Hound", "Ice Hound"]);
+  const isAir = name => AIR.has(String(name || ""));
+
+  const WEIGHTS = { heroes: 1.5, equipment: 1.3, troops: 1.2, spells: 1.1, pets: 1.0, siege: 1.0, Defenses: 1.2, Walls: 1.0, Economy: 0.8, Army: 0.9, Traps: 1.1, Other: 0.7, Buildings: 1.0, Troops: 1.2, Heroes: 1.5 };
+  const REASONS = {
+    heroes: "Heroes lead every attack, so a level here helps at once.",
+    equipment: "Gear adds to the hero ability you already use.",
+    troops: "A stronger troop helps every army that uses it.",
+    spells: "Spell levels raise damage or duration in every raid.",
+    pets: "Pets fight beside your heroes.",
+    siege: "Siege machines open the base for the army.",
+    Defenses: "Defense levels protect the loot you already have.",
+    Walls: "Walls slow the enemy army and protect your core.",
+    Traps: "Traps can stop a raid that would otherwise win.",
+    Army: "Army buildings unlock stronger troops and spells.",
+    Economy: "Resource buildings pay for every other upgrade.",
+    Facilities: "This facility supports your village, so its level matters when you plan a Town Hall.",
+    Other: "This item is below its maximum level.",
+    Buildings: "This building is below its maximum level.",
+    Troops: "A stronger Builder Base troop wins more versus battles.",
+    Heroes: "The Battle Machine and Battle Copter carry Builder Base attacks.",
+  };
+
+  /* ------------------------------------------------------------- helpers */
+  const slug = text => String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const initial = name => {
+    const ch = String(name || "").replace(/[^\p{L}\p{N}]/gu, "").charAt(0);
+    return ch ? ch.toUpperCase() : "?";
+  };
+  const pct = (part, whole) => {
+    const a = Number(part), b = Number(whole);
+    if (!Number.isFinite(a) || !Number.isFinite(b) || b <= 0) return 0;
+    return Math.max(0, Math.min(100, Math.round((a / b) * 100)));
+  };
+  const when = () => new Date().toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const badge = (kind, text) => `<span class="hub-badge${kind ? " hub-badge--" + kind : ""}">${esc(text)}</span>`;
+  const kpi = (value, label, gold) => `<div class="hub-kpi${gold ? " hub-kpi--gold" : ""}"><b>${esc(value)}</b><span>${esc(label)}</span></div>`;
+
+  function status(text, kind) {
+    const node = $("#analysisStatus");
+    node.textContent = text || "";
+    node.className = "hub-status" + (kind ? " is-" + kind : "");
+  }
+
+  function artFor(name, kind) {
+    const key = String(name || "").toLowerCase();
+    const map = state.art || {};
+    if (kind === "heroes" && map.heroes[key]) return map.heroes[key];
+    if (kind === "equipment" && map.equipment[key]) return map.equipment[key];
+    if (kind === "pets" && map.pets[key]) return map.pets[key];
+    return "";
+  }
+
+  function glyphFor(kind) {
+    if (kind === "heroes" || kind === "Heroes") return "heroes";
+    if (kind === "equipment") return "gear";
+    if (kind === "spells") return "spark";
+    if (kind === "pets") return "heroes";
+    if (kind === "siege") return "bases";
+    if (kind === "troops" || kind === "Troops") return "attack";
+    return "bases";
+  }
+
+  function itemArt(item) {
+    if (item.art) {
+      return `<img src="${esc(item.art)}" alt="" width="64" height="64" loading="lazy" decoding="async" class="pdx-img">`;
+    }
+    return `<svg class="item-glyph" aria-hidden="true" focusable="false"><use href="./assets/icons/icons.svg#i-${glyphFor(item.kind)}"></use></svg>`;
+  }
+
+  /* ------------------------------------------------------------- storage */
+  function manualFor(tag) {
+    const all = window.PDXStore.analysis();
+    const rec = all.byTag[tag];
+    if (!rec || Array.isArray(rec) || !rec.manual) return { home: [], bb: [] };
+    return {
+      home: Array.isArray(rec.manual.home) ? rec.manual.home.filter(validManual) : [],
+      bb: Array.isArray(rec.manual.bb) ? rec.manual.bb.filter(validManual) : [],
+    };
+  }
+  function validManual(row) {
+    return row && typeof row.id === "string" && typeof row.name === "string" &&
+      Number.isFinite(Number(row.level)) && Number.isFinite(Number(row.max)) && Number(row.max) > 0;
+  }
+  function saveManual() {
+    const all = window.PDXStore.analysis();
+    all.byTag[state.tag] = { manual: state.manual, savedAt: new Date().toISOString() };
+    window.PDXStore.saveAnalysis(all);
+  }
+
+  /* --------------------------------------------------------------- items */
+  function apiItem(raw, kind, category) {
+    const level = Number(raw.level);
+    const max = Number(raw.maxLevel);
+    return {
+      id: "api-" + slug(category) + "-" + slug(raw.name),
+      name: String(raw.name || "Item"),
+      kind,
+      category,
+      level: Number.isFinite(level) ? level : null,
+      max: Number.isFinite(max) && max > 0 ? max : null,
+      qty: 1,
+      art: artFor(raw.name, kind),
+      source: "api",
+    };
+  }
+
+  function apiCategories() {
+    const p = state.player || {};
+    const isHome = item => !item.village || item.village === "home";
+    const heroes = (p.heroes || []).filter(isHome);
+    /* Some API versions return pets inside the troop array and leave `pets`
+       empty. Split them by the verified pet names instead of counting them as
+       ground troops. */
+    const petNames = new Set(((state.data && state.data.home && state.data.home.pets) || []).map(pet => pet.name));
+    const allTroops = (p.troops || []).filter(isHome);
+    const troops = allTroops.filter(t => !petNames.has(t.name));
+    const pets = (p.pets && p.pets.length) ? p.pets.filter(isHome) : allTroops.filter(t => petNames.has(t.name));
+    const ground = troops.filter(t => !isSiege(t.name) && !isAir(t.name));
+    const air = troops.filter(t => !isSiege(t.name) && isAir(t.name));
+    const siege = troops.filter(t => isSiege(t.name));
+    const gear = (p.heroEquipment || []).filter(isHome);
+    const spells = (p.spells || []).filter(isHome);
+    return [
+      { key: "ground", title: "Ground Troops", kind: "troops", weight: "troops", items: ground.map(t => apiItem(t, "troops", "Ground Troops")) },
+      { key: "air", title: "Air Troops", kind: "troops", weight: "troops", items: air.map(t => apiItem(t, "troops", "Air Troops")) },
+      { key: "siege", title: "Siege Machines", kind: "siege", weight: "siege", items: siege.map(t => apiItem(t, "siege", "Siege Machines")) },
+      { key: "spells", title: "Spells", kind: "spells", weight: "spells", items: spells.map(s => apiItem(s, "spells", "Spells")) },
+      { key: "heroes", title: "Heroes", kind: "heroes", weight: "heroes", items: heroes.map(h => apiItem(h, "heroes", "Heroes")) },
+      { key: "pets", title: "Pets", kind: "pets", weight: "pets", items: pets.map(pet => apiItem(pet, "pets", "Pets")) },
+      { key: "equipment", title: "Hero Equipment", kind: "equipment", weight: "equipment", items: gear.map(g => apiItem(g, "equipment", "Hero Equipment")) },
+    ];
+  }
+
+  /* Builder Base items the API does send: troops and heroes. Buildings, walls,
+     traps and the rest stay manual because the API has no levels for them. */
+  function bbApiCategories() {
+    const p = state.player || {};
+    const isBb = item => item.village === "builderBase";
+    const troops = (p.troops || []).filter(isBb);
+    const heroes = (p.heroes || []).filter(isBb);
+    return [
+      { key: "bb-troops", title: "Builder Troops", kind: "troops", weight: "Troops", items: troops.map(t => apiItem(t, "troops", "Builder Troops")) },
+      { key: "bb-heroes", title: "Builder Heroes", kind: "heroes", weight: "Heroes", items: heroes.map(h => apiItem(h, "heroes", "Builder Heroes")) },
+    ];
+  }
+
+  function manualCategories(which) {
+    const rows = state.manual[which] || [];
+    const order = which === "home"
+      ? ["Defenses", "Walls", "Traps", "Army", "Economy", "Facilities"]
+      : ["Troops", "Heroes", "Buildings", "Defenses", "Traps", "Walls", "Other"];
+    return order.map(cat => ({
+      key: "manual-" + which + "-" + slug(cat),
+      title: cat,
+      kind: cat,
+      weight: cat,
+      manual: true,
+      items: rows.filter(r => r.category === cat).map(r => ({
+        id: r.id,
+        name: r.name,
+        kind: cat,
+        category: cat,
+        level: Number(r.level),
+        max: Number(r.max),
+        qty: Math.max(1, Number(r.qty) || 1),
+        art: "",
+        source: "manual",
+      })),
+    })).filter(cat => cat.items.length);
+  }
+
+  function stats(cat) {
+    let levels = 0, max = 0;
+    for (const item of cat.items) {
+      if (item.level == null || item.max == null) continue;
+      const qty = Math.max(1, item.qty || 1);
+      levels += item.level * qty;
+      max += item.max * qty;
+    }
+    return { levels, max, remaining: Math.max(0, max - levels), pct: pct(levels, max) };
+  }
+
+  function totals(cats) {
+    let levels = 0, max = 0;
+    for (const cat of cats) {
+      const s = stats(cat);
+      levels += s.levels;
+      max += s.max;
+    }
+    return { levels, max, remaining: Math.max(0, max - levels), pct: pct(levels, max) };
+  }
+
+  function tierFor(percent) {
+    const tiers = (state.data && state.data.tiers) || [];
+    return tiers.find(t => percent >= t.min) || { label: "—", note: "" };
+  }
+
+  /* -------------------------------------------------------------- render */
+  function renderSummary() {
+    const p = state.player;
+    const cats = apiCategories();
+    const api = totals(cats);
+    const manual = totals(manualCategories("home"));
+    const combined = totals(cats.concat(manualCategories("home")));
+    const shown = manual.max ? combined : api;
+    const tier = tierFor(shown.pct);
+    const league = p.leagueTier && p.leagueTier.iconUrls && p.leagueTier.iconUrls.medium;
+
+    $("#villageHead").innerHTML = `
+      <div class="analysis-avatar" aria-hidden="true">${league ? `<img src="${esc(league)}" alt="" width="76" height="76" loading="eager" decoding="async">` : esc(initial(p.name))}</div>
+      <div class="analysis-summary__main">
+        <h2>${esc(p.name || "Chief")}</h2>
+        <p class="hub-meta">${esc(p.tag || "")} · Town Hall ${esc(num(p.townHallLevel))} · Level ${esc(num(p.expLevel))}${p.clan && p.clan.name ? " · " + esc(p.clan.name) : ""}</p>
+        <div class="hub-row" style="margin-top:6px">
+          ${badge("api", "Official API")}
+          <span class="hub-badge">Updated ${esc(when())}</span>
+          <span class="hub-badge">${esc(tier.label)}</span>
+        </div>
+      </div>
+      <div class="analysis-summary__score">
+        <b>${shown.pct}%</b>
+        <span>${manual.max ? "API + your rows" : "Overall progress"}</span>
+      </div>
+      <div class="hub-row">
+        <button class="pdx-btn pdx-btn--sm" type="button" id="refreshAnalysis">↻ Refresh</button>
+      </div>`;
+    $("#refreshAnalysis").addEventListener("click", () => lookup(state.tag, true));
+  }
+
+  function filteredItems(items) {
+    const q = state.search.trim().toLowerCase();
+    let list = items.filter(item => {
+      if (q && !item.name.toLowerCase().includes(q)) return false;
+      if (state.filter === "maxed" && !(item.level != null && item.max != null && item.level >= item.max)) return false;
+      if (state.filter === "unmaxed" && item.level != null && item.max != null && item.level >= item.max) return false;
+      return true;
+    });
+    if (state.sort === "remaining") {
+      list = list.slice().sort((a, b) => ((b.max || 0) - (b.level || 0)) - ((a.max || 0) - (a.level || 0)));
+    } else if (state.sort === "level") {
+      list = list.slice().sort((a, b) => (b.level || 0) - (a.level || 0));
+    } else if (state.sort === "name") {
+      list = list.slice().sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return list;
+  }
+
+  function itemTile(item) {
+    const maxed = item.level != null && item.max != null && item.level >= item.max;
+    const levelText = item.level == null ? "?" : item.max == null ? String(item.level) : `${item.level}/${item.max}`;
+    return `<button class="item-tile${maxed ? " is-maxed" : ""}" type="button" data-item="${esc(item.id)}" data-source="${esc(item.source)}" aria-label="${esc(item.name)} level ${esc(levelText)}${maxed ? ", maxed" : ""}">
+      <span class="item-art">${itemArt(item)}<span class="item-lv">${esc(levelText)}</span></span>
+      <span class="item-name">${esc(item.name)}</span>
+      ${item.qty > 1 ? `<span class="item-qty">×${esc(item.qty)}</span>` : ""}
+    </button>`;
+  }
+
+  function catCard(cat, ignoreFilters) {
+    const s = stats(cat);
+    const items = ignoreFilters ? cat.items : filteredItems(cat.items);
+    if (!items.length && !ignoreFilters && (state.search || state.filter !== "all")) return "";
+    const open = state.expanded.has(cat.key);
+    return `<article class="cat-card" data-cat="${esc(cat.key)}">
+      <button class="cat-head" type="button" data-toggle-cat="${esc(cat.key)}" aria-expanded="${open}" aria-controls="body-${esc(cat.key)}">
+        <span class="cat-title">${esc(cat.title)}</span>
+        <span class="cat-pct">${s.pct}%</span>
+        <span class="cat-meta">${num(s.levels)} / ${num(s.max)} levels · ${num(s.remaining)} left · ${cat.items.length} item${cat.items.length === 1 ? "" : "s"}</span>
+        <span class="hub-bar" role="progressbar" aria-valuenow="${s.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(cat.title)} completion"><i style="width:${s.pct}%"></i></span>
+      </button>
+      <div class="cat-body" id="body-${esc(cat.key)}"${open ? "" : " hidden"}>
+        ${items.length ? `<div class="item-grid">${items.map(itemTile).join("")}</div>` : `<div class="hub-empty" style="padding:14px"><p>No items in this API response.</p></div>`}
+      </div>
+    </article>`;
+  }
+
+  function renderHome() {
+    const cats = apiCategories();
+    const html = cats.map(catCard).join("");
+    $("#homeCats").innerHTML = html || `<div class="hub-empty"><b>No items to show</b><p>Clear the search or choose another filter.</p></div>`;
+    const shown = cats.reduce((sum, cat) => sum + filteredItems(cat.items).length, 0);
+    $("#itemCount").textContent = `${shown} item${shown === 1 ? "" : "s"} shown across ${cats.length} categories.`;
+
+    const manualCats = manualCategories("home");
+    $("#homeManualCats").innerHTML = manualCats.length
+      ? manualCats.map(catCard).join("")
+      : `<div class="hub-empty" style="margin-top:10px"><b>No manual rows yet</b><p>Add a building, wall or trap above. The API cannot supply these levels.</p></div>`;
+  }
+
+  function renderBuilder() {
+    const p = state.player;
+    const api = bbApiCategories();
+    const cats = manualCategories("bb");
+    const total = totals(api.concat(cats));
+    $("#bbKpis").innerHTML = [
+      kpi("BH " + (p.builderHallLevel == null ? "—" : num(p.builderHallLevel)), "Builder Hall", true),
+      kpi(num(p.builderBaseTrophies), "Builder trophies"),
+      kpi(num(p.bestBuilderBaseTrophies), "Best builder trophies"),
+      kpi(p.versusBattleWins == null ? "—" : num(p.versusBattleWins), "Versus wins"),
+      kpi((p.builderBaseLeague && p.builderBaseLeague.name) || "—", "Builder league"),
+      kpi(total.max ? total.pct + "%" : "—", "Builder Base progress", true),
+      kpi(num(total.levels) + " / " + num(total.max), "Levels counted"),
+      kpi(num(total.remaining), "Levels left"),
+    ].join("");
+    const apiCats = api.filter(cat => cat.items.length);
+    $("#bbApiCats").innerHTML = apiCats.length
+      ? apiCats.map(cat => catCard(cat, true)).join("")
+      : `<div class="hub-empty" style="margin-top:10px"><p>The API did not send Builder Base troop or hero levels for this player.</p></div>`;
+    $("#bbManualCats").innerHTML = cats.length
+      ? cats.map(cat => catCard(cat, true)).join("")
+      : `<div class="hub-empty" style="margin-top:10px"><b>Builder Base is not tracked yet</b><p>Add your Builder Base items above. The API does not send their levels, so PekkaDex does not guess them.</p></div>`;
+  }
+
+  function renderProgress() {
+    const apiCats = apiCategories();
+    const manualCats = manualCategories("home");
+    const api = totals(apiCats);
+    const manual = totals(manualCats);
+    const all = totals(apiCats.concat(manualCats));
+    const tier = tierFor(all.pct);
+
+    $("#overallKpis").innerHTML = [
+      kpi(all.pct + "%", "Overall progress", true),
+      kpi(tier.label, "Progress tier"),
+      kpi(num(all.levels) + " / " + num(all.max), "Levels"),
+      kpi(num(all.remaining), "Levels left"),
+      kpi(api.pct + "%", "API items only"),
+      kpi(manual.max ? manual.pct + "%" : "—", "Your manual rows"),
+      kpi(num(apiCats.reduce((n, c) => n + c.items.length, 0)), "API items counted"),
+      kpi(num(manualCats.reduce((n, c) => n + c.items.length, 0)), "Manual rows"),
+    ].join("");
+
+    const bars = apiCats.concat(manualCats).map(cat => {
+      const s = stats(cat);
+      return `<div class="hub-progress-row">
+        <div class="hub-progress-row__top"><b>${esc(cat.title)}${cat.manual ? " (your rows)" : ""}</b><span>${s.pct}% · ${num(s.levels)}/${num(s.max)} · ${num(s.remaining)} left</span></div>
+        <div class="hub-bar" role="progressbar" aria-valuenow="${s.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(cat.title)} completion"><i style="width:${s.pct}%"></i></div>
+      </div>`;
+    }).join("");
+    $("#progressBars").innerHTML = bars || `<div class="hub-empty"><p>No progress to count yet.</p></div>`;
+
+    const tiers = (state.data && state.data.tiers) || [];
+    $("#formulaNote").innerHTML = `
+      <p><b>Category:</b> completion % = current total levels ÷ maximum possible levels × 100. Remaining = maximum − current. Quantity multiplies both sides, so 100 walls at level 5 of 10 count as 500 of 1,000.</p>
+      <p><b>Overall:</b> the same sum across every category. API items and your manual rows are added only when both exist; the two are also shown apart above.</p>
+      <p><b>Tier:</b> ${tiers.map(t => `${esc(t.min)}%+ ${esc(t.label)}`).join(" · ")}.</p>
+      <p>Max levels come from the API for this Town Hall. Locked items are not in the API response, so they are not counted as unfinished.</p>`;
+
+    renderPriorities();
+  }
+
+  function priorityCandidates() {
+    const cats = apiCategories().concat(manualCategories("home"));
+    const out = [];
+    for (const cat of cats) {
+      for (const item of cat.items) {
+        if (item.level == null || item.max == null) continue;
+        const gap = item.max - item.level;
+        if (gap <= 0) continue;
+        const weight = WEIGHTS[cat.weight] || 1;
+        const score = gap * weight * (1 + gap / item.max);
+        out.push({
+          item, cat, gap, score,
+          priority: gap >= 5 ? "High" : gap >= 2 ? "Medium" : "Low",
+          reason: REASONS[cat.weight] || REASONS[cat.title] || "This item is below its maximum level.",
+        });
+      }
+    }
+    return out.sort((a, b) => b.score - a.score);
+  }
+
+  function priorityGroup(cat) {
+    if (cat.manual) {
+      if (cat.title === "Defenses") return "defenses";
+      if (cat.title === "Walls") return "walls";
+      if (cat.title === "Economy") return "economy";
+      return "buildings";
+    }
+    if (cat.key === "heroes") return "heroes";
+    if (cat.key === "equipment") return "equipment";
+    if (cat.key === "ground" || cat.key === "air" || cat.key === "siege") return "troops";
+    return "other";
+  }
+
+  function renderPriorities() {
+    const filters = [
+      ["all", "Highest priority"], ["heroes", "Heroes"], ["troops", "Troops"],
+      ["equipment", "Equipment"], ["buildings", "Buildings"], ["defenses", "Defenses"],
+      ["economy", "Economy"], ["walls", "Walls"],
+    ];
+    $("#priorityFilters").innerHTML = filters.map(([key, label]) =>
+      `<button class="hub-chip" type="button" data-priority="${key}" aria-pressed="${state.priorityFilter === key}">${esc(label)}</button>`).join("");
+
+    const list = priorityCandidates()
+      .filter(row => state.priorityFilter === "all" || priorityGroup(row.cat) === state.priorityFilter)
+      .slice(0, 12);
+
+    $("#priorityList").innerHTML = list.length ? list.map(row => {
+      const item = row.item;
+      return `<div class="priority-row">
+        <span class="priority-row__art">${item.art ? `<img src="${esc(item.art)}" alt="" width="46" height="46" loading="lazy" decoding="async" class="pdx-img">` : esc(initial(item.name))}</span>
+        <span>
+          <b>${esc(item.name)} · Lv ${esc(item.level)} → ${esc(item.level + 1)}</b>
+          <small>${esc(row.cat.title)} · max ${esc(item.max)} · ${esc(row.gap)} level${row.gap === 1 ? "" : "s"} left. ${esc(row.reason)}</small>
+        </span>
+        <span class="priority-row__tag">${esc(row.priority)}</span>
+      </div>`;
+    }).join("") : `<div class="hub-empty"><b>Nothing to rank</b><p>Every item in this filter is at max, or no manual rows exist for it.</p></div>`;
+  }
+
+  function renderWar() {
+    const p = state.player;
+    const c = state.clan;
+    $("#warPlayer").innerHTML = [
+      kpi(num(p.warStars), "War stars", true),
+      kpi(num(p.attackWins), "Attack wins"),
+      kpi(num(p.defenseWins), "Defence wins"),
+      kpi(p.role || "—", "Clan role"),
+    ].join("");
+
+    if (!c) {
+      $("#warClan").innerHTML = `<div class="hub-empty"><b>No clan loaded</b><p>This player is not in a clan, or the clan lookup did not answer.</p></div>`;
+      $("#warChart").innerHTML = "";
+      $("#warLeague").innerHTML = "";
+      return;
+    }
+
+    const hasTotals = [c.warWins, c.warLosses, c.warTies].every(v => typeof v === "number");
+    const wins = hasTotals ? c.warWins : 0;
+    const losses = hasTotals ? c.warLosses : 0;
+    const ties = hasTotals ? c.warTies : 0;
+    const total = wins + losses + ties;
+    $("#warClan").innerHTML = `<div class="hub-grid hub-grid--4">
+      ${kpi(hasTotals ? num(wins) : "—", "War wins", true)}
+      ${kpi(hasTotals ? num(losses) : "—", "War losses")}
+      ${kpi(hasTotals ? num(ties) : "—", "War ties")}
+      ${kpi(c.warWinStreak == null ? "—" : num(c.warWinStreak), "Current win streak")}
+    </div>
+    <p class="hub-note">${esc(c.name || "Clan")} · ${esc(c.tag || "")} · Level ${esc(num(c.clanLevel))} · ${esc(num(c.members))} members. ${hasTotals ? `These totals add up to ${num(total)} recorded wars, as the API reports them. A private or young war log can make the losses look low.` : "The API did not include war totals. The clan may keep its war log private."}</p>`;
+
+    $("#warChart").innerHTML = total ? `
+      <div class="war-bar" role="img" aria-label="${esc(wins)} wins, ${esc(losses)} losses, ${esc(ties)} ties">
+        <span class="win" style="width:${(wins / total * 100).toFixed(1)}%"></span>
+        <span class="loss" style="width:${(losses / total * 100).toFixed(1)}%"></span>
+        <span class="tie" style="width:${(ties / total * 100).toFixed(1)}%"></span>
+      </div>
+      <div class="war-legend">
+        <span><i style="background:#62b52c"></i>Wins ${num(wins)} (${Math.round(wins / total * 100)}%)</span>
+        <span><i style="background:#dc3d2e"></i>Losses ${num(losses)} (${Math.round(losses / total * 100)}%)</span>
+        <span><i style="background:#b79b4a"></i>Ties ${num(ties)} (${Math.round(ties / total * 100)}%)</span>
+      </div>` : `<div class="hub-empty"><p>No war totals in this API response.</p></div>`;
+
+    $("#warLeague").innerHTML = `<div class="hub-grid hub-grid--4">
+      ${kpi((c.warLeague && c.warLeague.name) || "—", "War league", true)}
+      ${kpi((c.capitalLeague && c.capitalLeague.name) || "—", "Capital league")}
+      ${kpi(c.clanCapital ? "Level " + num(c.clanCapital.capitalHallLevel) : "—", "Clan capital")}
+      ${kpi((c.location && c.location.name) || "—", "Location")}
+    </div>`;
+  }
+
+  function renderAll() {
+    renderSummary();
+    renderHome();
+    renderBuilder();
+    renderProgress();
+    renderWar();
+  }
+
+  /* -------------------------------------------------------------- detail */
+  function findItem(id) {
+    const cats = apiCategories().concat(bbApiCategories(), manualCategories("home"), manualCategories("bb"));
+    for (const cat of cats) {
+      const item = cat.items.find(x => x.id === id);
+      if (item) return { item, cat };
+    }
+    return null;
+  }
+
+  function openDetail(id) {
+    const found = findItem(id);
+    if (!found) return;
+    state.detail = found;
+    const { item, cat } = found;
+    const remaining = item.level != null && item.max != null ? Math.max(0, item.max - item.level) : null;
+    const manual = item.source === "manual";
+    $("#itemViewTitle").textContent = item.name;
+    $("#itemViewArt").innerHTML = item.art
+      ? `<img src="${esc(item.art)}" alt="${esc(item.name)}" width="320" height="320" decoding="async">`
+      : `<div class="hub-empty" style="border:0;background:transparent"><b>${esc(item.name)}</b><p>No icon is on file for this item.</p></div>`;
+    $("#itemViewBody").innerHTML = `
+      <div class="hub-row">${badge(manual ? "manual" : "api", manual ? "Your notes" : "Official API")}${badge("", cat.title)}</div>
+      <dl class="hub-facts">
+        <div><dt>Current level</dt><dd>${esc(item.level == null ? "Not in API response" : item.level)}</dd></div>
+        <div><dt>Maximum level</dt><dd>${esc(item.max == null ? "Not in API response" : item.max)}</dd></div>
+        <div><dt>Remaining</dt><dd>${esc(remaining == null ? "Unknown" : remaining + (remaining === 1 ? " level" : " levels"))}</dd></div>
+        ${item.qty > 1 ? `<div><dt>Quantity</dt><dd>${esc(item.qty)}</dd></div>` : ""}
+      </dl>
+      ${manual ? `<form class="manual-form" id="detailForm">
+        <label class="pdx-field"><span>Level</span><input class="pdx-input" id="detailLevel" type="number" min="0" max="99" value="${esc(item.level)}"></label>
+        <label class="pdx-field"><span>Max level</span><input class="pdx-input" id="detailMax" type="number" min="1" max="99" value="${esc(item.max)}"></label>
+        <label class="pdx-field"><span>Quantity</span><input class="pdx-input" id="detailQty" type="number" min="1" max="999" value="${esc(item.qty)}"></label>
+        <button class="pdx-btn" type="submit">Save</button>
+      </form>
+      <button class="pdx-btn pdx-btn--danger pdx-btn--sm" type="button" id="detailDelete">Delete this row</button>` : `<p class="hub-note">This level came from the API. It cannot be edited here; refresh the village to read it again.</p>`}`;
+    $("#itemView").hidden = false;
+    $("#itemViewClose").focus();
+
+    if (manual) {
+      $("#detailForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const level = Number($("#detailLevel").value);
+        const max = Number($("#detailMax").value);
+        const qty = Math.max(1, Number($("#detailQty").value) || 1);
+        if (!Number.isFinite(level) || !Number.isFinite(max) || max <= 0 || level < 0 || level > max) {
+          $("#detailLevel").focus();
+          return;
+        }
+        const which = cat.key.indexOf("manual-bb-") === 0 ? "bb" : "home";
+        const row = state.manual[which].find(r => r.id === item.id);
+        if (row) { row.level = level; row.max = max; row.qty = qty; }
+        saveManual();
+        closeDetail();
+        renderAll();
+      });
+      $("#detailDelete").addEventListener("click", () => {
+        const which = cat.key.indexOf("manual-bb-") === 0 ? "bb" : "home";
+        state.manual[which] = state.manual[which].filter(r => r.id !== item.id);
+        saveManual();
+        closeDetail();
+        renderAll();
+      });
+    }
+  }
+
+  function closeDetail() {
+    state.detail = null;
+    $("#itemView").hidden = true;
+  }
+
+  /* -------------------------------------------------------------- lookup */
+  async function loadProgression() {
+    try {
+      const res = await fetch("./assets/data/progression.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("progression data answered " + res.status);
+      state.data = await res.json();
+      state.art = { heroes: {}, equipment: {}, pets: {} };
+      (state.data.home.heroes || []).forEach(h => { if (h.art) state.art.heroes[String(h.name).toLowerCase()] = h.art; });
+      (state.data.home.equipment || []).forEach(e => { if (e.art) state.art.equipment[String(e.name).toLowerCase()] = e.art; });
+      (state.data.home.pets || []).forEach(p => { if (p.art) state.art.pets[String(p.name).toLowerCase()] = p.art; });
+      $("#homeBuildingNames").innerHTML = (state.data.manual.home || []).map(b => `<option value="${esc(b.name)}">${esc(b.category)}</option>`).join("");
+      $("#bbBuildingNames").innerHTML = (state.data.manual.bb || []).map(b => `<option value="${esc(b.name)}">${esc(b.category)}</option>`).join("");
+    } catch (error) {
+      state.data = null;
+      console.warn("PDX analysis data:", error);
+      status("The progression data did not load. Check your connection and reload.", "error");
+    }
+  }
+
+  async function lookup(rawTag, fresh) {
+    const tag = normTag(rawTag);
+    if (!validTag(tag)) {
+      status("Enter a player tag like #2PP. Tags use letters 0289PYLQGRJCUV and numbers only.", "error");
+      $("#analysisTag").focus();
+      return;
+    }
+    if (state.busy) return;
+    if (!state.data) await loadProgression();
+    state.busy = true;
+    state.tag = tag;
+    $("#analysisGo").disabled = true;
+    status(`Loading ${tag} from the official API…`);
+    $("#analysisEmpty").innerHTML = `<div class="hub-skel" style="min-height:90px"></div>`;
+    $("#analysisEmpty").hidden = false;
+    $("#analysisResult").hidden = true;
+    try {
+      state.player = await window.PDXCoC.player(tag, fresh);
+      state.clan = null;
+      state.manual = manualFor(tag);
+      renderAll();
+      $("#analysisResult").hidden = false;
+      $("#analysisEmpty").hidden = true;
+      status("Village loaded from the official API.", "ok");
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set("tag", tag);
+        history.replaceState(null, "", url);
+      } catch (_) {}
+      if (state.player.clan && state.player.clan.tag) loadClan(state.player.clan.tag);
+      else { state.clan = null; renderWar(); }
+    } catch (error) {
+      state.player = null;
+      $("#analysisResult").hidden = true;
+      $("#analysisEmpty").innerHTML = `<div class="hub-empty"><b>Could not load that village</b><p>${esc(error.message)}</p></div>`;
+      $("#analysisEmpty").hidden = false;
+      status(error.message, "error");
+    } finally {
+      state.busy = false;
+      $("#analysisGo").disabled = false;
+    }
+  }
+
+  async function loadClan(tag) {
+    try {
+      state.clan = await window.PDXCoC.clan(tag);
+    } catch (_) {
+      state.clan = null;
+    }
+    if (state.player) renderWar();
+  }
+
+  /* ---------------------------------------------------------------- tabs */
+  function setTab(tab) {
+    const allowed = ["home", "builder", "progress", "war"];
+    state.tab = allowed.includes(tab) ? tab : "home";
+    $$("[data-atab]").forEach(btn => {
+      const on = btn.dataset.atab === state.tab;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+    });
+    $("#tabHome").hidden = state.tab !== "home";
+    $("#tabBuilder").hidden = state.tab !== "builder";
+    $("#tabProgress").hidden = state.tab !== "progress";
+    $("#tabWar").hidden = state.tab !== "war";
+    try {
+      const url = new URL(location.href);
+      url.hash = state.tab === "home" ? "" : state.tab;
+      history.replaceState(null, "", url);
+    } catch (_) {}
+  }
+
+  /* -------------------------------------------------------------- manual */
+  function addManual(which) {
+    if (!state.tag) { status("Load a village before you add a row.", "error"); return; }
+    const prefix = which === "home" ? "homeManual" : "bbManual";
+    const name = $("#" + prefix + "Name").value.trim();
+    const category = $("#" + prefix + "Category").value;
+    const level = Number($("#" + prefix + "Level").value);
+    const max = Number($("#" + prefix + "Max").value);
+    const qty = Math.max(1, Number($("#" + prefix + "Qty").value) || 1);
+    const out = $("#" + prefix + "Status");
+    out.className = "hub-status is-error";
+    if (!name) { out.textContent = "Enter an item name."; $("#" + prefix + "Name").focus(); return; }
+    if (!Number.isFinite(level) || !Number.isFinite(max) || max <= 0 || level < 0 || level > max) {
+      out.textContent = "The level must be 0 or more, and the max must be at least the level.";
+      $("#" + prefix + "Level").focus();
+      return;
+    }
+    state.manual[which].push({
+      id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name: name.slice(0, 40), category, level, max, qty,
+      at: new Date().toISOString(),
+    });
+    saveManual();
+    out.className = "hub-status is-ok";
+    out.textContent = `${name} saved as your row.`;
+    $("#" + prefix + "Name").value = "";
+    $("#" + prefix + "Level").value = "";
+    $("#" + prefix + "Max").value = "";
+    $("#" + prefix + "Qty").value = "1";
+    renderAll();
+  }
+
+  /* -------------------------------------------------------------- wiring */
+  function bind() {
+    $("#analysisForm").addEventListener("submit", event => {
+      event.preventDefault();
+      lookup($("#analysisTag").value);
+    });
+
+    $$("[data-atab]").forEach(btn => {
+      btn.addEventListener("click", () => setTab(btn.dataset.atab));
+      btn.addEventListener("keydown", event => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const tabs = $$("[data-atab]");
+        const at = tabs.indexOf(btn);
+        const next = tabs[(at + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        setTab(next.dataset.atab);
+      });
+    });
+
+    $("#itemSearch").addEventListener("input", event => { state.search = event.target.value; renderHome(); });
+    $("#itemFilter").addEventListener("change", event => { state.filter = event.target.value; renderHome(); });
+    $("#itemSort").addEventListener("change", event => { state.sort = event.target.value; renderHome(); });
+
+    document.addEventListener("click", event => {
+      const toggle = event.target.closest("[data-toggle-cat]");
+      if (toggle) {
+        const key = toggle.dataset.toggleCat;
+        if (state.expanded.has(key)) state.expanded.delete(key); else state.expanded.add(key);
+        const body = document.getElementById("body-" + key);
+        const open = state.expanded.has(key);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        if (body) body.hidden = !open;
+        return;
+      }
+      const tile = event.target.closest("[data-item]");
+      if (tile) { openDetail(tile.dataset.item); return; }
+      const chip = event.target.closest("[data-priority]");
+      if (chip) { state.priorityFilter = chip.dataset.priority; renderPriorities(); }
+    });
+
+    $("#homeManualForm").addEventListener("submit", event => { event.preventDefault(); addManual("home"); });
+    $("#bbManualForm").addEventListener("submit", event => { event.preventDefault(); addManual("bb"); });
+
+    $("#itemViewClose").addEventListener("click", closeDetail);
+    $("#itemView").addEventListener("click", event => { if (event.target === $("#itemView")) closeDetail(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && !$("#itemView").hidden) closeDetail(); });
+
+    $("#recalculate").addEventListener("click", () => {
+      if (!state.tag) return;
+      $("#resetStatus").className = "hub-status is-ok";
+      $("#resetStatus").textContent = "Recalculated from the API and your saved rows.";
+      renderAll();
+    });
+
+    $("#resetManual").addEventListener("click", () => {
+      if (!state.tag) return;
+      if (!window.confirm("Remove every manual row for " + state.tag + "? This cannot be undone.")) return;
+      state.manual = { home: [], bb: [] };
+      saveManual();
+      renderAll();
+      $("#resetStatus").className = "hub-status is-ok";
+      $("#resetStatus").textContent = "Your manual rows for this village were removed.";
+    });
+
+    document.addEventListener("pdx:synced", () => {
+      if (!state.tag) return;
+      state.manual = manualFor(state.tag);
+      if (state.player) renderAll();
+    });
+  }
+
+  function start() {
+    bind();
+    let tag = "";
+    try { tag = new URL(location.href).searchParams.get("tag") || ""; } catch (_) {}
+    if (!tag && window.PDXIdentity) {
+      const identity = window.PDXIdentity.read();
+      if (identity && identity.tag) tag = identity.tag;
+    }
+    const hash = (location.hash || "").replace("#", "");
+    if (["home", "builder", "progress", "war"].includes(hash)) state.tab = hash;
+    setTab(state.tab);
+    loadProgression().then(() => {
+      if (tag) {
+        $("#analysisTag").value = normTag(tag);
+        lookup(tag);
+      } else {
+        $("#analysisEmpty").innerHTML = `<div class="hub-empty"><b>Load a village to start</b><p>Enter a player tag above. PekkaDex reads the live API and keeps your manual rows per tag.</p></div>`;
+        $("#analysisEmpty").hidden = false;
+      }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
+})();

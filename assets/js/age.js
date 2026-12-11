@@ -1,0 +1,318 @@
+/* PekkaDex — Account Age Checker.
+
+   Supercell's API does not publish a player account creation date, and the clan
+   object has no founding date. This tool therefore shows only evidence it can
+   prove: the first date PekkaDex saw the tag, and a date the user types in
+   themselves, which is labelled as self-reported and not verified. */
+(() => {
+  "use strict";
+  if (window.__pdxAge) return;
+  window.__pdxAge = true;
+
+  const { esc, num, normTag, validTag, readJSON, writeJSON } = window.PDXCoC;
+  const $ = sel => document.querySelector(sel);
+
+  const KEY = "pdx.age.v1";
+  const state = { mode: "player", player: null, clan: null, tag: "", busy: false };
+
+  function records() {
+    const raw = readJSON(KEY, null);
+    return raw && typeof raw === "object" && raw.records && typeof raw.records === "object"
+      ? raw
+      : { v: 1, records: {} };
+  }
+  function recordFor(tag) {
+    const all = records();
+    return all.records[tag] || null;
+  }
+  function patchRecord(tag, patch) {
+    const all = records();
+    const current = all.records[tag] || {};
+    all.records[tag] = Object.assign({}, current, patch);
+    writeJSON(KEY, { v: 1, records: all.records });
+    return all.records[tag];
+  }
+
+  /* "2 years 3 months" from an ISO date or month string. */
+  function elapsed(fromText) {
+    const from = new Date(fromText.length === 7 ? fromText + "-01T00:00:00Z" : fromText);
+    if (Number.isNaN(from.getTime())) return "";
+    const now = new Date();
+    let months = (now.getUTCFullYear() - from.getUTCFullYear()) * 12 + (now.getUTCMonth() - from.getUTCMonth());
+    if (now.getUTCDate() < from.getUTCDate()) months -= 1;
+    if (months < 0) return "";
+    const years = Math.floor(months / 12);
+    const rest = months % 12;
+    const parts = [];
+    if (years) parts.push(years + (years === 1 ? " year" : " years"));
+    if (rest) parts.push(rest + (rest === 1 ? " month" : " months"));
+    if (!parts.length) return "less than a month";
+    return parts.join(" ");
+  }
+
+  function dateLabel(value) {
+    if (!value) return "";
+    const date = new Date(value.length === 7 ? value + "-01T00:00:00Z" : value);
+    if (Number.isNaN(date.getTime())) return value;
+    return date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: value.length === 7 ? undefined : "numeric", timeZone: "UTC" });
+  }
+
+  function badge(kind, text) {
+    const cls = kind === "api" ? "hub-badge--api" : kind === "manual" ? "hub-badge--manual" : "hub-badge--warn";
+    return `<span class="hub-badge ${cls}">${esc(text)}</span>`;
+  }
+
+  function status(text, kind) {
+    const node = $("#ageStatus");
+    node.textContent = text || "";
+    node.className = "hub-status" + (kind ? " is-" + kind : "");
+  }
+
+  function kpi(value, label, gold) {
+    return `<div class="hub-kpi${gold ? " hub-kpi--gold" : ""}"><b>${esc(value)}</b><span>${esc(label)}</span></div>`;
+  }
+
+  /* ------------------------------------------------------------ rendering */
+  function setMode(mode) {
+    state.mode = mode === "clan" ? "clan" : "player";
+    document.querySelectorAll("[data-age-mode]").forEach(btn => {
+      btn.setAttribute("aria-pressed", btn.dataset.ageMode === state.mode ? "true" : "false");
+    });
+    $("#ageLabel").textContent = state.mode === "player" ? "Player tag" : "Clan tag";
+    $("#ageTag").placeholder = state.mode === "player" ? "#2PP8YQ" : "#2PP8YQ";
+    $("#ageTag").value = "";
+    $("#ageResult").hidden = true;
+    $("#ageEmpty").hidden = false;
+    $("#ageEmpty").innerHTML = emptyCopy();
+    $("#ageTag").focus();
+  }
+
+  function emptyCopy() {
+    return `<div class="hub-empty">
+      <b>${state.mode === "player" ? "Check a player account" : "Check a clan"}</b>
+      <p>Enter a tag. PekkaDex shows the live village or clan and the age evidence it can prove.
+      Supercell does not publish a creation date, so this tool never prints a made-up one.</p>
+    </div>`;
+  }
+
+  function paint() {
+    const isPlayer = state.mode === "player";
+    const data = isPlayer ? state.player : state.clan;
+    const tag = (data && data.tag) || state.tag;
+    if (!data) return;
+
+    $("#ageEmpty").hidden = true;
+    $("#ageResult").hidden = false;
+
+    const name = data.name || (isPlayer ? "Chief" : "Clan");
+    const rec = recordFor(tag) || {};
+    const first = rec.first || "";
+    const manual = isPlayer ? rec.manual : rec.founded;
+
+    const facts = isPlayer
+      ? [
+        ["Player", name],
+        ["Tag", tag],
+        ["Town Hall", num(data.townHallLevel)],
+        ["Experience", "Level " + num(data.expLevel)],
+        ["Trophies", num(data.trophies)],
+        ["War stars", num(data.warStars)],
+        ["Clan", data.clan && data.clan.name ? data.clan.name + " · " + (data.clan.tag || "") : "Not in a clan"],
+      ]
+      : [
+        ["Clan", name],
+        ["Tag", tag],
+        ["Level", num(data.clanLevel)],
+        ["Members", num(data.members)],
+        ["War wins", num(data.warWins)],
+        ["War league", (data.warLeague && data.warLeague.name) || "Not in API response"],
+        ["Location", (data.location && data.location.name) || "Not in API response"],
+      ];
+
+    $("#ageHead").innerHTML = `
+      <div style="flex:1 1 240px;min-width:0">
+        <h2 style="margin:0">${esc(name)}</h2>
+        <p class="hub-meta">${esc(tag)} · ${isPlayer ? "Town Hall " + esc(num(data.townHallLevel)) : "Level " + esc(num(data.clanLevel))}</p>
+        <div class="hub-row" style="margin-top:6px">${badge("api", "Official API")}<span class="hub-badge">Read ${esc(new Date().toLocaleDateString())}</span></div>
+      </div>`;
+
+    $("#ageFacts").innerHTML = `<dl class="hub-facts">${facts.map(([k, v]) =>
+      `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+
+    const firstAge = first ? elapsed(first) : "";
+    const manualAge = manual ? elapsed(manual) : "";
+
+    /* The honest answer. */
+    let headline = "No reliable account age";
+    let detail = "Supercell does not publish the date the account was made. Nothing on this page guesses it.";
+    let confidence = "No evidence";
+    if (manualAge) {
+      headline = manualAge;
+      detail = `From the ${isPlayer ? "start month" : "founding month"} you entered (${dateLabel(manual)}). This is your own date, not a value from Supercell.`;
+      confidence = "Self-reported";
+    } else if (firstAge) {
+      headline = firstAge === "less than a month" ? "Less than a month so far" : "At least " + firstAge;
+      detail = `PekkaDex has seen ${tag} since ${dateLabel(first)}. The account must be at least that old. It may be older.`;
+      confidence = "First seen here";
+    }
+    $("#ageAnswer").innerHTML = `
+      <b>${esc(headline)}</b>
+      <span>${esc(detail)}</span>
+      <div class="hub-row" style="margin-top:8px">${badge(manualAge ? "manual" : firstAge ? "api" : "warn", confidence)}</div>`;
+
+    $("#ageEvidence").innerHTML = `
+      <h3 style="margin-top:0">Add evidence</h3>
+      <p class="hub-note">Only two kinds of evidence exist here: the date PekkaDex first saw the tag, and a date you type in. Both are shown for what they are.</p>
+      <form class="hub-form hub-form--stack" id="ageManualForm">
+        <label class="pdx-field">
+          <span>${isPlayer ? "Account start month (you remember it)" : "Clan founding month (you know it)"}</span>
+          <input type="month" id="ageManual" value="${esc(manual || "")}" max="2026-12">
+        </label>
+        <div class="hub-row">
+          <button class="pdx-btn" type="submit">Save my date</button>
+          <button class="pdx-btn pdx-btn--ghost" type="button" id="ageClear">Clear my date</button>
+        </div>
+      </form>
+      <dl class="hub-facts" style="margin-top:8px">
+        <div><dt>First seen</dt><dd>${first ? dateLabel(first) + (firstAge ? " · " + firstAge + " ago" : "") : "Not recorded"}</dd></div>
+        <div><dt>API creation date</dt><dd>Not published by Supercell</dd></div>
+      </dl>`;
+
+    $("#ageManualForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const value = $("#ageManual").value;
+      if (!value) { status("Choose a month first.", "error"); return; }
+      const patch = isPlayer ? { manual: value } : { founded: value };
+      patchRecord(tag, patch);
+      status("Your date is saved. It is marked as self-reported, not verified.", "ok");
+      paint();
+    });
+    $("#ageClear").addEventListener("click", () => {
+      const patch = isPlayer ? { manual: "" } : { founded: "" };
+      patchRecord(tag, patch);
+      status("Your date was removed.", "ok");
+      paint();
+    });
+
+    $("#ageDownload").disabled = false;
+    $("#ageShare").disabled = false;
+    state.answer = { headline, detail, confidence };
+  }
+
+  function spec() {
+    const isPlayer = state.mode === "player";
+    const data = isPlayer ? state.player : state.clan;
+    const rec = recordFor(state.tag) || {};
+    const manual = isPlayer ? rec.manual : rec.founded;
+    const first = rec.first || "";
+    const answer = state.answer || { headline: "No reliable account age", detail: "", confidence: "No evidence" };
+    const seen = first ? elapsed(first) : "";
+    const ageText = manual
+      ? elapsed(manual)
+      : seen
+        ? (seen === "less than a month" ? "Under a month" : "At least " + seen)
+        : "Not published";
+    return {
+      type: "age",
+      layout: "poster",
+      background: "night",
+      kicker: isPlayer ? "Account age check" : "Clan age check",
+      title: (data && data.name) || "PekkaDex",
+      subtitle: isPlayer ? "Town Hall " + num(data.townHallLevel, "?") : "Level " + num(data.clanLevel, "?"),
+      tag: state.tag,
+      art: isPlayer ? (window.PDXCardStudio.TH_ART ? window.PDXCardStudio.TH_ART[Number(data.townHallLevel)] || "" : "") : "",
+      artFit: "contain",
+      stats: [
+        { label: isPlayer ? "Known age" : "Known age", value: ageText },
+        { label: "Confidence", value: answer.confidence },
+      ],
+      note: isPlayer
+        ? "Supercell does not publish an account creation date. The age shown is either first-seen evidence or a self-reported date."
+        : "Supercell does not publish a clan founding date. The age shown is either first-seen evidence or a self-reported month.",
+      badge: answer.confidence,
+    };
+  }
+
+  /* -------------------------------------------------------------- lookup */
+  async function lookup(rawTag) {
+    const tag = normTag(rawTag);
+    if (!validTag(tag)) {
+      status("Enter a tag like #2PP. Tags use letters 0289PYLQGRJCUV and numbers only.", "error");
+      $("#ageTag").focus();
+      return;
+    }
+    if (state.busy) return;
+    state.busy = true;
+    state.tag = tag;
+    $("#ageGo").disabled = true;
+    status("Checking " + tag + " on the official API…");
+    try {
+      if (state.mode === "player") {
+        state.player = await window.PDXCoC.player(tag);
+        state.clan = null;
+      } else {
+        state.clan = await window.PDXCoC.clan(tag);
+        state.player = null;
+      }
+      const rec = recordFor(tag);
+      if (!rec || !rec.first) {
+        patchRecord(tag, { first: new Date().toISOString() });
+        status("Loaded. This is the first time PekkaDex has seen this tag, so that date is now recorded as evidence.", "ok");
+      } else {
+        status("Loaded from the official API.", "ok");
+      }
+      paint();
+    } catch (error) {
+      $("#ageResult").hidden = true;
+      $("#ageEmpty").hidden = false;
+      $("#ageEmpty").innerHTML = `<div class="hub-empty"><b>Could not load that tag</b><p>${esc(error.message)}</p></div>`;
+      status(error.message, "error");
+    } finally {
+      state.busy = false;
+      $("#ageGo").disabled = false;
+    }
+  }
+
+  function bind() {
+    document.querySelectorAll("[data-age-mode]").forEach(btn => {
+      btn.addEventListener("click", () => setMode(btn.dataset.ageMode));
+    });
+    $("#ageForm").addEventListener("submit", event => {
+      event.preventDefault();
+      lookup($("#ageTag").value);
+    });
+    $("#ageDownload").addEventListener("click", async () => {
+      try {
+        await window.PDXCardStudio.download($("#ageCanvas"), spec());
+        status("Result card saved as a PNG.", "ok");
+      } catch (error) { status(error.message || "The PNG could not be saved.", "error"); }
+    });
+    $("#ageShare").addEventListener("click", async () => {
+      try {
+        const result = await window.PDXCardStudio.share($("#ageCanvas"), spec());
+        status(result === "shared" ? "Result card shared." : "Sharing is not available here, so the PNG was downloaded.", "ok");
+      } catch (error) {
+        if (error && error.name === "AbortError") return;
+        status(error.message || "The card could not be shared.", "error");
+      }
+    });
+  }
+
+  async function paintCanvas() {
+    if (!state.answer) return;
+    await window.PDXCardStudio.renderSpec($("#ageCanvas"), spec());
+  }
+
+  const originalPaint = paint;
+  paint = function () { originalPaint(); paintCanvas(); };
+
+  function start() {
+    bind();
+    $("#ageEmpty").innerHTML = emptyCopy();
+    $("#ageDownload").disabled = true;
+    $("#ageShare").disabled = true;
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
+})();

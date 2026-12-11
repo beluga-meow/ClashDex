@@ -1,0 +1,984 @@
+{
+ "schema": 1,
+ "generated": "2026-12-11",
+ "note": "Item names, categories and art paths copied from the PekkaDex archive. Max levels are not stored here for troops, spells or buildings because no verified per-item table exists in the repo; the official API sends each player's max level, and anything the API does not send is a manual entry. The air/siege split is a community classification, not an API field.",
+ "sources": [
+  "https://developer.clashofclans.com/",
+  "https://clashofclans.fandom.com/wiki/Clash_of_Clans_Wiki"
+ ],
+ "tiers": [
+  {
+   "min": 100,
+   "label": "Maxed",
+   "note": "Every API item is at its Town Hall maximum."
+  },
+  {
+   "min": 90,
+   "label": "Near max",
+   "note": "90% or more of the tracked levels are done."
+  },
+  {
+   "min": 75,
+   "label": "Advanced",
+   "note": "75% to 89% of the tracked levels are done."
+  },
+  {
+   "min": 50,
+   "label": "Established",
+   "note": "50% to 74% of the tracked levels are done."
+  },
+  {
+   "min": 25,
+   "label": "Developing",
+   "note": "25% to 49% of the tracked levels are done."
+  },
+  {
+   "min": 0,
+   "label": "Starting",
+   "note": "Less than 25% of the tracked levels are done."
+  }
+ ],
+ "weights": {
+  "heroes": 1.5,
+  "equipment": 1.3,
+  "troops": 1.2,
+  "spells": 1.1,
+  "pets": 1,
+  "siege": 1,
+  "defenses": 1.2,
+  "walls": 1,
+  "economy": 0.8,
+  "army": 0.9,
+  "other": 0.7
+ },
+ "home": {
+  "heroes": [
+   {
+    "id": "barbarian-king",
+    "name": "Barbarian King",
+    "art": "./assets/heroes/barbarian-king.webp"
+   },
+   {
+    "id": "archer-queen",
+    "name": "Archer Queen",
+    "art": "./assets/heroes/archer-queen.webp"
+   },
+   {
+    "id": "grand-warden",
+    "name": "Grand Warden",
+    "art": "./assets/heroes/grand-warden.webp"
+   },
+   {
+    "id": "royal-champion",
+    "name": "Royal Champion",
+    "art": "./assets/heroes/royal-champion.webp"
+   },
+   {
+    "id": "minion-prince",
+    "name": "Minion Prince",
+    "art": "./assets/heroes/minion-prince.webp"
+   },
+   {
+    "id": "dragon-duke",
+    "name": "Dragon Duke",
+    "art": "./assets/heroes/dragon-duke.webp"
+   }
+  ],
+  "troops": [
+   {
+    "id": "barbarian",
+    "name": "Barbarian",
+    "kind": "elixir",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "archer",
+    "name": "Archer",
+    "kind": "elixir",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "giant",
+    "name": "Giant",
+    "kind": "elixir",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "goblin",
+    "name": "Goblin",
+    "kind": "elixir",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "wall-breaker",
+    "name": "Wall Breaker",
+    "kind": "elixir",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "balloon",
+    "name": "Balloon",
+    "kind": "elixir",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "wizard",
+    "name": "Wizard",
+    "kind": "elixir",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "healer",
+    "name": "Healer",
+    "kind": "elixir",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "dragon",
+    "name": "Dragon",
+    "kind": "elixir",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "pekka",
+    "name": "P.E.K.K.A",
+    "kind": "elixir",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "baby-dragon",
+    "name": "Baby Dragon",
+    "kind": "elixir",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "miner",
+    "name": "Miner",
+    "kind": "elixir",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "electro-dragon",
+    "name": "Electro Dragon",
+    "kind": "elixir",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "yeti",
+    "name": "Yeti",
+    "kind": "elixir",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "dragon-rider",
+    "name": "Dragon Rider",
+    "kind": "elixir",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "root-rider",
+    "name": "Root Rider",
+    "kind": "elixir",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "hog-rider",
+    "name": "Hog Rider",
+    "kind": "dark",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "minion",
+    "name": "Minion",
+    "kind": "dark",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "valkyrie",
+    "name": "Valkyrie",
+    "kind": "dark",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "golem",
+    "name": "Golem",
+    "kind": "dark",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "witch",
+    "name": "Witch",
+    "kind": "dark",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "lava-hound",
+    "name": "Lava Hound",
+    "kind": "dark",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "bowler",
+    "name": "Bowler",
+    "kind": "dark",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "ice-golem",
+    "name": "Ice Golem",
+    "kind": "dark",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "headhunter",
+    "name": "Headhunter",
+    "kind": "dark",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "super-barbarian",
+    "name": "Super Barbarian",
+    "kind": "super",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "super-archer",
+    "name": "Super Archer",
+    "kind": "super",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "super-giant",
+    "name": "Super Giant",
+    "kind": "super",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "super-wall-breaker",
+    "name": "Super Wall Breaker",
+    "kind": "super",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "super-wizard",
+    "name": "Super Wizard",
+    "kind": "super",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "super-dragon",
+    "name": "Super Dragon",
+    "kind": "super",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "super-minion",
+    "name": "Super Minion",
+    "kind": "super",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "super-hog-rider",
+    "name": "Super Hog Rider",
+    "kind": "super",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "super-valkyrie",
+    "name": "Super Valkyrie",
+    "kind": "super",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "super-witch",
+    "name": "Super Witch",
+    "kind": "super",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "super-bowler",
+    "name": "Super Bowler",
+    "kind": "super",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "super-ice-hound",
+    "name": "Super Ice Hound",
+    "kind": "super",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "inferno-dragon",
+    "name": "Inferno Dragon",
+    "kind": "elixir",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "super-inferno-dragon",
+    "name": "Super Inferno Dragon",
+    "kind": "super",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "super-miner",
+    "name": "Super Miner",
+    "kind": "super",
+    "air": false,
+    "siege": false
+   },
+   {
+    "id": "rocket-balloon",
+    "name": "Rocket Balloon",
+    "kind": "super",
+    "air": true,
+    "siege": false
+   },
+   {
+    "id": "sneaky-goblin",
+    "name": "Sneaky Goblin",
+    "kind": "super",
+    "air": false,
+    "siege": false
+   }
+  ],
+  "spells": [
+   {
+    "id": "lightning-spell",
+    "name": "Lightning Spell"
+   },
+   {
+    "id": "healing-spell",
+    "name": "Healing Spell"
+   },
+   {
+    "id": "rage-spell",
+    "name": "Rage Spell"
+   },
+   {
+    "id": "jump-spell",
+    "name": "Jump Spell"
+   },
+   {
+    "id": "freeze-spell",
+    "name": "Freeze Spell"
+   },
+   {
+    "id": "clone-spell",
+    "name": "Clone Spell"
+   },
+   {
+    "id": "invisibility-spell",
+    "name": "Invisibility Spell"
+   },
+   {
+    "id": "recall-spell",
+    "name": "Recall Spell"
+   },
+   {
+    "id": "revive-spell",
+    "name": "Revive Spell"
+   },
+   {
+    "id": "totem-spell",
+    "name": "Totem Spell"
+   },
+   {
+    "id": "heroic-spell",
+    "name": "Heroic Spell"
+   },
+   {
+    "id": "poison-spell",
+    "name": "Poison Spell"
+   },
+   {
+    "id": "earthquake-spell",
+    "name": "Earthquake Spell"
+   },
+   {
+    "id": "haste-spell",
+    "name": "Haste Spell"
+   },
+   {
+    "id": "skeleton-spell",
+    "name": "Skeleton Spell"
+   },
+   {
+    "id": "bat-spell",
+    "name": "Bat Spell"
+   },
+   {
+    "id": "overgrowth-spell",
+    "name": "Overgrowth Spell"
+   },
+   {
+    "id": "ice-block-spell",
+    "name": "Ice Block Spell"
+   },
+   {
+    "id": "angry-spell",
+    "name": "Angry Spell"
+   }
+  ],
+  "pets": [
+   {
+    "id": "lassi",
+    "name": "L.A.S.S.I",
+    "art": null,
+    "maxLevel": 15
+   },
+   {
+    "id": "electro-owl",
+    "name": "Electro Owl",
+    "art": "./assets/pets/hero-pet-hv-electro-owl.webp",
+    "maxLevel": 15
+   },
+   {
+    "id": "mighty-yak",
+    "name": "Mighty Yak",
+    "art": "./assets/pets/hero-pet-hv-mighty-yak-2-grass.webp",
+    "maxLevel": 15
+   },
+   {
+    "id": "unicorn",
+    "name": "Unicorn",
+    "art": "./assets/pets/hero-pet-hv-unicorn-2-grass.webp",
+    "maxLevel": 15
+   },
+   {
+    "id": "frosty",
+    "name": "Frosty",
+    "art": "./assets/pets/hero-pet-hv-frosty-3-grass.webp",
+    "maxLevel": 15
+   },
+   {
+    "id": "diggy",
+    "name": "Diggy",
+    "art": "./assets/pets/hero-pet-hv-diggy-2.webp",
+    "maxLevel": 15
+   },
+   {
+    "id": "poison-lizard",
+    "name": "Poison Lizard",
+    "art": "./assets/pets/hero-pet-hv-poison-lizard-2.webp",
+    "maxLevel": 15
+   },
+   {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "art": "./assets/pets/hero-pet-hv-phoenix-1-grass.webp",
+    "maxLevel": 10
+   },
+   {
+    "id": "spirit-fox",
+    "name": "Spirit Fox",
+    "art": "./assets/pets/hero-pet-hv-spirit-fox-shadow.webp",
+    "maxLevel": 10
+   },
+   {
+    "id": "angry-jelly",
+    "name": "Angry Jelly",
+    "art": "./assets/pets/hero-pet-hv-angry-jelly-03.webp",
+    "maxLevel": 15
+   },
+   {
+    "id": "sneezy",
+    "name": "Sneezy",
+    "art": "./assets/pets/icon-hv-hero-pets-sneezy.webp",
+    "maxLevel": 10
+   },
+   {
+    "id": "greedy-raven",
+    "name": "Greedy Raven",
+    "art": "./assets/pets/pet-greedy-raven-3-grasspng.webp",
+    "maxLevel": 10
+   }
+  ],
+  "equipment": [
+   {
+    "id": "barbarian-puppet",
+    "name": "Barbarian Puppet",
+    "hero": "barbarian-king",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_BK_Barbarian_Puppet.webp",
+    "maxLevel": 18
+   },
+   {
+    "id": "rage-vial",
+    "name": "Rage Vial",
+    "hero": "barbarian-king",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_BK_Rage_Vial.webp",
+    "maxLevel": 18
+   },
+   {
+    "id": "earthquake-boots",
+    "name": "Earthquake Boots",
+    "hero": "barbarian-king",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_BK_Earthquake_Boots.webp",
+    "maxLevel": 18
+   },
+   {
+    "id": "vampstache",
+    "name": "Vampstache",
+    "hero": "barbarian-king",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_BK_Vampstache.webp",
+    "maxLevel": 27
+   },
+   {
+    "id": "giant-gauntlet",
+    "name": "Giant Gauntlet",
+    "hero": "barbarian-king",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_BQ_Giant_Gauntlet.webp",
+    "maxLevel": 27
+   },
+   {
+    "id": "spiky-ball",
+    "name": "Spiky Ball",
+    "hero": "barbarian-king",
+    "art": null,
+    "maxLevel": 27
+   },
+   {
+    "id": "archer-puppet",
+    "name": "Archer Puppet",
+    "hero": "archer-queen",
+    "art": null,
+    "maxLevel": 18
+   },
+   {
+    "id": "invisibility-vial",
+    "name": "Invisibility Vial",
+    "hero": "archer-queen",
+    "art": null,
+    "maxLevel": 18
+   },
+   {
+    "id": "giant-arrow",
+    "name": "Giant Arrow",
+    "hero": "archer-queen",
+    "art": null,
+    "maxLevel": 27
+   },
+   {
+    "id": "healer-puppet",
+    "name": "Healer Puppet",
+    "hero": "archer-queen",
+    "art": null,
+    "maxLevel": 27
+   },
+   {
+    "id": "frozen-arrow",
+    "name": "Frozen Arrow",
+    "hero": "archer-queen",
+    "art": null,
+    "maxLevel": 27
+   },
+   {
+    "id": "magic-mirror",
+    "name": "Magic Mirror",
+    "hero": "archer-queen",
+    "art": null,
+    "maxLevel": 27
+   },
+   {
+    "id": "eternal-tome",
+    "name": "Eternal Tome",
+    "hero": "grand-warden",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_GW_Eternal_Tome.webp",
+    "maxLevel": 18
+   },
+   {
+    "id": "life-gem",
+    "name": "Life Gem",
+    "hero": "grand-warden",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_GW_Life_Gem.webp",
+    "maxLevel": 18
+   },
+   {
+    "id": "rage-gem",
+    "name": "Rage Gem",
+    "hero": "grand-warden",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_GW_Rage_Gem.webp",
+    "maxLevel": 27
+   },
+   {
+    "id": "healing-tome",
+    "name": "Healing Tome",
+    "hero": "grand-warden",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_GW_Healing_Tome.webp",
+    "maxLevel": 27
+   },
+   {
+    "id": "fireball",
+    "name": "Fireball",
+    "hero": "grand-warden",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_GW_Fireball.webp",
+    "maxLevel": 27
+   },
+   {
+    "id": "lavaloon-puppet",
+    "name": "Lavaloon Puppet",
+    "hero": "grand-warden",
+    "art": "./assets/coc/hero-equipment/Hero_Equipement_LavaloonPuppet.webp",
+    "maxLevel": 27
+   },
+   {
+    "id": "seeking-shield",
+    "name": "Seeking Shield",
+    "hero": "royal-champion",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_RC_Seeking_Shield.webp",
+    "maxLevel": 18
+   },
+   {
+    "id": "royal-gem",
+    "name": "Royal Gem",
+    "hero": "royal-champion",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_RC_Royal_Gem.webp",
+    "maxLevel": 18
+   },
+   {
+    "id": "hog-rider-puppet",
+    "name": "Hog Rider Puppet",
+    "hero": "royal-champion",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_RC_Hog_Rider_Doll.webp",
+    "maxLevel": 18
+   },
+   {
+    "id": "haste-vial",
+    "name": "Haste Vial",
+    "hero": "royal-champion",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_RC_Haste_Vial.webp",
+    "maxLevel": 27
+   },
+   {
+    "id": "rocket-spear",
+    "name": "Rocket Spear",
+    "hero": "royal-champion",
+    "art": "./assets/coc/hero-equipment/HeroGear_RoyalChampion_RocketSpear_Equipment_02.webp",
+    "maxLevel": 27
+   },
+   {
+    "id": "electro-boots",
+    "name": "Electro Boots",
+    "hero": "royal-champion",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_RC_ElectroBoots.webp",
+    "maxLevel": 27
+   },
+   {
+    "id": "henchmen-puppet",
+    "name": "Henchmen Puppet",
+    "hero": "minion-prince",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_MP_Henchman.webp",
+    "maxLevel": 18
+   },
+   {
+    "id": "dark-orb",
+    "name": "Dark Orb",
+    "hero": "minion-prince",
+    "art": "./assets/coc/hero-equipment/Hero_Equipment_MP_DarkOrb.webp",
+    "maxLevel": 27
+   },
+   {
+    "id": "metal-pants",
+    "name": "Metal Pants",
+    "hero": "minion-prince",
+    "art": "./assets/coc/hero-equipment/HeroEquipment_MP_IronPants.webp",
+    "maxLevel": 27
+   },
+   {
+    "id": "rocket-backpack",
+    "name": "Rocket Backpack",
+    "hero": "dragon-duke",
+    "art": "./assets/coc/hero-equipment/HG_DD_Rocket_BackPack.webp",
+    "maxLevel": 18
+   },
+   {
+    "id": "flame-blower",
+    "name": "Flame Blower",
+    "hero": "dragon-duke",
+    "art": "./assets/coc/hero-equipment/HG_DD_Flame_Blower.webp",
+    "maxLevel": 18
+   },
+   {
+    "id": "electro-fangs",
+    "name": "Electro Fangs",
+    "hero": "dragon-duke",
+    "art": "./assets/coc/hero-equipment/Hero_Equipement_DD_Electro_Fangs.webp",
+    "maxLevel": 27
+   }
+  ]
+ },
+ "manual": {
+  "home": [
+   {
+    "id": "home-cannon",
+    "name": "Cannon",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-archer-tower",
+    "name": "Archer Tower",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-mortar",
+    "name": "Mortar",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-air-defense",
+    "name": "Air Defense",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-wizard-tower",
+    "name": "Wizard Tower",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-air-sweeper",
+    "name": "Air Sweeper",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-hidden-tesla",
+    "name": "Hidden Tesla",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-bomb-tower",
+    "name": "Bomb Tower",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-x-bow",
+    "name": "X-Bow",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-inferno-tower",
+    "name": "Inferno Tower",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-eagle-artillery",
+    "name": "Eagle Artillery",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-scattershot",
+    "name": "Scattershot",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-spell-tower",
+    "name": "Spell Tower",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-monolith",
+    "name": "Monolith",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-multi-archer-tower",
+    "name": "Multi-Archer Tower",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-ricochet-cannon",
+    "name": "Ricochet Cannon",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-multi-gear-tower",
+    "name": "Multi-Gear Tower",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-firespitter",
+    "name": "Firespitter",
+    "category": "Defenses"
+   },
+   {
+    "id": "home-wall",
+    "name": "Wall",
+    "category": "Walls"
+   },
+   {
+    "id": "home-gold-mine",
+    "name": "Gold Mine",
+    "category": "Economy"
+   },
+   {
+    "id": "home-elixir-collector",
+    "name": "Elixir Collector",
+    "category": "Economy"
+   },
+   {
+    "id": "home-dark-elixir-drill",
+    "name": "Dark Elixir Drill",
+    "category": "Economy"
+   },
+   {
+    "id": "home-gold-storage",
+    "name": "Gold Storage",
+    "category": "Economy"
+   },
+   {
+    "id": "home-elixir-storage",
+    "name": "Elixir Storage",
+    "category": "Economy"
+   },
+   {
+    "id": "home-dark-elixir-storage",
+    "name": "Dark Elixir Storage",
+    "category": "Economy"
+   },
+   {
+    "id": "home-clan-castle",
+    "name": "Clan Castle",
+    "category": "Economy"
+   },
+   {
+    "id": "home-army-camp",
+    "name": "Army Camp",
+    "category": "Army"
+   },
+   {
+    "id": "home-barracks",
+    "name": "Barracks",
+    "category": "Army"
+   },
+   {
+    "id": "home-dark-barracks",
+    "name": "Dark Barracks",
+    "category": "Army"
+   },
+   {
+    "id": "home-laboratory",
+    "name": "Laboratory",
+    "category": "Army"
+   },
+   {
+    "id": "home-spell-factory",
+    "name": "Spell Factory",
+    "category": "Army"
+   },
+   {
+    "id": "home-dark-spell-factory",
+    "name": "Dark Spell Factory",
+    "category": "Army"
+   },
+   {
+    "id": "home-hero-hall",
+    "name": "Hero Hall",
+    "category": "Army"
+   },
+   {
+    "id": "home-blacksmith",
+    "name": "Blacksmith",
+    "category": "Army"
+   },
+   {
+    "id": "home-pet-house",
+    "name": "Pet House",
+    "category": "Army"
+   },
+   {
+    "id": "home-workshop",
+    "name": "Workshop",
+    "category": "Army"
+   },
+   {
+    "id": "home-town-hall",
+    "name": "Town Hall",
+    "category": "Facilities"
+   },
+   {
+    "id": "home-builders-hut",
+    "name": "Builder's Hut",
+    "category": "Facilities"
+   },
+   {
+    "id": "home-helper-hut",
+    "name": "Helper Hut",
+    "category": "Facilities"
+   }
+  ],
+  "bb": [
+   {
+    "id": "builder-hall",
+    "name": "Builder Hall",
+    "category": "Facilities"
+   },
+   {
+    "id": "builder-double-cannon",
+    "name": "Double Cannon",
+    "category": "Defenses"
+   },
+   {
+    "id": "builder-crusher",
+    "name": "Crusher",
+    "category": "Defenses"
+   },
+   {
+    "id": "builder-guard-post",
+    "name": "Guard Post",
+    "category": "Defenses"
+   },
+   {
+    "id": "builder-multi-mortar",
+    "name": "Multi Mortar",
+    "category": "Defenses"
+   },
+   {
+    "id": "builder-giant-cannon",
+    "name": "Giant Cannon",
+    "category": "Defenses"
+   },
+   {
+    "id": "builder-gem-mine",
+    "name": "Gem Mine",
+    "category": "Economy"
+   }
+  ]
+ }
+}
