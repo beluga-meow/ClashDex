@@ -28,6 +28,12 @@
   const isInt = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
   const fail = error => ({ ok: false, error });
 
+  /* Categories that are village structures. Troops, spells, pets, equipment,
+     guardians and siege machines come from the API with their own max levels,
+     so they are left out to avoid counting the same item twice. */
+  const STRUCTURE_CATEGORIES = new Set(["defense", "wall", "trap", "army", "resource", "research", "other", "town-hall", "builder-hall"]);
+  const HALL_ID = { home: 1000001, builder: 1000034 };
+
   /* ------------------------------------------------------------ reading
      Returns { ok: true, doc } or { ok: false, error }. `doc.rows` holds only
      rows that passed every check; `doc.problems` names the rows that did not. */
@@ -109,13 +115,15 @@
 
   /* ------------------------------------------------------------ summary
      Groups rows by item id: copies, the levels in use, and running timers. */
-  function summarise(doc) {
+  function summarise(doc, map) {
     if (!doc || !Array.isArray(doc.rows)) return null;
+    const names = (map && map.items) || {};
     const byId = new Map();
     doc.rows.forEach(row => {
       let group = byId.get(row.id);
       if (!group) {
-        group = { id: row.id, copies: 0, levels: [], timers: [], gearUp: 0 };
+        const known = names[String(row.id)];
+        group = { id: row.id, name: known ? known.name : null, copies: 0, levels: [], timers: [], gearUp: 0 };
         byId.set(row.id, group);
       }
       group.copies += row.count;
@@ -138,6 +146,72 @@
       timers: items.reduce((sum, item) => sum + item.timers.length, 0),
       gearUp: items.reduce((sum, item) => sum + item.gearUp, 0),
       problems: doc.problems || [],
+    };
+  }
+
+  /* The Town Hall (or Builder Hall) level the export itself reports. Falls back
+     to the API value when the export has no hall row. */
+  function hallLevel(rows, base, fallback) {
+    if (!Array.isArray(rows)) return fallback || null;
+    const row = rows.find(candidate => candidate.id === HALL_ID[base === "builder" ? "builder" : "home"]);
+    if (row && isInt(row.level, 1, 100)) return row.level;
+    return isInt(fallback, 1, 100) ? fallback : null;
+  }
+
+  /* Structure rows for one village, joined to the map. An id the map does not
+     hold is skipped here, so it can be reported as unknown, not as level 0. */
+  function structures(rows, map, base) {
+    const items = (map && map.items) || {};
+    const wantBuilder = base === "builder";
+    const out = [];
+    (Array.isArray(rows) ? rows : []).forEach(row => {
+      const known = items[String(row.id)];
+      if (!known) return;
+      if ((known.base === "builder") !== wantBuilder) return;
+      if (!STRUCTURE_CATEGORIES.has(known.category)) return;
+      out.push({
+        id: row.id,
+        name: known.name,
+        category: known.category,
+        level: row.level,
+        count: row.count,
+        timer: row.timer,
+        maxByTh: known.maxByTh || {},
+      });
+    });
+    return out;
+  }
+
+  /* Completion for one village: current levels × copies over max levels ×
+     copies, using the max level that Town Hall or Builder Hall allows. A level
+     above the max counts as maxed. Rows without a max are reported, not
+     guessed. */
+  function progress(rows, map, hall, base) {
+    const list = structures(rows, map, base);
+    let current = 0;
+    let max = 0;
+    let counted = 0;
+    let noMax = 0;
+    list.forEach(item => {
+      const limit = Number(item.maxByTh[hall]);
+      if (!limit) { noMax += item.count; return; }
+      current += Math.min(item.level, limit) * item.count;
+      max += limit * item.count;
+      counted += item.count;
+    });
+    const known = (map && map.items) || {};
+    const unknown = (Array.isArray(rows) ? rows : [])
+      .filter(row => !known[String(row.id)])
+      .reduce((sum, row) => sum + row.count, 0);
+    return {
+      pct: max ? Math.round(current / max * 100) : 0,
+      current,
+      max,
+      counted,
+      unknown,
+      noMax,
+      hall: isInt(hall, 1, 100) ? hall : null,
+      items: list,
     };
   }
 
@@ -175,5 +249,9 @@
     };
   }
 
-  return { parseExport, readExport, summarise, toSaved, readSaved, MAX_ROWS, MAX_TEXT, VERSION };
+  return {
+    parseExport, readExport, summarise, toSaved, readSaved,
+    structures, progress, hallLevel,
+    STRUCTURE_CATEGORIES, MAX_ROWS, MAX_TEXT, VERSION,
+  };
 });

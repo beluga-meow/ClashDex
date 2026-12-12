@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-12 — Imported village counts toward progress
+
+- **Export item ids now have names and max levels.** The game export writes
+  numeric item ids. `tools/build-export-map.mjs` builds
+  `assets/data/export-items.json` from
+  [chiefpansancolt/clash-of-clans-data](https://github.com/chiefpansancolt/clash-of-clans-data)
+  (MIT, pinned commit, source and licence kept in the file). That set carries the
+  same `dataId` and a `townHallRequired` for each level, so the maximum for a
+  Town Hall is the highest level it allows. Names, categories, village and max
+  levels are copied; no game art is.
+- **Imported buildings, walls and traps now count.** The Village Analysis
+  percentage adds a fourth labelled group, "game export", next to the API rows
+  and the manual rows. The Home Village tab shows an Imported village panel with
+  category percentages, and upgrade priorities include those rows. The Town
+  Hall (or Builder Hall) comes from the export itself, falling back to the API.
+  Builder Base and Home Village are never mixed.
+- **Unknown ids stay honest.** An id the map does not hold is still listed by
+  id, reported as uncounted, and never guessed or read as level 0. A level above
+  the map maximum counts as maxed, so a category cannot pass 100%.
+- Cache bumped to `pekkadex-v94`. `tools/test-village-import.mjs` now covers the
+  village split, the hall level, copy multiplication and the unknown-id count.
+
 ## 2026-12-12 — Village JSON import (first part)
 
 - **Village Analysis can read the game's own village export.** Clash of Clans

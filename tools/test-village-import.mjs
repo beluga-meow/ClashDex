@@ -109,6 +109,75 @@ test("a saved record keeps its dates and rows", () => {
   assert.equal(read.exportedAt, result.doc.exportedAt);
 });
 
+const map = {
+  items: {
+    "1000001": { name: "Town Hall", base: "home", category: "town-hall", maxByTh: { 10: 10 } },
+    "1000008": { name: "Cannon", base: "home", category: "defense", maxByTh: { 10: 15 } },
+    "1000010": { name: "Wall", base: "home", category: "wall", maxByTh: { 10: 10 } },
+    "28000000": { name: "Barbarian King", base: "home", category: "hero", maxByTh: { 10: 70 } },
+    "1000044": { name: "Cannon", base: "builder", category: "defense", maxByTh: { 5: 6 } },
+  },
+};
+
+const rows = [
+  { id: 1000008, level: 10, count: 2, timer: null, gearUp: false },
+  { id: 1000010, level: 5, count: 100, timer: null, gearUp: false },
+  { id: 1000001, level: 10, count: 1, timer: null, gearUp: false },
+  { id: 28000000, level: 50, count: 1, timer: null, gearUp: false },
+  { id: 1000044, level: 3, count: 1, timer: null, gearUp: false },
+  { id: 99999999, level: 3, count: 1, timer: null, gearUp: false },
+];
+
+test("the hall level comes from the export, then the API value", () => {
+  assert.equal(I.hallLevel(rows, "home", 15), 10);
+  assert.equal(I.hallLevel([], "home", 15), 15);
+  assert.equal(I.hallLevel([], "home", null), null);
+});
+
+test("structures keep their village and drop non-structures", () => {
+  const home = I.structures(rows, map, "home").map(item => item.name).sort();
+  assert.deepEqual(home, ["Cannon", "Town Hall", "Wall"]);
+  const builder = I.structures(rows, map, "builder").map(item => item.name);
+  assert.deepEqual(builder, ["Cannon"]);
+});
+
+test("progress counts copies and max levels for the reported hall", () => {
+  const result = I.progress(rows, map, 10, "home");
+  assert.equal(result.current, 530);
+  assert.equal(result.max, 1040);
+  assert.equal(result.pct, 51);
+  assert.equal(result.counted, 103);
+  assert.equal(result.unknown, 1);
+  assert.equal(result.noMax, 0);
+});
+
+test("Builder Base is counted apart from the Home Village", () => {
+  const result = I.progress(rows, map, 5, "builder");
+  assert.equal(result.current, 3);
+  assert.equal(result.max, 6);
+  assert.equal(result.pct, 50);
+});
+
+test("a hall with no max levels counts nothing and says so", () => {
+  const result = I.progress(rows, map, 99, "home");
+  assert.equal(result.max, 0);
+  assert.equal(result.pct, 0);
+  assert.equal(result.noMax, 103);
+});
+
+test("a level above the map max counts as maxed, never above 100%", () => {
+  const result = I.progress([{ id: 1000008, level: 40, count: 1, timer: null, gearUp: false }], map, 10, "home");
+  assert.equal(result.pct, 100);
+  assert.equal(result.current, 15);
+});
+
+test("an export without the map still reports ids", () => {
+  const result = I.parseExport(JSON.stringify(sample));
+  const summary = I.summarise(result.doc);
+  assert.equal(summary.items[0].name, null);
+  assert.equal(I.progress(result.doc.rows, null, 10, "home").max, 0);
+});
+
 test("a stored record with a bad source or bad rows is refused", () => {
   assert.equal(I.readSaved({ source: "manual", tag: "#Q00RPP2J9", rows: [{ id: 1, level: 1, count: 1 }] }), null);
   assert.equal(I.readSaved({ source: "game-export", tag: "nope", rows: [{ id: 1, level: 1, count: 1 }] }), null);

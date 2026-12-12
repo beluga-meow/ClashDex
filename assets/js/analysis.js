@@ -29,6 +29,7 @@
     tag: "",
     busy: false,
     data: null,
+    exportMap: null,
     tab: "home",
     search: "",
     filter: "all",
@@ -173,15 +174,21 @@
   }
 
   function importMarkup(record, tag, saved) {
+    const map = state.exportMap;
     const summary = IMPORTER.summarise({
       tag,
       exportedAt: record.exportedAt,
       rows: record.rows,
       problems: [],
-    });
-    const items = summary.items.map(item =>
-      `<li>Item ${item.id} · ${item.copies} ${item.copies === 1 ? "copy" : "copies"} · level${item.levels.length > 1 ? "s" : ""} ${item.levels.join(", ")}${item.timers.length ? " · " + item.timers.length + " upgrading" : ""}</li>`
-    ).join("");
+    }, map);
+    const hall = IMPORTER.hallLevel(record.rows, "home", state.player && state.player.townHallLevel);
+    const prog = IMPORTER.progress(record.rows, map, hall, "home");
+    const items = summary.items.map(item => {
+      const known = map && map.items ? map.items[String(item.id)] : null;
+      const label = known ? known.name : "Item " + item.id;
+      const max = known && known.maxByTh[hall] ? " · max " + known.maxByTh[hall] : " · no max level on file";
+      return `<li>${esc(label)} · ${item.copies} ${item.copies === 1 ? "copy" : "copies"} · level${item.levels.length > 1 ? "s" : ""} ${item.levels.join(", ")}${max}${item.timers.length ? " · " + item.timers.length + " upgrading" : ""}</li>`;
+    }).join("");
     const skipped = saved ? record.problems : (record.problems || []).length;
     const skippedList = !saved && (record.problems || []).length
       ? `<details><summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Rows that were skipped (${record.problems.length})</summary><ul class="analysis-note-list">${record.problems.map(text => `<li>${esc(text)}</li>`).join("")}</ul></details>`
@@ -195,14 +202,15 @@
         <span class="hub-badge hub-badge--manual">Game export</span>
       </div>
       <div class="hub-grid hub-grid--4">
-        ${kpi(summary.itemCount, "item ids")}
+        ${kpi(prog.max ? prog.pct + "%" : "—", "structures at " + (hall == null ? "the reported hall" : "hall " + hall), true)}
+        ${kpi(summary.itemCount, "items")}
         ${kpi(summary.copies, "items owned")}
         ${kpi(summary.timers, "running timers")}
         ${kpi(skipped, "rows skipped")}
       </div>
-      <p class="hub-note">The game writes numeric item ids and PekkaDex holds no verified id-to-name map yet. The rows below show the id, the level and the count, and they stay apart from the official API values. They do not change the percentage until that map exists.</p>
+      <p class="hub-note">Names and Town Hall max levels come from the MIT-licensed chiefpansancolt/clash-of-clans-data set, which maps the same game ids. ${prog.unknown ? esc(prog.unknown) + " imported items are not in that map: they stay listed by id and are not counted. " : ""}${prog.noMax ? esc(prog.noMax) + " items have no max level for this hall and are not counted. " : ""}Imported rows stay apart from the official API values and are labelled as game data.</p>
       <details${summary.itemCount <= 20 ? " open" : ""}>
-        <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Item ids in this export (${summary.itemCount})</summary>
+        <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Items in this export (${summary.itemCount})</summary>
         <ul class="analysis-note-list">${items}</ul>
       </details>
       ${skippedList}`;
@@ -378,6 +386,49 @@
     })).filter(cat => cat.items.length);
   }
 
+  /* Structure rows from the saved game export, grouped the same way as the
+     manual rows. Max levels come from the export-items map for the Town Hall
+     (or Builder Hall) the export itself reports. */
+  const IMPORT_GROUPS = {
+    defense: "Defenses", wall: "Walls", trap: "Traps",
+    army: "Army", research: "Army", resource: "Economy",
+    "town-hall": "Facilities", "builder-hall": "Facilities", other: "Facilities",
+  };
+
+  function importedCategories(base) {
+    if (!IMPORTER || !state.exportMap || !state.tag) return [];
+    const record = importRecord(state.tag);
+    if (!record) return [];
+    const isBuilder = base === "builder";
+    const p = state.player || {};
+    const hall = IMPORTER.hallLevel(record.rows, base, isBuilder ? p.builderHallLevel : p.townHallLevel);
+    const list = IMPORTER.structures(record.rows, state.exportMap, base);
+    return ["Defenses", "Walls", "Traps", "Army", "Economy", "Facilities"].map(title => ({
+      key: "import-" + slug(title),
+      title,
+      kind: title,
+      weight: title,
+      manual: true,
+      imported: true,
+      items: list.filter(row => IMPORT_GROUPS[row.category] === title).map(row => {
+        const max = Number(row.maxByTh[hall]) || null;
+        return {
+          id: "imp-" + row.id + "-" + row.level,
+          name: row.name,
+          kind: title,
+          category: title,
+          /* A level above the map maximum counts as maxed, so a category can
+             never show more current levels than its maximum. */
+          level: max ? Math.min(row.level, max) : row.level,
+          max,
+          qty: row.count,
+          art: "",
+          source: "import",
+        };
+      }),
+    })).filter(cat => cat.items.length);
+  }
+
   const stats = cat => P.stats(cat && cat.items);
   const totals = cats => P.totals(cats);
 
@@ -389,10 +440,14 @@
   function renderSummary() {
     const p = state.player;
     const cats = apiCategories();
+    const homeManual = manualCategories("home");
+    const imported = importedCategories("home");
     const api = totals(cats);
-    const manual = totals(manualCategories("home"));
-    const combined = totals(cats.concat(manualCategories("home")));
-    const shown = manual.max ? combined : api;
+    const combined = totals(cats.concat(homeManual, imported));
+    const shown = (homeManual.length || imported.length) ? combined : api;
+    const parts = ["API"];
+    if (homeManual.length) parts.push("your rows");
+    if (imported.length) parts.push("game export");
     const tier = tierFor(shown.pct);
     const league = p.leagueTier && p.leagueTier.iconUrls && p.leagueTier.iconUrls.medium;
 
@@ -409,7 +464,7 @@
       </div>
       <div class="analysis-summary__score">
         <b>${shown.pct}%</b>
-        <span>${manual.max ? "API + your rows" : "Overall progress"}</span>
+        <span>${parts.length > 1 ? parts.join(" + ") : "Overall progress"}</span>
       </div>
       <div class="hub-row">
         <button class="pdx-btn pdx-btn--sm" type="button" id="refreshAnalysis">↻ Refresh</button>
@@ -474,6 +529,21 @@
     $("#homeManualCats").innerHTML = manualCats.length
       ? manualCats.map(catCard).join("")
       : `<div class="hub-empty" style="margin-top:10px"><b>No manual rows yet</b><p>Add a building, wall or trap above. The API cannot supply these levels.</p></div>`;
+
+    /* Imported structures are shown in their own panel, with their own
+       percentage, because they are game data rather than API data. */
+    const imported = importedCategories("home");
+    const panel = $("#importProgPanel");
+    if (panel) {
+      panel.hidden = !imported.length;
+      if (imported.length) {
+        const record = importRecord(state.tag);
+        const hall = IMPORTER.hallLevel(record.rows, "home", state.player && state.player.townHallLevel);
+        const prog = IMPORTER.progress(record.rows, state.exportMap, hall, "home");
+        $("#importProgNote").innerHTML = `Saved ${esc(dateText(record.importedAt))} from the export dated ${esc(dateText(record.exportedAt))}. Calculated at Town Hall ${esc(hall == null ? "?" : hall)}: <b>${prog.max ? prog.pct + "%" : "no max levels on file"}</b> of the structure levels (${num(prog.current)} / ${num(prog.max)}). ${prog.unknown ? esc(prog.unknown) + " items have no map entry and are not counted. " : ""}${prog.noMax ? esc(prog.noMax) + " items have no max level for this hall and are not counted." : ""}`;
+        $("#importCats").innerHTML = imported.map(catCard).join("");
+      }
+    }
   }
 
   function renderBuilder() {
@@ -503,9 +573,11 @@
   function renderProgress() {
     const apiCats = apiCategories();
     const manualCats = manualCategories("home");
+    const importCats = importedCategories("home");
     const api = totals(apiCats);
     const manual = totals(manualCats);
-    const all = totals(apiCats.concat(manualCats));
+    const imported = totals(importCats);
+    const all = totals(apiCats.concat(manualCats, importCats));
     const tier = tierFor(all.pct);
 
     $("#overallKpis").innerHTML = [
@@ -515,14 +587,16 @@
       kpi(num(all.remaining), "Levels left"),
       kpi(api.pct + "%", "API items only"),
       kpi(manual.max ? manual.pct + "%" : "—", "Your manual rows"),
+      kpi(imported.max ? imported.pct + "%" : "—", "Game export rows"),
       kpi(num(apiCats.reduce((n, c) => n + c.items.length, 0)), "API items counted"),
       kpi(num(manualCats.reduce((n, c) => n + c.items.length, 0)), "Manual rows"),
+      kpi(num(importCats.reduce((n, c) => n + c.items.length, 0)), "Imported items"),
     ].join("");
 
-    const bars = apiCats.concat(manualCats).map(cat => {
+    const bars = apiCats.concat(manualCats, importCats).map(cat => {
       const s = stats(cat);
       return `<div class="hub-progress-row">
-        <div class="hub-progress-row__top"><b>${esc(cat.title)}${cat.manual ? " (your rows)" : ""}</b><span>${s.pct}% · ${num(s.levels)}/${num(s.max)} · ${num(s.remaining)} left</span></div>
+        <div class="hub-progress-row__top"><b>${esc(cat.title)}${cat.imported ? " (game export)" : cat.manual ? " (your rows)" : ""}</b><span>${s.pct}% · ${num(s.levels)}/${num(s.max)} · ${num(s.remaining)} left</span></div>
         <div class="hub-bar" role="progressbar" aria-valuenow="${s.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(cat.title)} completion"><i style="width:${s.pct}%"></i></div>
       </div>`;
     }).join("");
@@ -533,17 +607,24 @@
       <p><b>Category:</b> completion % = current total levels ÷ maximum possible levels × 100. Remaining = maximum − current. Quantity multiplies both sides, so 100 walls at level 5 of 10 count as 500 of 1,000.</p>
       <p><b>Overall:</b> the same sum across every category. API items and your manual rows are added only when both exist; the two are also shown apart above.</p>
       <p><b>Tier:</b> ${tiers.map(t => `${esc(t.min)}%+ ${esc(t.label)}`).join(" · ")}.</p>
-      <p>Max levels come from the API for this Town Hall. Locked items are not in the API response, so they are not counted as unfinished.</p>`;
+      <p>Max levels come from the API for this Town Hall. Locked items are not in the API response, so they are not counted as unfinished.</p>
+      <p>Building, wall and trap levels from your saved game export use the Town Hall the export reports. Their max levels come from a separate MIT-licensed dataset, so those rows are labelled as game data and stay apart from the API rows.</p>`;
 
     renderPriorities();
   }
 
   function priorityCandidates() {
-    const cats = apiCategories().concat(manualCategories("home"));
+    const cats = apiCategories().concat(manualCategories("home"), importedCategories("home"));
     return P.priorities(cats, { weights: WEIGHTS, reasons: REASONS });
   }
 
   function priorityGroup(cat) {
+    if (cat.imported) {
+      if (cat.title === "Defenses") return "defenses";
+      if (cat.title === "Walls") return "walls";
+      if (cat.title === "Economy") return "economy";
+      return "buildings";
+    }
     if (cat.manual) {
       if (cat.title === "Defenses") return "defenses";
       if (cat.title === "Walls") return "walls";
@@ -714,9 +795,16 @@
   /* -------------------------------------------------------------- lookup */
   async function loadProgression() {
     try {
-      const res = await fetch("./assets/data/progression.json?v=687bd613", { cache: "no-cache" });
+      const [res, mapRes] = await Promise.all([
+        fetch("./assets/data/progression.json?v=687bd613", { cache: "no-cache" }),
+        fetch("./assets/data/export-items.json", { cache: "no-cache" }).catch(() => null),
+      ]);
       if (!res.ok) throw new Error("progression data answered " + res.status);
       state.data = await res.json();
+      if (mapRes && mapRes.ok) {
+        const map = await mapRes.json();
+        state.exportMap = map && map.items ? map : null;
+      }
       state.art = { heroes: {}, equipment: {}, pets: {} };
       (state.data.home.heroes || []).forEach(h => { if (h.art) state.art.heroes[String(h.name).toLowerCase()] = h.art; });
       (state.data.home.equipment || []).forEach(e => { if (e.art) state.art.equipment[String(e.name).toLowerCase()] = e.art; });
