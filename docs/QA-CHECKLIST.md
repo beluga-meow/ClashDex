@@ -8,6 +8,7 @@ unverified, not “probably fine”.
 ```bash
 node tools/validate-data.mjs          # data layer: fields, images, references
 node --test tools/test-search.mjs     # name folding + match ranking
+node --test tools/test-progression-core.mjs # percentages, tiers, priorities
 node tools/stamp-versions.mjs --check # no stale ?v= cache busters
 node --check assets/js/heroes.js      # syntax
 node --check assets/js/library.js     # syntax

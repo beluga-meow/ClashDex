@@ -15,6 +15,11 @@
   window.__pdxAnalysis = true;
 
   const { esc, num, normTag, validTag } = window.PDXCoC;
+  const P = window.PDXProgression;
+  if (!P) {
+    console.error("Village Analysis needs progression-core.js before analysis.js.");
+    return;
+  }
   const $ = sel => document.querySelector(sel);
   const $$ = sel => Array.from(document.querySelectorAll(sel));
 
@@ -39,7 +44,7 @@
   const AIR = new Set(["Balloon", "Minion", "Dragon", "Baby Dragon", "Dragon Rider", "Lava Hound", "Electro Dragon", "Inferno Dragon", "Super Minion", "Super Dragon", "Super Inferno Dragon", "Rocket Balloon", "Super Ice Hound", "Ice Hound"]);
   const isAir = name => AIR.has(String(name || ""));
 
-  const WEIGHTS = { heroes: 1.5, equipment: 1.3, troops: 1.2, spells: 1.1, pets: 1.0, siege: 1.0, Defenses: 1.2, Walls: 1.0, Economy: 0.8, Army: 0.9, Traps: 1.1, Other: 0.7, Buildings: 1.0, Troops: 1.2, Heroes: 1.5 };
+  const WEIGHTS = P.DEFAULT_WEIGHTS;
   const REASONS = {
     heroes: "Heroes lead every attack, so a level here helps at once.",
     equipment: "Gear adds to the hero ability you already use.",
@@ -65,11 +70,7 @@
     const ch = String(name || "").replace(/[^\p{L}\p{N}]/gu, "").charAt(0);
     return ch ? ch.toUpperCase() : "?";
   };
-  const pct = (part, whole) => {
-    const a = Number(part), b = Number(whole);
-    if (!Number.isFinite(a) || !Number.isFinite(b) || b <= 0) return 0;
-    return Math.max(0, Math.min(100, Math.round((a / b) * 100)));
-  };
+  const pct = P.percent;
   const when = () => new Date().toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const badge = (kind, text) => `<span class="hub-badge${kind ? " hub-badge--" + kind : ""}">${esc(text)}</span>`;
   const kpi = (value, label, gold) => `<div class="hub-kpi${gold ? " hub-kpi--gold" : ""}"><b>${esc(value)}</b><span>${esc(label)}</span></div>`;
@@ -208,30 +209,11 @@
     })).filter(cat => cat.items.length);
   }
 
-  function stats(cat) {
-    let levels = 0, max = 0;
-    for (const item of cat.items) {
-      if (item.level == null || item.max == null) continue;
-      const qty = Math.max(1, item.qty || 1);
-      levels += item.level * qty;
-      max += item.max * qty;
-    }
-    return { levels, max, remaining: Math.max(0, max - levels), pct: pct(levels, max) };
-  }
-
-  function totals(cats) {
-    let levels = 0, max = 0;
-    for (const cat of cats) {
-      const s = stats(cat);
-      levels += s.levels;
-      max += s.max;
-    }
-    return { levels, max, remaining: Math.max(0, max - levels), pct: pct(levels, max) };
-  }
+  const stats = cat => P.stats(cat && cat.items);
+  const totals = cats => P.totals(cats);
 
   function tierFor(percent) {
-    const tiers = (state.data && state.data.tiers) || [];
-    return tiers.find(t => percent >= t.min) || { label: "—", note: "" };
+    return P.tierFor(percent, (state.data && state.data.tiers) || []);
   }
 
   /* -------------------------------------------------------------- render */
@@ -389,22 +371,7 @@
 
   function priorityCandidates() {
     const cats = apiCategories().concat(manualCategories("home"));
-    const out = [];
-    for (const cat of cats) {
-      for (const item of cat.items) {
-        if (item.level == null || item.max == null) continue;
-        const gap = item.max - item.level;
-        if (gap <= 0) continue;
-        const weight = WEIGHTS[cat.weight] || 1;
-        const score = gap * weight * (1 + gap / item.max);
-        out.push({
-          item, cat, gap, score,
-          priority: gap >= 5 ? "High" : gap >= 2 ? "Medium" : "Low",
-          reason: REASONS[cat.weight] || REASONS[cat.title] || "This item is below its maximum level.",
-        });
-      }
-    }
-    return out.sort((a, b) => b.score - a.score);
+    return P.priorities(cats, { weights: WEIGHTS, reasons: REASONS });
   }
 
   function priorityGroup(cat) {

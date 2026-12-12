@@ -42,10 +42,33 @@ for (const page of pages) {
   if (CHECK_ONLY && next !== original) { /* recorded above */ }
 }
 
+/* The service worker precaches CSS and JS. Precache them under the same
+   ?v=hash the pages request, or the cache-first handler serves an old
+   unversioned copy while the page asks for a new versioned URL. */
+const swPath = new URL("service-worker.js", ROOT);
+if (existsSync(swPath)) {
+  const originalSw = readFileSync(swPath, "utf8");
+  const nextSw = originalSw.replace(
+    /("\.\/[^"?]+\.(?:css|js))\??(?:v=[^"]*)?(")/g,
+    (match, before, quote) => {
+      const hash = hashOf(before.slice(1));
+      if (!hash) return match;
+      const replacement = `${before}?v=${hash}${quote}`;
+      if (replacement !== match) {
+        stamped++;
+        stale.push(`service-worker.js: ${before.slice(1)}`);
+      }
+      return replacement;
+    }
+  );
+  if (!CHECK_ONLY && nextSw !== originalSw) writeFileSync(swPath, nextSw);
+  if (CHECK_ONLY && nextSw !== originalSw) { /* recorded above */ }
+}
+
 if (CHECK_ONLY && stale.length) {
   console.error(`${stale.length} stale cache-buster(s):`);
   for (const item of stale) console.error(`  - ${item}`);
   console.error("Run: node tools/stamp-versions.mjs");
   process.exit(1);
 }
-console.log(CHECK_ONLY ? "cache-busters ok" : `stamped ${stamped} reference(s) across ${pages.length} page(s)`);
+console.log(CHECK_ONLY ? "cache-busters ok" : `stamped ${stamped} reference(s) across ${pages.length} page(s) and service-worker.js`);

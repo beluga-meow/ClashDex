@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-12 — Cache-safe scripts and tested progression maths
+
+- **Progression maths has its own module.** Percentage, totals, tier choice,
+  priority score and priority bands now live in
+  `assets/js/progression-core.js`, with no DOM and no network. Village Analysis
+  loads it as `window.PDXProgression`, so the page and the tests use the same
+  rules.
+- **New Node test.** `node --test tools/test-progression-core.mjs` covers
+  rounding and clamping, quantity totals, every tier boundary in
+  `progression.json`, the score formula, the 5/2-level priority bands, weight
+  fallbacks and row sorting.
+- **Versioned service-worker precache.** `tools/stamp-versions.mjs` now also
+  writes `?v=hash` onto every CSS and JS entry in `service-worker.js`. The
+  cache-first handler and the page ask for the same URL, so an old precached
+  copy cannot answer a new page. Cache bumped to `pekkadex-v90`.
+
 ## 2026-12-11 — Village Analysis v2 and fast images
 
 - **Four sections.** Home Village, Builder Base, Progress and War & CWL now sit
@@ -14,7 +30,8 @@
 - **Buildings, defenses, walls and traps are manual rows.** The API does not
   send their levels, so PekkaDex asks for level, max and quantity instead of
   inventing them. Quantity multiplies both sides, so walls count correctly.
-  Builder Base has its own tracker and is never mixed with the Home Village.
+  The API's Builder Base troop and hero levels are counted too; the rest of
+  Builder Base is manual. The two villages are never mixed.
 - **One documented formula.** Completion = current total levels ÷ maximum
   possible levels × 100; remaining = maximum − current. The Progress tab shows
   the formula, the tier bands, API-only and manual totals apart, a rule-based

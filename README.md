@@ -151,13 +151,15 @@ them in with the same names and the script will leave them alone.
 ```bash
 node tools/validate-data.mjs
 node --test tools/test-search.mjs
+node --test tools/test-progression-core.mjs
 node tools/stamp-versions.mjs --check
 ```
 
 `validate-data.mjs` exits non-zero on a missing field, a missing image, a
 duplicate id, an unknown hero/category reference or a base row without a real
 Copy Base link. Run `node tools/stamp-versions.mjs` after editing any CSS/JS
-that a page loads with `?v=`.
+that a page loads with `?v=`. It stamps the page links and the CSS/JS entries
+in the service-worker precache list with the same content hash.
 
 ## Shared chrome
 
