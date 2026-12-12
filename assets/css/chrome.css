@@ -13,7 +13,8 @@
   gap: var(--s-2);
   min-height: 72px;
   max-width: 100%;
-  padding: var(--s-2) var(--s-4);
+  /* Keep the bar clear of the notch, the rounded corners and the home bar. */
+  padding: calc(var(--s-2) + env(safe-area-inset-top, 0px)) calc(var(--s-4) + env(safe-area-inset-right, 0px)) var(--s-2) calc(var(--s-4) + env(safe-area-inset-left, 0px));
   background: linear-gradient(var(--c-wood-400), var(--c-wood-500) 60%, var(--c-wood-700));
   border-bottom: 4px solid var(--c-wood-900);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), 0 6px 16px rgba(0, 0, 0, .28);

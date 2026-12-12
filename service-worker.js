@@ -1,6 +1,6 @@
 /* Network-first navigations, cache-first static assets, full offline fallback.
    Cache versioning preserved: bump CACHE on every deploy. */
-const CACHE = "pekkadex-v97";
+const CACHE = "pekkadex-v98";
 const PRECACHE = [
   "./armies.html",
   "./compare.html",
@@ -72,13 +72,13 @@ const PRECACHE = [
   "./assets/coc/hero-equipment/README.md",
   "./assets/coc/hero-equipment/icon_gear_GW_LavaloonPuppet.webp",
   "./assets/css/academy.css?v=8e38d64a",
-  "./assets/css/chrome.css?v=70d536bc",
-  "./assets/css/components.css?v=85333c73",
+  "./assets/css/chrome.css?v=c6eafef4",
+  "./assets/css/components.css?v=889841a5",
   "./assets/css/guides.css?v=f3b86ced",
   "./assets/css/heroes-extras.css?v=596e10d4",
   "./assets/css/heroes.css?v=e52ac9ce",
   "./assets/css/home.css?v=6429d64a",
-  "./assets/css/hub.css?v=1a523ece",
+  "./assets/css/hub.css?v=2855ef33",
   "./assets/css/library.css?v=76a6ede4",
   "./assets/css/memes.css?v=ffedb755",
   "./assets/css/profile.css?v=e164d978",
@@ -157,12 +157,12 @@ const PRECACHE = [
   "./assets/js/auth.js?v=2231862a",
   "./assets/js/chrome.js?v=a4816163",
   "./assets/js/coc-client.js?v=e370cfa2",
-  "./assets/js/collection.js?v=8964034e",
+  "./assets/js/collection.js?v=7e6ebaa0",
   "./assets/js/progression-core.js?v=be4493b6",
   "./assets/js/village-import.js?v=38133078",
-  "./assets/js/analysis.js?v=430ac428",
+  "./assets/js/analysis.js?v=d849d41e",
   "./assets/js/card-studio.js?v=29b65c25",
-  "./assets/js/age.js?v=574e1864",
+  "./assets/js/age.js?v=bb97dabe",
   "./assets/js/profile-tools.js?v=197cea1b",
   "./assets/js/compare.js?v=a61810c8",
   "./assets/js/share-card.js?v=ff3ee26b",

@@ -357,7 +357,7 @@ a.button:visited { color: #fff !important; }
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 2px;
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 6px calc(6px + env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) calc(6px + env(safe-area-inset-left, 0px));
     background: linear-gradient(#7a4a22, #5c3517);
     border-top: 4px solid var(--c-wood-800);
     box-shadow: 0 -6px 16px rgba(0, 0, 0, .35);

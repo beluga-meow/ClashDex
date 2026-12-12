@@ -160,6 +160,49 @@
     window.PDXStore.saveAnalysis(all);
   }
 
+  /* Every saved export on this device, newest first. The store keeps one
+     record per player tag, so a player with two villages or two accounts can
+     switch between them without pasting the text again. */
+  function savedImports() {
+    if (!IMPORTER) return [];
+    const all = window.PDXStore.analysis();
+    return Object.keys(all.byTag || {})
+      .map(tag => {
+        const rec = all.byTag[tag] && all.byTag[tag].import;
+        return rec ? IMPORTER.readSaved(rec) : null;
+      })
+      .filter(Boolean)
+      .sort((a, b) => String(b.importedAt).localeCompare(String(a.importedAt)));
+  }
+
+  function renderSaved() {
+    const box = $("#savedImports");
+    const meta = $("#savedMeta");
+    if (!box || !meta) return;
+    const list = savedImports();
+    meta.textContent = list.length
+      ? `${list.length} saved export${list.length === 1 ? "" : "s"}. Each one keeps its tag and dates, and syncs to your account when you sign in.`
+      : "Saved exports stay in this browser and in your account when you sign in.";
+    if (!list.length) {
+      box.innerHTML = `<div class="hub-empty" style="margin-top:8px"><b>No saved export yet</b><p>Preview an export above, then save it. You can keep one export for each player tag.</p></div>`;
+      return;
+    }
+    box.innerHTML = `<ul class="saved-list">${list.map(rec => {
+      const rows = rec.rows.filter(row => row.counted !== false).length;
+      return `<li class="saved-row">
+        <span class="saved-row__text">
+          <b>${esc(rec.tag)}</b>
+          <small>Saved ${esc(dateText(rec.importedAt))} · exported ${esc(dateText(rec.exportedAt))} · ${esc(rows)} structure row${rows === 1 ? "" : "s"}</small>
+        </span>
+        <span class="hub-row">
+          <span class="hub-badge hub-badge--manual">Game export</span>
+          <button class="pdx-btn pdx-btn--sm" type="button" data-import-open="${esc(rec.tag)}">Open</button>
+          <button class="pdx-btn pdx-btn--ghost pdx-btn--sm" type="button" data-import-remove="${esc(rec.tag)}" aria-label="Remove the saved export for ${esc(rec.tag)}">Remove</button>
+        </span>
+      </li>`;
+    }).join("")}</ul>`;
+  }
+
   const dateText = iso => {
     if (!iso) return "no date in this export";
     const date = new Date(iso);
@@ -234,6 +277,7 @@
     const saveButton = $("#importSave");
     const clearButton = $("#importClear");
     if (!holder || !IMPORTER) return;
+    renderSaved();
 
     if (state.importDoc) {
       holder.innerHTML = importMarkup(state.importDoc, state.importDoc.tag, false);
@@ -1063,6 +1107,22 @@
       $("#importSave").addEventListener("click", saveImport);
       $("#importClear").addEventListener("click", clearImport);
       $("#importFile").addEventListener("change", readImportFile);
+      $("#savedImports").addEventListener("click", event => {
+        const open = event.target.closest("[data-import-open]");
+        if (open) {
+          location.href = "./analysis.html?tag=" + encodeURIComponent(open.dataset.importOpen);
+          return;
+        }
+        const remove = event.target.closest("[data-import-remove]");
+        if (!remove) return;
+        const tag = remove.dataset.importRemove;
+        if (!window.confirm("Remove the saved export for " + tag + "?")) return;
+        deleteImportRecord(tag);
+        if (state.importTag === tag) state.importTag = state.tag;
+        importStatus("Saved export for " + tag + " removed.", "ok");
+        renderImport();
+        renderAll();
+      });
       $("#importText").addEventListener("input", () => {
         state.importDoc = null;
         $("#importSave").disabled = true;

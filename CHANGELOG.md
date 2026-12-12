@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-12 — Saved exports, a clear age start screen and a collection report
+
+- **Saved exports are listed by tag.** The Import panel on Village Analysis now
+  shows every saved export on the device, newest first, with its tag, saved
+  date, export date and structure row count. Each row has Open and Remove. A
+  player with more than one tag can switch without pasting the text again. The
+  list is the same `pdx.analysis.v1` record that already syncs to
+  `user_state` when signed in.
+- **Account Age Checker starts with two clear choices.** Player account and
+  Clan are full-width cards. The tag form appears only after a choice, with a
+  Change button to go back. No lookup state is shared between the two.
+- **Collection report.** The Collection page reports skins and sceneries
+  missing, heroes fully collected, the closest hero and an explicit note that
+  no gem or coin value is shown, because no verified price list is on file.
+- **Mobile safe areas.** The header, bottom tab bar and hub pages now respect
+  `safe-area-inset-*`, so the notch and the home indicator do not cover the
+  menu button or the last row of a page.
+- Cache bumped to `pekkadex-v98`.
+
 ## 2026-12-12 — Every export section is read and reported
 
 - **The export parser now reads every list the game writes.** A real export also

@@ -22,6 +22,29 @@
   padding: 20px 0 56px;
 }
 
+/* The fixed bottom bar is about 64px tall plus the home-indicator inset. */
+@media (max-width: 760px) {
+  .hub-shell { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Saved exports list (Village Analysis import panel). */
+.saved-list { list-style: none; display: grid; gap: 8px; margin: 8px 0 0; padding: 0; }
+.saved-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 2px solid #2b3d4f;
+  border-radius: var(--r-md);
+  background: #0f1922;
+}
+.saved-row__text { min-width: 0; }
+.saved-row__text b { display: block; color: #ffe9a8; font: 400 16px/1.2 var(--font-display); }
+.saved-row__text small { display: block; margin-top: 2px; color: #9fb0bf; font-size: 12px; line-height: 1.45; }
+.saved-row .hub-row { gap: 6px; }
+
 /* ---------------------------------------------------------------- intro */
 .hub-hero {
   position: relative;
@@ -167,6 +190,44 @@
   gap: 10px;
   align-items: end;
 }
+
+/* Two clear choices before the tag form: player or clan. Same wood-and-gold
+   frame as the rest of the hub panels, and a full 44px tap target. */
+.age-pick { display: grid; gap: 10px; margin-top: 10px; }
+.age-pick__card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+  padding: 12px 14px;
+  border: 3px solid #0a0f14;
+  border-radius: var(--r-lg);
+  background: linear-gradient(145deg, #22384e, #16222f);
+  color: #f4ead6;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #070b0f;
+}
+.age-pick__card:hover { border-color: var(--c-gold-700); filter: brightness(1.04); }
+.age-pick__card:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.age-pick__card[aria-pressed="true"] { border-color: var(--c-gold-500); }
+.age-pick__mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 3px solid #070b0f;
+  border-radius: 50%;
+  background: linear-gradient(var(--c-gold-300), var(--c-gold-500));
+  color: #4a2c12;
+  font: 400 22px/1 var(--font-display);
+}
+.age-pick__text { flex: 1 1 auto; min-width: 0; }
+.age-pick__text b { display: block; color: #ffe9a8; font: 400 18px/1.2 var(--font-display); }
+.age-pick__text small { display: block; margin-top: 2px; color: #b9c9d7; font-size: 12.5px; line-height: 1.45; }
+.age-pick__go { flex: 0 0 auto; color: var(--c-gold-300); font: 400 13px/1.2 var(--font-display); }
+.age-pick__back { margin: 6px 0 10px; }
 
 .hub-form--stack { grid-template-columns: 1fr; }
 .hub-form .pdx-field { min-width: 0; }

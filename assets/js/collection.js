@@ -139,6 +139,36 @@
     ].join("");
     $("#progressSummary").textContent =
       `${skinsOwned + sceneriesOwned} of ${state.skins.length + state.sceneries.length} items marked. Ticks are yours; the archive does not know your account.`;
+
+    paintReport(data, skinsOwned, sceneriesOwned);
+  }
+
+  /* A short report of what the ticks add up to. It never turns the collection
+     into a gem or coin value: no verified price list is on file, and a guessed
+     number would be worse than none. */
+  function paintReport(data, skinsOwned, sceneriesOwned) {
+    const box = $("#collectionReport");
+    if (!box) return;
+    const heroIds = Object.keys(state.heroes).filter(id => state.skins.some(s => s.hero === id));
+    const totals = heroIds.map(id => {
+      const all = state.skins.filter(s => s.hero === id);
+      const have = all.filter(s => data.skins.includes(s.id)).length;
+      return { id, all: all.length, have, pct: all.length ? Math.round(have / all.length * 100) : 0 };
+    });
+    const complete = totals.filter(row => row.have === row.all).length;
+    const missingSkins = state.skins.length - skinsOwned;
+    const missingSceneries = state.sceneries.length - sceneriesOwned;
+    const closest = totals
+      .filter(row => row.have < row.all)
+      .sort((a, b) => b.pct - a.pct)[0];
+    const facts = [
+      ["Skins missing", num(missingSkins)],
+      ["Sceneries missing", num(missingSceneries)],
+      ["Heroes fully collected", heroIds.length ? `${complete} of ${heroIds.length}` : "No hero list on file"],
+      ["Closest hero", closest ? `${heroLabel(closest.id)} · ${closest.have} / ${closest.all}` : heroIds.length ? "Every hero is complete" : "No hero list on file"],
+      ["Gem or coin value", "Not shown. PekkaDex has no verified price list for skins or sceneries, so it reports counts instead of a guessed value."],
+    ];
+    box.innerHTML = facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
   }
 
   function barRow(label, have, total, percent) {

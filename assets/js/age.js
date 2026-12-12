@@ -13,7 +13,7 @@
   const $ = sel => document.querySelector(sel);
 
   const KEY = "pdx.age.v1";
-  const state = { mode: "player", player: null, clan: null, tag: "", busy: false };
+  const state = { mode: "player", player: null, clan: null, tag: "", busy: false, picked: false };
 
   function records() {
     const raw = readJSON(KEY, null);
@@ -72,14 +72,31 @@
     return `<div class="hub-kpi${gold ? " hub-kpi--gold" : ""}"><b>${esc(value)}</b><span>${esc(label)}</span></div>`;
   }
 
-  /* ------------------------------------------------------------ rendering */
+  /* ------------------------------------------------------------ rendering
+     The page starts with one clear choice: player or clan. The tag form only
+     appears after that, so the two lookups never share a half-filled state. */
+  function showPick() {
+    state.picked = false;
+    $("#agePick").hidden = false;
+    $("#ageFormWrap").hidden = true;
+    $("#ageResult").hidden = true;
+    $("#ageTitle").textContent = "What do you want to check?";
+    const chosen = document.querySelector(`[data-age-mode="${state.mode}"]`);
+    if (chosen) chosen.focus();
+  }
+
   function setMode(mode) {
     state.mode = mode === "clan" ? "clan" : "player";
+    state.picked = true;
     document.querySelectorAll("[data-age-mode]").forEach(btn => {
       btn.setAttribute("aria-pressed", btn.dataset.ageMode === state.mode ? "true" : "false");
     });
-    $("#ageLabel").textContent = state.mode === "player" ? "Player tag" : "Clan tag";
-    $("#ageTag").placeholder = state.mode === "player" ? "#2PP8YQ" : "#2PP8YQ";
+    const isPlayer = state.mode === "player";
+    $("#agePick").hidden = true;
+    $("#ageFormWrap").hidden = false;
+    $("#ageTitle").textContent = isPlayer ? "Check a player account" : "Check a clan";
+    $("#ageLabel").textContent = isPlayer ? "Player tag" : "Clan tag";
+    $("#ageModeBadge").textContent = isPlayer ? "Player account" : "Clan";
     $("#ageTag").value = "";
     $("#ageResult").hidden = true;
     $("#ageEmpty").hidden = false;
@@ -277,6 +294,7 @@
     document.querySelectorAll("[data-age-mode]").forEach(btn => {
       btn.addEventListener("click", () => setMode(btn.dataset.ageMode));
     });
+    $("#ageModeChange").addEventListener("click", showPick);
     $("#ageForm").addEventListener("submit", event => {
       event.preventDefault();
       lookup($("#ageTag").value);
@@ -308,9 +326,9 @@
 
   function start() {
     bind();
-    $("#ageEmpty").innerHTML = emptyCopy();
     $("#ageDownload").disabled = true;
     $("#ageShare").disabled = true;
+    showPick();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
