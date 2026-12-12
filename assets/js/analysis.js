@@ -545,7 +545,7 @@
   /* -------------------------------------------------------------- lookup */
   async function loadProgression() {
     try {
-      const res = await fetch("./assets/data/progression.json", { cache: "no-cache" });
+      const res = await fetch("./assets/data/progression.json?v=687bd613", { cache: "no-cache" });
       if (!res.ok) throw new Error("progression data answered " + res.status);
       state.data = await res.json();
       state.art = { heroes: {}, equipment: {}, pets: {} };

@@ -1,6 +1,6 @@
 /* Network-first navigations, cache-first static assets, full offline fallback.
    Cache versioning preserved: bump CACHE on every deploy. */
-const CACHE = "pekkadex-v90";
+const CACHE = "pekkadex-v91";
 const PRECACHE = [
   "./armies.html",
   "./compare.html",
@@ -103,8 +103,8 @@ const PRECACHE = [
   "./assets/data/loadouts.json",
   "./assets/data/memes.json",
   "./assets/data/pets.json",
-  "./assets/data/progression.json",
-  "./assets/data/thumbs.json",
+  "./assets/data/progression.json?v=687bd613",
+  "./assets/data/thumbs.json?v=0718d5a6",
   "./assets/data/coverage.json",
   "./assets/data/data-manifest.json",
   "./assets/data/encyclopedia.json",
@@ -157,9 +157,9 @@ const PRECACHE = [
   "./assets/js/auth.js?v=2231862a",
   "./assets/js/chrome.js?v=57df079a",
   "./assets/js/coc-client.js?v=e370cfa2",
-  "./assets/js/collection.js?v=6599a3f8",
+  "./assets/js/collection.js?v=8964034e",
   "./assets/js/progression-core.js?v=be4493b6",
-  "./assets/js/analysis.js?v=43d6a888",
+  "./assets/js/analysis.js?v=bcb7a748",
   "./assets/js/card-studio.js?v=29b65c25",
   "./assets/js/age.js?v=574e1864",
   "./assets/js/profile-tools.js?v=197cea1b",
@@ -169,7 +169,7 @@ const PRECACHE = [
   "./assets/js/sync.js?v=705b3fa9",
   "./assets/js/equipment-levels.js?v=9276b1f0",
   "./assets/js/heroes-extras.js?v=551f76ef",
-  "./assets/js/heroes.js?v=795a2339",
+  "./assets/js/heroes.js?v=3bd02d99",
   "./assets/js/home.js?v=a7dc3bd0",
   "./assets/js/install.js?v=18ad7644",
   "./assets/js/library.js?v=bddd75c6",

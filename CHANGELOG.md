@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-12 — Versioned generated data
+
+- **`progression.json` and `thumbs.json` are cache-busted too.** The service
+  worker serves data files cache-first, so new tiers or new thumbnails could
+  stay old after a deploy. `tools/stamp-versions.mjs` now puts `?v=hash` on
+  these two files inside the scripts that fetch them, in the service-worker
+  precache and therefore in the pages that load those scripts. CSS and JS are
+  stamped as before. Cache bumped to `pekkadex-v91`. Run the stamp tool after
+  `tools/build-progression.mjs` or `tools/build-thumbnails.py`.
+
 ## 2026-12-12 — Cache-safe scripts and tested progression maths
 
 - **Progression maths has its own module.** Percentage, totals, tier choice,

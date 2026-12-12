@@ -20,6 +20,37 @@ const hashOf = relPath => {
   return createHash("sha256").update(readFileSync(url)).digest("hex").slice(0, 8);
 };
 
+/* Generated data files are cache-first in the service worker too, so old tiers
+   or old thumbnails could outlive a deploy. Give the two generated files the
+   same ?v=hash as CSS and JS. The scripts that fetch them and the precache
+   list get the identical URL. */
+const DATA_PATTERN = /(["'])(\.\/(?:assets\/data\/(?:progression|thumbs)\.json))(?:\?v=[^"']*)?(["'])/g;
+
+function stampData(text, label) {
+  return text.replace(DATA_PATTERN, (match, open, path, close) => {
+    const hash = hashOf(path.slice(2));
+    if (!hash) return match;
+    const replacement = `${open}${path}?v=${hash}${close}`;
+    if (replacement !== match) {
+      stamped++;
+      stale.push(`${label}: ${path.slice(2)}`);
+    }
+    return replacement;
+  });
+}
+
+/* Stamp the data fetches inside the scripts before any page is hashed, so a
+   changed data file also changes the script hash and the page picks it up. */
+const jsDir = new URL("assets/js/", ROOT);
+if (existsSync(jsDir)) {
+  for (const name of readdirSync(jsDir).filter(n => n.endsWith(".js"))) {
+    const path = new URL(name, jsDir);
+    const original = readFileSync(path, "utf8");
+    const next = stampData(original, `assets/js/${name}`);
+    if (!CHECK_ONLY && next !== original) writeFileSync(path, next);
+  }
+}
+
 for (const page of pages) {
   const path = new URL(page, ROOT);
   const original = readFileSync(path, "utf8");
@@ -48,7 +79,8 @@ for (const page of pages) {
 const swPath = new URL("service-worker.js", ROOT);
 if (existsSync(swPath)) {
   const originalSw = readFileSync(swPath, "utf8");
-  const nextSw = originalSw.replace(
+  const withData = stampData(originalSw, "service-worker.js");
+  const nextSw = withData.replace(
     /("\.\/[^"?]+\.(?:css|js))\??(?:v=[^"]*)?(")/g,
     (match, before, quote) => {
       const hash = hashOf(before.slice(1));

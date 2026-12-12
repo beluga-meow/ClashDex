@@ -68,7 +68,7 @@
         fetch("./assets/data/heroes.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { heroes: [] }),
         fetch("./assets/data/skins.json", { cache: "no-cache" }).then(r => toJSON(r)),
         fetch("./assets/data/sceneries.json", { cache: "no-cache" }).then(r => toJSON(r)),
-        fetch("./assets/data/thumbs.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { items: {} }).catch(() => ({ items: {} })),
+        fetch("./assets/data/thumbs.json?v=0718d5a6", { cache: "no-cache" }).then(r => r.ok ? r.json() : { items: {} }).catch(() => ({ items: {} })),
       ]);
       state.thumbs = (thumbsDoc && thumbsDoc.items) || {};
       (heroesDoc.heroes || []).forEach(h => { if (h && h.id) state.heroes[h.id] = h.name || h.id; });

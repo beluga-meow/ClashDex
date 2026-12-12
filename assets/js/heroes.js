@@ -117,7 +117,7 @@
         fetchJSON("./assets/data/skins.json"),
         fetchJSON("./assets/data/sceneries.json"),
         /* Small WebP copies for the card grid. The lightbox keeps the full art. */
-        fetch("./assets/data/thumbs.json", { cache: "no-cache" })
+        fetch("./assets/data/thumbs.json?v=0718d5a6", { cache: "no-cache" })
           .then(r => r.ok ? r.json() : { items: {} })
           .catch(() => ({ items: {} })),
       ]);
