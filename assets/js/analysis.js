@@ -35,6 +35,8 @@
     sort: "category",
     priorityFilter: "all",
     manual: { home: [], bb: [] },
+    importDoc: null,
+    importTag: "",
     expanded: new Set(["ground", "air", "heroes", "equipment", "spells", "pets", "siege", "bb-troops", "bb-heroes"]),
     detail: null,
   };
@@ -123,8 +125,175 @@
   }
   function saveManual() {
     const all = window.PDXStore.analysis();
-    all.byTag[state.tag] = { manual: state.manual, savedAt: new Date().toISOString() };
+    const prev = all.byTag[state.tag] || {};
+    /* Keep the saved import: it lives beside the manual rows, not in place of
+       them. */
+    all.byTag[state.tag] = Object.assign({}, prev, { manual: state.manual, savedAt: new Date().toISOString() });
     window.PDXStore.saveAnalysis(all);
+  }
+
+  /* --------------------------------------------------------------- import
+     village-import.js reads the game's own JSON export in this browser. The
+     result keeps its own tag and dates, sits beside the manual rows and never
+     overwrites an API value. */
+  const IMPORTER = window.PDXImport;
+
+  function importRecord(tag) {
+    if (!IMPORTER || !tag) return null;
+    const rec = window.PDXStore.analysis().byTag[tag];
+    return rec && rec.import ? IMPORTER.readSaved(rec.import) : null;
+  }
+
+  function writeImportRecord(record) {
+    const all = window.PDXStore.analysis();
+    const prev = all.byTag[record.tag] || {};
+    all.byTag[record.tag] = Object.assign({}, prev, { import: record });
+    window.PDXStore.saveAnalysis(all);
+  }
+
+  function deleteImportRecord(tag) {
+    const all = window.PDXStore.analysis();
+    const rec = all.byTag[tag];
+    if (!rec) return;
+    delete rec.import;
+    window.PDXStore.saveAnalysis(all);
+  }
+
+  const dateText = iso => {
+    if (!iso) return "no date in this export";
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return "a date that could not be read";
+    return date.toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  };
+
+  function importStatus(text, kind) {
+    const node = $("#importStatus");
+    node.textContent = text || "";
+    node.className = "hub-status" + (kind ? " is-" + kind : "");
+  }
+
+  function importMarkup(record, tag, saved) {
+    const summary = IMPORTER.summarise({
+      tag,
+      exportedAt: record.exportedAt,
+      rows: record.rows,
+      problems: [],
+    });
+    const items = summary.items.map(item =>
+      `<li>Item ${item.id} · ${item.copies} ${item.copies === 1 ? "copy" : "copies"} · level${item.levels.length > 1 ? "s" : ""} ${item.levels.join(", ")}${item.timers.length ? " · " + item.timers.length + " upgrading" : ""}</li>`
+    ).join("");
+    const skipped = saved ? record.problems : (record.problems || []).length;
+    const skippedList = !saved && (record.problems || []).length
+      ? `<details><summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Rows that were skipped (${record.problems.length})</summary><ul class="analysis-note-list">${record.problems.map(text => `<li>${esc(text)}</li>`).join("")}</ul></details>`
+      : "";
+    return `
+      <div class="hub-head">
+        <div>
+          <h3>${saved ? "Saved import for " : "Preview for "}${esc(tag)}</h3>
+          <p class="hub-meta">Exported ${esc(dateText(record.exportedAt))}${saved && record.importedAt ? " · saved here " + esc(dateText(record.importedAt)) : ""}${saved ? "" : " · not saved yet"}</p>
+        </div>
+        <span class="hub-badge hub-badge--manual">Game export</span>
+      </div>
+      <div class="hub-grid hub-grid--4">
+        ${kpi(summary.itemCount, "item ids")}
+        ${kpi(summary.copies, "items owned")}
+        ${kpi(summary.timers, "running timers")}
+        ${kpi(skipped, "rows skipped")}
+      </div>
+      <p class="hub-note">The game writes numeric item ids and PekkaDex holds no verified id-to-name map yet. The rows below show the id, the level and the count, and they stay apart from the official API values. They do not change the percentage until that map exists.</p>
+      <details${summary.itemCount <= 20 ? " open" : ""}>
+        <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Item ids in this export (${summary.itemCount})</summary>
+        <ul class="analysis-note-list">${items}</ul>
+      </details>
+      ${skippedList}`;
+  }
+
+  function latestImport() {
+    const all = window.PDXStore.analysis();
+    let best = null;
+    Object.keys(all.byTag).forEach(tag => {
+      const record = all.byTag[tag] && all.byTag[tag].import;
+      const clean = record ? IMPORTER.readSaved(record) : null;
+      if (clean && (!best || String(clean.importedAt) > String(best.importedAt))) best = clean;
+    });
+    return best;
+  }
+
+  function renderImport() {
+    const holder = $("#importPreview");
+    const saveButton = $("#importSave");
+    const clearButton = $("#importClear");
+    if (!holder || !IMPORTER) return;
+
+    if (state.importDoc) {
+      holder.innerHTML = importMarkup(state.importDoc, state.importDoc.tag, false);
+      saveButton.disabled = false;
+      clearButton.disabled = !importRecord(state.importDoc.tag);
+      return;
+    }
+
+    const tag = state.importTag || state.tag;
+    let saved = importRecord(tag);
+    /* With no player loaded, show the newest saved import so a reload does not
+       look like the import was lost. */
+    if (!saved) saved = latestImport();
+    if (saved) {
+      state.importTag = saved.tag;
+      holder.innerHTML = importMarkup(saved, saved.tag, true);
+      saveButton.disabled = true;
+      clearButton.disabled = false;
+      return;
+    }
+
+    holder.innerHTML = `<p class="hub-note">No import is saved on this device yet. Paste an export above to check it.</p>`;
+    saveButton.disabled = true;
+    clearButton.disabled = true;
+  }
+
+  function previewImport() {
+    const result = IMPORTER.parseExport($("#importText").value);
+    if (!result.ok) {
+      state.importDoc = null;
+      importStatus(result.error, "error");
+      renderImport();
+      return;
+    }
+    state.importDoc = result.doc;
+    state.importTag = result.doc.tag;
+    importStatus(`Read ${result.doc.rows.length} rows for ${result.doc.tag}. Check the preview, then save.`, "ok");
+    renderImport();
+  }
+
+  function saveImport() {
+    if (!state.importDoc) return;
+    const record = IMPORTER.toSaved(state.importDoc);
+    writeImportRecord(record);
+    state.importDoc = null;
+    state.importTag = record.tag;
+    importStatus(`Saved the ${record.tag} export on this device. It stays apart from the API values.`, "ok");
+    renderImport();
+  }
+
+  function clearImport() {
+    const tag = state.importTag || state.tag;
+    if (!tag || !importRecord(tag)) return;
+    if (!window.confirm("Remove the saved import for " + tag + "?")) return;
+    deleteImportRecord(tag);
+    state.importTag = state.tag;
+    importStatus("Saved import removed.", "ok");
+    renderImport();
+  }
+
+  function readImportFile(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      $("#importText").value = String(reader.result || "");
+      previewImport();
+    };
+    reader.onerror = () => importStatus("This browser could not read that file. Paste the text instead.", "error");
+    reader.readAsText(file);
   }
 
   /* --------------------------------------------------------------- items */
@@ -581,7 +750,9 @@
       state.player = await window.PDXCoC.player(tag, fresh);
       state.clan = null;
       state.manual = manualFor(tag);
+      state.importTag = tag;
       renderAll();
+      if (!state.importDoc) renderImport();
       $("#analysisResult").hidden = false;
       $("#analysisEmpty").hidden = true;
       status("Village loaded from the official API.", "ok");
@@ -706,6 +877,17 @@
       if (chip) { state.priorityFilter = chip.dataset.priority; renderPriorities(); }
     });
 
+    if (IMPORTER) {
+      $("#importPreviewBtn").addEventListener("click", previewImport);
+      $("#importSave").addEventListener("click", saveImport);
+      $("#importClear").addEventListener("click", clearImport);
+      $("#importFile").addEventListener("change", readImportFile);
+      $("#importText").addEventListener("input", () => {
+        state.importDoc = null;
+        $("#importSave").disabled = true;
+      });
+    }
+
     $("#homeManualForm").addEventListener("submit", event => { event.preventDefault(); addManual("home"); });
     $("#bbManualForm").addEventListener("submit", event => { event.preventDefault(); addManual("bb"); });
 
@@ -734,11 +916,13 @@
       if (!state.tag) return;
       state.manual = manualFor(state.tag);
       if (state.player) renderAll();
+      if (!state.importDoc) { state.importTag = state.tag; renderImport(); }
     });
   }
 
   function start() {
     bind();
+    renderImport();
     let tag = "";
     try { tag = new URL(location.href).searchParams.get("tag") || ""; } catch (_) {}
     if (!tag && window.PDXIdentity) {

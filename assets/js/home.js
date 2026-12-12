@@ -261,14 +261,6 @@
     if (!items.length) {
       items = [{ name: "Archer Queen", art: "./assets/heroes/archer-queen.webp", hero: "Archer Queen" }];
     }
-    // Shuffle the full available set once; keep a stable order for this page load.
-    const shuffled = items.slice();
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    items = shuffled;
-
     const sameEntry = (a, b) => Boolean(a && b && (a.art === b.art || a.name === b.name));
     let index = 0;
     let timer = 0;

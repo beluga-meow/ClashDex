@@ -56,6 +56,37 @@
       <div id="analysisEmpty" hidden></div>
     </section>
 
+    <section class="hub-panel" id="importPanel" aria-labelledby="importTitle">
+      <div class="hub-head">
+        <div>
+          <h2 id="importTitle">Import village data</h2>
+          <p class="hub-meta">Buildings, walls, traps and upgrade timers from the game itself. The text is read in this browser and is not uploaded.</p>
+        </div>
+        <span class="hub-badge hub-badge--manual">Game export</span>
+      </div>
+      <ol class="analysis-note-list">
+        <li>Open Clash of Clans, then Settings, then More Settings.</li>
+        <li>Find Data Export and tap Copy next to "Export village data in JSON format".</li>
+        <li>Paste the copied text below, or open the file if you saved it.</li>
+        <li>Check the preview, then save it to this device.</li>
+      </ol>
+      <label class="pdx-field" for="importText">
+        <span>Export text (JSON)</span>
+        <textarea class="pdx-input" id="importText" rows="5" spellcheck="false" autocomplete="off" placeholder='{"tag":"#TAG","timestamp":0,"buildings":[]}'></textarea>
+      </label>
+      <label class="pdx-field" for="importFile">
+        <span>Or open a saved export file</span>
+        <input class="pdx-input" id="importFile" type="file" accept=".json,application/json,text/plain">
+      </label>
+      <div class="hub-row">
+        <button class="pdx-btn" type="button" id="importPreviewBtn">Preview import</button>
+        <button class="pdx-btn pdx-btn--ghost" type="button" id="importSave" disabled>Save to this device</button>
+        <button class="pdx-btn pdx-btn--danger" type="button" id="importClear" disabled>Remove saved import</button>
+      </div>
+      <p class="hub-status" id="importStatus" role="status" aria-live="polite"></p>
+      <div id="importPreview"></div>
+    </section>
+
     <div id="analysisResult" hidden>
       <section class="hub-panel">
         <div class="analysis-summary" id="villageHead"></div>
@@ -326,7 +357,8 @@
   <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
   <script src="./assets/js/coc-client.js?v=e370cfa2"></script>
   <script src="./assets/js/progression-core.js?v=be4493b6"></script>
-  <script src="./assets/js/analysis.js?v=bcb7a748"></script>
+  <script src="./assets/js/village-import.js?v=2f36f726"></script>
+  <script src="./assets/js/analysis.js?v=9f9143ec"></script>
   <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
 </body>
 </html>

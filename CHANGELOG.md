@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-12 — Village JSON import (first part)
+
+- **Village Analysis can read the game's own village export.** Clash of Clans
+  copies a JSON snapshot from Settings → More Settings → Data Export. The new
+  `assets/js/village-import.js` checks that shape, drops rows it cannot read,
+  and never treats a missing level as level 1. The page parses the text or an
+  opened file in the browser; nothing is uploaded. A preview shows the item ids,
+  copies, levels and running timers, and the user then saves it. The saved
+  snapshot keeps its own tag, export date and import date, sits beside the
+  manual rows and never replaces an API value.
+- **Known gap.** The export uses numeric item ids and PekkaDex has no verified
+  id-to-name or max-level map, so imported rows are labelled as game data and do
+  not change the percentage yet. `tools/test-village-import.mjs` covers the
+  validation rules.
+- **Simplified the carousel fix.** The pre-shuffle of the skin list was
+  redundant because the bag already shuffles; it is removed.
+
 ## 2026-12-12 — Attack Planner removed, hero carousel fixed
 
 - **The Attack Planner is gone.** `planner.html`, `assets/js/planner.js`,
