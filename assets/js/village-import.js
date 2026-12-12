@@ -34,6 +34,37 @@
   const STRUCTURE_CATEGORIES = new Set(["defense", "wall", "trap", "army", "resource", "research", "other", "town-hall", "builder-hall"]);
   const HALL_ID = { home: 1000001, builder: 1000034 };
 
+  /* Every list the game writes. `counted` sections are village structures;
+     they feed the structure progress. The other lists hold troops, heroic
+     units and gear whose levels the API already sends. They are read and
+     reported, never counted twice. Single-village copies merge both villages
+     into the plain keys; then the map decides the village. */
+  const SECTIONS = [
+    { key: "buildings", label: "Buildings", base: "home", counted: true },
+    { key: "traps", label: "Traps", base: "home", counted: true },
+    { key: "units", label: "Troops", base: "home" },
+    { key: "siege_machines", label: "Siege machines", base: "home" },
+    { key: "heroes", label: "Heroes", base: "home" },
+    { key: "pets", label: "Pets", base: "home" },
+    { key: "spells", label: "Spells", base: "home" },
+    { key: "equipment", label: "Hero equipment", base: "home" },
+    { key: "guardians", label: "Guardians", base: "home" },
+    { key: "helpers", label: "Helpers", base: "home" },
+    { key: "buildings2", label: "Builder Base buildings", base: "builder", counted: true },
+    { key: "traps2", label: "Builder Base traps", base: "builder", counted: true },
+    { key: "units2", label: "Builder Base troops", base: "builder" },
+    { key: "heroes2", label: "Builder Base heroes", base: "builder" },
+  ];
+  const SECTION_BY_KEY = new Map(SECTIONS.map(section => [section.key, section]));
+
+  /* Cosmetic lists have no level, so they are only counted. */
+  const COSMETIC_SECTIONS = [
+    ["decos", "decorations"], ["obstacles", "obstacles"], ["house_parts", "house parts"],
+    ["skins", "skins"], ["sceneries", "sceneries"],
+    ["decos2", "Builder Base decorations"], ["obstacles2", "Builder Base obstacles"],
+    ["skins2", "Builder Base skins"], ["sceneries2", "Builder Base sceneries"],
+  ];
+
   /* ------------------------------------------------------------ reading
      Returns { ok: true, doc } or { ok: false, error }. `doc.rows` holds only
      rows that passed every check; `doc.problems` names the rows that did not. */
@@ -53,47 +84,70 @@
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
       return fail("The JSON is not a village export. Expected the object from Settings → More Settings → Data Export.");
     }
-    if (!Array.isArray(raw.buildings)) {
+    const lists = SECTIONS.filter(section => Array.isArray(raw[section.key]));
+    if (!lists.some(section => section.counted)) {
       return fail("The JSON has no buildings list, so it is not a village export.");
     }
     const tag = typeof raw.tag === "string" ? "#" + raw.tag.trim().replace(/^#/, "").toUpperCase() : "";
     if (!TAG.test(tag)) {
       return fail("The JSON has no valid player tag.");
     }
-    if (!raw.buildings.length) return fail("The export has no building rows.");
-    if (raw.buildings.length > MAX_ROWS) return fail("The export has too many rows to check.");
+    /* Cosmetic lists and any list this page does not know are counted too, so
+       no part of the export disappears without a word. */
+    const cosmetic = {};
+    COSMETIC_SECTIONS.forEach(([key]) => {
+      if (Array.isArray(raw[key])) cosmetic[key] = raw[key].length;
+    });
+    const knownKeys = new Set(SECTIONS.map(section => section.key).concat(COSMETIC_SECTIONS.map(([key]) => key)));
+    const unknownSections = Object.keys(raw)
+      .filter(key => Array.isArray(raw[key]) && !knownKeys.has(key))
+      .map(key => ({ key, rows: raw[key].length }));
+    const totalRows = lists.reduce((sum, section) => sum + raw[section.key].length, 0) +
+      Object.keys(cosmetic).reduce((sum, key) => sum + cosmetic[key], 0) +
+      unknownSections.reduce((sum, section) => sum + section.rows, 0);
+    if (!totalRows) return fail("The export has no building rows.");
+    if (totalRows > MAX_ROWS) return fail("The export has too many rows to check.");
 
+    /* A `2` section is the Builder Base. If one exists, the plain sections are
+       the Home Village. Without one, the village of a row is left open. */
+    const split = Object.keys(raw).some(key => /2$/.test(key) && Array.isArray(raw[key]));
     const rows = [];
     const problems = [];
-    raw.buildings.forEach((entry, i) => {
-      const at = "Row " + (i + 1);
-      if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
-        problems.push(at + " is not an object.");
-        return;
-      }
-      if (!isInt(entry.data, 1, 99999999)) {
-        problems.push(at + " has no valid item id.");
-        return;
-      }
-      if (!isInt(entry.lvl, 1, 100)) {
-        problems.push(at + " has no level from 1 to 100.");
-        return;
-      }
-      const count = entry.cnt === undefined ? 1 : entry.cnt;
-      if (!isInt(count, 1, 500)) {
-        problems.push(at + " has a count that is not a whole number from 1 to 500.");
-        return;
-      }
-      if (entry.timer !== undefined && !(typeof entry.timer === "number" && entry.timer >= 0)) {
-        problems.push(at + " has a timer that is not a number of seconds.");
-        return;
-      }
-      rows.push({
-        id: entry.data,
-        level: entry.lvl,
-        count,
-        timer: typeof entry.timer === "number" ? Math.round(entry.timer) : null,
-        gearUp: entry.gear_up === 1,
+    lists.forEach(section => {
+      const base = section.base === "builder" ? "builder" : (split ? "home" : null);
+      raw[section.key].forEach((entry, i) => {
+        const at = section.label + " row " + (i + 1);
+        if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+          problems.push(at + " is not an object.");
+          return;
+        }
+        if (!isInt(entry.data, 1, 99999999)) {
+          problems.push(at + " has no valid item id.");
+          return;
+        }
+        if (!isInt(entry.lvl, 1, 100)) {
+          problems.push(at + " has no level from 1 to 100.");
+          return;
+        }
+        const count = entry.cnt === undefined ? 1 : entry.cnt;
+        if (!isInt(count, 1, 500)) {
+          problems.push(at + " has a count that is not a whole number from 1 to 500.");
+          return;
+        }
+        if (entry.timer !== undefined && !(typeof entry.timer === "number" && entry.timer >= 0)) {
+          problems.push(at + " has a timer that is not a number of seconds.");
+          return;
+        }
+        rows.push({
+          id: entry.data,
+          level: entry.lvl,
+          count,
+          timer: typeof entry.timer === "number" ? Math.round(entry.timer) : null,
+          gearUp: entry.gear_up === 1,
+          base,
+          section: section.key,
+          counted: !!section.counted,
+        });
       });
     });
 
@@ -108,7 +162,9 @@
         exportedAt: timestamp ? new Date(timestamp * 1000).toISOString() : null,
         rows,
         problems,
-        totalRows: raw.buildings.length,
+        totalRows,
+        cosmetic,
+        unknownSections,
       },
     };
   }
@@ -165,6 +221,7 @@
     const wantBuilder = base === "builder";
     const out = [];
     (Array.isArray(rows) ? rows : []).forEach(row => {
+      if (row.counted === false) return;
       const known = items[String(row.id)];
       if (!known) return;
       if ((known.base === "builder") !== wantBuilder) return;
@@ -180,6 +237,61 @@
       });
     });
     return out;
+  }
+
+  /* Rows the map does not hold, grouped by item id. The export section names
+     the village when the game wrote separate sections; a merged export does
+     not, so those rows are reported for both villages. No name or max level is
+     invented. */
+  function unmapped(rows, map, base) {
+    const items = (map && map.items) || {};
+    const want = base === "builder" ? "builder" : "home";
+    const groups = new Map();
+    (Array.isArray(rows) ? rows : []).forEach(row => {
+      /* Troop, hero, pet and gear rows have their own report, not this one. */
+      if (row.counted === false) return;
+      if (items[String(row.id)]) return;
+      if (row.base && row.base !== want) return;
+      let group = groups.get(row.id);
+      if (!group) {
+        group = { id: row.id, copies: 0, levels: [], village: row.base || null };
+        groups.set(row.id, group);
+      }
+      group.copies += row.count;
+      if (!group.levels.includes(row.level)) group.levels.push(row.level);
+    });
+    return Array.from(groups.values())
+      .map(group => ({ ...group, levels: group.levels.sort((a, b) => a - b) }))
+      .sort((a, b) => a.id - b.id);
+  }
+
+  /* Level rows that are read but never counted: troops, heroes, pets, gear and
+     the other lists the game writes. They are grouped by section and keep
+     their ids, so nothing is dropped without a word. */
+  function notCounted(rows, map, base) {
+    const items = (map && map.items) || {};
+    const want = base === "builder" ? "builder" : "home";
+    const groups = new Map();
+    (Array.isArray(rows) ? rows : []).forEach(row => {
+      if (row.counted || !row.section || !SECTION_BY_KEY.has(row.section)) return;
+      if (row.base && row.base !== want) return;
+      let group = groups.get(row.section);
+      if (!group) {
+        group = { section: row.section, label: SECTION_BY_KEY.get(row.section).label, rows: 0, copies: 0, ids: new Map() };
+        groups.set(row.section, group);
+      }
+      group.rows += 1;
+      group.copies += row.count;
+      const seen = group.ids.get(row.id);
+      if (seen) seen.copies += row.count;
+      else {
+        const known = items[String(row.id)];
+        group.ids.set(row.id, { id: row.id, level: row.level, copies: row.count, name: known ? known.name : null });
+      }
+    });
+    return Array.from(groups.values())
+      .map(group => ({ ...group, ids: Array.from(group.ids.values()).sort((a, b) => a.id - b.id) }))
+      .sort((a, b) => a.label.localeCompare(b.label));
   }
 
   /* Completion for one village: current levels × copies over max levels ×
@@ -199,16 +311,16 @@
       max += limit * item.count;
       counted += item.count;
     });
-    const known = (map && map.items) || {};
-    const unknown = (Array.isArray(rows) ? rows : [])
-      .filter(row => !known[String(row.id)])
-      .reduce((sum, row) => sum + row.count, 0);
+    const unknownRows = unmapped(rows, map, base);
+    const unknown = unknownRows.reduce((sum, row) => sum + row.copies, 0);
     return {
       pct: max ? Math.round(current / max * 100) : 0,
       current,
       max,
       counted,
       unknown,
+      unmapped: unknownRows,
+      others: notCounted(rows, map, base),
       noMax,
       hall: isInt(hall, 1, 100) ? hall : null,
       items: list,
@@ -224,6 +336,8 @@
       exportedAt: doc.exportedAt || null,
       importedAt: (now || new Date()).toISOString(),
       rows: doc.rows.map(row => ({ ...row })),
+      cosmetic: { ...(doc.cosmetic || {}) },
+      unknownSections: (doc.unknownSections || []).map(section => ({ ...section })),
       problems: (doc.problems || []).length,
     };
   }
@@ -236,8 +350,25 @@
     const rows = Array.isArray(record.rows) ? record.rows.filter(row =>
       row && isInt(row.id, 1, 99999999) && isInt(row.level, 1, 100) && isInt(row.count, 1, 500) &&
       (row.timer === null || row.timer === undefined || (typeof row.timer === "number" && row.timer >= 0))
-    ).map(row => ({ id: row.id, level: row.level, count: row.count, timer: typeof row.timer === "number" ? row.timer : null, gearUp: !!row.gearUp })) : [];
+    ).map(row => ({
+      id: row.id, level: row.level, count: row.count,
+      timer: typeof row.timer === "number" ? row.timer : null, gearUp: !!row.gearUp,
+      base: row.base === "builder" || row.base === "home" ? row.base : null,
+      section: SECTION_BY_KEY.has(row.section) ? row.section : null,
+      /* Older records hold only structure rows and no section. They stay
+         counted, so they are not pushed into the wrong report. */
+      counted: SECTION_BY_KEY.has(row.section) ? !!SECTION_BY_KEY.get(row.section).counted : null,
+    })) : [];
     if (!rows.length) return null;
+    const counts = value => {
+      const out = {};
+      if (value && typeof value === "object" && !Array.isArray(value)) {
+        Object.keys(value).forEach(key => {
+          if (/^[a-z0-9_]+$/i.test(key) && isInt(value[key], 0, MAX_ROWS)) out[key] = value[key];
+        });
+      }
+      return out;
+    };
     return {
       v: VERSION,
       tag: record.tag.toUpperCase(),
@@ -245,13 +376,17 @@
       exportedAt: typeof record.exportedAt === "string" ? record.exportedAt : null,
       importedAt: typeof record.importedAt === "string" ? record.importedAt : null,
       rows,
+      cosmetic: counts(record.cosmetic),
+      unknownSections: Array.isArray(record.unknownSections)
+        ? record.unknownSections.filter(section => section && typeof section.key === "string" && /^[a-z0-9_]+$/i.test(section.key) && isInt(section.rows, 0, MAX_ROWS)).map(section => ({ key: section.key, rows: section.rows }))
+        : [],
       problems: Number.isInteger(record.problems) ? record.problems : 0,
     };
   }
 
   return {
     parseExport, readExport, summarise, toSaved, readSaved,
-    structures, progress, hallLevel,
-    STRUCTURE_CATEGORIES, MAX_ROWS, MAX_TEXT, VERSION,
+    structures, progress, hallLevel, unmapped, notCounted,
+    SECTIONS, COSMETIC_SECTIONS, STRUCTURE_CATEGORIES, MAX_ROWS, MAX_TEXT, VERSION,
   };
 });

@@ -1,5 +1,57 @@
 # Changelog
 
+## 2026-12-12 — Every export section is read and reported
+
+- **The export parser now reads every list the game writes.** A real export also
+  sends `units`, `siege_machines`, `heroes`, `spells`, `pets`, `equipment`,
+  `guardians`, `helpers`, `units2` and `heroes2`, plus cosmetic lists and a
+  `boosts` object. These rows were read by nobody before. Now each list is
+  grouped in a "Read but not counted" list under both imported-village panels,
+  with its row count, copies and game ids. Troops, heroes, pets and gear are
+  not counted in the structure percentage, because the API already sends their
+  levels. Cosmetic lists (decorations, obstacles, house parts, skins, sceneries)
+  are summed into one line. An array list the page does not know yet is named by
+  its key and row count, so it can never vanish without a word. The `boosts`
+  object holds boost timers, not items, so it is not read.
+- **No name or max level is guessed.** The map has no entry for hero id
+  `28000000` or equipment id `90000000`, so those lists say the map has no name
+  for those ids. The ids stay visible.
+- Structure percentages are unchanged; tests compare an export with and without
+  the other lists and assert the same current, max and counted values.
+- Cache bumped to `pekkadex-v97`. `tools/test-village-import.mjs` adds four
+  tests for the new sections, cosmetic counts, unknown lists and the saved shape.
+
+## 2026-12-12 — Unmapped export rows are reported, not dropped
+
+- **A row the map does not hold is now listed by game id and counted nowhere.**
+  Both imported-village panels, including the Builder Base export panel, show a
+  "Rows with no map entry" list with the id, copies and levels. No name or max
+  level is guessed, and the row does not change any percentage.
+- **The export now reads the Builder Base sections.** The game writes the Home
+  Village in `buildings` and `traps`, and the Builder Base in `buildings2` and
+  `traps2`. The parser reads all four, and each row keeps the village its
+  section names. That is how an unmapped Builder Base row is still reported as
+  Builder Base. A merged export without a `2` section leaves the village open,
+  and such rows are listed on both tabs until the map can name them.
+- Cache bumped to `pekkadex-v96`. `tools/test-village-import.mjs` adds four
+  tests for the sections, the per-village unmapped list and its saved shape.
+
+## 2026-12-12 — Builder Base counts its own export rows
+
+- **The Builder Base tab now counts your exported Builder Base rows.** A saved
+  export holds both villages, so the Builder Base tab reads only the rows the
+  map marks as Builder Base. Its progress number adds those rows to the Builder
+  Base troops and heroes from the API and to your own Builder Base rows. Home
+  Village rows never enter that total.
+- **The Builder Hall comes from the export.** Max levels use the Builder Hall
+  (id 1000034) that the export reports, with the API value as fallback. A new
+  "Builder Base export" panel shows the percentage, the hall and any rows with
+  no max level for that hall.
+- Imported rows opened in the item view are labelled "Game export" and stay
+  read-only. Cache bumped to `pekkadex-v95`.
+- `tools/test-village-import.mjs` adds a two-village test: each village picks
+  its own hall and gets its own current, max and percentage.
+
 ## 2026-12-12 — Imported village counts toward progress
 
 - **Export item ids now have names and max levels.** The game export writes

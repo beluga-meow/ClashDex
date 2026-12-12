@@ -158,6 +158,98 @@ test("Builder Base is counted apart from the Home Village", () => {
   assert.equal(result.pct, 50);
 });
 
+test("a two-village export counts each village at its own hall", () => {
+  const twoMap = { items: {
+    ...map.items,
+    "1000034": { name: "Builder Hall", base: "builder", category: "builder-hall", maxByTh: { 7: 7 } },
+    "1000033": { name: "Wall", base: "builder", category: "wall", maxByTh: { 7: 5 } },
+  } };
+  const twoRows = [
+    { id: 1000001, level: 10, count: 1 },
+    { id: 1000008, level: 10, count: 2 },
+    { id: 1000034, level: 7, count: 1 },
+    { id: 1000033, level: 4, count: 10 },
+  ].map(row => ({ ...row, timer: null, gearUp: false }));
+  assert.equal(I.hallLevel(twoRows, "home", 5), 10);
+  assert.equal(I.hallLevel(twoRows, "builder", 5), 7);
+  const home = I.progress(twoRows, twoMap, I.hallLevel(twoRows, "home", 5), "home");
+  const builder = I.progress(twoRows, twoMap, I.hallLevel(twoRows, "builder", 5), "builder");
+  assert.equal(home.counted, 3);
+  assert.equal(home.current, 30);
+  assert.equal(home.max, 40);
+  assert.equal(builder.counted, 11);
+  assert.equal(builder.current, 47);
+  assert.equal(builder.max, 57);
+  assert.equal(builder.pct, 82);
+});
+
+test("the real export names the village of each section", () => {
+  const result = I.parseExport(JSON.stringify({
+    tag: "#Q00RPP2J9", timestamp: 1792485059,
+    buildings: [{ data: 1000001, lvl: 16, cnt: 1 }],
+    traps: [{ data: 12000000, lvl: 5, cnt: 2 }],
+    buildings2: [{ data: 1000034, lvl: 9, cnt: 1 }],
+    traps2: [{ data: 12000001, lvl: 4, cnt: 1 }],
+  }));
+  assert.equal(result.ok, true);
+  const bases = Object.fromEntries(result.doc.rows.map(row => [row.id, row.base]));
+  assert.deepEqual(bases, { 1000001: "home", 12000000: "home", 1000034: "builder", 12000001: "builder" });
+  assert.equal(I.hallLevel(result.doc.rows, "builder", 8), 9);
+});
+
+test("a merged export leaves the village open for the map to decide", () => {
+  const result = I.parseExport(JSON.stringify({ ...sample, buildings: [{ data: 1000001, lvl: 16, cnt: 1 }] }));
+  assert.equal(result.ok, true);
+  assert.equal(result.doc.rows[0].base, null);
+});
+
+test("an unmapped Builder Base row is reported by id and counted nowhere", () => {
+  const splitMap = { items: {
+    "1000034": { name: "Builder Hall", base: "builder", category: "builder-hall", maxByTh: { 9: 9 } },
+    "1000044": { name: "Cannon", base: "builder", category: "defense", maxByTh: { 9: 9 } },
+  } };
+  const splitRows = [
+    { id: 1000034, level: 9, count: 1, timer: null, base: "builder" },
+    { id: 1000044, level: 5, count: 2, timer: null, base: "builder" },
+    { id: 1000099, level: 3, count: 3, timer: null, base: "builder" },
+    { id: 1000098, level: 2, count: 1, timer: null, base: "home" },
+  ];
+  const builder = I.progress(splitRows, splitMap, 9, "builder");
+  assert.equal(builder.counted, 3);
+  assert.equal(builder.current, 19);
+  assert.equal(builder.max, 27);
+  assert.equal(builder.unknown, 3);
+  assert.deepEqual(builder.unmapped.map(row => row.id), [1000099]);
+  assert.equal(builder.unmapped[0].village, "builder");
+  assert.equal(builder.unmapped[0].copies, 3);
+  assert.deepEqual(builder.unmapped[0].levels, [3]);
+  const home = I.progress(splitRows, splitMap, 9, "home");
+  assert.deepEqual(home.unmapped.map(row => row.id), [1000098]);
+  assert.equal(home.unknown, 1);
+});
+
+test("a merged unmapped row is listed on both villages and counted on neither", () => {
+  const mergedMap = { items: { "1000034": { name: "Builder Hall", base: "builder", category: "builder-hall", maxByTh: { 9: 9 } } } };
+  const mergedRows = [
+    { id: 1000034, level: 9, count: 1, timer: null, base: null },
+    { id: 1000099, level: 3, count: 2, timer: null, base: null },
+  ];
+  const home = I.progress(mergedRows, mergedMap, 9, "home");
+  const builder = I.progress(mergedRows, mergedMap, 9, "builder");
+  assert.equal(home.unmapped.length, 1);
+  assert.equal(home.unmapped[0].village, null);
+  assert.equal(builder.unmapped.length, 1);
+  assert.equal(builder.counted, 1);
+  assert.equal(builder.unknown, 2);
+});
+
+test("a saved record keeps the village of each row", () => {
+  const result = I.parseExport(JSON.stringify({ ...sample, buildings2: [{ data: 1000034, lvl: 9 }] }));
+  const read = I.readSaved(I.toSaved(result.doc));
+  assert.equal(read.rows.find(row => row.id === 1000034).base, "builder");
+  assert.equal(read.rows.find(row => row.id === 1000019).base, "home");
+});
+
 test("a hall with no max levels counts nothing and says so", () => {
   const result = I.progress(rows, map, 99, "home");
   assert.equal(result.max, 0);
@@ -176,6 +268,99 @@ test("an export without the map still reports ids", () => {
   const summary = I.summarise(result.doc);
   assert.equal(summary.items[0].name, null);
   assert.equal(I.progress(result.doc.rows, null, 10, "home").max, 0);
+});
+
+/* A real two-village export also writes troops, siege machines, heroes,
+   spells, pets, equipment, helpers, guardians, cosmetics and a few lists the
+   page may not know yet. None of them may vanish without a word. */
+const full = {
+  tag: "#Q00RPP2J9",
+  timestamp: 1792485059,
+  helpers: [{ data: 93000000, lvl: 2 }],
+  buildings: [{ data: 1000001, lvl: 10, cnt: 1 }, { data: 1000008, lvl: 8, cnt: 2 }],
+  traps: [{ data: 12000000, lvl: 4, cnt: 1 }],
+  decos: [{ data: 18000003, cnt: 1 }],
+  obstacles: [{ data: 8000000, cnt: 4 }],
+  units: [{ data: 4000000, lvl: 9 }, { data: 4000009, lvl: 7 }],
+  siege_machines: [{ data: 4000051, lvl: 3 }],
+  heroes: [{ data: 28000000, lvl: 45 }],
+  spells: [{ data: 26000000, lvl: 8 }],
+  pets: [{ data: 73000000, lvl: 5 }],
+  equipment: [{ data: 90000000, lvl: 10 }],
+  guardians: [{ data: 95000000, lvl: 2 }],
+  house_parts: [82000000, 82000001],
+  skins: [52000120],
+  sceneries: [],
+  buildings2: [{ data: 1000034, lvl: 9, cnt: 1 }],
+  traps2: [{ data: 12000001, lvl: 3, cnt: 1 }],
+  units2: [{ data: 4000031, lvl: 18 }],
+  heroes2: [{ data: 28000003, lvl: 15 }],
+  decos2: [],
+  obstacles2: [{ data: 8000001, cnt: 2 }],
+  skins2: [],
+  sceneries2: [],
+  boosts: { lab_boost: 2733 },
+  mystery_list: [{ data: 1 }],
+};
+
+test("troop, hero, pet and gear rows are read, reported and never counted", () => {
+  const result = I.parseExport(JSON.stringify(full));
+  assert.equal(result.ok, true);
+  assert.equal(result.doc.rows.length, 16);
+  const home = I.progress(result.doc.rows, map, 10, "home");
+  const builder = I.progress(result.doc.rows, map, 9, "builder");
+  /* The structure numbers are the same as an export with no other lists. */
+  const plain = I.parseExport(JSON.stringify({ ...full, units: [], siege_machines: [], heroes: [], spells: [], pets: [], equipment: [], guardians: [], helpers: [] }));
+  const plainHome = I.progress(plain.doc.rows, map, 10, "home");
+  assert.equal(home.current, plainHome.current);
+  assert.equal(home.max, plainHome.max);
+  assert.equal(home.counted, plainHome.counted);
+  /* This map has no Builder Base building ids, so only the report grows. */
+  assert.equal(builder.counted, 0);
+  assert.equal(builder.others.length, 2);
+  const homeLabels = home.others.map(section => section.label);
+  assert.deepEqual(homeLabels, ["Guardians", "Helpers", "Hero equipment", "Heroes", "Pets", "Siege machines", "Spells", "Troops"]);
+  const heroes = home.others.find(section => section.section === "heroes");
+  assert.equal(heroes.copies, 1);
+  assert.equal(heroes.ids[0].id, 28000000);
+  assert.equal(heroes.ids[0].name, "Barbarian King");
+  const gear = home.others.find(section => section.section === "equipment");
+  assert.equal(gear.ids[0].name, null);
+  const builderLabels = builder.others.map(section => section.label);
+  assert.deepEqual(builderLabels, ["Builder Base heroes", "Builder Base troops"]);
+  assert.equal(builder.others.find(section => section.section === "units2").ids[0].id, 4000031);
+});
+
+test("cosmetic and unknown lists are counted and named, not dropped", () => {
+  const result = I.parseExport(JSON.stringify(full));
+  /* Cosmetic counts are rows, not copies: the game writes one obstacle row
+     with cnt 4. */
+  assert.equal(result.doc.cosmetic.decos, 1);
+  assert.equal(result.doc.cosmetic.obstacles, 1);
+  assert.equal(result.doc.cosmetic.house_parts, 2);
+  assert.equal(result.doc.cosmetic.obstacles2, 1);
+  assert.deepEqual(result.doc.unknownSections, [{ key: "mystery_list", rows: 1 }]);
+  assert.equal(result.doc.problems.length, 0);
+});
+
+test("a saved record keeps the sections and the extra lists", () => {
+  const result = I.parseExport(JSON.stringify(full));
+  const read = I.readSaved(I.toSaved(result.doc));
+  assert.equal(read.rows.find(row => row.id === 28000000).section, "heroes");
+  assert.equal(read.rows.find(row => row.id === 28000000).counted, false);
+  assert.equal(read.rows.find(row => row.id === 1000001).counted, true);
+  assert.deepEqual(read.cosmetic.decos, 1);
+  assert.deepEqual(read.unknownSections, [{ key: "mystery_list", rows: 1 }]);
+  const home = I.progress(read.rows, map, 10, "home");
+  assert.equal(home.others.length, 8);
+});
+
+test("an old saved record without sections still counts its structure rows", () => {
+  const read = I.readSaved({ source: "game-export", tag: "#Q00RPP2J9", rows: [{ id: 1000008, level: 5, count: 2 }] });
+  assert.equal(read.rows[0].section, null);
+  const home = I.progress(read.rows, map, 10, "home");
+  assert.equal(home.counted, 2);
+  assert.equal(home.others.length, 0);
 });
 
 test("a stored record with a bad source or bad rows is refused", () => {

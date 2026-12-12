@@ -72,7 +72,7 @@
       </ol>
       <label class="pdx-field" for="importText">
         <span>Export text (JSON)</span>
-        <textarea class="pdx-input" id="importText" rows="5" spellcheck="false" autocomplete="off" placeholder='{"tag":"#TAG","timestamp":0,"buildings":[]}'></textarea>
+        <textarea class="pdx-input" id="importText" rows="5" spellcheck="false" autocomplete="off" placeholder='{"tag":"#TAG","timestamp":0,"buildings":[],"buildings2":[]}'></textarea>
       </label>
       <label class="pdx-field" for="importFile">
         <span>Or open a saved export file</span>
@@ -191,6 +191,8 @@
             <span class="hub-badge hub-badge--manual">Game export</span>
           </div>
           <p class="hub-note" id="importProgNote"></p>
+          <div id="importUnmapped"></div>
+          <div id="importOther"></div>
           <div id="importCats"></div>
         </section>
       </section>
@@ -206,8 +208,23 @@
             <span class="hub-badge hub-badge--api">Official API</span>
           </div>
           <div class="hub-grid hub-grid--4" id="bbKpis"></div>
-          <p class="hub-note">The API sends the Builder Hall, trophies, best trophies, versus wins and league. It also sends Builder Base troop and hero levels, shown below. It does not send building, trap or wall levels, so those rows are yours.</p>
+          <p class="hub-note" id="bbProgressNote"></p>
+          <p class="hub-note">The API sends the Builder Hall, trophies, best trophies, versus wins and league. It also sends Builder Base troop and hero levels, shown below. It does not send building, trap or wall levels, so those come from your own rows or from the game export.</p>
           <div id="bbApiCats"></div>
+        </section>
+
+        <section class="hub-panel" id="bbImportPanel" aria-labelledby="bbImportTitle" hidden>
+          <div class="hub-head">
+            <div>
+              <h2 id="bbImportTitle">Builder Base export</h2>
+              <p class="hub-meta">Builder Base buildings, traps and walls from your saved game export, counted against the Builder Hall it reports.</p>
+            </div>
+            <span class="hub-badge hub-badge--manual">Game export</span>
+          </div>
+          <p class="hub-note" id="bbImportNote"></p>
+          <div id="bbImportUnmapped"></div>
+          <div id="bbImportOther"></div>
+          <div id="bbImportCats"></div>
         </section>
 
         <section class="hub-panel" aria-labelledby="bbManualTitle">
@@ -369,8 +386,8 @@
   <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
   <script src="./assets/js/coc-client.js?v=e370cfa2"></script>
   <script src="./assets/js/progression-core.js?v=be4493b6"></script>
-  <script src="./assets/js/village-import.js?v=e7412817"></script>
-  <script src="./assets/js/analysis.js?v=0ee30376"></script>
+  <script src="./assets/js/village-import.js?v=38133078"></script>
+  <script src="./assets/js/analysis.js?v=430ac428"></script>
   <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
 </body>
 </html>

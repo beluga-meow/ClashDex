@@ -189,6 +189,7 @@
       const max = known && known.maxByTh[hall] ? " · max " + known.maxByTh[hall] : " · no max level on file";
       return `<li>${esc(label)} · ${item.copies} ${item.copies === 1 ? "copy" : "copies"} · level${item.levels.length > 1 ? "s" : ""} ${item.levels.join(", ")}${max}${item.timers.length ? " · " + item.timers.length + " upgrading" : ""}</li>`;
     }).join("");
+    const unknownAll = summary.items.reduce((sum, item) => (map && map.items && map.items[String(item.id)]) ? sum : sum + item.copies, 0);
     const skipped = saved ? record.problems : (record.problems || []).length;
     const skippedList = !saved && (record.problems || []).length
       ? `<details><summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Rows that were skipped (${record.problems.length})</summary><ul class="analysis-note-list">${record.problems.map(text => `<li>${esc(text)}</li>`).join("")}</ul></details>`
@@ -208,7 +209,8 @@
         ${kpi(summary.timers, "running timers")}
         ${kpi(skipped, "rows skipped")}
       </div>
-      <p class="hub-note">Names and Town Hall max levels come from the MIT-licensed chiefpansancolt/clash-of-clans-data set, which maps the same game ids. ${prog.unknown ? esc(prog.unknown) + " imported items are not in that map: they stay listed by id and are not counted. " : ""}${prog.noMax ? esc(prog.noMax) + " items have no max level for this hall and are not counted. " : ""}Imported rows stay apart from the official API values and are labelled as game data.</p>
+      <p class="hub-note">Names and Town Hall max levels come from the MIT-licensed chiefpansancolt/clash-of-clans-data set, which maps the same game ids. ${unknownAll ? esc(unknownAll) + (unknownAll === 1 ? " imported copy is" : " imported copies are") + " not in that map: " + (unknownAll === 1 ? "it stays" : "they stay") + " listed by id and " + (unknownAll === 1 ? "is" : "are") + " not counted. " : ""}      ${prog.noMax ? esc(prog.noMax) + " items have no max level for this hall and are not counted. " : ""}Only building, trap and wall rows are counted; troop, hero, pet and gear rows are read and listed under “Read but not counted”. Imported rows stay apart from the official API values and are labelled as game data.</p>
+      ${otherMarkup(prog.others, record)}
       <details${summary.itemCount <= 20 ? " open" : ""}>
         <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Items in this export (${summary.itemCount})</summary>
         <ul class="analysis-note-list">${items}</ul>
@@ -404,7 +406,7 @@
     const hall = IMPORTER.hallLevel(record.rows, base, isBuilder ? p.builderHallLevel : p.townHallLevel);
     const list = IMPORTER.structures(record.rows, state.exportMap, base);
     return ["Defenses", "Walls", "Traps", "Army", "Economy", "Facilities"].map(title => ({
-      key: "import-" + slug(title),
+      key: "import-" + base + "-" + slug(title),
       title,
       kind: title,
       weight: title,
@@ -427,6 +429,65 @@
         };
       }),
     })).filter(cat => cat.items.length);
+  }
+
+  /* The saved import plus the hall and structure progress for one village. The
+     export holds both villages, so home and builder are counted apart, each at
+     the Town Hall or Builder Hall the export itself reports. */
+  function importSummary(base) {
+    if (!IMPORTER || !state.tag) return null;
+    const record = importRecord(state.tag);
+    if (!record) return null;
+    const p = state.player || {};
+    const hall = IMPORTER.hallLevel(record.rows, base, base === "builder" ? p.builderHallLevel : p.townHallLevel);
+    return { record, hall, prog: IMPORTER.progress(record.rows, state.exportMap, hall, base) };
+  }
+
+  const copyText = count => esc(count) + (Number(count) === 1 ? " copy" : " copies");
+
+  /* Rows the map does not hold. They are listed by game id and counted
+     nowhere; no name or max level is guessed. */
+  function unmappedMarkup(list) {
+    if (!list || !list.length) return "";
+    const rows = list.map(row => {
+      const levels = row.levels.join(", ");
+      const village = row.village === "builder" ? "Builder Base" : row.village === "home" ? "Home Village" : "village not stated in this export, so it is listed on both tabs";
+      return `<li>Item ${esc(row.id)} · ${esc(row.copies)} ${row.copies === 1 ? "copy" : "copies"} · level${row.levels.length > 1 ? "s" : ""} ${esc(levels)} — ${esc(village)}; not counted, because the map has no name or max level for this id.</li>`;
+    }).join("");
+    return `<details><summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Rows with no map entry (${list.length})</summary><ul class="analysis-note-list">${rows}</ul></details>`;
+  }
+
+  /* Sections the game writes that PekkaDex reads but does not count: troops,
+     heroes, pets, gear and the rest. They are named, with their ids, so no part
+     of the export disappears. Cosmetic lists are summarised in one line. */
+  function otherMarkup(sections, record) {
+    const cosmetic = (record && record.cosmetic) || {};
+    const unknown = (record && record.unknownSections) || [];
+    const cosmeticNames = {};
+    (IMPORTER.COSMETIC_SECTIONS || []).forEach(([key, label]) => { cosmeticNames[key] = label; });
+    const cosmeticParts = Object.keys(cosmetic)
+      .filter(key => cosmetic[key] > 0)
+      .map(key => esc(cosmetic[key]) + " " + esc(cosmeticNames[key] || key));
+    if (!sections.length && !cosmeticParts.length && !unknown.length) return "";
+    const lines = [];
+    if (sections.length) lines.push("These lists hold troop, hero, pet and gear levels. The API reports those levels, so they are not counted again here.");
+    sections.forEach(group => {
+      const unnamed = group.ids.filter(item => !item.name).map(item => item.id);
+      const named = group.ids.length - unnamed.length;
+      const mapNote = !named ? "" : named === group.ids.length ? " The map names all " + named + " ids." : " The map names " + named + " of " + group.ids.length + " ids.";
+      const unknownNote = unnamed.length
+        ? " No map entry for id" + (unnamed.length === 1 ? " " : "s ") + esc(unnamed.join(", ")) + "; no name or max level is guessed."
+        : "";
+      lines.push(`<li>${esc(group.label)} · ${esc(group.rows)} row${group.rows === 1 ? "" : "s"} · ${copyText(group.copies)}.${mapNote}${unknownNote}</li>`);
+    });
+    if (cosmeticParts.length) lines.push(`<li>Also read, not counted: ${cosmeticParts.join(" · ")}.</li>`);
+    unknown.forEach(section => {
+      lines.push(`<li>The export has a list this page does not read: <b>${esc(section.key)}</b> (${esc(section.rows)} row${section.rows === 1 ? "" : "s"}). It is not counted.</li>`);
+    });
+    const title = sections.length
+      ? `Read but not counted (${sections.length} section${sections.length === 1 ? "" : "s"})`
+      : "Read but not counted";
+    return `<details><summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">${title}</summary><ul class="analysis-note-list">${lines.join("")}</ul></details>`;
   }
 
   const stats = cat => P.stats(cat && cat.items);
@@ -535,13 +596,16 @@
     const imported = importedCategories("home");
     const panel = $("#importProgPanel");
     if (panel) {
-      panel.hidden = !imported.length;
-      if (imported.length) {
-        const record = importRecord(state.tag);
-        const hall = IMPORTER.hallLevel(record.rows, "home", state.player && state.player.townHallLevel);
-        const prog = IMPORTER.progress(record.rows, state.exportMap, hall, "home");
-        $("#importProgNote").innerHTML = `Saved ${esc(dateText(record.importedAt))} from the export dated ${esc(dateText(record.exportedAt))}. Calculated at Town Hall ${esc(hall == null ? "?" : hall)}: <b>${prog.max ? prog.pct + "%" : "no max levels on file"}</b> of the structure levels (${num(prog.current)} / ${num(prog.max)}). ${prog.unknown ? esc(prog.unknown) + " items have no map entry and are not counted. " : ""}${prog.noMax ? esc(prog.noMax) + " items have no max level for this hall and are not counted." : ""}`;
+      const imp = importSummary("home");
+      panel.hidden = !imp;
+      if (imp) {
+        const { record, hall, prog } = imp;
+        $("#importProgNote").innerHTML = `Saved ${esc(dateText(record.importedAt))} from the export dated ${esc(dateText(record.exportedAt))}. Calculated at Town Hall ${esc(hall == null ? "?" : hall)}: <b>${prog.max ? prog.pct + "%" : "no max levels on file"}</b> of the structure levels (${num(prog.current)} / ${num(prog.max)}). ${prog.unmapped.length ? esc(prog.unmapped.length) + (prog.unmapped.length === 1 ? " item has" : " items have") + " no map entry (" + copyText(prog.unknown) + ") and are not counted. " : ""}${prog.noMax ? esc(prog.noMax) + (prog.noMax === 1 ? " item has" : " items have") + " no max level for this hall and are not counted." : ""}Only building, trap and wall rows are counted.`;
         $("#importCats").innerHTML = imported.map(catCard).join("");
+        const unknownBox = $("#importUnmapped");
+        if (unknownBox) unknownBox.innerHTML = unmappedMarkup(prog.unmapped);
+        const otherBox = $("#importOther");
+        if (otherBox) otherBox.innerHTML = otherMarkup(prog.others, record);
       }
     }
   }
@@ -550,7 +614,15 @@
     const p = state.player;
     const api = bbApiCategories();
     const cats = manualCategories("bb");
-    const total = totals(api.concat(cats));
+    const imported = importedCategories("builder");
+    const imp = imported.length ? importSummary("builder") : null;
+    /* Builder Base only: Builder Base troop and hero levels from the API, your
+       own Builder Base rows, and the Builder Base buildings from the export.
+       Home Village rows never enter this total. */
+    const total = totals(api.concat(cats, imported));
+    const parts = ["API"];
+    if (cats.length) parts.push("your rows");
+    if (imported.length) parts.push("game export");
     $("#bbKpis").innerHTML = [
       kpi("BH " + (p.builderHallLevel == null ? "—" : num(p.builderHallLevel)), "Builder Hall", true),
       kpi(num(p.builderBaseTrophies), "Builder trophies"),
@@ -561,13 +633,33 @@
       kpi(num(total.levels) + " / " + num(total.max), "Levels counted"),
       kpi(num(total.remaining), "Levels left"),
     ].join("");
+    const progressNote = $("#bbProgressNote");
+    if (progressNote) {
+      const hallNote = imp && imp.hall != null && p.builderHallLevel != null && imp.hall !== p.builderHallLevel
+        ? " The export reports Builder Hall " + imp.hall + "; the API reports " + p.builderHallLevel + "."
+        : "";
+      progressNote.textContent = "This number adds " + parts.join(" + ") + " for the Builder Base only. Builder Base and Home Village levels are never mixed." + hallNote;
+    }
+    const panel = $("#bbImportPanel");
+    if (panel) {
+      panel.hidden = !imp;
+      if (imp) {
+        const { record, hall, prog } = imp;
+        $("#bbImportNote").innerHTML = `Saved ${esc(dateText(record.importedAt))} from the export dated ${esc(dateText(record.exportedAt))}. Calculated at Builder Hall ${esc(hall == null ? "?" : num(hall))}: <b>${prog.max ? prog.pct + "%" : "no max levels on file"}</b> of the Builder Base structure levels (${num(prog.current)} / ${num(prog.max)}). Only building, trap and wall rows are counted. ${prog.unmapped.length ? esc(prog.unmapped.length) + (prog.unmapped.length === 1 ? " Builder Base item has" : " Builder Base items have") + " no map entry (" + copyText(prog.unknown) + ") and are not counted. " : ""}${prog.noMax ? esc(prog.noMax) + (prog.noMax === 1 ? " item has" : " items have") + " no max level for this hall and are not counted. " : ""}Builder Base rows stay apart from the Home Village rows in the same export.`;
+        $("#bbImportCats").innerHTML = imported.map(catCard).join("");
+        const unknownBox = $("#bbImportUnmapped");
+        if (unknownBox) unknownBox.innerHTML = unmappedMarkup(prog.unmapped);
+        const otherBox = $("#bbImportOther");
+        if (otherBox) otherBox.innerHTML = otherMarkup(prog.others, record);
+      }
+    }
     const apiCats = api.filter(cat => cat.items.length);
     $("#bbApiCats").innerHTML = apiCats.length
       ? apiCats.map(cat => catCard(cat, true)).join("")
       : `<div class="hub-empty" style="margin-top:10px"><p>The API did not send Builder Base troop or hero levels for this player.</p></div>`;
     $("#bbManualCats").innerHTML = cats.length
       ? cats.map(cat => catCard(cat, true)).join("")
-      : `<div class="hub-empty" style="margin-top:10px"><b>Builder Base is not tracked yet</b><p>Add your Builder Base items above. The API does not send their levels, so PekkaDex does not guess them.</p></div>`;
+      : `<div class="hub-empty" style="margin-top:10px"><b>No Builder Base rows of your own yet</b><p>Add a Builder Base item above if you want to track it by hand. ${imported.length ? "The Builder Base export above already counts its own rows." : "The API does not send building, trap or wall levels, so PekkaDex does not guess them; the game export can supply them."}</p></div>`;
   }
 
   function renderProgress() {
@@ -723,7 +815,7 @@
 
   /* -------------------------------------------------------------- detail */
   function findItem(id) {
-    const cats = apiCategories().concat(bbApiCategories(), manualCategories("home"), manualCategories("bb"));
+    const cats = apiCategories().concat(bbApiCategories(), manualCategories("home"), manualCategories("bb"), importedCategories("home"), importedCategories("builder"));
     for (const cat of cats) {
       const item = cat.items.find(x => x.id === id);
       if (item) return { item, cat };
@@ -738,12 +830,13 @@
     const { item, cat } = found;
     const remaining = item.level != null && item.max != null ? Math.max(0, item.max - item.level) : null;
     const manual = item.source === "manual";
+    const imported = item.source === "import";
     $("#itemViewTitle").textContent = item.name;
     $("#itemViewArt").innerHTML = item.art
       ? `<img src="${esc(item.art)}" alt="${esc(item.name)}" width="320" height="320" decoding="async">`
       : `<div class="hub-empty" style="border:0;background:transparent"><b>${esc(item.name)}</b><p>No icon is on file for this item.</p></div>`;
     $("#itemViewBody").innerHTML = `
-      <div class="hub-row">${badge(manual ? "manual" : "api", manual ? "Your notes" : "Official API")}${badge("", cat.title)}</div>
+      <div class="hub-row">${badge(manual || imported ? "manual" : "api", imported ? "Game export" : manual ? "Your notes" : "Official API")}${badge("", cat.title)}</div>
       <dl class="hub-facts">
         <div><dt>Current level</dt><dd>${esc(item.level == null ? "Not in API response" : item.level)}</dd></div>
         <div><dt>Maximum level</dt><dd>${esc(item.max == null ? "Not in API response" : item.max)}</dd></div>
@@ -756,7 +849,7 @@
         <label class="pdx-field"><span>Quantity</span><input class="pdx-input" id="detailQty" type="number" min="1" max="999" value="${esc(item.qty)}"></label>
         <button class="pdx-btn" type="submit">Save</button>
       </form>
-      <button class="pdx-btn pdx-btn--danger pdx-btn--sm" type="button" id="detailDelete">Delete this row</button>` : `<p class="hub-note">This level came from the API. It cannot be edited here; refresh the village to read it again.</p>`}`;
+      <button class="pdx-btn pdx-btn--danger pdx-btn--sm" type="button" id="detailDelete">Delete this row</button>` : imported ? `<p class="hub-note">This level came from your saved game export. It cannot be edited here; save a new export to change it.</p>` : `<p class="hub-note">This level came from the API. It cannot be edited here; refresh the village to read it again.</p>`}`;
     $("#itemView").hidden = false;
     $("#itemViewClose").focus();
 
