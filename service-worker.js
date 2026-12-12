@@ -1,6 +1,6 @@
 /* Network-first navigations, cache-first static assets, full offline fallback.
    Cache versioning preserved: bump CACHE on every deploy. */
-const CACHE = "pekkadex-v98";
+const CACHE = "pekkadex-v99";
 const PRECACHE = [
   "./armies.html",
   "./compare.html",
@@ -78,10 +78,10 @@ const PRECACHE = [
   "./assets/css/heroes-extras.css?v=596e10d4",
   "./assets/css/heroes.css?v=e52ac9ce",
   "./assets/css/home.css?v=6429d64a",
-  "./assets/css/hub.css?v=2855ef33",
+  "./assets/css/hub.css?v=53f718a4",
   "./assets/css/library.css?v=76a6ede4",
   "./assets/css/memes.css?v=ffedb755",
-  "./assets/css/profile.css?v=e164d978",
+  "./assets/css/profile.css?v=91cd474b",
   "./assets/css/reference.css?v=b2647b7c",
   "./assets/css/tokens.css?v=8f85206a",
   "./assets/css/tools.css?v=ef0b9a9e",
@@ -174,7 +174,7 @@ const PRECACHE = [
   "./assets/js/home.js?v=fd87607c",
   "./assets/js/install.js?v=18ad7644",
   "./assets/js/library.js?v=bddd75c6",
-  "./assets/js/media.js?v=603ecc81",
+  "./assets/js/media.js?v=feb69344",
   "./assets/js/memes.js?v=0b0ce4a3",
   "./assets/js/name-fold.js?v=d08912b4",
   "./assets/js/player-search.js?v=c058e3c3",

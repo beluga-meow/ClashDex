@@ -564,7 +564,9 @@
 .hub-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 400;
+  /* Above the sticky header (600) and the bottom bar (500): the old 400 let
+     the header cover the preview title. Below the menu drawer (950). */
+  z-index: 900;
   display: grid;
   place-items: center;
   padding: 14px;
@@ -598,8 +600,8 @@
 
 .hub-lightbox__bar strong { font: 400 18px var(--font-display); color: #ffe9a8; }
 .hub-lightbox__art { background: #0a1118; display: grid; place-items: center; }
-.hub-lightbox__art img { width: 100%; max-height: 58vh; object-fit: contain; display: block; }
-.hub-lightbox__body { padding: 12px 14px 16px; display: grid; gap: 8px; }
+.hub-lightbox__art img { width: 100%; height: auto; max-height: 58vh; object-fit: contain; display: block; }
+.hub-lightbox__body { padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 8px; }
 
 .hub-facts { display: grid; gap: 5px; margin: 0; }
 .hub-facts div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; font-size: 13px; }

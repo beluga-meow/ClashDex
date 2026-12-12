@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-12 — Design-system check and smaller art files
+
+- **Every page now follows one checked set of rules.** `tools/check-design.mjs`
+  checks the shared sheets, the skip link, `#main`, `body[data-page]`, one `h1`
+  per page, and image dimensions. All 27 pages pass. The rules are written down
+  in `docs/DESIGN-SYSTEM.md`.
+- **Two real defects fixed by that check.** The home page skip link pointed at
+  `#home` while `main` had no `#main` id, so the skip link missed the landmark.
+  The profile page had two `h1` elements; the player name is now an `h2` with
+  the same look.
+- **Large art is re-encoded.** `tools/optimize-images.py` caps the long edge at
+  1400 px and rewrites WebP at quality 80 only when the file gets at least 15%
+  smaller. The first run took `assets/` from 292 MB to about 110 MB with the
+  same file names, so no markup changed. PNG files are left alone.
+- **Two preview defects fixed.** A wide scenery was squeezed into a 64 px box
+  because `media.js` filled a placeholder size before the file loaded; the real
+  size now replaces it on load, and the lightbox keeps the picture's ratio. The
+  Collection lightbox also sat under the sticky header; it now paints above it.
+- Cache bumped to `pekkadex-v99`.
+
 ## 2026-12-12 — Saved exports, a clear age start screen and a collection report
 
 - **Saved exports are listed by tag.** The Import panel on Village Analysis now

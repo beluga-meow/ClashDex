@@ -45,14 +45,26 @@
     if (target instanceof HTMLImageElement) fallback(target);
   }, true);
 
+  /* The placeholder keeps the space; the real ratio arrives with the file. */
+  document.addEventListener("load", event => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.pdxSized !== "1") return;
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    img.setAttribute("width", String(img.naturalWidth));
+    img.setAttribute("height", String(img.naturalHeight));
+    delete img.dataset.pdxSized;
+  }, true);
+
   function decorate(root) {
     const images = root.querySelectorAll ? root.querySelectorAll("img") : [];
     images.forEach((img, index) => {
       if (!img.hasAttribute("loading")) img.loading = index === 0 ? "eager" : "lazy";
       if (!img.hasAttribute("decoding")) img.decoding = "async";
-      /* Intrinsic size stops the layout shift; the SVG sits on the same ratio. */
-      if (!img.hasAttribute("width") && !img.naturalWidth) img.setAttribute("width", "64");
-      if (!img.hasAttribute("height") && !img.naturalHeight) img.setAttribute("height", "64");
+      /* Intrinsic size stops the layout shift; the SVG sits on the same ratio.
+         A 64×64 placeholder is replaced by the real size once the file loads,
+         so a wide picture is never squeezed into a square box. */
+      if (!img.hasAttribute("width") && !img.naturalWidth) { img.setAttribute("width", "64"); img.dataset.pdxSized = "1"; }
+      if (!img.hasAttribute("height") && !img.naturalHeight) { img.setAttribute("height", "64"); img.dataset.pdxSized = "1"; }
       if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) fallback(img);
     });
   }
