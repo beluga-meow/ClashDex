@@ -20,7 +20,6 @@ heroes.html                    Clash Heroes Encyclopedia (skins + Scenery Shop)
 upgrades.html                  Village Tools: time-to-max calculator + upgrade tracker
 attack-guides.html             Attack Guides & Queen Walk hub + the six-stage Academy
 troops.html                    Troop Library (elixir, dark, Super Troops, squads)
-planner.html                   Attack Planner: manual grid, vision board, army fit score
 admin.html                     moderated submission/report queue (admin role only, noindex)
 memes.html                     Memes & Emotes gallery with a full-screen viewer
 profile.html                   your profile (stats, ranked / classic history)
@@ -42,7 +41,6 @@ assets/
     guides.css                 Attack Guides layout
     academy.css                Attack Academy path and Town Hall picks
     troops.css                 Troop Library cards and squads
-    planner.css                Attack Planner grid, palette and fit panel
     memes.css                  Memes & Emotes gallery and viewer
     heroes-extras.css          Loadouts, Pets and Guides tabs on heroes.html
   js/
@@ -55,7 +53,6 @@ assets/
     attack-guides.js           Attack Guides page (merges armies.json)
     academy.js                 Attack Academy path + Town Hall army picks
     troops.js                  Troop Library ("seen in" parsed from army compositions only)
-    planner.js                 Attack Planner grid, vision board and fit score
     memes.js                   Memes & Emotes gallery and viewer
     chrome.js                  the page chrome: header, 13-destination drawer, bottom
                                tabs and the service-worker registration (every page)

@@ -48,7 +48,6 @@
     "Fan-made & free": "Fan-made at libre",
     "Upgrade tracker": "Tracker ng upgrade",
     "Builders & queues": "Builder at queue",
-    "Attack planner": "Plano ng atake",
     "Read the base fit": "Basahin ang fit ng base",
     "Base library": "Aklatan ng base",
     "Copy links": "Mga copy link",
@@ -131,10 +130,7 @@
     "Open the Encyclopedia": "Buksan ang Ensiklopedya",
     "Open the Base Library": "Buksan ang Aklatan ng Base",
     "Open the Army Library": "Buksan ang Aklatan ng Hukbo",
-    "Open the Attack Planner": "Buksan ang Plano ng Atake",
     "Plan the hit before the first troop lands": "Planuhin ang atake bago bumaba ang unang tropa",
-    "The planner is live: mark defences on a 12×12 grid, drop a screenshot of the base behind it, set the enemy Town Hall, and PekkaDex ranks the armies on file that suit the counts.":
-      "Gumagana na ang planner: markahan ang depensa sa 12×12 na grid, ilagay ang screenshot ng base sa likod, itakda ang Town Hall ng kalaban, at iraranggo ng PekkaDex ang mga hukbo na bagay sa bilang.",
     "How long to max, and an upgrade tracker": "Gaano katagal ma-max, at tracker ng upgrade",
     "Enter your own times and costs — PekkaDex ships no hidden Town Hall tables. The calculator adds builders, boosts and queues together, and the tracker keeps an eye on what is running.":
       "Ilagay ang sarili mong oras at gastos — walang nakatagong Town Hall table ang PekkaDex. Pinagsasama ng calculator ang builder, boost at queue, at sinusubaybayan ng tracker ang tumatakbo.",
@@ -241,7 +237,6 @@
     "Bio": "Tungkol",
 
     /* ---------- planner ---------- */
-    "HOW TO USE THE PLANNER": "PAANO GAMITIN ANG PLANNER",
     "Four steps, about one minute": "Apat na hakbang, mga isang minuto",
     "Set the enemy Town Hall.": "Itakda ang Town Hall ng kalaban.",
     "Pick a defence.": "Pumili ng depensa.",
@@ -813,13 +808,10 @@
     "No verified base-image dataset is on file, so no match can be returned yet.":
       "Walang verified na dataset ng larawan ng base sa file, kaya wala pang match na maibabalik.",
     "What you can do instead": "Ano ang puwede mong gawin sa halip",
-    "Use the Attack Planner to mark defences you can see and rank armies on file.":
-      "Gamitin ang Plano ng Atake para markahan ang depensang nakikita mo at i-rank ang mga hukbo sa file.",
     "Browse the Base Library for verified Copy Base links.":
       "Tingnan ang Aklatan ng Base para sa verified na Copy Base link.",
     "Open the Attack Video Library for verified strategy videos.":
       "Buksan ang Aklatan ng Video ng Atake para sa verified na video ng estratehiya.",
-    "Open Attack Planner": "Buksan ang Plano ng Atake",
     "Open Base Library": "Buksan ang Aklatan ng Base",
     "Analyzing uploaded image…": "Sinusuri ang naka-upload na larawan…",
     "No authorized candidates are available.": "Walang available na awtorisadong kandidato.",

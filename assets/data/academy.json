@@ -56,7 +56,7 @@
         "Do not send every troop into the core and leave the corners alone.",
         "Keep one ability in reserve for the last defence."
       ],
-      "practice": { "label": "Try the Attack Planner", "href": "./planner.html" }
+      "practice": { "label": "Open the Army Library", "href": "./armies.html" }
     },
     {
       "n": 6,

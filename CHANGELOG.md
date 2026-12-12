@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-12 — Attack Planner removed, hero carousel fixed
+
+- **The Attack Planner is gone.** `planner.html`, `assets/js/planner.js`,
+  `assets/css/planner.css` and `assets/data/planner-limits.json` are deleted.
+  The home page tile and section, the drawer item, the 404 link, the Base
+  Intelligence button, the events card and the Academy practice link no longer
+  point at it. The Village Analysis page takes its place in the home quick tiles
+  and the 404 page. The loadout planner on the heroes page and the builder-lane
+  planner in Village Tools are different tools and stay.
+- **Hero skin carousel no longer repeats a skin.** The shuffled bag could refill
+  with the skin already on screen, so one skin showed twice in a row. The bag
+  now never holds the current skin, manual moves take that skin out of the
+  bag, a failed image rebuilds the bag, and the source list drops a repeated
+  skin id. Cache bumped to `pekkadex-v92`.
+
 ## 2026-12-12 — Versioned generated data
 
 - **`progression.json` and `thumbs.json` are cache-busted too.** The service

@@ -24,7 +24,6 @@
       title: "Attack & planning",
       items: [
         { href: "./attack-guides.html", icon: "spark", label: "Attack Guides", note: "Queen Walk and attack school" },
-        { href: "./planner.html", icon: "bases", label: "Attack Planner", note: "Draw the base, read the plan" },
         { href: "./compare.html", icon: "spark", label: "Compare", note: "Two armies or two heroes side by side" },
       ],
     },
@@ -91,7 +90,6 @@
     bases: "BASE LIBRARY",
     armies: "ARMY LIBRARY",
     "attack-guides": "ATTACK GUIDES",
-    planner: "ATTACK PLANNER",
     upgrades: "VILLAGE TOOLS",
     troops: "TROOP LIBRARY",
     memes: "MEMES &amp; EMOTES",
@@ -115,7 +113,7 @@
   };
 
   /* Brand mark per page, matching the icon each page used before. */
-  const BRAND_MARKS = { planner: "bases", memes: "palette" };
+  const BRAND_MARKS = { memes: "palette" };
 
   /* ------------------------------------------------------------ language
      English is the source text. The Filipino column is the same meaning in
@@ -125,8 +123,6 @@
     "Attack & planning": "Atake at pagpaplano",
     "Attack Guides": "Mga Gabay sa Atake",
     "Queen Walk and attack school": "Queen Walk at paaralan ng atake",
-    "Attack Planner": "Plano ng Atake",
-    "Draw the base, read the plan": "Iguhit ang base, basahin ang plano",
     "Compare": "Paghambing",
     "Two armies or two heroes side by side": "Dalawang hukbo o hero sa tabi-tabi",
     "Archive": "Aklatan",
@@ -193,7 +189,6 @@
     heroes: "Ensiklopedya ng Clash Heroes",
     memes: "Memes at Emote",
     news: "Opisyal na pinagmulan at mga tala ng PekkaDex",
-    planner: "Plano ng Atake",
     profile: "Mag-sign in sa PekkaDex",
     reference: "Spells, gusali, achievements at mekanika",
     search: "Maghanap sa PekkaDex",
@@ -218,7 +213,6 @@
     bases: "AKLATAN NG BASE",
     armies: "AKLATAN NG HUKBO",
     "attack-guides": "MGA GABAY SA ATAKE",
-    planner: "PLANO NG ATAKE",
     upgrades: "MGA KASANGKAPAN SA NAYON",
     troops: "AKLATAN NG TROPA",
     memes: "MEMES AT EMOTE",
@@ -410,7 +404,6 @@
     if (page === "bases") return href === "./bases.html";
     if (page === "attacks") return href === "./armies.html";
     if (page === "guides") return href === "./attack-guides.html";
-    if (page === "planner") return href === "./planner.html";
     if (page === "compare") return href === "./compare.html";
     if (page === "heroes") return href === "./heroes.html";
     if (page === "encyclopedia") return href === "./encyclopedia.html";

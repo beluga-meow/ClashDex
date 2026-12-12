@@ -24,16 +24,6 @@
       "linkLabel": "Browse cosmetics"
     },
     {
-      "id": "planner-live",
-      "date": "2026-11-29",
-      "kind": "update",
-      "badge": "Planner live",
-      "title": "The Attack Planner is open",
-      "body": "Mark the defences you can see on a 12×12 grid, set the enemy Town Hall, and the planner ranks the armies on file by fit. It does not read screenshots, levels or walls.",
-      "link": "./planner.html",
-      "linkLabel": "Open the Attack Planner"
-    },
-    {
       "id": "official-news",
       "kind": "link",
       "badge": "Official source",

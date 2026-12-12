@@ -1204,7 +1204,7 @@ body.home-page [hidden] { display: none !important; }
 }
 
 /* ============================================================
-   Phase 2: feature banner, quick tiles, daily pick, planner teaser
+   Phase 2: feature banner, quick tiles, daily pick
    ============================================================ */
 
 /* ---------- feature banner (one slide visible, arrows + dots) ---------- */
@@ -1481,65 +1481,6 @@ body.home-page [hidden] { display: none !important; }
   .pick-card { grid-template-columns: minmax(0, 1fr); }
   .pick-card__media { min-height: 180px; border-right: 0; border-bottom: 4px solid var(--c-wood-800); }
   .pick-card__media img { max-height: 210px; }
-}
-
-/* ---------- attack planner teaser ---------- */
-.planner-teaser {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  align-items: center;
-  gap: var(--s-4);
-}
-.planner-teaser h3 { margin: 0; font-size: var(--fs-lg); line-height: 1.2; }
-.planner-teaser p { margin: var(--s-2) 0 0; color: var(--c-ink-2); font-size: var(--fs-sm); line-height: 1.55; }
-.planner-steps { display: grid; gap: var(--s-2); margin: var(--s-3) 0; padding: 0; list-style: none; }
-.planner-steps li {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  gap: var(--s-2);
-  align-items: start;
-  color: var(--c-ink-2);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-}
-.planner-steps b {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 3px solid var(--c-wood-900);
-  border-radius: var(--r-md);
-  background: linear-gradient(var(--c-gold-300), var(--c-gold-500));
-  color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.35);
-  font: 400 var(--fs-sm) / 1 var(--font-display);
-}
-.planner-steps strong { color: var(--c-ink); }
-.planner-teaser__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
-.planner-board {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 5px;
-  padding: 10px;
-  border: 4px solid var(--c-wood-700);
-  border-radius: var(--r-lg);
-  background:
-    linear-gradient(rgba(0, 0, 0, .12), rgba(0, 0, 0, .12)),
-    linear-gradient(#7fbf4a, #4d8f28);
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .22), 0 5px 0 var(--c-wood-800);
-}
-.planner-board span {
-  aspect-ratio: 1;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, .16);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
-}
-.planner-board span.is-wall { background: #8a6a3e; }
-.planner-board span.is-defence { background: radial-gradient(circle, #ffe778 0 34%, #b3281d 36% 100%); }
-.planner-board span.is-core { background: radial-gradient(circle, #fff 0 22%, var(--c-gold-500) 24% 100%); box-shadow: 0 0 0 2px #fff inset; }
-.planner-teaser__note { margin: var(--s-3) 0 0; color: var(--c-ink-3); font-size: var(--fs-xs); line-height: 1.5; }
-@media (max-width: 760px) {
-  .planner-teaser { grid-template-columns: minmax(0, 1fr); }
-  .planner-board { max-width: 320px; }
 }
 
 /* ---------- scroll-in motion ---------- */

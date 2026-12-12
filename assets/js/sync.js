@@ -1,4 +1,4 @@
-/* PekkaDex — cloud sync of local state (upgrade tracker, planner, academy TH).
+/* PekkaDex — cloud sync of local state (upgrade tracker, academy TH).
    Overrides localStorage.setItem/removeItem for a small allow-list of keys and
    mirrors them to Supabase user_state (RLS owner-only). Pulls remote state on
    sign-in. Degrades silently when signed out or offline. */
@@ -10,7 +10,6 @@
   const SYNC_KEYS = new Set([
     "pekkadex.village.calc.v1",
     "pekkadex.village.track.v1",
-    "pdx.planner.v1",
     "pdx.academy.th",
     "pdx.wishlist",
     /* Loadouts, gear picks, saved guides and pets, and the Town Hall choice.

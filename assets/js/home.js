@@ -245,9 +245,16 @@
     let items = [];
     try {
       const skins = await fetchJSON("./assets/data/skins.json");
+      /* One entry per skin id. A repeated id in the data would otherwise show
+         the same skin twice in one cycle. */
+      const seen = new Set();
       items = (skins.skins || [])
-        .filter(item => item && item.art)
-        .map(item => ({ name: item.name, art: item.art, hero: HERO_NAMES[item.hero] || "Hero" }));
+        .filter(item => {
+          if (!item || !item.art || !item.id || seen.has(item.id)) return false;
+          seen.add(item.id);
+          return true;
+        })
+        .map(item => ({ id: item.id, name: item.name, art: item.art, hero: HERO_NAMES[item.hero] || "Hero" }));
     } catch (error) {
       try { console.warn("[PekkaDex] hero showcase unavailable:", error.message); } catch (_) {}
     }
@@ -272,11 +279,13 @@
        enough to read the name. */
     const displayMs = 5500;
 
-    /* A shuffled bag: every entry shows once before the bag refills, so the
-       order feels random and the same skin never repeats back to back. */
+    /* A shuffled bag: every entry shows once before the bag refills. The bag
+       never holds the entry on screen, so two draws in a row cannot repeat.
+       The old refill could hand back the current entry, which is the loop the
+       carousel showed. */
     let bag = [];
     const refillBag = () => {
-      bag = items.map((_, i) => i);
+      bag = items.map((_, i) => i).filter(i => i !== index);
       for (let i = bag.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [bag[i], bag[j]] = [bag[j], bag[i]];
@@ -285,14 +294,7 @@
     const pickNext = () => {
       if (items.length < 2) return 0;
       if (!bag.length) refillBag();
-      let candidate = bag.pop();
-      if (candidate === index) {
-        if (!bag.length) refillBag();
-        const spare = bag.pop();
-        bag.push(candidate);
-        candidate = spare;
-      }
-      return candidate;
+      return bag.pop();
     };
     let activeImg = img;
     const nextImg = $("#heroShowcaseImgNext");
@@ -313,6 +315,9 @@
         target = (target + 1) % items.length;
       }
       index = target;
+      /* A hand-picked entry leaves the bag, so the bag cannot serve it again
+         before the next refill. */
+      bag = bag.filter(i => i !== index);
       const item = items[index];
       const outgoing = activeImg;
       const incoming = activeImg === img ? nextImg : img;
@@ -343,6 +348,9 @@
         setTransitioning(false);
         if (items.length <= 1) return;
         items.splice(index, 1);
+        /* Indexes in the bag point at the old array now. Drop them and build a
+           fresh bag after the failed entry is gone. */
+        bag = [];
         if (index >= items.length) index = 0;
         if (items.length) show(index);
       };
