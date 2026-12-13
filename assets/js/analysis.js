@@ -30,6 +30,7 @@
     busy: false,
     data: null,
     exportMap: null,
+    cosmetics: null,
     tab: "home",
     search: "",
     filter: "all",
@@ -44,6 +45,12 @@
 
   const SIEGES = new Set(["Wall Wrecker", "Battle Blimp", "Stone Slammer", "Siege Barracks", "Log Launcher", "Flame Flinger", "Battle Drill", "Troop Launcher"]);
   const isSiege = name => SIEGES.has(String(name || ""));
+  const HERO_NAMES = {
+    "barbarian-king": "Barbarian King", "archer-queen": "Archer Queen", "grand-warden": "Grand Warden",
+    "royal-champion": "Royal Champion", "minion-prince": "Minion Prince", "dragon-duke": "Dragon Duke",
+    "battle-machine": "Battle Machine", "battle-copter": "Battle Copter",
+  };
+  const heroName = id => HERO_NAMES[id] || String(id || "").replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
   const AIR = new Set(["Balloon", "Minion", "Dragon", "Baby Dragon", "Dragon Rider", "Lava Hound", "Electro Dragon", "Inferno Dragon", "Super Minion", "Super Dragon", "Super Inferno Dragon", "Rocket Balloon", "Super Ice Hound", "Ice Hound"]);
   const isAir = name => AIR.has(String(name || ""));
 
@@ -253,6 +260,7 @@
         ${kpi(skipped, "rows skipped")}
       </div>
       <p class="hub-note">Names and Town Hall max levels come from the MIT-licensed chiefpansancolt/clash-of-clans-data set, which maps the same game ids. ${unknownAll ? esc(unknownAll) + (unknownAll === 1 ? " imported copy is" : " imported copies are") + " not in that map: " + (unknownAll === 1 ? "it stays" : "they stay") + " listed by id and " + (unknownAll === 1 ? "is" : "are") + " not counted. " : ""}      ${prog.noMax ? esc(prog.noMax) + " items have no max level for this hall and are not counted. " : ""}Only building, trap and wall rows are counted; troop, hero, pet and gear rows are read and listed under “Read but not counted”. Imported rows stay apart from the official API values and are labelled as game data.</p>
+      ${cosmeticsMarkup(record)}
       ${otherMarkup(prog.others, record)}
       <details${summary.itemCount <= 20 ? " open" : ""}>
         <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Items in this export (${summary.itemCount})</summary>
@@ -532,6 +540,108 @@
       ? `Read but not counted (${sections.length} section${sections.length === 1 ? "" : "s"})`
       : "Read but not counted";
     return `<details><summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">${title}</summary><ul class="analysis-note-list">${lines.join("")}</ul></details>`;
+  }
+
+  /* ------------------------------------------------------------ cosmetics
+     The export names the hero skins and sceneries the village owns by game id.
+     Each id is joined to the verified cosmetics file, which carries the price
+     only where a source states it. */
+  function cosmeticGroups(record) {
+    const C = window.PDXCosmetics;
+    const items = (record && record.cosmeticItems) || {};
+    const pick = (ids, kind, village) => (ids || []).map(id => {
+      const known = C && C.ready() ? C.byId(id, kind) : null;
+      return {
+        id, kind, village,
+        name: known ? known.name : "Item " + id,
+        hero: (known && known.hero) || null,
+        released: (known && known.released) || null,
+        price: (known && known.price) || null,
+        known: !!known,
+      };
+    });
+    return {
+      skins: pick(items.skins, "skin", "home").concat(pick(items.skins2, "skin", "builder")),
+      sceneries: pick(items.sceneries, "scenery", "home").concat(pick(items.sceneries2, "scenery", "builder")),
+    };
+  }
+
+  function cosmeticsMarkup(record) {
+    const C = window.PDXCosmetics;
+    const groups = cosmeticGroups(record);
+    const all = groups.skins.concat(groups.sceneries);
+    const counted = (record && record.cosmetic) || {};
+    const countedTotal = Object.keys(counted).reduce((sum, key) => sum + (counted[key] || 0), 0);
+    if (!all.length) {
+      if (!countedTotal) return "";
+      return `<h3>Cosmetics in this export</h3><p class="hub-note">This saved export was stored before PekkaDex read cosmetic ids, so it can only count ${esc(countedTotal)} cosmetic row${countedTotal === 1 ? "" : "s"}. Preview the export again to name each skin and scenery.</p>`;
+    }
+    const totals = C ? C.totals(all) : null;
+    const row = item => {
+      const meta = [item.hero ? heroName(item.hero) : item.kind === "scenery" ? "Scenery" : "Skin", item.released ? item.released : "", item.known ? (C ? C.priceText(item.price) : "") : "Not in the price file"].filter(Boolean).join(" · ");
+      return `<li><b>${esc(item.name)}</b> — ${esc(meta)}${item.price && item.price.basis ? ` <span class="cosmetic-basis">${esc(item.price.basis)}</span>` : ""}</li>`;
+    };
+    const list = all.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    const valueLine = totals
+      ? [
+        totals.usd ? `${C.money(totals.usd)} in shop prices` : "",
+        totals.gems ? `${num(totals.gems)} gems (≈ ${C.money(totals.usdFromGems)} at 1,200 gems for $9.99)` : "",
+        totals.earned ? `${totals.earned} earned only` : "",
+        totals.unknown ? `${totals.unknown} with no price on file` : "",
+      ].filter(Boolean).join(" · ")
+      : "";
+    return `<h3>Cosmetics you own</h3>
+      <p class="hub-note">${esc(groups.skins.length)} hero skin${groups.skins.length === 1 ? "" : "s"} and ${esc(groups.sceneries.length)} scener${groups.sceneries.length === 1 ? "y" : "ies"} come from the export ids. Game ids come from the export; names and shop prices come from clashdorm.com and are shown only where that source states them, not what you paid.${valueLine ? " " + esc(valueLine) + "." : ""}</p>
+      <details${all.length <= 24 ? " open" : ""}><summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Every cosmetic in this export (${all.length})</summary><ul class="analysis-note-list cosmetic-list">${list.map(row).join("")}</ul></details>
+      <div class="hub-row" style="margin-top:8px">
+        <button class="pdx-btn pdx-btn--sm" type="button" data-cosmetics-add="${esc(record.tag)}">Add these to my Collection</button>
+      </div>`;
+  }
+
+  /* The Collection stores catalog ids, so each game record is matched by its
+     name and hero. A record with no catalog match is reported, not guessed. */
+  async function addCosmeticsToCollection(tag, button) {
+    const C = window.PDXCosmetics;
+    if (!C || !C.ready()) { importStatus("The cosmetics file did not load, so nothing was added.", "error"); return; }
+    const record = (state.importDoc && state.importDoc.tag === tag) ? state.importDoc : importRecord(tag);
+    if (!record) { importStatus("Save the export first, then add its cosmetics.", "error"); return; }
+    if (button) button.disabled = true;
+    try {
+      const [skinsRes, sceneryRes] = await Promise.all([
+        fetch("./assets/data/skins.json", { cache: "no-cache" }),
+        fetch("./assets/data/sceneries.json", { cache: "no-cache" }),
+      ]);
+      const skinsDoc = skinsRes.ok ? await skinsRes.json() : { skins: [] };
+      const sceneryDoc = sceneryRes.ok ? await sceneryRes.json() : { sceneries: [] };
+      const skinIds = new Map();
+      (skinsDoc.skins || []).forEach(item => skinIds.set(C.norm(item.name) + "|" + item.hero, item.id));
+      const sceneryIds = new Map();
+      (sceneryDoc.sceneries || []).forEach(item => sceneryIds.set(C.norm(item.name), item.id));
+      const groups = cosmeticGroups(record);
+      const store = window.PDXStore.collection();
+      let addedSkins = 0, addedSceneries = 0, missed = 0;
+      groups.skins.forEach(item => {
+        if (!item.known) { missed += 1; return; }
+        const id = skinIds.get(C.norm(item.name) + "|" + item.hero);
+        if (!id) { missed += 1; return; }
+        if (!store.skins.includes(id)) addedSkins += 1;
+        store.skins.push(id);
+      });
+      groups.sceneries.forEach(item => {
+        if (!item.known) { missed += 1; return; }
+        const id = sceneryIds.get(C.norm(item.name));
+        if (!id) { missed += 1; return; }
+        if (!store.sceneries.includes(id)) addedSceneries += 1;
+        store.sceneries.push(id);
+      });
+      window.PDXStore.saveCollection(store);
+      document.dispatchEvent(new CustomEvent("pdx:collection-change"));
+      importStatus(`Added ${addedSkins} skin${addedSkins === 1 ? "" : "s"} and ${addedSceneries} scener${addedSceneries === 1 ? "y" : "ies"} to your Collection.${missed ? ` ${missed} item${missed === 1 ? " has" : "s have"} no catalog entry by that name and ${missed === 1 ? "was" : "were"} not added.` : ""}`, missed ? "ok" : "ok");
+    } catch (error) {
+      importStatus("The Collection could not be updated: " + (error.message || "unknown error"), "error");
+    } finally {
+      if (button) button.disabled = false;
+    }
   }
 
   const stats = cat => P.stats(cat && cat.items);
@@ -942,6 +1052,7 @@
         const map = await mapRes.json();
         state.exportMap = map && map.items ? map : null;
       }
+      state.cosmetics = window.PDXCosmetics ? await window.PDXCosmetics.load() : null;
       state.art = { heroes: {}, equipment: {}, pets: {} };
       (state.data.home.heroes || []).forEach(h => { if (h.art) state.art.heroes[String(h.name).toLowerCase()] = h.art; });
       (state.data.home.equipment || []).forEach(e => { if (e.art) state.art.equipment[String(e.name).toLowerCase()] = e.art; });
@@ -1107,6 +1218,10 @@
       $("#importSave").addEventListener("click", saveImport);
       $("#importClear").addEventListener("click", clearImport);
       $("#importFile").addEventListener("change", readImportFile);
+      $("#importPreview").addEventListener("click", event => {
+        const add = event.target.closest("[data-cosmetics-add]");
+        if (add) addCosmeticsToCollection(add.dataset.cosmeticsAdd, add);
+      });
       $("#savedImports").addEventListener("click", event => {
         const open = event.target.closest("[data-import-open]");
         if (open) {
@@ -1174,6 +1289,9 @@
     if (["home", "builder", "progress", "war"].includes(hash)) state.tab = hash;
     setTab(state.tab);
     loadProgression().then(() => {
+      /* The first render can run before the id map and the cosmetics file
+         arrive, so paint the import again now that both are loaded. */
+      if (!state.importDoc) renderImport();
       if (tag) {
         $("#analysisTag").value = normTag(tag);
         lookup(tag);

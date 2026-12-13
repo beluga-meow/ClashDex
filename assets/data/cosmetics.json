@@ -1,0 +1,6899 @@
+{
+ "schema": 1,
+ "checked": "2026-12-13",
+ "note": "Ids come from the game data through clashdorm and azurlul. A price is written only where a source states it; earned-only cosmetics have no money value.",
+ "sources": {
+  "skins": "https://clashdorm.com/wiki/hero-skins",
+  "sceneryIds": "https://github.com/azurlul/assets"
+ },
+ "skins": {
+  "52000001": {
+   "name": "Gladiator King",
+   "hero": "barbarian-king",
+   "released": "2019-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000004": {
+   "name": "P.E.K.K.A King",
+   "hero": "barbarian-king",
+   "released": "2019-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000005": {
+   "name": "Skeleton King",
+   "hero": "barbarian-king",
+   "released": "2019-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000006": {
+   "name": "Jolly King",
+   "hero": "barbarian-king",
+   "released": "2019-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000007": {
+   "name": "Primal King",
+   "hero": "barbarian-king",
+   "released": "2020-02",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000008": {
+   "name": "Clockwork King",
+   "hero": "barbarian-king",
+   "released": "2020-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000009": {
+   "name": "Party King",
+   "hero": "barbarian-king",
+   "released": "2020-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000010": {
+   "name": "Champion King",
+   "hero": "barbarian-king",
+   "released": "2020-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000011": {
+   "name": "Pirate King",
+   "hero": "barbarian-king",
+   "released": "2020-11",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000012": {
+   "name": "Gladiator Queen",
+   "hero": "archer-queen",
+   "released": "2019-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000013": {
+   "name": "Valkyrie Queen",
+   "hero": "archer-queen",
+   "released": "2019-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000014": {
+   "name": "Autumn Queen",
+   "hero": "archer-queen",
+   "released": "2019-09",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000015": {
+   "name": "Ice Queen",
+   "hero": "archer-queen",
+   "released": "2019-11",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000016": {
+   "name": "Warrior Queen",
+   "hero": "archer-queen",
+   "released": "2020-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000017": {
+   "name": "Primal Queen",
+   "hero": "archer-queen",
+   "released": "2020-03",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000018": {
+   "name": "Clockwork Queen",
+   "hero": "archer-queen",
+   "released": "2020-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000019": {
+   "name": "Pirate Queen",
+   "hero": "archer-queen",
+   "released": "2020-09",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000020": {
+   "name": "Party Warden",
+   "hero": "grand-warden",
+   "released": "2019-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000021": {
+   "name": "Primal Warden",
+   "hero": "grand-warden",
+   "released": "2020-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000022": {
+   "name": "Clockwork Warden",
+   "hero": "grand-warden",
+   "released": "2020-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000023": {
+   "name": "Gladiator Warden",
+   "hero": "grand-warden",
+   "released": "2020-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000024": {
+   "name": "Pirate Warden",
+   "hero": "grand-warden",
+   "released": "2020-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000025": {
+   "name": "Warden of the North",
+   "hero": "grand-warden",
+   "released": "2021-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000026": {
+   "name": "Jungle Warden",
+   "hero": "grand-warden",
+   "released": "2021-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000027": {
+   "name": "Warden Master",
+   "hero": "grand-warden",
+   "released": "2021-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000029": {
+   "name": "Winter Champion",
+   "hero": "royal-champion",
+   "released": "2020-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000030": {
+   "name": "Rogue Champion",
+   "hero": "royal-champion",
+   "released": "2021-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000031": {
+   "name": "Jungle Champion",
+   "hero": "royal-champion",
+   "released": "2021-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000032": {
+   "name": "Gladiator Champion",
+   "hero": "royal-champion",
+   "released": "2021-09",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000033": {
+   "name": "Shadow Champion",
+   "hero": "royal-champion",
+   "released": "2022-03",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000034": {
+   "name": "Primal Champion",
+   "hero": "royal-champion",
+   "released": "2022-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000035": {
+   "name": "Summer Champion",
+   "hero": "royal-champion",
+   "released": "2022-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000036": {
+   "name": "Pixel Champion",
+   "hero": "royal-champion",
+   "released": "2022-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 4.99,
+    "basis": "Shop price $4.99 USD"
+   }
+  },
+  "52000037": {
+   "name": "Party Champion",
+   "hero": "royal-champion",
+   "released": "2022-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000038": {
+   "name": "Magic Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000039": {
+   "name": "Pirate Champion",
+   "hero": "royal-champion",
+   "released": "2022-11",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000040": {
+   "name": "Jolly Champion",
+   "hero": "royal-champion",
+   "released": "2022-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000041": {
+   "name": "Warrior Champion",
+   "hero": "royal-champion",
+   "released": "2023-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000042": {
+   "name": "Painter Champion",
+   "hero": "royal-champion",
+   "released": "2023-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000043": {
+   "name": "Dark Ages Champion",
+   "hero": "royal-champion",
+   "released": "2023-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000044": {
+   "name": "Ghost Champion",
+   "hero": "royal-champion",
+   "released": "2023-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000045": {
+   "name": "Warrior King",
+   "hero": "barbarian-king",
+   "released": "2021-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000046": {
+   "name": "Rogue King",
+   "hero": "barbarian-king",
+   "released": "2021-03",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000047": {
+   "name": "Fierce King",
+   "hero": "barbarian-king",
+   "released": "2021-06",
+   "grade": "gold",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000048": {
+   "name": "Jungle King",
+   "hero": "barbarian-king",
+   "released": "2021-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000049": {
+   "name": "Beat King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000050": {
+   "name": "Golem King",
+   "hero": "barbarian-king",
+   "released": "2021-11",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000051": {
+   "name": "Ice King",
+   "hero": "barbarian-king",
+   "released": "2021-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000052": {
+   "name": "Lunar King",
+   "hero": "barbarian-king",
+   "released": "2022-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000053": {
+   "name": "Shadow King",
+   "hero": "barbarian-king",
+   "released": "2022-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000054": {
+   "name": "Summer King",
+   "hero": "barbarian-king",
+   "released": "2022-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000055": {
+   "name": "Pixel King",
+   "hero": "barbarian-king",
+   "released": "2022-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 4.99,
+    "basis": "Shop price $4.99 USD"
+   }
+  },
+  "52000056": {
+   "name": "Clash Fest King",
+   "hero": "barbarian-king",
+   "released": "2022-09",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000057": {
+   "name": "Rouge Queen",
+   "hero": "archer-queen",
+   "released": "2021-02",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000058": {
+   "name": "Jungle Queen",
+   "hero": "archer-queen",
+   "released": "2021-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000059": {
+   "name": "Party Queen",
+   "hero": "archer-queen",
+   "released": "2021-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000060": {
+   "name": "Champion Queen",
+   "hero": "archer-queen",
+   "released": "2021-11",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000061": {
+   "name": "Shadow Queen",
+   "hero": "archer-queen",
+   "released": "2022-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000062": {
+   "name": "Miner Queen",
+   "hero": "archer-queen",
+   "released": "2022-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000063": {
+   "name": "Summer Queen",
+   "hero": "archer-queen",
+   "released": "2022-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000064": {
+   "name": "Pixel Queen",
+   "hero": "archer-queen",
+   "released": "2022-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 4.99,
+    "basis": "Shop price $4.99 USD"
+   }
+  },
+  "52000065": {
+   "name": "Spooky Queen",
+   "hero": "archer-queen",
+   "released": "2022-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000066": {
+   "name": "Magic Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000067": {
+   "name": "Jolly Queen",
+   "hero": "archer-queen",
+   "released": "2022-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000068": {
+   "name": "Dark Ages Queen",
+   "hero": "archer-queen",
+   "released": "2023-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000069": {
+   "name": "Jolly Warden",
+   "hero": "grand-warden",
+   "released": "2021-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000070": {
+   "name": "Warrior Warden",
+   "hero": "grand-warden",
+   "released": "2022-02",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000071": {
+   "name": "Shadow Warden",
+   "hero": "grand-warden",
+   "released": "2022-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000072": {
+   "name": "Summer Warden",
+   "hero": "grand-warden",
+   "released": "2022-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000073": {
+   "name": "Pixel Warden",
+   "hero": "grand-warden",
+   "released": "2022-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 4.99,
+    "basis": "Shop price $4.99 USD"
+   }
+  },
+  "52000074": {
+   "name": "Champion Warden",
+   "hero": "grand-warden",
+   "released": "2022-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000075": {
+   "name": "Magic Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000076": {
+   "name": "Painter Warden",
+   "hero": "grand-warden",
+   "released": "2023-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000077": {
+   "name": "Dark Ages Warden",
+   "hero": "grand-warden",
+   "released": "2023-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000078": {
+   "name": "Ghost Warden",
+   "hero": "grand-warden",
+   "released": "2023-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000079": {
+   "name": "Goblin Warden",
+   "hero": "grand-warden",
+   "released": "2023-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000080": {
+   "name": "League Warden",
+   "hero": "grand-warden",
+   "released": "2023-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (2,000 League Medals)"
+   }
+  },
+  "52000087": {
+   "name": "Magic King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000088": {
+   "name": "Dark Ages King",
+   "hero": "barbarian-king",
+   "released": "2023-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000089": {
+   "name": "Painter King",
+   "hero": "barbarian-king",
+   "released": "2023-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000090": {
+   "name": "Beast King",
+   "hero": "barbarian-king",
+   "released": "2023-02",
+   "grade": "gold",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000091": {
+   "name": "League King",
+   "hero": "barbarian-king",
+   "released": "2023-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (2,000 League Medals)"
+   }
+  },
+  "52000092": {
+   "name": "Goblin King",
+   "hero": "barbarian-king",
+   "released": "2023-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000093": {
+   "name": "Future King",
+   "hero": "barbarian-king",
+   "released": "2023-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000094": {
+   "name": "Gingerbread King",
+   "hero": "barbarian-king",
+   "released": "2023-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000095": {
+   "name": "Ghost King",
+   "hero": "barbarian-king",
+   "released": "2023-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000096": {
+   "name": "Chess King",
+   "hero": "barbarian-king",
+   "released": "2023-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000097": {
+   "name": "Lunar Queen",
+   "hero": "archer-queen",
+   "released": "2023-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000098": {
+   "name": "Painter Queen",
+   "hero": "archer-queen",
+   "released": "2023-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000099": {
+   "name": "Heart Hunter Queen",
+   "hero": "archer-queen",
+   "released": "2023-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000100": {
+   "name": "Goblin Queen",
+   "hero": "archer-queen",
+   "released": "2023-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000101": {
+   "name": "Ghost Queen",
+   "hero": "archer-queen",
+   "released": "2023-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (4650 Mashup Medals)"
+   }
+  },
+  "52000102": {
+   "name": "League Queen",
+   "hero": "archer-queen",
+   "released": "2023-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (2,000 League Medals)"
+   }
+  },
+  "52000103": {
+   "name": "Future Queen",
+   "hero": "archer-queen",
+   "released": "2023-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000104": {
+   "name": "Gingerbread Queen",
+   "hero": "archer-queen",
+   "released": "2023-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000105": {
+   "name": "Chess Queen",
+   "hero": "archer-queen",
+   "released": "2023-09",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000106": {
+   "name": "Queen of the North",
+   "hero": "archer-queen",
+   "released": "2024-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000112": {
+   "name": "League Champion",
+   "hero": "royal-champion",
+   "released": "2023-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (2,000 League Medals)"
+   }
+  },
+  "52000113": {
+   "name": "Goblin Champion",
+   "hero": "royal-champion",
+   "released": "2023-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000114": {
+   "name": "Future Champion",
+   "hero": "royal-champion",
+   "released": "2023-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000115": {
+   "name": "Gingerbread Champion",
+   "hero": "royal-champion",
+   "released": "2023-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000116": {
+   "name": "Champions' Champion",
+   "hero": "royal-champion",
+   "released": "2023-11",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000117": {
+   "name": "Dragon Champion",
+   "hero": "royal-champion",
+   "released": "2024-02",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000118": {
+   "name": "Space Champion",
+   "hero": "royal-champion",
+   "released": "2024-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000119": {
+   "name": "Egypt Champion",
+   "hero": "royal-champion",
+   "released": "2024-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000120": {
+   "name": "Football Champion",
+   "hero": "royal-champion",
+   "released": "2024-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000121": {
+   "name": "Wild West Champion",
+   "hero": "royal-champion",
+   "released": "2024-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000122": {
+   "name": "Future Warden",
+   "hero": "grand-warden",
+   "released": "2023-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000123": {
+   "name": "Gingerbread Warden",
+   "hero": "grand-warden",
+   "released": "2023-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000124": {
+   "name": "Dragon Warden",
+   "hero": "grand-warden",
+   "released": "2024-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (4650 Medals)"
+   }
+  },
+  "52000125": {
+   "name": "Space Warden",
+   "hero": "grand-warden",
+   "released": "2024-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000126": {
+   "name": "Egypt Warden",
+   "hero": "grand-warden",
+   "released": "2024-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000127": {
+   "name": "Football Warden",
+   "hero": "grand-warden",
+   "released": "2024-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000128": {
+   "name": "Wild West Warden",
+   "hero": "grand-warden",
+   "released": "2024-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000129": {
+   "name": "Clash Games Warden",
+   "hero": "grand-warden",
+   "released": "2024-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000130": {
+   "name": "Anime Warden",
+   "hero": "grand-warden",
+   "released": "2024-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000131": {
+   "name": "Grand Dwarf",
+   "hero": "grand-warden",
+   "released": "2024-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (Gold Pass Reward)"
+   }
+  },
+  "52000132": {
+   "name": "Dragon King",
+   "hero": "barbarian-king",
+   "released": "2022-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000133": {
+   "name": "King of the North",
+   "hero": "barbarian-king",
+   "released": "2024-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000134": {
+   "name": "Egypt King",
+   "hero": "barbarian-king",
+   "released": "2024-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000135": {
+   "name": "Space King",
+   "hero": "barbarian-king",
+   "released": "2024-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000136": {
+   "name": "Super Squad King",
+   "hero": "barbarian-king",
+   "released": "2024-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (Squad Busters Pre-Regestration Reward (Free))"
+   }
+  },
+  "52000137": {
+   "name": "King Haaland",
+   "hero": "barbarian-king",
+   "released": "2024-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000138": {
+   "name": "Football King",
+   "hero": "barbarian-king",
+   "released": "2024-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000139": {
+   "name": "Wild West King",
+   "hero": "barbarian-king",
+   "released": "2024-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000141": {
+   "name": "Clash Games King",
+   "hero": "barbarian-king",
+   "released": "2024-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000142": {
+   "name": "Dragon Queen",
+   "hero": "archer-queen",
+   "released": "2024-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000143": {
+   "name": "Space Queen",
+   "hero": "archer-queen",
+   "released": "2024-03",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000144": {
+   "name": "Egypt Queen",
+   "hero": "archer-queen",
+   "released": "2024-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000145": {
+   "name": "Football Queen",
+   "hero": "archer-queen",
+   "released": "2024-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (4650 Medals)"
+   }
+  },
+  "52000146": {
+   "name": "Wild West Queen",
+   "hero": "archer-queen",
+   "released": "2024-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000147": {
+   "name": "Clash Games Queen",
+   "hero": "archer-queen",
+   "released": "2024-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000148": {
+   "name": "Anime Queen",
+   "hero": "archer-queen",
+   "released": "2024-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000149": {
+   "name": "Archer Satyr",
+   "hero": "archer-queen",
+   "released": "2024-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000150": {
+   "name": "Dark Minion Queen",
+   "hero": "archer-queen",
+   "released": "2024-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000151": {
+   "name": "Justice Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000153": {
+   "name": "Armored Machine",
+   "hero": "battle-machine",
+   "released": "2023-06",
+   "grade": "standard",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (Chest reward (current))"
+   }
+  },
+  "52000155": {
+   "name": "Steampunk Machine",
+   "hero": "battle-machine",
+   "released": "2024-12",
+   "grade": "standard",
+   "price": {
+    "kind": "usd",
+    "value": 7.99,
+    "basis": "Shop price $7.99 USD"
+   }
+  },
+  "52000156": {
+   "name": "Battle Machine Of the North",
+   "hero": "battle-machine",
+   "released": "2024-01",
+   "grade": "standard",
+   "price": {
+    "kind": "usd",
+    "value": 7.99,
+    "basis": "Shop price $7.99 USD"
+   }
+  },
+  "52000164": {
+   "name": "SteamPunk Copter",
+   "hero": "battle-copter",
+   "released": "2024-07",
+   "grade": "standard",
+   "price": {
+    "kind": "usd",
+    "value": 7.99,
+    "basis": "Shop price $7.99 USD"
+   }
+  },
+  "52000166": {
+   "name": "Boat Copter",
+   "hero": "battle-copter",
+   "released": "2024-12",
+   "grade": "standard",
+   "price": {
+    "kind": "usd",
+    "value": 7.99,
+    "basis": "Shop price $7.99 USD"
+   }
+  },
+  "52000174": {
+   "name": "Anime Champion",
+   "hero": "royal-champion",
+   "released": "2024-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000175": {
+   "name": "Paladin Champion",
+   "hero": "royal-champion",
+   "released": "2024-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000176": {
+   "name": "Ice Champion",
+   "hero": "royal-champion",
+   "released": "2025-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000177": {
+   "name": "Snake Champion",
+   "hero": "royal-champion",
+   "released": "2025-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000178": {
+   "name": "Sniper Champion",
+   "hero": "royal-champion",
+   "released": "2025-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000179": {
+   "name": "The RoyalEST",
+   "hero": "royal-champion",
+   "released": "2025-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000180": {
+   "name": "Royal Ninja",
+   "hero": "royal-champion",
+   "released": "2025-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000181": {
+   "name": "Showtime Champion",
+   "hero": "royal-champion",
+   "released": "2025-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000182": {
+   "name": "Royal Officer",
+   "hero": "royal-champion",
+   "released": "2025-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000183": {
+   "name": "Clash-A-Rama Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000184": {
+   "name": "Yeti Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000185": {
+   "name": "Cursed Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000186": {
+   "name": "Nomad Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000187": {
+   "name": "Explorer Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000191": {
+   "name": "Anime King",
+   "hero": "barbarian-king",
+   "released": "2024-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000192": {
+   "name": "Barbarian Orc",
+   "hero": "barbarian-king",
+   "released": "2024-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000193": {
+   "name": "Dark Minion King",
+   "hero": "barbarian-king",
+   "released": "2024-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000194": {
+   "name": "Judgment King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000195": {
+   "name": "Robo King",
+   "hero": "barbarian-king",
+   "released": "2024-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000196": {
+   "name": "Fire King",
+   "hero": "barbarian-king",
+   "released": "2025-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000197": {
+   "name": "Snake King",
+   "hero": "barbarian-king",
+   "released": "2025-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000198": {
+   "name": "Combat King",
+   "hero": "barbarian-king",
+   "released": "2025-03",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000199": {
+   "name": "King Cody",
+   "hero": "barbarian-king",
+   "released": "2025-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000200": {
+   "name": "Samurai King",
+   "hero": "barbarian-king",
+   "released": "2025-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000201": {
+   "name": "Barbarian Butcher",
+   "hero": "barbarian-king",
+   "released": "2025-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000202": {
+   "name": "Renegade King",
+   "hero": "barbarian-king",
+   "released": "2025-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "52000203": {
+   "name": "Clash-A-Rama King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000204": {
+   "name": "Jelly King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000205": {
+   "name": "Berserker King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000206": {
+   "name": "Bruiser King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000207": {
+   "name": "Awakened King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000208": {
+   "name": "Desert King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000209": {
+   "name": "Monkey King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000210": {
+   "name": "Puppet Queen",
+   "hero": "archer-queen",
+   "released": "2024-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000211": {
+   "name": "Fire Queen",
+   "hero": "archer-queen",
+   "released": "2025-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000212": {
+   "name": "Snake Queen",
+   "hero": "archer-queen",
+   "released": "2025-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000213": {
+   "name": "Quickfire Queen",
+   "hero": "archer-queen",
+   "released": "2025-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000214": {
+   "name": "Brutality Queen",
+   "hero": "archer-queen",
+   "released": "2025-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000215": {
+   "name": "Kyudo Queen",
+   "hero": "archer-queen",
+   "released": "2025-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000216": {
+   "name": "Queen Fatale",
+   "hero": "archer-queen",
+   "released": "2025-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000217": {
+   "name": "Renegade Queen",
+   "hero": "archer-queen",
+   "released": "2025-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000218": {
+   "name": "Clash-A-Rama Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000219": {
+   "name": "P.E.Q.Q.A Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000220": {
+   "name": "Archer Hunter",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000221": {
+   "name": "Fury Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000222": {
+   "name": "Blizzard Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000223": {
+   "name": "Queen Of the Dunes",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000224": {
+   "name": "Phantom Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000225": {
+   "name": "Dragonscale Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000226": {
+   "name": "Bassbow Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000227": {
+   "name": "Skeleton Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000228": {
+   "name": "Anime Fury Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000230": {
+   "name": "Dark Minion Warden",
+   "hero": "grand-warden",
+   "released": "2024-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000231": {
+   "name": "Grand Judge",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000232": {
+   "name": "Ice Warden",
+   "hero": "grand-warden",
+   "released": "2025-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000233": {
+   "name": "Snake Warden",
+   "hero": "grand-warden",
+   "released": "2025-02",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000234": {
+   "name": "Jetpack Warden",
+   "hero": "grand-warden",
+   "released": "2025-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000235": {
+   "name": "Darkness Warden",
+   "hero": "grand-warden",
+   "released": "2025-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000236": {
+   "name": "Grand Monk",
+   "hero": "grand-warden",
+   "released": "2025-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000237": {
+   "name": "Grand Godfather",
+   "hero": "grand-warden",
+   "released": "2025-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000238": {
+   "name": "Grand Doctor",
+   "hero": "grand-warden",
+   "released": "2025-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000239": {
+   "name": "Clash-A-Rama Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000240": {
+   "name": "Ivan Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000241": {
+   "name": "Eternal Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000242": {
+   "name": "Shaman Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000243": {
+   "name": "Grand Warlock",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (Gold Pass Reward)"
+   }
+  },
+  "52000244": {
+   "name": "Grand Sorcerer",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000245": {
+   "name": "River Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000246": {
+   "name": "Dragonscale Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000247": {
+   "name": "Keystriker Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000248": {
+   "name": "Skeleton Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000249": {
+   "name": "Anime Fury Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000251": {
+   "name": "Snake Prince",
+   "hero": "minion-prince",
+   "released": "2025-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000252": {
+   "name": "Minion General",
+   "hero": "minion-prince",
+   "released": "2025-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000253": {
+   "name": "Prince Mysterio",
+   "hero": "minion-prince",
+   "released": "2025-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000254": {
+   "name": "Cyclone Prince",
+   "hero": "minion-prince",
+   "released": "2025-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000255": {
+   "name": "Minion Cop",
+   "hero": "minion-prince",
+   "released": "2025-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000256": {
+   "name": "Minion Inventor",
+   "hero": "minion-prince",
+   "released": "2025-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000257": {
+   "name": "Clash-A-Rama Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000258": {
+   "name": "Lava Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000259": {
+   "name": "Nightmare Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000260": {
+   "name": "Armored Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000261": {
+   "name": "Frost Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000262": {
+   "name": "Genie Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000263": {
+   "name": "Ox Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000264": {
+   "name": "DragonScale Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000265": {
+   "name": "Beatsmasher Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000266": {
+   "name": "Skeleton Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000267": {
+   "name": "Anime Fury Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000269": {
+   "name": "Midas Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000270": {
+   "name": "Majestic Minion Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "52000273": {
+   "name": "Manga Fury Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "52000286": {
+   "name": "Stringshredder King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000287": {
+   "name": "Skeleton King Resurrected",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "52000288": {
+   "name": "Shadow Samurai",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000289": {
+   "name": "Anime Fury King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000291": {
+   "name": "Zeus King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000292": {
+   "name": "Majestic Barbarian King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "52000293": {
+   "name": "Sapphire Half-Time King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "52000294": {
+   "name": "King Barbarian",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000295": {
+   "name": "Mirage Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000296": {
+   "name": "Red Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000297": {
+   "name": "Dragonscale Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000298": {
+   "name": "Royal Screamstress",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000299": {
+   "name": "Skeleton Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000300": {
+   "name": "Anime Fury Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000301": {
+   "name": "Royal Enchantress",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "52000302": {
+   "name": "Sky Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000304": {
+   "name": "Majestic Royal Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "52000319": {
+   "name": "Medusa Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000320": {
+   "name": "Majestic Archer Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "52000321": {
+   "name": "Rosy Half-Time Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000322": {
+   "name": "Elven Archer",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000323": {
+   "name": "Alexa Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000324": {
+   "name": "Shroud Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000330": {
+   "name": "Poseidon Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000331": {
+   "name": "Majestic Grand Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "52000333": {
+   "name": "Violet Half-Time Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (700 League Medals)"
+   }
+  },
+  "52000334": {
+   "name": "Grand Mage",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000343": {
+   "name": "Imprisoned Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000344": {
+   "name": "Showmaster Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000345": {
+   "name": "Skeleton Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000346": {
+   "name": "Anime Fury Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000348": {
+   "name": "Hydra Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000349": {
+   "name": "Majestic Dragon Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "52000350": {
+   "name": "Drakan Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000351": {
+   "name": "Kane Dragon Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000352": {
+   "name": "Behemoth Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000353": {
+   "name": "Lich Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000354": {
+   "name": "League Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (2000 League Medals)"
+   }
+  },
+  "52000355": {
+   "name": "Uso Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "52000356": {
+   "name": "Nasty Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000378": {
+   "name": "Amber Half-Time Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "52000379": {
+   "name": "Tempest Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  }
+ },
+ "nameIndex": {
+  "zeusking|barbarian-king": {
+   "name": "Zeus King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "medusaqueen|archer-queen": {
+   "name": "Medusa Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "poseidonwarden|grand-warden": {
+   "name": "Poseidon Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "hadeschampion|royal-champion": {
+   "name": "Hades Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "midasprince|minion-prince": {
+   "name": "Midas Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "hydraduke|dragon-duke": {
+   "name": "Hydra Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "animefuryking|barbarian-king": {
+   "name": "Anime Fury King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "majesticbarbarianking|barbarian-king": {
+   "name": "Majestic Barbarian King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "sapphirehalftimeking|barbarian-king": {
+   "name": "Sapphire Half-Time King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "animefuryqueen|archer-queen": {
+   "name": "Anime Fury Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "majesticarcherqueen|archer-queen": {
+   "name": "Majestic Archer Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "rosyhalftimequeen|archer-queen": {
+   "name": "Rosy Half-Time Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "animefurywarden|grand-warden": {
+   "name": "Anime Fury Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "majesticgrandwarden|grand-warden": {
+   "name": "Majestic Grand Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "violethalftimewarden|grand-warden": {
+   "name": "Violet Half-Time Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (700 League Medals)"
+   }
+  },
+  "animefurychampion|royal-champion": {
+   "name": "Anime Fury Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "majesticroyalchampion|royal-champion": {
+   "name": "Majestic Royal Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "amberhalftimechampion|royal-champion": {
+   "name": "Amber Half-Time Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "animefuryprince|minion-prince": {
+   "name": "Anime Fury Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "majesticminionprince|minion-prince": {
+   "name": "Majestic Minion Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "animefuryduke|dragon-duke": {
+   "name": "Anime Fury Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "majesticdragonduke|dragon-duke": {
+   "name": "Majestic Dragon Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "skeletonkingresurrected|barbarian-king": {
+   "name": "Skeleton King Resurrected",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "shadowsamurai|barbarian-king": {
+   "name": "Shadow Samurai",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "skeletonqueen|archer-queen": {
+   "name": "Skeleton Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "skeletonwarden|grand-warden": {
+   "name": "Skeleton Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "skeletonchampion|royal-champion": {
+   "name": "Skeleton Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "skeletonprince|minion-prince": {
+   "name": "Skeleton Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "skeletonduke|dragon-duke": {
+   "name": "Skeleton Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "stringshredderking|barbarian-king": {
+   "name": "Stringshredder King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "bassbowqueen|archer-queen": {
+   "name": "Bassbow Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "keystrikerwarden|grand-warden": {
+   "name": "Keystriker Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "royalscreamstress|royal-champion": {
+   "name": "Royal Screamstress",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "beatsmasherprince|minion-prince": {
+   "name": "Beatsmasher Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "showmasterduke|dragon-duke": {
+   "name": "Showmaster Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "dragonscalequeen|archer-queen": {
+   "name": "Dragonscale Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "dragonscalewarden|grand-warden": {
+   "name": "Dragonscale Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "dragonscalechampion|royal-champion": {
+   "name": "Dragonscale Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "dragonscaleprince|minion-prince": {
+   "name": "DragonScale Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "imprisonedduke|dragon-duke": {
+   "name": "Imprisoned Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "monkeyking|barbarian-king": {
+   "name": "Monkey King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "phantomqueen|archer-queen": {
+   "name": "Phantom Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "riverwarden|grand-warden": {
+   "name": "River Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "redchampion|royal-champion": {
+   "name": "Red Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "oxprince|minion-prince": {
+   "name": "Ox Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "desertking|barbarian-king": {
+   "name": "Desert King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "queenofthedunes|archer-queen": {
+   "name": "Queen Of the Dunes",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "grandsorcerer|grand-warden": {
+   "name": "Grand Sorcerer",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "miragechampion|royal-champion": {
+   "name": "Mirage Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "genieprince|minion-prince": {
+   "name": "Genie Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "awakenedking|barbarian-king": {
+   "name": "Awakened King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "blizzardqueen|archer-queen": {
+   "name": "Blizzard Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "grandwarlock|grand-warden": {
+   "name": "Grand Warlock",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (Gold Pass Reward)"
+   }
+  },
+  "explorerchampion|royal-champion": {
+   "name": "Explorer Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "frostprince|minion-prince": {
+   "name": "Frost Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "bruiserking|barbarian-king": {
+   "name": "Bruiser King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "furyqueen|archer-queen": {
+   "name": "Fury Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "shamanwarden|grand-warden": {
+   "name": "Shaman Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "nomadchampion|royal-champion": {
+   "name": "Nomad Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "armoredprince|minion-prince": {
+   "name": "Armored Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "berserkerking|barbarian-king": {
+   "name": "Berserker King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "archerhunter|archer-queen": {
+   "name": "Archer Hunter",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "eternalwarden|grand-warden": {
+   "name": "Eternal Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "cursedchampion|royal-champion": {
+   "name": "Cursed Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "nightmareprince|minion-prince": {
+   "name": "Nightmare Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "jellyking|barbarian-king": {
+   "name": "Jelly King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "peqqaqueen|archer-queen": {
+   "name": "P.E.Q.Q.A Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "ivanwarden|grand-warden": {
+   "name": "Ivan Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "yetichampion|royal-champion": {
+   "name": "Yeti Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "lavaprince|minion-prince": {
+   "name": "Lava Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "clasharamaking|barbarian-king": {
+   "name": "Clash-A-Rama King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "clasharamaqueen|archer-queen": {
+   "name": "Clash-A-Rama Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "clasharamawarden|grand-warden": {
+   "name": "Clash-A-Rama Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "clasharamachampion|royal-champion": {
+   "name": "Clash-A-Rama Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "clasharamaprince|minion-prince": {
+   "name": "Clash-A-Rama Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "renegadeking|barbarian-king": {
+   "name": "Renegade King",
+   "hero": "barbarian-king",
+   "released": "2025-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "renegadequeen|archer-queen": {
+   "name": "Renegade Queen",
+   "hero": "archer-queen",
+   "released": "2025-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "granddoctor|grand-warden": {
+   "name": "Grand Doctor",
+   "hero": "grand-warden",
+   "released": "2025-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "royalofficer|royal-champion": {
+   "name": "Royal Officer",
+   "hero": "royal-champion",
+   "released": "2025-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "minioninventor|minion-prince": {
+   "name": "Minion Inventor",
+   "hero": "minion-prince",
+   "released": "2025-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "barbarianbutcher|barbarian-king": {
+   "name": "Barbarian Butcher",
+   "hero": "barbarian-king",
+   "released": "2025-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "queenfatale|archer-queen": {
+   "name": "Queen Fatale",
+   "hero": "archer-queen",
+   "released": "2025-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "grandgodfather|grand-warden": {
+   "name": "Grand Godfather",
+   "hero": "grand-warden",
+   "released": "2025-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "showtimechampion|royal-champion": {
+   "name": "Showtime Champion",
+   "hero": "royal-champion",
+   "released": "2025-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "minioncop|minion-prince": {
+   "name": "Minion Cop",
+   "hero": "minion-prince",
+   "released": "2025-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "samuraiking|barbarian-king": {
+   "name": "Samurai King",
+   "hero": "barbarian-king",
+   "released": "2025-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "kyudoqueen|archer-queen": {
+   "name": "Kyudo Queen",
+   "hero": "archer-queen",
+   "released": "2025-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "grandmonk|grand-warden": {
+   "name": "Grand Monk",
+   "hero": "grand-warden",
+   "released": "2025-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "royalninja|royal-champion": {
+   "name": "Royal Ninja",
+   "hero": "royal-champion",
+   "released": "2025-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "cycloneprince|minion-prince": {
+   "name": "Cyclone Prince",
+   "hero": "minion-prince",
+   "released": "2025-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "kingcody|barbarian-king": {
+   "name": "King Cody",
+   "hero": "barbarian-king",
+   "released": "2025-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "brutalityqueen|archer-queen": {
+   "name": "Brutality Queen",
+   "hero": "archer-queen",
+   "released": "2025-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "darknesswarden|grand-warden": {
+   "name": "Darkness Warden",
+   "hero": "grand-warden",
+   "released": "2025-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "theroyalest|royal-champion": {
+   "name": "The RoyalEST",
+   "hero": "royal-champion",
+   "released": "2025-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "princemysterio|minion-prince": {
+   "name": "Prince Mysterio",
+   "hero": "minion-prince",
+   "released": "2025-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "combatking|barbarian-king": {
+   "name": "Combat King",
+   "hero": "barbarian-king",
+   "released": "2025-03",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "quickfirequeen|archer-queen": {
+   "name": "Quickfire Queen",
+   "hero": "archer-queen",
+   "released": "2025-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "jetpackwarden|grand-warden": {
+   "name": "Jetpack Warden",
+   "hero": "grand-warden",
+   "released": "2025-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "sniperchampion|royal-champion": {
+   "name": "Sniper Champion",
+   "hero": "royal-champion",
+   "released": "2025-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "miniongeneral|minion-prince": {
+   "name": "Minion General",
+   "hero": "minion-prince",
+   "released": "2025-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "snakeking|barbarian-king": {
+   "name": "Snake King",
+   "hero": "barbarian-king",
+   "released": "2025-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "snakequeen|archer-queen": {
+   "name": "Snake Queen",
+   "hero": "archer-queen",
+   "released": "2025-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "snakewarden|grand-warden": {
+   "name": "Snake Warden",
+   "hero": "grand-warden",
+   "released": "2025-02",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "snakechampion|royal-champion": {
+   "name": "Snake Champion",
+   "hero": "royal-champion",
+   "released": "2025-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "snakeprince|minion-prince": {
+   "name": "Snake Prince",
+   "hero": "minion-prince",
+   "released": "2025-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "fireking|barbarian-king": {
+   "name": "Fire King",
+   "hero": "barbarian-king",
+   "released": "2025-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "firequeen|archer-queen": {
+   "name": "Fire Queen",
+   "hero": "archer-queen",
+   "released": "2025-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "icewarden|grand-warden": {
+   "name": "Ice Warden",
+   "hero": "grand-warden",
+   "released": "2025-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "icechampion|royal-champion": {
+   "name": "Ice Champion",
+   "hero": "royal-champion",
+   "released": "2025-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "roboking|barbarian-king": {
+   "name": "Robo King",
+   "hero": "barbarian-king",
+   "released": "2024-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "puppetqueen|archer-queen": {
+   "name": "Puppet Queen",
+   "hero": "archer-queen",
+   "released": "2024-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "steampunkmachine|battle-machine": {
+   "name": "Steampunk Machine",
+   "hero": "battle-machine",
+   "released": "2024-12",
+   "grade": "standard",
+   "price": {
+    "kind": "usd",
+    "value": 7.99,
+    "basis": "Shop price $7.99 USD"
+   }
+  },
+  "boatcopter|battle-copter": {
+   "name": "Boat Copter",
+   "hero": "battle-copter",
+   "released": "2024-12",
+   "grade": "standard",
+   "price": {
+    "kind": "usd",
+    "value": 7.99,
+    "basis": "Shop price $7.99 USD"
+   }
+  },
+  "judgmentking|barbarian-king": {
+   "name": "Judgment King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "justicequeen|archer-queen": {
+   "name": "Justice Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "grandjudge|grand-warden": {
+   "name": "Grand Judge",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "darkminionking|barbarian-king": {
+   "name": "Dark Minion King",
+   "hero": "barbarian-king",
+   "released": "2024-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "darkminionqueen|archer-queen": {
+   "name": "Dark Minion Queen",
+   "hero": "archer-queen",
+   "released": "2024-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "darkminionwarden|grand-warden": {
+   "name": "Dark Minion Warden",
+   "hero": "grand-warden",
+   "released": "2024-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "championqueen|archer-queen": {
+   "name": "Champion Queen",
+   "hero": "archer-queen",
+   "released": "2021-11",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "barbarianorc|barbarian-king": {
+   "name": "Barbarian Orc",
+   "hero": "barbarian-king",
+   "released": "2024-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "archersatyr|archer-queen": {
+   "name": "Archer Satyr",
+   "hero": "archer-queen",
+   "released": "2024-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "granddwarf|grand-warden": {
+   "name": "Grand Dwarf",
+   "hero": "grand-warden",
+   "released": "2024-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (Gold Pass Reward)"
+   }
+  },
+  "paladinchampion|royal-champion": {
+   "name": "Paladin Champion",
+   "hero": "royal-champion",
+   "released": "2024-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "animeking|barbarian-king": {
+   "name": "Anime King",
+   "hero": "barbarian-king",
+   "released": "2024-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "animequeen|archer-queen": {
+   "name": "Anime Queen",
+   "hero": "archer-queen",
+   "released": "2024-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "animewarden|grand-warden": {
+   "name": "Anime Warden",
+   "hero": "grand-warden",
+   "released": "2024-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "animechampion|royal-champion": {
+   "name": "Anime Champion",
+   "hero": "royal-champion",
+   "released": "2024-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "clashgamesking|barbarian-king": {
+   "name": "Clash Games King",
+   "hero": "barbarian-king",
+   "released": "2024-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "clashgamesqueen|archer-queen": {
+   "name": "Clash Games Queen",
+   "hero": "archer-queen",
+   "released": "2024-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "clashgameswarden|grand-warden": {
+   "name": "Clash Games Warden",
+   "hero": "grand-warden",
+   "released": "2024-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "steampunkcopter|battle-copter": {
+   "name": "SteamPunk Copter",
+   "hero": "battle-copter",
+   "released": "2024-07",
+   "grade": "standard",
+   "price": {
+    "kind": "usd",
+    "value": 7.99,
+    "basis": "Shop price $7.99 USD"
+   }
+  },
+  "wildwestking|barbarian-king": {
+   "name": "Wild West King",
+   "hero": "barbarian-king",
+   "released": "2024-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "wildwestqueen|archer-queen": {
+   "name": "Wild West Queen",
+   "hero": "archer-queen",
+   "released": "2024-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "wildwestwarden|grand-warden": {
+   "name": "Wild West Warden",
+   "hero": "grand-warden",
+   "released": "2024-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "wildwestchampion|royal-champion": {
+   "name": "Wild West Champion",
+   "hero": "royal-champion",
+   "released": "2024-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "kinghaaland|barbarian-king": {
+   "name": "King Haaland",
+   "hero": "barbarian-king",
+   "released": "2024-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "footballking|barbarian-king": {
+   "name": "Football King",
+   "hero": "barbarian-king",
+   "released": "2024-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "supersquadking|barbarian-king": {
+   "name": "Super Squad King",
+   "hero": "barbarian-king",
+   "released": "2024-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (Squad Busters Pre-Regestration Reward (Free))"
+   }
+  },
+  "footballqueen|archer-queen": {
+   "name": "Football Queen",
+   "hero": "archer-queen",
+   "released": "2024-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (4650 Medals)"
+   }
+  },
+  "footballwarden|grand-warden": {
+   "name": "Football Warden",
+   "hero": "grand-warden",
+   "released": "2024-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "footballchampion|royal-champion": {
+   "name": "Football Champion",
+   "hero": "royal-champion",
+   "released": "2024-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "egyptking|barbarian-king": {
+   "name": "Egypt King",
+   "hero": "barbarian-king",
+   "released": "2024-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "egyptqueen|archer-queen": {
+   "name": "Egypt Queen",
+   "hero": "archer-queen",
+   "released": "2024-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "egyptwarden|grand-warden": {
+   "name": "Egypt Warden",
+   "hero": "grand-warden",
+   "released": "2024-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "egyptchampion|royal-champion": {
+   "name": "Egypt Champion",
+   "hero": "royal-champion",
+   "released": "2024-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "spaceking|barbarian-king": {
+   "name": "Space King",
+   "hero": "barbarian-king",
+   "released": "2024-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "spacequeen|archer-queen": {
+   "name": "Space Queen",
+   "hero": "archer-queen",
+   "released": "2024-03",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "spacewarden|grand-warden": {
+   "name": "Space Warden",
+   "hero": "grand-warden",
+   "released": "2024-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "spacechampion|royal-champion": {
+   "name": "Space Champion",
+   "hero": "royal-champion",
+   "released": "2024-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "dragonking|barbarian-king": {
+   "name": "Dragon King",
+   "hero": "barbarian-king",
+   "released": "2022-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "dragonqueen|archer-queen": {
+   "name": "Dragon Queen",
+   "hero": "archer-queen",
+   "released": "2024-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "dragonwarden|grand-warden": {
+   "name": "Dragon Warden",
+   "hero": "grand-warden",
+   "released": "2024-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (4650 Medals)"
+   }
+  },
+  "dragonchampion|royal-champion": {
+   "name": "Dragon Champion",
+   "hero": "royal-champion",
+   "released": "2024-02",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "kingofthenorth|barbarian-king": {
+   "name": "King of the North",
+   "hero": "barbarian-king",
+   "released": "2024-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "queenofthenorth|archer-queen": {
+   "name": "Queen of the North",
+   "hero": "archer-queen",
+   "released": "2024-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "battlemachineofthenorth|battle-machine": {
+   "name": "Battle Machine Of the North",
+   "hero": "battle-machine",
+   "released": "2024-01",
+   "grade": "standard",
+   "price": {
+    "kind": "usd",
+    "value": 7.99,
+    "basis": "Shop price $7.99 USD"
+   }
+  },
+  "gingerbreadking|barbarian-king": {
+   "name": "Gingerbread King",
+   "hero": "barbarian-king",
+   "released": "2023-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "gingerbreadqueen|archer-queen": {
+   "name": "Gingerbread Queen",
+   "hero": "archer-queen",
+   "released": "2023-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "gingerbreadwarden|grand-warden": {
+   "name": "Gingerbread Warden",
+   "hero": "grand-warden",
+   "released": "2023-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "gingerbreadchampion|royal-champion": {
+   "name": "Gingerbread Champion",
+   "hero": "royal-champion",
+   "released": "2023-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "championschampion|royal-champion": {
+   "name": "Champions' Champion",
+   "hero": "royal-champion",
+   "released": "2023-11",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "ghostking|barbarian-king": {
+   "name": "Ghost King",
+   "hero": "barbarian-king",
+   "released": "2023-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "ghostqueen|archer-queen": {
+   "name": "Ghost Queen",
+   "hero": "archer-queen",
+   "released": "2023-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (4650 Mashup Medals)"
+   }
+  },
+  "ghostwarden|grand-warden": {
+   "name": "Ghost Warden",
+   "hero": "grand-warden",
+   "released": "2023-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "ghostchampion|royal-champion": {
+   "name": "Ghost Champion",
+   "hero": "royal-champion",
+   "released": "2023-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "chessking|barbarian-king": {
+   "name": "Chess King",
+   "hero": "barbarian-king",
+   "released": "2023-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "chessqueen|archer-queen": {
+   "name": "Chess Queen",
+   "hero": "archer-queen",
+   "released": "2023-09",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "futureking|barbarian-king": {
+   "name": "Future King",
+   "hero": "barbarian-king",
+   "released": "2023-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "futurequeen|archer-queen": {
+   "name": "Future Queen",
+   "hero": "archer-queen",
+   "released": "2023-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "futurewarden|grand-warden": {
+   "name": "Future Warden",
+   "hero": "grand-warden",
+   "released": "2023-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "futurechampion|royal-champion": {
+   "name": "Future Champion",
+   "hero": "royal-champion",
+   "released": "2023-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "goblinking|barbarian-king": {
+   "name": "Goblin King",
+   "hero": "barbarian-king",
+   "released": "2023-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "goblinchampion|royal-champion": {
+   "name": "Goblin Champion",
+   "hero": "royal-champion",
+   "released": "2023-07",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "leagueking|barbarian-king": {
+   "name": "League King",
+   "hero": "barbarian-king",
+   "released": "2023-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (2,000 League Medals)"
+   }
+  },
+  "goblinqueen|archer-queen": {
+   "name": "Goblin Queen",
+   "hero": "archer-queen",
+   "released": "2023-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "leaguequeen|archer-queen": {
+   "name": "League Queen",
+   "hero": "archer-queen",
+   "released": "2023-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (2,000 League Medals)"
+   }
+  },
+  "goblinwarden|grand-warden": {
+   "name": "Goblin Warden",
+   "hero": "grand-warden",
+   "released": "2023-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "leaguewarden|grand-warden": {
+   "name": "League Warden",
+   "hero": "grand-warden",
+   "released": "2023-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (2,000 League Medals)"
+   }
+  },
+  "leaguechampion|royal-champion": {
+   "name": "League Champion",
+   "hero": "royal-champion",
+   "released": "2023-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (2,000 League Medals)"
+   }
+  },
+  "darkagesking|barbarian-king": {
+   "name": "Dark Ages King",
+   "hero": "barbarian-king",
+   "released": "2023-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "darkageschampion|royal-champion": {
+   "name": "Dark Ages Champion",
+   "hero": "royal-champion",
+   "released": "2023-05",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "armoredmachine|battle-machine": {
+   "name": "Armored Machine",
+   "hero": "battle-machine",
+   "released": "2023-06",
+   "grade": "standard",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (Chest reward (current))"
+   }
+  },
+  "darkagesqueen|archer-queen": {
+   "name": "Dark Ages Queen",
+   "hero": "archer-queen",
+   "released": "2023-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "darkageswarden|grand-warden": {
+   "name": "Dark Ages Warden",
+   "hero": "grand-warden",
+   "released": "2023-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "painterking|barbarian-king": {
+   "name": "Painter King",
+   "hero": "barbarian-king",
+   "released": "2023-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "painterqueen|archer-queen": {
+   "name": "Painter Queen",
+   "hero": "archer-queen",
+   "released": "2023-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "painterwarden|grand-warden": {
+   "name": "Painter Warden",
+   "hero": "grand-warden",
+   "released": "2023-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "painterchampion|royal-champion": {
+   "name": "Painter Champion",
+   "hero": "royal-champion",
+   "released": "2023-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "beastking|barbarian-king": {
+   "name": "Beast King",
+   "hero": "barbarian-king",
+   "released": "2023-02",
+   "grade": "gold",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "hearthunterqueen|archer-queen": {
+   "name": "Heart Hunter Queen",
+   "hero": "archer-queen",
+   "released": "2023-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "lunarqueen|archer-queen": {
+   "name": "Lunar Queen",
+   "hero": "archer-queen",
+   "released": "2023-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "warriorchampion|royal-champion": {
+   "name": "Warrior Champion",
+   "hero": "royal-champion",
+   "released": "2023-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "jollyqueen|archer-queen": {
+   "name": "Jolly Queen",
+   "hero": "archer-queen",
+   "released": "2022-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "jollychampion|royal-champion": {
+   "name": "Jolly Champion",
+   "hero": "royal-champion",
+   "released": "2022-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "piratechampion|royal-champion": {
+   "name": "Pirate Champion",
+   "hero": "royal-champion",
+   "released": "2022-11",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "magicking|barbarian-king": {
+   "name": "Magic King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "spookyqueen|archer-queen": {
+   "name": "Spooky Queen",
+   "hero": "archer-queen",
+   "released": "2022-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "magicqueen|archer-queen": {
+   "name": "Magic Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "magicwarden|grand-warden": {
+   "name": "Magic Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "magicchampion|royal-champion": {
+   "name": "Magic Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "clashfestking|barbarian-king": {
+   "name": "Clash Fest King",
+   "hero": "barbarian-king",
+   "released": "2022-09",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "championwarden|grand-warden": {
+   "name": "Champion Warden",
+   "hero": "grand-warden",
+   "released": "2022-09",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "pixelking|barbarian-king": {
+   "name": "Pixel King",
+   "hero": "barbarian-king",
+   "released": "2022-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 4.99,
+    "basis": "Shop price $4.99 USD"
+   }
+  },
+  "pixelqueen|archer-queen": {
+   "name": "Pixel Queen",
+   "hero": "archer-queen",
+   "released": "2022-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 4.99,
+    "basis": "Shop price $4.99 USD"
+   }
+  },
+  "pixelwarden|grand-warden": {
+   "name": "Pixel Warden",
+   "hero": "grand-warden",
+   "released": "2022-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 4.99,
+    "basis": "Shop price $4.99 USD"
+   }
+  },
+  "partychampion|royal-champion": {
+   "name": "Party Champion",
+   "hero": "royal-champion",
+   "released": "2022-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "pixelchampion|royal-champion": {
+   "name": "Pixel Champion",
+   "hero": "royal-champion",
+   "released": "2022-08",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 4.99,
+    "basis": "Shop price $4.99 USD"
+   }
+  },
+  "summerqueen|archer-queen": {
+   "name": "Summer Queen",
+   "hero": "archer-queen",
+   "released": "2022-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "summerking|barbarian-king": {
+   "name": "Summer King",
+   "hero": "barbarian-king",
+   "released": "2022-06",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "summerwarden|grand-warden": {
+   "name": "Summer Warden",
+   "hero": "grand-warden",
+   "released": "2022-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "summerchampion|royal-champion": {
+   "name": "Summer Champion",
+   "hero": "royal-champion",
+   "released": "2022-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "minerqueen|archer-queen": {
+   "name": "Miner Queen",
+   "hero": "archer-queen",
+   "released": "2022-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "shadowking|barbarian-king": {
+   "name": "Shadow King",
+   "hero": "barbarian-king",
+   "released": "2022-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "shadowwarden|grand-warden": {
+   "name": "Shadow Warden",
+   "hero": "grand-warden",
+   "released": "2022-04",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "shadowchampion|royal-champion": {
+   "name": "Shadow Champion",
+   "hero": "royal-champion",
+   "released": "2022-03",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "primalchampion|royal-champion": {
+   "name": "Primal Champion",
+   "hero": "royal-champion",
+   "released": "2022-03",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "warriorwarden|grand-warden": {
+   "name": "Warrior Warden",
+   "hero": "grand-warden",
+   "released": "2022-02",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "lunarking|barbarian-king": {
+   "name": "Lunar King",
+   "hero": "barbarian-king",
+   "released": "2022-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "shadowqueen|archer-queen": {
+   "name": "Shadow Queen",
+   "hero": "archer-queen",
+   "released": "2022-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "iceking|barbarian-king": {
+   "name": "Ice King",
+   "hero": "barbarian-king",
+   "released": "2021-12",
+   "grade": "legendary",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "jollywarden|grand-warden": {
+   "name": "Jolly Warden",
+   "hero": "grand-warden",
+   "released": "2021-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "golemking|barbarian-king": {
+   "name": "Golem King",
+   "hero": "barbarian-king",
+   "released": "2021-11",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "wardenmaster|grand-warden": {
+   "name": "Warden Master",
+   "hero": "grand-warden",
+   "released": "2021-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "gladiatorchampion|royal-champion": {
+   "name": "Gladiator Champion",
+   "hero": "royal-champion",
+   "released": "2021-09",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "beatking|barbarian-king": {
+   "name": "Beat King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "partyqueen|archer-queen": {
+   "name": "Party Queen",
+   "hero": "archer-queen",
+   "released": "2021-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "jungleking|barbarian-king": {
+   "name": "Jungle King",
+   "hero": "barbarian-king",
+   "released": "2021-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "fierceking|barbarian-king": {
+   "name": "Fierce King",
+   "hero": "barbarian-king",
+   "released": "2021-06",
+   "grade": "gold",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "junglequeen|archer-queen": {
+   "name": "Jungle Queen",
+   "hero": "archer-queen",
+   "released": "2021-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "junglewarden|grand-warden": {
+   "name": "Jungle Warden",
+   "hero": "grand-warden",
+   "released": "2021-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "roguechampion|royal-champion": {
+   "name": "Rogue Champion",
+   "hero": "royal-champion",
+   "released": "2021-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "junglechampion|royal-champion": {
+   "name": "Jungle Champion",
+   "hero": "royal-champion",
+   "released": "2021-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "rogueking|barbarian-king": {
+   "name": "Rogue King",
+   "hero": "barbarian-king",
+   "released": "2021-03",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "warriorqueen|archer-queen": {
+   "name": "Warrior Queen",
+   "hero": "archer-queen",
+   "released": "2020-01",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "warriorking|barbarian-king": {
+   "name": "Warrior King",
+   "hero": "barbarian-king",
+   "released": "2021-02",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "rougequeen|archer-queen": {
+   "name": "Rouge Queen",
+   "hero": "archer-queen",
+   "released": "2021-02",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "wardenofthenorth|grand-warden": {
+   "name": "Warden of the North",
+   "hero": "grand-warden",
+   "released": "2021-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "winterchampion|royal-champion": {
+   "name": "Winter Champion",
+   "hero": "royal-champion",
+   "released": "2020-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "pirateking|barbarian-king": {
+   "name": "Pirate King",
+   "hero": "barbarian-king",
+   "released": "2020-11",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "championking|barbarian-king": {
+   "name": "Champion King",
+   "hero": "barbarian-king",
+   "released": "2020-10",
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "piratewarden|grand-warden": {
+   "name": "Pirate Warden",
+   "hero": "grand-warden",
+   "released": "2020-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "piratequeen|archer-queen": {
+   "name": "Pirate Queen",
+   "hero": "archer-queen",
+   "released": "2020-09",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "partyking|barbarian-king": {
+   "name": "Party King",
+   "hero": "barbarian-king",
+   "released": "2020-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "gladiatorwarden|grand-warden": {
+   "name": "Gladiator Warden",
+   "hero": "grand-warden",
+   "released": "2020-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "clockworkqueen|archer-queen": {
+   "name": "Clockwork Queen",
+   "hero": "archer-queen",
+   "released": "2020-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "clockworkking|barbarian-king": {
+   "name": "Clockwork King",
+   "hero": "barbarian-king",
+   "released": "2020-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "clockworkwarden|grand-warden": {
+   "name": "Clockwork Warden",
+   "hero": "grand-warden",
+   "released": "2020-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "primalqueen|archer-queen": {
+   "name": "Primal Queen",
+   "hero": "archer-queen",
+   "released": "2020-03",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "primalking|barbarian-king": {
+   "name": "Primal King",
+   "hero": "barbarian-king",
+   "released": "2020-02",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "primalwarden|grand-warden": {
+   "name": "Primal Warden",
+   "hero": "grand-warden",
+   "released": "2020-01",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "jollyking|barbarian-king": {
+   "name": "Jolly King",
+   "hero": "barbarian-king",
+   "released": "2019-12",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "icequeen|archer-queen": {
+   "name": "Ice Queen",
+   "hero": "archer-queen",
+   "released": "2019-11",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "skeletonking|barbarian-king": {
+   "name": "Skeleton King",
+   "hero": "barbarian-king",
+   "released": "2019-10",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "autumnqueen|archer-queen": {
+   "name": "Autumn Queen",
+   "hero": "archer-queen",
+   "released": "2019-09",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "partywarden|grand-warden": {
+   "name": "Party Warden",
+   "hero": "grand-warden",
+   "released": "2019-08",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "valkyriequeen|archer-queen": {
+   "name": "Valkyrie Queen",
+   "hero": "archer-queen",
+   "released": "2019-07",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "pekkaking|barbarian-king": {
+   "name": "P.E.K.K.A King",
+   "hero": "barbarian-king",
+   "released": "2019-06",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "gladiatorqueen|archer-queen": {
+   "name": "Gladiator Queen",
+   "hero": "archer-queen",
+   "released": "2019-05",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "gladiatorking|barbarian-king": {
+   "name": "Gladiator King",
+   "hero": "barbarian-king",
+   "released": "2019-04",
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Shop price 1,500 gems"
+   }
+  },
+  "kingbarbarian|barbarian-king": {
+   "name": "King Barbarian",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "elvenarcher|archer-queen": {
+   "name": "Elven Archer",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "grandmage|grand-warden": {
+   "name": "Grand Mage",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "tempestchampion|royal-champion": {
+   "name": "Tempest Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "royalenchantress|royal-champion": {
+   "name": "Royal Enchantress",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "lichprince|minion-prince": {
+   "name": "Lich Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "mangafuryprince|minion-prince": {
+   "name": "Manga Fury Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "drakanduke|dragon-duke": {
+   "name": "Drakan Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "kingrhodes|barbarian-king": {
+   "name": "King Rhodes",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "alexaqueen|archer-queen": {
+   "name": "Alexa Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "undertakerwarden|grand-warden": {
+   "name": "Undertaker Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "skychampion|royal-champion": {
+   "name": "Sky Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "usoprince|minion-prince": {
+   "name": "Uso Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "kanedragonduke|dragon-duke": {
+   "name": "Kane Dragon Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "shroudqueen|archer-queen": {
+   "name": "Shroud Queen",
+   "hero": "archer-queen",
+   "released": null,
+   "grade": "gold",
+   "price": {
+    "kind": "gems",
+    "value": 1500,
+    "basis": "Gold Pass skin; permanent shop price 1,500 gems one year after its pass"
+   }
+  },
+  "savageking|barbarian-king": {
+   "name": "Savage King",
+   "hero": "barbarian-king",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "nastyprince|minion-prince": {
+   "name": "Nasty Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "terrorchampion|royal-champion": {
+   "name": "Terror Champion",
+   "hero": "royal-champion",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "behemothduke|dragon-duke": {
+   "name": "Behemoth Duke",
+   "hero": "dragon-duke",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "spiderwarden|grand-warden": {
+   "name": "Spider Warden",
+   "hero": "grand-warden",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "leagueprince|minion-prince": {
+   "name": "League Prince",
+   "hero": "minion-prince",
+   "released": null,
+   "grade": "legendary",
+   "price": {
+    "kind": "earned",
+    "value": null,
+    "basis": "Earned, not sold for money (2000 League Medals)"
+   }
+  }
+ },
+ "conflicts": [
+  {
+   "code": "52000303",
+   "names": [
+    "Hades Champion",
+    "Terror Champion"
+   ]
+  },
+  {
+   "code": "52000335",
+   "names": [
+    "King Rhodes",
+    "Undertaker Warden"
+   ]
+  },
+  {
+   "code": "52000336",
+   "names": [
+    "Savage King",
+    "Spider Warden"
+   ]
+  }
+ ],
+ "sceneries": {
+  "60000004": {
+   "name": "Clashy Constructs",
+   "released": "2020-06",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000005": {
+   "name": "Pirate",
+   "released": "2020-11",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000006": {
+   "name": "Epic Winter",
+   "released": "2020-12",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000007": {
+   "name": "CNY 2021 (Hog Mountain)",
+   "released": "2021-02",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000008": {
+   "name": "Jungle",
+   "released": null,
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "60000009": {
+   "name": "Epic Jungle",
+   "released": "2021-04",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000010": {
+   "name": "War Make (Inferno Town)",
+   "released": "2021-06",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000011": {
+   "name": "Festival (9th Clashiversary)",
+   "released": "2021-08",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000012": {
+   "name": "Pumpkin Graveyard",
+   "released": "2021-10",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000013": {
+   "name": "Snow Day",
+   "released": "2021-12",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000014": {
+   "name": "Tiger Mountain",
+   "released": "2022-02",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000015": {
+   "name": "Pixel",
+   "released": "2022-08",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000016": {
+   "name": "Primal",
+   "released": "2022-03",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000017": {
+   "name": "Shadow",
+   "released": "2022-04",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000018": {
+   "name": "Royale",
+   "released": "2022-05",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000019": {
+   "name": "Summer",
+   "released": "2022-06",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000020": {
+   "name": "10th Anniversary",
+   "released": "2022-08",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000021": {
+   "name": "Clash Fest",
+   "released": "2022-09",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000022": {
+   "name": "Magic",
+   "released": null,
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "60000023": {
+   "name": "Epic Magic",
+   "released": "2022-10",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000024": {
+   "name": "Capital Core (Classic)",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000025": {
+   "name": "Capital_layout_2a",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000026": {
+   "name": "Capital_layout_2b",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000027": {
+   "name": "Capital_layout_2c",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000028": {
+   "name": "CapitalCore_Raid",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000029": {
+   "name": "Capital_layout_2d",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000030": {
+   "name": "Capital_layout_2a_Raid",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000031": {
+   "name": "Capital_layout_2b_Raid",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000032": {
+   "name": "Capital_layout_2c_Raid",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000033": {
+   "name": "Capital_layout_2d_Raid",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000034": {
+   "name": "Spooky",
+   "released": "2022-10",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000035": {
+   "name": "Clashmas 2022 (Jolly)",
+   "released": "2022-12",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000036": {
+   "name": "LNY 2023 (Magic Theatre)",
+   "released": "2023-01",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000037": {
+   "name": "Colorfest 2023 (Painter)",
+   "released": "2023-03",
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "60000038": {
+   "name": "BB Stage2 (Caves)",
+   "released": null,
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "60000039": {
+   "name": "BB (Background)",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000040": {
+   "name": "Dark Ages",
+   "released": "2023-04",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "60000041": {
+   "name": "Books Of Clash",
+   "released": "2023-06",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000042": {
+   "name": "War Arena CWL23",
+   "released": null,
+   "price": {
+    "kind": "free",
+    "value": 0,
+    "basis": "Free reward"
+   }
+  },
+  "60000043": {
+   "name": "Goblin Caves",
+   "released": "2023-07",
+   "price": {
+    "kind": "usd",
+    "value": 9.99,
+    "basis": "Shop price $9.99 USD"
+   }
+  },
+  "60000044": {
+   "name": "Capital_layout_2c_1",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000045": {
+   "name": "Capital_layoutBuildet_2c_1_Raid",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000046": {
+   "name": "Chess",
+   "released": "2023-09",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000047": {
+   "name": "BB Crystal Caverns",
+   "released": "2023-07",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000048": {
+   "name": "Clashiversary 2023 (Future)",
+   "released": "2023-08",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000049": {
+   "name": "Ghost",
+   "released": "2023-10",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000050": {
+   "name": "NPC (Default 2)",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000051": {
+   "name": "NPC (Default 3)",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000052": {
+   "name": "War Champion",
+   "released": "2023-11",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000053": {
+   "name": "Gingerbread",
+   "released": "2023-12",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000054": {
+   "name": "BB Of the North",
+   "released": "2024-01",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000055": {
+   "name": "LNY 2024 (Dragon Palace)",
+   "released": "2024-02",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000056": {
+   "name": "Space",
+   "released": "2024-03",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000057": {
+   "name": "Egypt",
+   "released": "2024-08",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000058": {
+   "name": "Clashball 2024",
+   "released": "2024-05",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000059": {
+   "name": "Wild West",
+   "released": "2024-06",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000060": {
+   "name": "Clash Games",
+   "released": "2024-07",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000061": {
+   "name": "Anime",
+   "released": "2024-08",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000062": {
+   "name": "Crossover",
+   "released": "2024-12",
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000063": {
+   "name": "RPG (Clash of Dragons)",
+   "released": "2024-09",
+   "price": {
+    "kind": "usd",
+    "value": 32.99,
+    "basis": "Shop price $32.99 USD"
+   }
+  },
+  "60000064": {
+   "name": "Clashoween 2024 (Doomed)",
+   "released": "2024-10",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000065": {
+   "name": "TH17 Scenery (Justice)",
+   "released": "2024-11",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000066": {
+   "name": "War Machine",
+   "released": "2024-11",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000067": {
+   "name": "Clashmas 2024 (Toy Workshop)",
+   "released": "2024-12",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000068": {
+   "name": "Fire and Ice",
+   "released": "2025-01",
+   "price": {
+    "kind": "usd",
+    "value": 4.99,
+    "basis": "Shop price $4.99 USD"
+   }
+  },
+  "60000069": {
+   "name": "VillageBackground054",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000070": {
+   "name": "LNY 2025 (Year of the Snake)",
+   "released": "2025-02",
+   "price": {
+    "kind": "usd",
+    "value": 32.99,
+    "basis": "Shop price $32.99 USD"
+   }
+  },
+  "60000071": {
+   "name": "Action Heroes (Military)",
+   "released": "2025-03",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000072": {
+   "name": "April 2025 (ClashMania)",
+   "released": "2025-04",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000073": {
+   "name": "Japan 2025 (High Seas)",
+   "released": "2025-05",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000074": {
+   "name": "Dark Days",
+   "released": "2025-06",
+   "price": {
+    "kind": "usd",
+    "value": 6.99,
+    "basis": "Shop price $6.99 USD"
+   }
+  },
+  "60000075": {
+   "name": "VillageBackground060",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000076": {
+   "name": "VillageBackground061",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000077": {
+   "name": "VillageBackground062",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000078": {
+   "name": "VillageBackground063",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000079": {
+   "name": "VillageBackground064",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000080": {
+   "name": "VillageBackground065",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000081": {
+   "name": "VillageBackground066",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000082": {
+   "name": "VillageBackground067",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000083": {
+   "name": "VillageBackground068",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000084": {
+   "name": "VillageBackground069",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  },
+  "60000085": {
+   "name": "VillageBackground070",
+   "released": null,
+   "price": {
+    "kind": "unknown",
+    "value": null,
+    "basis": "No price on record"
+   }
+  }
+ },
+ "stats": {
+  "skins": 275,
+  "skinsPriced": 262,
+  "sceneries": 82,
+  "sceneriesPriced": 54,
+  "confictedIds": 3
+ }
+}

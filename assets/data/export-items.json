@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "source": "chiefpansancolt/clash-of-clans-data",
  "sourceUrl": "https://github.com/chiefpansancolt/clash-of-clans-data",
  "commit": "7afaa0375e5865c04021836a3a4192ffcfea092d",
@@ -11,6 +11,8 @@
   "builder-hall",
   "defense",
   "guardian",
+  "hero",
+  "hero-equipment",
   "other",
   "pet",
   "research",
@@ -3818,6 +3820,14 @@
     "100": 10
    }
   },
+  "1000042": {
+   "name": "Army Camp",
+   "base": "builder",
+   "category": "army",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
   "1000043": {
    "name": "Hidden Tesla",
    "base": "builder",
@@ -4350,6 +4360,14 @@
     "99": 10,
     "100": 10
    }
+  },
+  "1000049": {
+   "name": "Reinforcement Camp",
+   "base": "builder",
+   "category": "army",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
   },
   "1000050": {
    "name": "Firecrackers",
@@ -9372,6 +9390,86 @@
     "100": 12
    }
   },
+  "4000031": {
+   "name": "Raged Barbarian",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "4000032": {
+   "name": "Sneaky Archer",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "4000033": {
+   "name": "Beta Minion",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "4000034": {
+   "name": "Boxer Giant",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "4000035": {
+   "name": "Bomber",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "4000036": {
+   "name": "Power P.E.K.K.A",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "4000037": {
+   "name": "Cannon Cart",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "4000038": {
+   "name": "Drop Ship",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "4000041": {
+   "name": "Baby Dragon",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "4000042": {
+   "name": "Night Witch",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
   "4000051": {
    "name": "Wall Wrecker",
    "base": "home",
@@ -10051,6 +10149,14 @@
     "100": 6
    }
   },
+  "4000070": {
+   "name": "Hog Glider",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
   "4000075": {
    "name": "Siege Barracks",
    "base": "home",
@@ -10716,6 +10822,14 @@
     "99": 4,
     "100": 4
    }
+  },
+  "4000106": {
+   "name": "Electrofire Wizard",
+   "base": "builder",
+   "category": "troop",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
   },
   "4000109": {
    "name": "Ruin Witch",
@@ -14488,6 +14602,70 @@
     "100": 4
    }
   },
+  "28000000": {
+   "name": "Barbarian King",
+   "base": "home",
+   "category": "hero",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "28000001": {
+   "name": "Archer Queen",
+   "base": "home",
+   "category": "hero",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "28000002": {
+   "name": "Grand Warden",
+   "base": "home",
+   "category": "hero",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "28000003": {
+   "name": "Battle Machine",
+   "base": "builder",
+   "category": "hero",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "28000004": {
+   "name": "Royal Champion",
+   "base": "home",
+   "category": "hero",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "28000005": {
+   "name": "Battle Copter",
+   "base": "builder",
+   "category": "hero",
+   "hall": "builder",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "28000006": {
+   "name": "Minion Prince",
+   "base": "home",
+   "category": "hero",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "28000007": {
+   "name": "Dragon Duke",
+   "base": "home",
+   "category": "hero",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
   "73000000": {
    "name": "L.A.S.S.I",
    "base": "home",
@@ -15612,6 +15790,350 @@
     "99": 10,
     "100": 10
    }
+  },
+  "90000000": {
+   "name": "Barbarian Puppet",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000001": {
+   "name": "Rage Vial",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000002": {
+   "name": "Archer Puppet",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000003": {
+   "name": "Invisibility Vial",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000004": {
+   "name": "Eternal Tome",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000005": {
+   "name": "Life Gem",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000006": {
+   "name": "Seeking Shield",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000007": {
+   "name": "Royal Gem",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000008": {
+   "name": "Earthquake Boots",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000009": {
+   "name": "Hog Rider Puppet",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000010": {
+   "name": "Giant Gauntlet",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000011": {
+   "name": "Vampstache",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000012": {
+   "name": "Haste Vial",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000013": {
+   "name": "Rocket Spear",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000014": {
+   "name": "Spiky Ball",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000015": {
+   "name": "Frozen Arrow",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000016": {
+   "name": "Electro Fangs",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000017": {
+   "name": "Giant Arrow",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000019": {
+   "name": "Heroic Torch",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000020": {
+   "name": "Healer Puppet",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000022": {
+   "name": "Fireball",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000024": {
+   "name": "Rage Gem",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000032": {
+   "name": "Snake Bracelet",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000034": {
+   "name": "Healing Tome",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000035": {
+   "name": "Dark Crown",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000039": {
+   "name": "Magic Mirror",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000040": {
+   "name": "Electro Boots",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000041": {
+   "name": "Lavaloon Puppet",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000042": {
+   "name": "Henchmen Puppet",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000043": {
+   "name": "Dark Orb",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000044": {
+   "name": "Metal Pants",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000047": {
+   "name": "Noble Iron",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000048": {
+   "name": "Action Figure",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000049": {
+   "name": "Meteor Staff",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000050": {
+   "name": "Frost Flake",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000051": {
+   "name": "Stick Horse",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000052": {
+   "name": "Fire Heart",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000053": {
+   "name": "Rocket Backpack",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000056": {
+   "name": "Stun Blaster",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000057": {
+   "name": "Flame Blower",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000059": {
+   "name": "Monolith Arrow",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000060": {
+   "name": "Revenge Deck",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
+  },
+  "90000061": {
+   "name": "Portal Pendant",
+   "base": "home",
+   "category": "hero-equipment",
+   "hall": "town",
+   "maxByTh": {},
+   "nameOnly": true
   },
   "93000000": {
    "name": "Builder's Apprentice",

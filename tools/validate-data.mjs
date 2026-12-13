@@ -105,11 +105,16 @@ if (skins) {
   if (!skins.verification) errors.push("skins.json: missing verification");
   if (!Array.isArray(skins.skins)) errors.push("skins.json: skins[] must be an array");
   const seen = new Set();
+  const named = new Map();
   for (const skin of skins.skins || []) {
     const where = `skins.json/${skin.id || "?"}`;
     need(where, skin, ["id", "name", "hero", "season", "source", "priceTier", "art", "thumb", "obtainable", "verified", "verification", "lastChecked"]);
     if (seen.has(skin.id)) errors.push(`${where}: duplicate id`);
     seen.add(skin.id);
+    /* One entry per hero and name: two copies would count a skin twice. */
+    const key = skin.hero + "|" + String(skin.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    if (skin.name && named.has(key)) errors.push(`${where}: same hero and name as ${named.get(key)}`);
+    else named.set(key, skin.id);
     if (!heroIds.has(skin.hero)) errors.push(`${where}: unknown hero "${skin.hero}"`);
     needImage(where, skin.art);
     needImage(where, skin.thumb);
@@ -134,6 +139,48 @@ if (sceneries) {
     needImage(where, scenery.thumb);
     checkMeta(where, scenery);
   }
+}
+
+/* --------------------------------------------------------------- cosmetics
+   Game ids from the village export, with the prices a source states. */
+const cosmetics = read("cosmetics.json");
+if (cosmetics) {
+  if (!cosmetics.checked) errors.push("cosmetics.json: missing checked date");
+  const kinds = new Set(["usd", "gems", "free", "earned", "unknown"]);
+  /* Builder Base heroes ship in cosmetics.json but not in heroes.json. */
+  const cosmeticHeroes = new Set([...heroIds, "battle-machine", "battle-copter"]);
+  const checkGroup = (name, group, prefix) => {
+    Object.keys(group || {}).forEach(id => {
+      const where = `cosmetics.json/${name}/${id}`;
+      const item = group[id];
+      if (!new RegExp(`^${prefix}\\d{6}$`).test(id)) errors.push(`${where}: id must be ${prefix}xxxxxx`);
+      if (!item || typeof item.name !== "string" || !item.name.trim()) errors.push(`${where}: missing name`);
+      if (!item || !item.price || !kinds.has(item.price.kind)) { errors.push(`${where}: price.kind must be one of ${Array.from(kinds).join(", ")}`); return; }
+      const price = item.price;
+      if (["usd", "gems"].includes(price.kind) && !(Number.isFinite(price.value) && price.value > 0)) errors.push(`${where}: a money or gem price needs a positive value`);
+      if (["earned", "unknown"].includes(price.kind) && price.value !== null) errors.push(`${where}: earned and unknown prices carry no value`);
+      if (item.released && !/^\d{4}-(0[1-9]|1[0-2])$/.test(item.released)) errors.push(`${where}: released must be YYYY-MM`);
+      if (item.hero && !cosmeticHeroes.has(item.hero)) errors.push(`${where}: unknown hero "${item.hero}"`);
+    });
+  };
+  checkGroup("skins", cosmetics.skins, "52");
+  checkGroup("sceneries", cosmetics.sceneries, "60");
+  /* nameIndex holds names whose shared id cannot pick a skin. Keys are
+     "name|hero" and the value is the same record shape. */
+  Object.keys(cosmetics.nameIndex || {}).forEach(key => {
+    const where = `cosmetics.json/nameIndex/${key}`;
+    const item = cosmetics.nameIndex[key];
+    if (!item || !item.name || !item.hero) errors.push(`${where}: needs a name and a hero`);
+    else if (!cosmeticHeroes.has(item.hero)) errors.push(`${where}: unknown hero "${item.hero}"`);
+    if (!item || !item.price || !kinds.has(item.price.kind)) errors.push(`${where}: price.kind must be one of ${Array.from(kinds).join(", ")}`);
+  });
+  /* A code that names two skins is left out of the id map, never guessed. */
+  (cosmetics.conflicts || []).forEach(conflict => {
+    if (!conflict || !Array.isArray(conflict.names) || conflict.names.length < 2) errors.push("cosmetics.json: a conflict needs two names");
+    if (conflict && cosmetics.skins && cosmetics.skins[conflict.code]) errors.push(`cosmetics.json/${conflict.code}: shared id must not pick one skin`);
+  });
+  if (!cosmetics.skins || !Object.keys(cosmetics.skins).length) errors.push("cosmetics.json: no skins");
+  if (!cosmetics.sceneries || !Object.keys(cosmetics.sceneries).length) errors.push("cosmetics.json: no sceneries");
 }
 
 /* ------------------------------------------------------ base + army library */

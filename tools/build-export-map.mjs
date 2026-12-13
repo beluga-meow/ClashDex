@@ -69,7 +69,24 @@ for (const path of files) {
       }
     }
     if (isTownHall) for (let t = 1; t <= 100; t += 1) maxByTh[t] = Math.min(t, topLevel);
-    if (!Object.keys(maxByTh).length) continue;
+    /* Heroes gate on the Hero Hall, equipment on the Blacksmith and Builder
+       Base troops on the Builder Hall, so their levels have no Town Hall max.
+       Their ids still get a name, which is what the reports need; the max
+       stays empty so nothing is counted from a guessed limit. */
+    if (!Object.keys(maxByTh).length) {
+      categories.add(entity.category || "unknown");
+      bases.add(entity.base || "unknown");
+      items[String(entity.dataId)] = {
+        name: String(entity.name || "Item " + entity.dataId),
+        base: entity.base === "builder" ? "builder" : "home",
+        category: String(entity.category || "unknown"),
+        hall: entity.base === "builder" ? "builder" : "town",
+        maxByTh: {},
+        nameOnly: true,
+      };
+      read += 1;
+      continue;
+    }
     /* Fill downward gaps so every Town Hall has a max once the item exists. */
     let carry = null;
     for (let t = 1; t <= 100; t += 1) {

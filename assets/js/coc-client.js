@@ -140,7 +140,7 @@
     age: "pdx.age.v1",
   };
 
-  function emptyCollection() { return { v: 1, skins: [], sceneries: [] }; }
+  function emptyCollection() { return { v: 1, skins: [], sceneries: [], goldPasses: 0 }; }
 
   function collection() {
     const raw = readJSON(KEYS.collection, null);
@@ -149,6 +149,9 @@
       v: 1,
       skins: Array.isArray(raw.skins) ? raw.skins.filter(x => typeof x === "string") : [],
       sceneries: Array.isArray(raw.sceneries) ? raw.sceneries.filter(x => typeof x === "string") : [],
+      /* Gold Pass seasons the owner says they bought. It is their own count,
+         not something any API reports. */
+      goldPasses: Number.isInteger(raw.goldPasses) && raw.goldPasses >= 0 && raw.goldPasses <= 500 ? raw.goldPasses : 0,
     };
   }
 
@@ -157,6 +160,7 @@
       v: 1,
       skins: Array.from(new Set(next.skins || [])),
       sceneries: Array.from(new Set(next.sceneries || [])),
+      goldPasses: Number.isInteger(next.goldPasses) && next.goldPasses >= 0 && next.goldPasses <= 500 ? next.goldPasses : 0,
     });
   }
 

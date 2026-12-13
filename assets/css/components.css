@@ -3,6 +3,11 @@
    also builds) so it can be adopted page by page without touching the older
    page styles. */
 
+/* The hidden attribute must win over any display rule. Without this, a class
+   that sets display:grid (for example a card silhouette) paints on top of the
+   picture it was meant to replace. */
+[hidden] { display: none !important; }
+
 .pdx-skip {
   position: absolute;
   left: var(--s-2);
@@ -234,6 +239,8 @@ a.button:visited { color: #fff !important; }
 }
 .pdx-input:focus-visible,
 .pdx-select:focus-visible { outline: 3px solid var(--c-wood-900); outline-offset: 1px; }
+/* A month field draws its own picker icon; dark scheme keeps it light. */
+.pdx-input[type="month"] { color-scheme: dark; }
 
 /* ---------- skeleton ---------- */
 .pdx-skeleton {

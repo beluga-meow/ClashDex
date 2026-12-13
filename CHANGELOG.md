@@ -1,5 +1,57 @@
 # Changelog
 
+## 2026-12-13 — Real skin names, honest shared ids and a styled date field
+
+- **Every catalog skin now carries its real name.** `tools/fix-skin-names.mjs`
+  replaces the names that came from render files ("Japan", "TTRPG",
+  "Clashoween", "Mythology", "Fury Queen (2)") with the name the cosmetics
+  table states: Kyudo Queen, Archer Satyr, Dark Minion Queen, Zeus King,
+  Anime Fury Queen and the rest. Duplicates that appeared after the rename
+  (Judgment King, Zeus King, Hades Champion) are merged into the copy that has
+  art, so the catalog holds one entry per hero and name. Three render files
+  with no verifiable skin name are removed instead of keeping an invented
+  name. 203 entries became 197; no duplicate name is left.
+- **A game id that names two skins is no longer trusted.** The source lists the
+  same code for Hades Champion and Terror Champion, and for two other pairs.
+  Those ids stay out of the id map and are named in `conflicts`; their names
+  and prices live in `nameIndex`, so the Collection can still price them while
+  the import never guesses which skin you own. `validate-data.mjs` now checks
+  for duplicate hero and name pairs, conflict ids and the name index.
+- **The typed start month is a real form field.** It had no `pdx-input` class,
+  so it drew a white native box in the dark panel. It now uses the shared field
+  style and a dark colour scheme for its picker icon.
+- **The Gold Pass count updates the whole panel.** Saving the count refreshed
+  the KPI row but not the Collection report, so the report still said 0.
+- Cache bumped to `pekkadex-v101`.
+
+## 2026-12-13 — Real cosmetic values, named village items and accurate ages
+
+- **The Collection now shows what the ticks are worth.** Every skin and scenery
+  is joined to a game record and to the shop price a source states. The new
+  "What it is worth" panel adds them up in US dollars, converts gems at one
+  stated rate (1,200 gems for $9.99), and includes the Gold Pass seasons you
+  enter at $6.99 each. Earned-only items (League Medals, free rewards) and
+  items with no verified price are named and left out of the total, never
+  guessed. Basis and release month appear in the item preview.
+- **`assets/data/cosmetics.json` is new.** `tools/build-cosmetics.mjs` builds
+  it from the game ids and the clashdorm price table: 275 skins, 82 sceneries,
+  262 skins priced. `validate-data.mjs` checks every id, price kind and date.
+- **Village Tracker names every troop, hero, pet and gear row.** The export map
+  now includes heroes (28000000…), hero equipment (90000000…), Builder Base
+  troops and Builder Base heroes, which were reported as unmapped ids before.
+  Cosmetics keep their game ids in the saved export, so the import preview can
+  name each skin and scenery you own, show its price, and add it to the
+  Collection with one button.
+- **Months of age are exact for the evidence used.** The Age Checker prints
+  years, months and days for a full timestamp (months only for a typed month),
+  rejects future months and any month before the August 2012 launch, and shows
+  the first-seen minimum beside a self-reported date.
+- **The double image is gone.** A card silhouette carried `hidden` but a CSS
+  rule set `display:grid`, so the big letter painted on top of the skin art.
+  A global `[hidden]{display:none!important}` rule fixes that and every other
+  element that relies on the attribute.
+- Cache bumped to `pekkadex-v100`.
+
 ## 2026-12-12 — Design-system check and smaller art files
 
 - **Every page now follows one checked set of rules.** `tools/check-design.mjs`

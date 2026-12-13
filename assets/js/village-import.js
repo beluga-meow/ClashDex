@@ -93,11 +93,13 @@
       return fail("The JSON has no valid player tag.");
     }
     /* Cosmetic lists and any list this page does not know are counted too, so
-       no part of the export disappears without a word. */
+       no part of the export disappears without a word. The skins and sceneries
+       keep their ids, so the page can name what the player owns. */
     const cosmetic = {};
     COSMETIC_SECTIONS.forEach(([key]) => {
       if (Array.isArray(raw[key])) cosmetic[key] = raw[key].length;
     });
+    const cosmeticItems = readCosmeticItems(raw);
     const knownKeys = new Set(SECTIONS.map(section => section.key).concat(COSMETIC_SECTIONS.map(([key]) => key)));
     const unknownSections = Object.keys(raw)
       .filter(key => Array.isArray(raw[key]) && !knownKeys.has(key))
@@ -164,8 +166,36 @@
         problems,
         totalRows,
         cosmetic,
+        cosmeticItems,
         unknownSections,
       },
+    };
+  }
+
+  /* Cosmetic rows are bare ids in most exports, and objects with `data` in
+     others. Both are read. An id that fails the check is left out, never
+     replaced by a made-up one. */
+  function readCosmeticItems(raw) {
+    /* The raw export and a saved record both reach this function; a saved
+       record keeps the lists under `cosmeticItems`. */
+    const source = raw && raw.cosmeticItems && typeof raw.cosmeticItems === "object" && !Array.isArray(raw.cosmeticItems)
+      ? raw.cosmeticItems
+      : raw || {};
+    raw = source;
+    const listOf = value => {
+      if (!Array.isArray(value)) return [];
+      const out = [];
+      value.forEach(entry => {
+        const id = typeof entry === "number" ? entry : entry && typeof entry === "object" ? entry.data : null;
+        if (isInt(id, 1, 99999999) && !out.includes(id)) out.push(id);
+      });
+      return out.slice(0, 3000);
+    };
+    return {
+      skins: listOf(raw.skins),
+      sceneries: listOf(raw.sceneries),
+      skins2: listOf(raw.skins2),
+      sceneries2: listOf(raw.sceneries2),
     };
   }
 
@@ -337,6 +367,12 @@
       importedAt: (now || new Date()).toISOString(),
       rows: doc.rows.map(row => ({ ...row })),
       cosmetic: { ...(doc.cosmetic || {}) },
+      cosmeticItems: {
+        skins: (doc.cosmeticItems && doc.cosmeticItems.skins || []).slice(),
+        sceneries: (doc.cosmeticItems && doc.cosmeticItems.sceneries || []).slice(),
+        skins2: (doc.cosmeticItems && doc.cosmeticItems.skins2 || []).slice(),
+        sceneries2: (doc.cosmeticItems && doc.cosmeticItems.sceneries2 || []).slice(),
+      },
       unknownSections: (doc.unknownSections || []).map(section => ({ ...section })),
       problems: (doc.problems || []).length,
     };
@@ -377,6 +413,7 @@
       importedAt: typeof record.importedAt === "string" ? record.importedAt : null,
       rows,
       cosmetic: counts(record.cosmetic),
+      cosmeticItems: readCosmeticItems(record),
       unknownSections: Array.isArray(record.unknownSections)
         ? record.unknownSections.filter(section => section && typeof section.key === "string" && /^[a-z0-9_]+$/i.test(section.key) && isInt(section.rows, 0, MAX_ROWS)).map(section => ({ key: section.key, rows: section.rows }))
         : [],

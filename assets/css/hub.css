@@ -417,6 +417,27 @@
   overflow-wrap: anywhere;
 }
 .hub-card__sub { margin: 0; color: #9fb0bf; font-size: 11.5px; }
+.hub-card__price {
+  margin: 3px 0 0;
+  color: #ffe9a8;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+/* Value panel (Collection) and cosmetic lists (Analysis). */
+.value-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  margin-top: 10px;
+}
+.value-tools .pdx-field { flex: 1 1 200px; max-width: 260px; }
+.value-tools .pdx-btn { min-height: 44px; }
+.cosmetic-list { max-height: 340px; overflow: auto; }
+.cosmetic-list li { line-height: 1.5; }
+.cosmetic-basis { color: #93a5b5; font-size: 12px; }
 
 .hub-card__toggle {
   margin-top: 7px;

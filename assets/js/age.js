@@ -33,19 +33,28 @@
     return all.records[tag];
   }
 
-  /* "2 years 3 months" from an ISO date or month string. */
+  /* "2 years 3 months" from an ISO date, or "2 years 3 months 4 days" from a
+     full timestamp. A month alone has no day, so it never prints one: a made-up
+     day count would look more exact than the evidence is. */
   function elapsed(fromText) {
-    const from = new Date(fromText.length === 7 ? fromText + "-01T00:00:00Z" : fromText);
+    if (!fromText) return "";
+    const monthOnly = fromText.length === 7;
+    const from = new Date(monthOnly ? fromText + "-01T00:00:00Z" : fromText);
     if (Number.isNaN(from.getTime())) return "";
     const now = new Date();
-    let months = (now.getUTCFullYear() - from.getUTCFullYear()) * 12 + (now.getUTCMonth() - from.getUTCMonth());
-    if (now.getUTCDate() < from.getUTCDate()) months -= 1;
-    if (months < 0) return "";
-    const years = Math.floor(months / 12);
-    const rest = months % 12;
+    if (from.getTime() > now.getTime()) return "";
+    let years = now.getUTCFullYear() - from.getUTCFullYear();
+    let months = now.getUTCMonth() - from.getUTCMonth();
+    let days = now.getUTCDate() - from.getUTCDate();
+    if (days < 0) {
+      months -= 1;
+      days += new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0)).getUTCDate();
+    }
+    if (months < 0) { years -= 1; months += 12; }
     const parts = [];
     if (years) parts.push(years + (years === 1 ? " year" : " years"));
-    if (rest) parts.push(rest + (rest === 1 ? " month" : " months"));
+    if (months) parts.push(months + (months === 1 ? " month" : " months"));
+    if (!monthOnly && days) parts.push(days + (days === 1 ? " day" : " days"));
     if (!parts.length) return "less than a month";
     return parts.join(" ");
   }
@@ -172,6 +181,10 @@
       detail = `PekkaDex has seen ${tag} since ${dateLabel(first)}. The account must be at least that old. It may be older.`;
       confidence = "First seen here";
     }
+    if (manualAge && firstAge) {
+      const seen = firstAge === "less than a month" ? "under a month" : firstAge;
+      detail += ` For the record, PekkaDex has seen this tag for ${seen}, so the account is at least that old whatever start date you enter.`;
+    }
     $("#ageAnswer").innerHTML = `
       <b>${esc(headline)}</b>
       <span>${esc(detail)}</span>
@@ -183,7 +196,7 @@
       <form class="hub-form hub-form--stack" id="ageManualForm">
         <label class="pdx-field">
           <span>${isPlayer ? "Account start month (you remember it)" : "Clan founding month (you know it)"}</span>
-          <input type="month" id="ageManual" value="${esc(manual || "")}" max="2026-12">
+          <input class="pdx-input" type="month" id="ageManual" value="${esc(manual || "")}" max="2026-12">
         </label>
         <div class="hub-row">
           <button class="pdx-btn" type="submit">Save my date</button>
@@ -193,12 +206,29 @@
       <dl class="hub-facts" style="margin-top:8px">
         <div><dt>First seen</dt><dd>${first ? dateLabel(first) + (firstAge ? " · " + firstAge + " ago" : "") : "Not recorded"}</dd></div>
         <div><dt>API creation date</dt><dd>Not published by Supercell</dd></div>
+        <div><dt>Method</dt><dd>The number counts from the date above. It is not estimated from Town Hall, experience or trophies, so it is exact for the evidence used.</dd></div>
       </dl>`;
+
+    const monthInput = $("#ageManual");
+    if (monthInput) {
+      monthInput.min = "2012-08";
+      monthInput.max = new Date().toISOString().slice(0, 7);
+    }
 
     $("#ageManualForm").addEventListener("submit", event => {
       event.preventDefault();
       const value = $("#ageManual").value;
       if (!value) { status("Choose a month first.", "error"); return; }
+      const [year, month] = value.split("-").map(Number);
+      const now = new Date();
+      if (!year || !month || year < 2012 || (year === 2012 && month < 8)) {
+        status("Clash of Clans launched in August 2012, so an earlier month cannot be right.", "error");
+        return;
+      }
+      if (year > now.getUTCFullYear() || (year === now.getUTCFullYear() && month > now.getUTCMonth() + 1)) {
+        status("That month is in the future. Check the date.", "error");
+        return;
+      }
       const patch = isPlayer ? { manual: value } : { founded: value };
       patchRecord(tag, patch);
       status("Your date is saved. It is marked as self-reported, not verified.", "ok");

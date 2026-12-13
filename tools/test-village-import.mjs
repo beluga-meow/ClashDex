@@ -331,6 +331,26 @@ test("troop, hero, pet and gear rows are read, reported and never counted", () =
   assert.equal(builder.others.find(section => section.section === "units2").ids[0].id, 4000031);
 });
 
+test("cosmetic rows keep their ids so the page can name what is owned", () => {
+  const result = I.parseExport(JSON.stringify(full));
+  assert.deepEqual(result.doc.cosmeticItems.skins, [52000120]);
+  assert.deepEqual(result.doc.cosmeticItems.sceneries, []);
+  assert.deepEqual(result.doc.cosmeticItems.skins2, []);
+  const saved = I.readSaved(I.toSaved(result.doc));
+  assert.deepEqual(saved.cosmeticItems.skins, [52000120]);
+});
+
+test("cosmetic rows may be objects, and bad ids are left out", () => {
+  const result = I.parseExport(JSON.stringify({
+    ...full,
+    skins: [{ data: 52000120 }, { data: 0 }, { data: 52000120 }, { nope: 1 }, 52000121],
+    sceneries: [{ data: 60000004 }],
+  }));
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.doc.cosmeticItems.skins, [52000120, 52000121]);
+  assert.deepEqual(result.doc.cosmeticItems.sceneries, [60000004]);
+});
+
 test("cosmetic and unknown lists are counted and named, not dropped", () => {
   const result = I.parseExport(JSON.stringify(full));
   /* Cosmetic counts are rows, not copies: the game writes one obstacle row

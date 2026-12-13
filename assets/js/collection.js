@@ -26,6 +26,26 @@
   };
 
   const KEY = "pdx.collection.v1";
+  const C = window.PDXCosmetics;
+
+  /* The catalog entry is matched to the game record by name and hero. Only an
+     exact name match borrows a price, so an unknown entry stays unpriced. */
+  function cosmeticFor(item, kind) {
+    if (!C || !item) return null;
+    return kind === "sceneries" ? C.find("scenery", item.name) : C.find("skin", item.name, item.hero);
+  }
+
+  function ownedRows(data) {
+    const rows = [];
+    state.skins.forEach(item => {
+      if (data.skins.includes(item.id)) rows.push({ item, kind: "skins", record: cosmeticFor(item, "skins") });
+    });
+    state.sceneries.forEach(item => {
+      if (data.sceneries.includes(item.id)) rows.push({ item, kind: "sceneries", record: cosmeticFor(item, "sceneries") });
+    });
+    return rows;
+  }
+
   function ownedSet(kind) {
     const data = window.PDXStore.collection();
     return new Set(kind === "skins" ? data.skins : data.sceneries);
@@ -71,6 +91,9 @@
         fetch("./assets/data/thumbs.json?v=0718d5a6", { cache: "no-cache" }).then(r => r.ok ? r.json() : { items: {} }).catch(() => ({ items: {} })),
       ]);
       state.thumbs = (thumbsDoc && thumbsDoc.items) || {};
+      /* Prices are optional: if this file fails, the page still counts ticks
+         and says no price is on file. */
+      await (C ? C.load() : Promise.resolve(null));
       (heroesDoc.heroes || []).forEach(h => { if (h && h.id) state.heroes[h.id] = h.name || h.id; });
       state.skins = (skinsDoc.skins || []).filter(s => s && s.id && s.name);
       state.sceneries = (sceneryDoc.sceneries || []).filter(s => s && s.id && s.name);
@@ -141,11 +164,122 @@
       `${skinsOwned + sceneriesOwned} of ${state.skins.length + state.sceneries.length} items marked. Ticks are yours; the archive does not know your account.`;
 
     paintReport(data, skinsOwned, sceneriesOwned);
+    paintValue(data);
   }
 
-  /* A short report of what the ticks add up to. It never turns the collection
-     into a gem or coin value: no verified price list is on file, and a guessed
-     number would be worse than none. */
+  /* The store keeps the Gold Pass count the owner typed in. It is their own
+     number, not an API field. */
+  function saveGoldPasses(count) {
+    const data = window.PDXStore.collection();
+    data.goldPasses = count;
+    window.PDXStore.saveCollection(data);
+    paintValue(data);
+    const skinsOwned = state.skins.filter(s => data.skins.includes(s.id)).length;
+    const sceneriesOwned = state.sceneries.filter(s => data.sceneries.includes(s.id)).length;
+    paintReport(data, skinsOwned, sceneriesOwned);
+  }
+
+  /* The value panel: shop prices on record, plus the Gold Pass count. Gems are
+     turned into dollars at one stated rate (1,200 gems = $9.99), and the note
+     says so. A record with no price adds nothing. */
+  function paintValue(data) {
+    const kpis = $("#collectionValueKpis");
+    const note = $("#collectionValueNote");
+    const listBox = $("#collectionValueList");
+    const passInput = $("#goldPasses");
+    if (!kpis || !note || !listBox) return;
+    if (passInput) passInput.value = String(data.goldPasses || 0);
+
+    const rows = ownedRows(data);
+    const totals = C && C.ready() ? C.totals(rows.map(row => row.record ? row.record.price : null)) : null;
+    const passes = data.goldPasses || 0;
+    const passValue = C ? passes * C.GOLD_PASS_USD : 0;
+
+    if (!totals) {
+      kpis.innerHTML = kpi("\u2014", "Prices did not load");
+      note.textContent = "The price file did not load, so this page shows counts only.";
+      listBox.innerHTML = "";
+      return;
+    }
+
+    kpis.innerHTML = [
+      kpi(C.money(totals.usdTotal + passValue), "Shop value of your ticks", true),
+      kpi(C.money(totals.usd + passValue), "Bought for cash"),
+      kpi(num(totals.gems) + " gems", "Bought with gems"),
+      kpi(num(totals.earned + totals.unknown), "No money price"),
+    ].join("");
+
+    const passNote = passes
+      ? ` ${num(passes)} Gold Pass${passes === 1 ? "" : "es"} at ${C.money(C.GOLD_PASS_USD)} each.`
+      : " Add the Gold Pass seasons you bought to count them too.";
+    const earnedNote = totals.earned
+      ? ` ${num(totals.earned)} item${totals.earned === 1 ? " is" : "s are"} earned only and ${totals.earned === 1 ? "adds" : "add"} no money value.`
+      : "";
+    const unknownNote = totals.unknown
+      ? ` ${num(totals.unknown)} owned item${totals.unknown === 1 ? " has" : "s have"} no verified price and ${totals.unknown === 1 ? "is" : "are"} not counted.`
+      : "";
+    note.textContent = `US shop prices before tax. Gems are converted at 1,200 gems for $9.99.${passNote}${earnedNote}${unknownNote}`.trim();
+
+    const priced = rows.filter(row => row.record && row.record.price && ["usd", "gems", "free"].includes(row.record.price.kind));
+    listBox.innerHTML = priced.length
+      ? priced.sort((a, b) => String(a.item.name).localeCompare(String(b.item.name))).map(row =>
+        `<li><b>${esc(row.item.name)}</b> — ${esc(C.priceText(row.record.price))}${row.record.released ? ` · ${esc(row.record.released)}` : ""} <span class="cosmetic-basis">${esc(row.record.price.basis || "")}</span></li>`).join("")
+      : `<li>No owned item has a verified price yet. Mark items owned above; a price appears only when the record states one.</li>`;
+  }
+
+  /* Reads every saved village export on this device and ticks the skins and
+     sceneries the export lists. A name with no catalog entry is skipped and
+     counted in the status line. */
+  async function importFromExports(button) {
+    const status = $("#collectionImportStatus");
+    if (!C || !C.ready()) { status.textContent = "The cosmetics file did not load, so nothing was read."; return; }
+    const stored = window.PDXStore.analysis();
+    const gameSkins = new Set();
+    const gameSceneries = new Set();
+    Object.keys(stored.byTag || {}).forEach(tag => {
+      const items = stored.byTag[tag] && stored.byTag[tag].import && stored.byTag[tag].import.cosmeticItems;
+      if (!items) return;
+      ["skins", "skins2"].forEach(key => (items[key] || []).forEach(id => { if (Number.isInteger(id)) gameSkins.add(id); }));
+      ["sceneries", "sceneries2"].forEach(key => (items[key] || []).forEach(id => { if (Number.isInteger(id)) gameSceneries.add(id); }));
+    });
+    if (!gameSkins.size && !gameSceneries.size) {
+      status.textContent = "No saved village export with cosmetics is on this device. Import an export on the Village Analysis page first.";
+      return;
+    }
+    if (button) button.disabled = true;
+    try {
+      const skinByName = new Map();
+      state.skins.forEach(item => skinByName.set(C.norm(item.name) + "|" + item.hero, item.id));
+      const sceneryByName = new Map();
+      state.sceneries.forEach(item => sceneryByName.set(C.norm(item.name), item.id));
+      const data = window.PDXStore.collection();
+      let skins = 0, sceneries = 0, missed = 0;
+      gameSkins.forEach(id => {
+        const record = C.byId(id, "skin");
+        const catalog = record ? skinByName.get(C.norm(record.name) + "|" + record.hero) : null;
+        if (!catalog) { missed += 1; return; }
+        if (!data.skins.includes(catalog)) skins += 1;
+        data.skins.push(catalog);
+      });
+      gameSceneries.forEach(id => {
+        const record = C.byId(id, "scenery");
+        const catalog = record ? sceneryByName.get(C.norm(record.name)) : null;
+        if (!catalog) { missed += 1; return; }
+        if (!data.sceneries.includes(catalog)) sceneries += 1;
+        data.sceneries.push(catalog);
+      });
+      window.PDXStore.saveCollection(data);
+      paintProgress();
+      applyFilters();
+      status.textContent = `Ticked ${skins} new skin${skins === 1 ? "" : "s"} and ${sceneries} new scener${sceneries === 1 ? "y" : "ies"} from your saved export.${missed ? ` ${missed} item${missed === 1 ? "" : "s"} had no catalog match and ${missed === 1 ? "was" : "were"} left out.` : ""}`;
+    } catch (error) {
+      status.textContent = "The saved export could not be read: " + (error.message || "unknown error");
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+
+  /* A short report of what the ticks add up to. */
   function paintReport(data, skinsOwned, sceneriesOwned) {
     const box = $("#collectionReport");
     if (!box) return;
@@ -166,7 +300,7 @@
       ["Sceneries missing", num(missingSceneries)],
       ["Heroes fully collected", heroIds.length ? `${complete} of ${heroIds.length}` : "No hero list on file"],
       ["Closest hero", closest ? `${heroLabel(closest.id)} · ${closest.have} / ${closest.all}` : heroIds.length ? "Every hero is complete" : "No hero list on file"],
-      ["Gem or coin value", "Not shown. PekkaDex has no verified price list for skins or sceneries, so it reports counts instead of a guessed value."],
+      ["Gold Passes", `${num(data.goldPasses || 0)} marked · ${C ? C.money(C.GOLD_PASS_USD) + " each" : "price not loaded"}`],
     ];
     box.innerHTML = facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
   }
@@ -229,6 +363,8 @@
       const sub = state.tab === "skins" ? heroLabel(item.hero) : "Home Village scenery";
       const eager = index < 6;
       const size = thumb ? ` width="${thumb.w}" height="${thumb.h}"` : "";
+      const game = cosmeticFor(item, state.tab);
+      const price = game ? C.priceText(game.price) : "";
       return `<article class="hub-card${have ? " is-owned" : ""}" data-id="${esc(item.id)}" data-kind="${state.tab}">
         <button class="hub-card__media" type="button" data-preview="${esc(item.id)}" aria-label="Preview ${esc(item.name)}">
           ${art ? `<img src="${esc(art)}" alt=""${size} loading="${eager ? "eager" : "lazy"}"${eager ? ' fetchpriority="high"' : ""} decoding="async" class="pdx-img">` : ""}
@@ -238,6 +374,7 @@
         <div class="hub-card__body">
           <h3 class="hub-card__title">${esc(item.name)}</h3>
           <p class="hub-card__sub">${esc(sub)}</p>
+          ${price && price !== "No price on file" ? `<p class="hub-card__price">${esc(price)}</p>` : ""}
           <button class="hub-card__toggle" type="button" data-toggle="${esc(item.id)}" aria-pressed="${have ? "true" : "false"}">${have ? "✓ Owned" : "Mark as owned"}</button>
         </div>
       </article>`;
@@ -279,6 +416,13 @@
     if (item.released) facts.push(["Released", item.released]);
     if (item.source) facts.push(["Source", item.source]);
     if (item.priceTier) facts.push(["Price tier", item.priceTier]);
+    const game = cosmeticFor(item, state.tab);
+    if (game) {
+      facts.push(["Shop price", C.priceText(game.price)]);
+      if (game.price && game.price.basis) facts.push(["Price basis", game.price.basis]);
+      if (game.released && !item.released) facts.push(["Released", game.released]);
+      if (game.id) facts.push(["Game id", game.id]);
+    }
     const verifiedNote = facts.length
       ? "Only the fields above are on file. Empty fields are not guessed."
       : "Release details are not verified for this entry. The name and art are the only facts on file.";
@@ -344,6 +488,15 @@
       applyFilters();
     });
     $("#ownedFilter").addEventListener("change", event => { state.owned = event.target.value; applyFilters(); });
+    const passInput = $("#goldPasses");
+    if (passInput) passInput.addEventListener("change", event => {
+      const count = Math.max(0, Math.min(500, parseInt(event.target.value, 10) || 0));
+      event.target.value = String(count);
+      saveGoldPasses(count);
+    });
+    const importButton = $("#importCosmetics");
+    if (importButton) importButton.addEventListener("click", () => importFromExports(importButton));
+    document.addEventListener("pdx:collection-change", () => { paintProgress(); applyFilters(); });
     $("#sort").addEventListener("change", event => { state.sort = event.target.value; applyFilters(); });
 
     $("#collectionCards").addEventListener("click", event => {
