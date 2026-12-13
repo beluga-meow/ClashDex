@@ -266,7 +266,8 @@
     let timer = 0;
     let paused = reduceMotion();
     let transitioning = false;
-    const transitionMs = 1000;
+    /* Outgoing fade 160ms, then the incoming fade 300ms. */
+    const transitionMs = 500;
     /* Short enough that a visitor sees the card move without waiting, long
        enough to read the name. */
     const displayMs = 5500;
@@ -326,8 +327,12 @@
         requestAnimationFrame(() => {
           caption.textContent = item.name;
           caption.classList.remove("is-changing");
-          incoming.classList.add("is-active");
+          /* Hide the old image first: is-leaving drops it to zero at once,
+             so the two skins never overlap in the card. */
+          outgoing.classList.add("is-leaving");
           outgoing.classList.remove("is-active");
+          incoming.classList.remove("is-leaving");
+          incoming.classList.add("is-active");
         });
         window.setTimeout(() => {
           activeImg = incoming;

@@ -177,8 +177,8 @@
       detail = `From the ${isPlayer ? "start month" : "founding month"} you entered (${dateLabel(manual)}). This is your own date, not a value from Supercell.`;
       confidence = "Self-reported";
     } else if (firstAge) {
-      headline = firstAge === "less than a month" ? "Less than a month so far" : "At least " + firstAge;
-      detail = `PekkaDex has seen ${tag} since ${dateLabel(first)}. The account must be at least that old. It may be older.`;
+      headline = firstAge === "less than a month" ? "Tracked for less than a month" : "Tracked for " + firstAge;
+      detail = `PekkaDex first saw ${tag} on ${dateLabel(first)}. This is how long this site has tracked the tag, not how old the account is. The account can be years older. Type your real start month in Add evidence to show your own date.`;
       confidence = "First seen here";
     }
     if (manualAge && firstAge) {
@@ -257,7 +257,7 @@
     const ageText = manual
       ? elapsed(manual)
       : seen
-        ? (seen === "less than a month" ? "Under a month" : "At least " + seen)
+        ? (seen === "less than a month" ? "Under a month" : seen)
         : "Not published";
     return {
       type: "age",
@@ -270,12 +270,12 @@
       art: isPlayer ? (window.PDXCardStudio.TH_ART ? window.PDXCardStudio.TH_ART[Number(data.townHallLevel)] || "" : "") : "",
       artFit: "contain",
       stats: [
-        { label: isPlayer ? "Known age" : "Known age", value: ageText },
+        { label: "Time tracked", value: ageText },
         { label: "Confidence", value: answer.confidence },
       ],
       note: isPlayer
-        ? "Supercell does not publish an account creation date. The age shown is either first-seen evidence or a self-reported date."
-        : "Supercell does not publish a clan founding date. The age shown is either first-seen evidence or a self-reported month.",
+        ? `Supercell does not publish an account creation date. "Time tracked" starts when PekkaDex first saw this tag${first ? " (" + dateLabel(first) + ")" : ""}, not when the account was made. The account can be much older.`
+        : `Supercell does not publish a clan founding date. "Time tracked" starts when PekkaDex first saw this tag${first ? " (" + dateLabel(first) + ")" : ""}, not when the clan was made.`,
       badge: answer.confidence,
     };
   }

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-13 — One skin on the card, and a tracked-age label that cannot mislead
+
+- **The home hero card no longer shows two skins at once.** The card used a
+  one-second cross-fade, so the old skin stayed visible on top of the new one.
+  The old image now leaves in 160ms and the new one fades in after it, so the
+  two never share the card.
+- **"At least 1 day" is now "Tracked for 1 day".** The account-age page counts
+  from the date PekkaDex first saw the tag. A new player record can be one day
+  old there even when the account is years old. The answer now says that in
+  plain words and points to the start-month field. The result card label is
+  "Time tracked", and its note gives the first-seen date.
+- Cache bumped to `pekkadex-v104`.
+
 ## 2026-12-13 — Village Analysis in the tab bar and catalog data that cannot go stale
 
 - **Village Analysis is now one tap away.** The bottom tab bar shows a sixth

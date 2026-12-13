@@ -1522,12 +1522,18 @@ body.home-page [hidden] { display: none !important; }
   object-fit: contain;
   opacity: 0;
   transform: translateX(18px) scale(0.985);
-  transition: opacity 1000ms ease-in-out, transform 1000ms ease-in-out;
-  will-change: opacity, transform;
+  /* The new skin waits for the old one to leave, so the card never shows
+     two skins on top of each other. */
+  transition: opacity 300ms ease-in-out 160ms, transform 300ms ease-in-out 160ms;
 }
 .hero-showcase__img.is-active {
   opacity: 1;
   transform: translateX(0) scale(1);
+}
+.hero-showcase__img.is-leaving {
+  opacity: 0;
+  transform: translateX(-14px) scale(0.985);
+  transition: opacity 160ms linear, transform 160ms linear;
 }
 .hero-showcase__caption {
   transition: opacity 1000ms ease-in-out;
