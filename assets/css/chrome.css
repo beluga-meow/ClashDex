@@ -135,6 +135,27 @@
 }
 .menu-btn:focus-visible { outline: var(--focus); outline-offset: 2px; }
 
+/* Seven header links need tighter spacing before the menu button takes over. */
+@media (max-width: 1360px) {
+  .main-nav { gap: 0; }
+  .main-nav a { gap: 4px; padding: var(--s-1); font-size: var(--fs-xs); }
+  .main-nav .nav-ico { width: 20px; height: 20px; flex-basis: 20px; }
+  .main-nav svg { width: 20px; height: 20px; }
+  .site-header .pdx-search { margin: 0 4px; }
+  .site-header .pdx-search__input { width: 140px; }
+}
+
+/* Below 1240px the install button gives its room to the brand. */
+@media (max-width: 1240px) {
+  .header-actions .nav-app#installApp { display: none; }
+}
+
+/* Below 1180px the inline search box becomes the search icon. */
+@media (max-width: 1180px) {
+  .site-header .pdx-search { display: none; }
+  .pdx-search-icon { display: inline-flex; }
+}
+
 @media (max-width: 1060px) {
   .main-nav { display: none; }
   .menu-btn { margin-left: auto; }

@@ -362,7 +362,7 @@ a.button:visited { color: #fff !important; }
     bottom: 0;
     z-index: 500;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 2px;
     padding: 6px calc(6px + env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) calc(6px + env(safe-area-inset-left, 0px));
     background: linear-gradient(#7a4a22, #5c3517);
@@ -378,7 +378,8 @@ a.button:visited { color: #fff !important; }
     padding: 3px 0;
     border-radius: 10px;
     color: #fff7d6;
-    font: 400 11px / 1.1 var(--font-display);
+    font: 400 10.5px / 1.1 var(--font-display);
+    text-align: center;
     text-shadow: 0 1px 0 var(--c-wood-800);
     text-decoration: none;
   }

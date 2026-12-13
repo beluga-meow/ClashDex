@@ -114,8 +114,8 @@
       const [heroes, equipment, skins, sceneries, thumbs] = await Promise.all([
         fetchJSON("./assets/data/heroes.json"),
         fetchJSON("./assets/data/equipment.json"),
-        fetchJSON("./assets/data/skins.json"),
-        fetchJSON("./assets/data/sceneries.json"),
+        fetchJSON("./assets/data/skins.json?v=cdbdba9c"),
+        fetchJSON("./assets/data/sceneries.json?v=1fd605dc"),
         /* Small WebP copies for the card grid. The lightbox keeps the full art. */
         fetch("./assets/data/thumbs.json?v=0718d5a6", { cache: "no-cache" })
           .then(r => r.ok ? r.json() : { items: {} })

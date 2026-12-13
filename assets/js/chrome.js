@@ -70,15 +70,17 @@
     { href: "./bases.html", icon: "bases", label: "Bases", page: "bases" },
     { href: "./armies.html", icon: "attack", label: "Attack", page: "attacks" },
     { href: "./heroes.html", icon: "heroes", label: "Heroes", page: "heroes" },
+    { href: "./analysis.html", sprite: "analysis", label: "Village Analysis", page: "analysis" },
   ];
 
-  /* The six header links, and which pages mark them current. */
+  /* The seven header links, and which pages mark them current. */
   const NAV = [
     { href: "./index.html", icon: "nav-home", label: "Home", pages: ["home"] },
-    { href: "./index.html#player-finder", icon: "nav-players", label: "Players", pages: [] },
+    { href: "./index.html#player-finder", icon: "nav-players", label: "Players", pages: ["players"] },
     { href: "./bases.html", icon: "nav-bases", label: "Bases", pages: ["bases"] },
     { href: "./armies.html", icon: "nav-attack", label: "Attack", pages: ["attacks"] },
     { href: "./heroes.html", icon: "nav-heroes", label: "Heroes", pages: ["heroes"] },
+    { href: "./analysis.html", sprite: "analysis", label: "Analysis", pages: ["analysis"] },
     { href: "./upgrades.html", sprite: "gear", label: "Tools", pages: ["tools"] },
   ];
 
@@ -171,8 +173,8 @@
     "Language": "Wika",
     "Selected": "Napili",
     "Tap to switch": "Pindutin para lumipat",
-    "Home, Players, Bases, Attack and Heroes stay in the main tabs. This menu holds the rest of the site.":
-      "Nasa pangunahing tab ang Home, Players, Bases, Attack at Heroes. Nandito ang iba pang bahagi ng site.",
+    "Home, Players, Bases, Attack, Heroes and Analysis stay in the main tabs. This menu holds the rest of the site.":
+      "Nasa pangunahing tab ang Home, Players, Bases, Attack, Heroes at Analysis. Nandito ang iba pang bahagi ng site.",
   };
 
   const HEADINGS_TL = {
@@ -334,7 +336,7 @@
         </button>
       </div>
       <div class="pdx-drawer__scroll">
-        <p class="pdx-drawer__hint" data-i18n="Home, Players, Bases, Attack and Heroes stay in the main tabs. This menu holds the rest of the site.">Home, Players, Bases, Attack and Heroes stay in the main tabs. This menu holds the rest of the site.</p>
+        <p class="pdx-drawer__hint" data-i18n="Home, Players, Bases, Attack, Heroes and Analysis stay in the main tabs. This menu holds the rest of the site.">Home, Players, Bases, Attack, Heroes and Analysis stay in the main tabs. This menu holds the rest of the site.</p>
         ${MENU_GROUPS.map(group => `
           <section class="pdx-drawer__group">
             <h3 class="pdx-drawer__group-title" data-i18n="${group.title}">${group.title}</h3>
@@ -467,11 +469,16 @@
     const nav = document.createElement("nav");
     nav.className = "cx-tabbar";
     nav.setAttribute("aria-label", "Quick navigation");
-    nav.innerHTML = TABS.map(tab => `
+    nav.innerHTML = TABS.map(tab => {
+      const mark = tab.sprite
+        ? icon(tab.sprite, 28).replace('class="pdx-ico"', 'class="pdx-ico tab-ico"')
+        : `<img class="tab-ico" src="./assets/icons/nav-${tab.icon}.png" alt="" width="28" height="28" decoding="async">`;
+      return `
       <a href="${tab.href}"${tab.page === page ? ' class="on" aria-current="page"' : ""}>
-        <img class="tab-ico" src="./assets/icons/nav-${tab.icon}.png" alt="" width="28" height="28" decoding="async">
-        <span>${tab.label}</span>
-      </a>`).join("");
+        ${mark}
+        <span data-i18n="${tab.label}">${tab.label}</span>
+      </a>`;
+    }).join("");
     document.body.appendChild(nav);
   }
 

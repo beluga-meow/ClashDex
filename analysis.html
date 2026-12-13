@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
-  <link rel="stylesheet" href="./assets/css/components.css?v=2e7124c7">
-  <link rel="stylesheet" href="./assets/css/chrome.css?v=c6eafef4">
+  <link rel="stylesheet" href="./assets/css/components.css?v=fd4ddbd0">
+  <link rel="stylesheet" href="./assets/css/chrome.css?v=c319af12">
   <link rel="stylesheet" href="./assets/css/hub.css?v=4c3b3425">
   <link rel="stylesheet" href="./assets/css/motion.css?v=bb5a80fc">
   <script src="./assets/js/media.js?v=feb69344" defer></script>
@@ -32,7 +32,7 @@
   <header class="site-header" data-chrome-header>
     <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
   </header>
-  <script src="./assets/js/chrome.js?v=a4816163"></script>
+  <script src="./assets/js/chrome.js?v=79f7ac8e"></script>
   <script src="./assets/js/i18n.js?v=a002a827"></script>
 
   <main class="hub-shell" id="main">
@@ -54,40 +54,6 @@
       </form>
       <p class="hub-status" id="analysisStatus" role="status" aria-live="polite"></p>
       <div id="analysisEmpty" hidden></div>
-    </section>
-
-    <section class="hub-panel" id="importPanel" aria-labelledby="importTitle">
-      <div class="hub-head">
-        <div>
-          <h2 id="importTitle">Import village data</h2>
-          <p class="hub-meta">Buildings, walls, traps and upgrade timers from the game itself. The text is read in this browser and is not uploaded.</p>
-        </div>
-        <span class="hub-badge hub-badge--manual">Game export</span>
-      </div>
-      <ol class="analysis-note-list">
-        <li>Open Clash of Clans, then Settings, then More Settings.</li>
-        <li>Find Data Export and tap Copy next to "Export village data in JSON format".</li>
-        <li>Paste the copied text below, or open the file if you saved it.</li>
-        <li>Check the preview, then save it to this device.</li>
-      </ol>
-      <label class="pdx-field" for="importText">
-        <span>Export text (JSON)</span>
-        <textarea class="pdx-input" id="importText" rows="5" spellcheck="false" autocomplete="off" placeholder='{"tag":"#TAG","timestamp":0,"buildings":[],"buildings2":[]}'></textarea>
-      </label>
-      <label class="pdx-field" for="importFile">
-        <span>Or open a saved export file</span>
-        <input class="pdx-input" id="importFile" type="file" accept=".json,application/json,text/plain">
-      </label>
-      <div class="hub-row">
-        <button class="pdx-btn" type="button" id="importPreviewBtn">Preview import</button>
-        <button class="pdx-btn pdx-btn--ghost" type="button" id="importSave" disabled>Save to this device</button>
-        <button class="pdx-btn pdx-btn--danger" type="button" id="importClear" disabled>Remove saved import</button>
-      </div>
-      <p class="hub-status" id="importStatus" role="status" aria-live="polite"></p>
-      <div id="importPreview"></div>
-      <h3>Saved exports on this device</h3>
-      <p class="hub-note" id="savedMeta"></p>
-      <div id="savedImports"></div>
     </section>
 
     <div id="analysisResult" hidden>
@@ -357,6 +323,40 @@
       </section>
     </div>
 
+    <section class="hub-panel" id="importPanel" aria-labelledby="importTitle">
+      <div class="hub-head">
+        <div>
+          <h2 id="importTitle">Import village data</h2>
+          <p class="hub-meta">Buildings, walls, traps and upgrade timers from the game itself. The text is read in this browser and is not uploaded.</p>
+        </div>
+        <span class="hub-badge hub-badge--manual">Game export</span>
+      </div>
+      <ol class="analysis-note-list">
+        <li>Open Clash of Clans, then Settings, then More Settings.</li>
+        <li>Find Data Export and tap Copy next to "Export village data in JSON format".</li>
+        <li>Paste the copied text below, or open the file if you saved it.</li>
+        <li>Check the preview, then save it to this device.</li>
+      </ol>
+      <label class="pdx-field" for="importText">
+        <span>Export text (JSON)</span>
+        <textarea class="pdx-input" id="importText" rows="5" spellcheck="false" autocomplete="off" placeholder='{"tag":"#TAG","timestamp":0,"buildings":[],"buildings2":[]}'></textarea>
+      </label>
+      <label class="pdx-field" for="importFile">
+        <span>Or open a saved export file</span>
+        <input class="pdx-input" id="importFile" type="file" accept=".json,application/json,text/plain">
+      </label>
+      <div class="hub-row">
+        <button class="pdx-btn" type="button" id="importPreviewBtn">Preview import</button>
+        <button class="pdx-btn pdx-btn--ghost" type="button" id="importSave" disabled>Save to this device</button>
+        <button class="pdx-btn pdx-btn--danger" type="button" id="importClear" disabled>Remove saved import</button>
+      </div>
+      <p class="hub-status" id="importStatus" role="status" aria-live="polite"></p>
+      <div id="importPreview"></div>
+      <h3>Saved exports on this device</h3>
+      <p class="hub-note" id="savedMeta"></p>
+      <div id="savedImports"></div>
+    </section>
+
     <p class="hub-disclaimer">
       Fan-made analysis. Not affiliated with, endorsed or sponsored by Supercell. Live values come from the official Clash of Clans API through PekkaDex's server.
       No upgrade time is shown unless PekkaDex holds checked upgrade data for that item. Manual rows are marked and never presented as API data.
@@ -389,9 +389,9 @@
   <script src="./assets/js/profile-nav.js?v=ff19149f"></script>
   <script src="./assets/js/coc-client.js?v=93f23d95"></script>
   <script src="./assets/js/progression-core.js?v=be4493b6"></script>
-  <script src="./assets/js/cosmetics.js?v=450b9bd1"></script>
+  <script src="./assets/js/cosmetics.js?v=02849213"></script>
   <script src="./assets/js/village-import.js?v=eeb4c65f"></script>
-  <script src="./assets/js/analysis.js?v=86821b55"></script>
+  <script src="./assets/js/analysis.js?v=adc7a383"></script>
   <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
 </body>
 </html>

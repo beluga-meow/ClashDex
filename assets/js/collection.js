@@ -86,8 +86,8 @@
     try {
       const [heroesDoc, skinsDoc, sceneryDoc, thumbsDoc] = await Promise.all([
         fetch("./assets/data/heroes.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { heroes: [] }),
-        fetch("./assets/data/skins.json", { cache: "no-cache" }).then(r => toJSON(r)),
-        fetch("./assets/data/sceneries.json", { cache: "no-cache" }).then(r => toJSON(r)),
+        fetch("./assets/data/skins.json?v=cdbdba9c", { cache: "no-cache" }).then(r => toJSON(r)),
+        fetch("./assets/data/sceneries.json?v=1fd605dc", { cache: "no-cache" }).then(r => toJSON(r)),
         fetch("./assets/data/thumbs.json?v=0718d5a6", { cache: "no-cache" }).then(r => r.ok ? r.json() : { items: {} }).catch(() => ({ items: {} })),
       ]);
       state.thumbs = (thumbsDoc && thumbsDoc.items) || {};

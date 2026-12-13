@@ -27,7 +27,7 @@
     const [heroes, equipment, pets, troops, bases, armies, guides, attackGuides] = await Promise.all([
       fetchJSON("./assets/data/heroes.json"),
       fetchJSON("./assets/data/equipment.json"),
-      fetchJSON("./assets/data/pets.json"),
+      fetchJSON("./assets/data/pets.json?v=6d3a1baa"),
       fetchJSON("./assets/data/troops.json"),
       fetchJSON("./assets/data/bases.json"),
       fetchJSON("./assets/data/armies.json"),

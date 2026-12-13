@@ -145,7 +145,7 @@
 
   function setupEvents() {
     if (!$("#eventGrid")) return;
-    fetchJSON("./assets/data/events.json").then(renderEvents).catch(error => {
+    fetchJSON("./assets/data/events.json?v=a061746b").then(renderEvents).catch(error => {
       /* The static cards in index.html stay in place; only log for a developer. */
       try { console.warn("[PekkaDex] events.json unavailable:", error.message); } catch (_) {}
     });
@@ -200,9 +200,9 @@
     if (!$("[data-pick]")) return;
     try {
       const [skins, sceneries, pets] = await Promise.all([
-        fetchJSON("./assets/data/skins.json"),
-        fetchJSON("./assets/data/sceneries.json"),
-        fetchJSON("./assets/data/pets.json")
+        fetchJSON("./assets/data/skins.json?v=cdbdba9c"),
+        fetchJSON("./assets/data/sceneries.json?v=1fd605dc"),
+        fetchJSON("./assets/data/pets.json?v=6d3a1baa")
       ]);
       const pool = []
         .concat((skins.skins || []).filter(item => item.art).map(item => ({ name: item.name, art: item.art, hero: item.hero, kind: "skin", kindLabel: "skin" })))
@@ -244,7 +244,7 @@
     if (!img || !caption || !showcase) return;
     let items = [];
     try {
-      const skins = await fetchJSON("./assets/data/skins.json");
+      const skins = await fetchJSON("./assets/data/skins.json?v=cdbdba9c");
       /* One entry per skin id. A repeated id in the data would otherwise show
          the same skin twice in one cycle. */
       const seen = new Set();

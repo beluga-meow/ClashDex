@@ -24,7 +24,7 @@ const hashOf = relPath => {
    or old thumbnails could outlive a deploy. Give the two generated files the
    same ?v=hash as CSS and JS. The scripts that fetch them and the precache
    list get the identical URL. */
-const DATA_PATTERN = /(["'])(\.\/(?:assets\/data\/(?:progression|thumbs)\.json))(?:\?v=[^"']*)?(["'])/g;
+const DATA_PATTERN = /(["'])(\.\/(?:assets\/data\/(?:progression|thumbs|skins|sceneries|pets|events|cosmetics)\.json))(?:\?v=[^"']*)?(["'])/g;
 
 function stampData(text, label) {
   return text.replace(DATA_PATTERN, (match, open, path, close) => {

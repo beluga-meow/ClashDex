@@ -306,7 +306,7 @@
       skeleton("pets");
       try {
         const [pets, heroes] = await Promise.all([
-          fetchJSON("./assets/data/pets.json"),
+          fetchJSON("./assets/data/pets.json?v=6d3a1baa"),
           fetchJSON("./assets/data/heroes.json"),
         ]);
         cache.set("pets:index", { pets, heroes });

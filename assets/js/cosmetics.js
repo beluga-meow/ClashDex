@@ -20,7 +20,7 @@
 
   async function load() {
     if (state.loading) return state.loading;
-    state.loading = fetch("./assets/data/cosmetics.json", { cache: "no-cache" })
+    state.loading = fetch("./assets/data/cosmetics.json?v=0f878c8d", { cache: "no-cache" })
       .then(response => {
         if (!response.ok) throw new Error("cosmetics data answered " + response.status);
         return response.json();

@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-13 — Village Analysis in the tab bar and catalog data that cannot go stale
+
+- **Village Analysis is now one tap away.** The bottom tab bar shows a sixth
+  tab, "Village Analysis", next to Home, Players, Bases, Attack and Heroes. The
+  desktop header nav keeps Players and adds Analysis as an extra seventh link,
+  with tighter spacing so the bar fits, and the menu hint names it. The tab
+  uses a new bar-chart icon so it is not confused with the Bases tab. Below
+  1180px the header search box becomes the search icon, and below 1240px the
+  install button hides, so the brand keeps its full width next to seven links.
+- **The analysis comes before the import form.** A loaded village now shows its
+  summary, the four section tabs and the category cards first. The game-export
+  panel sits below them, so it no longer pushes the result off the first screen.
+- **Catalog data follows the deploy.** `stamp-versions.mjs` now adds a content
+  hash to the skin, scenery, pet, event and cosmetics JSON URLs, like it
+  already did for progression and thumbs. A page that loads after a deploy
+  therefore asks for the new file, even if an older service worker still holds
+  the old one. The removed name "Clashoween" can no longer come back from an
+  old cache.
+- Cache bumped to `pekkadex-v103`.
+
 ## 2026-12-13 — Real skin names, honest shared ids and a styled date field
 
 - **Every catalog skin now carries its real name.** `tools/fix-skin-names.mjs`

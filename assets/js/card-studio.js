@@ -614,8 +614,8 @@
     try {
       const [heroesDoc, skinsDoc, sceneryDoc] = await Promise.all([
         fetch("./assets/data/heroes.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { heroes: [] }),
-        fetch("./assets/data/skins.json", { cache: "no-cache" }).then(r => r.json()),
-        fetch("./assets/data/sceneries.json", { cache: "no-cache" }).then(r => r.json()),
+        fetch("./assets/data/skins.json?v=cdbdba9c", { cache: "no-cache" }).then(r => r.json()),
+        fetch("./assets/data/sceneries.json?v=1fd605dc", { cache: "no-cache" }).then(r => r.json()),
       ]);
       (heroesDoc.heroes || []).forEach(h => { if (h && h.id) state.heroes[h.id] = h.name || h.id; });
       state.skins = (skinsDoc.skins || []).filter(s => s && s.id);

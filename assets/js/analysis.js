@@ -608,8 +608,8 @@
     if (button) button.disabled = true;
     try {
       const [skinsRes, sceneryRes] = await Promise.all([
-        fetch("./assets/data/skins.json", { cache: "no-cache" }),
-        fetch("./assets/data/sceneries.json", { cache: "no-cache" }),
+        fetch("./assets/data/skins.json?v=cdbdba9c", { cache: "no-cache" }),
+        fetch("./assets/data/sceneries.json?v=1fd605dc", { cache: "no-cache" }),
       ]);
       const skinsDoc = skinsRes.ok ? await skinsRes.json() : { skins: [] };
       const sceneryDoc = sceneryRes.ok ? await sceneryRes.json() : { sceneries: [] };
