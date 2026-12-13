@@ -357,6 +357,55 @@
     };
   }
 
+  /* Troops, spells, pets, siege machines and hero levels from the same export.
+     The API sends these levels, so this report only feeds the page when no API
+     answer is on screen. A row counts only when the map holds a max level for
+     this hall; the rest is listed with its level and counted nowhere. */
+  function upgrades(rows, map, hall, base) {
+    const items = (map && map.items) || {};
+    const want = base === "builder" ? "builder" : "home";
+    const groups = new Map();
+    (Array.isArray(rows) ? rows : []).forEach(row => {
+      if (row.counted) return;
+      if (!row.section) return;
+      const known = items[String(row.id)];
+      if (!known) return;
+      const rowBase = known.base === "builder" ? "builder" : "home";
+      if (rowBase !== want) return;
+      if (row.base && row.base !== want) return;
+      const section = SECTION_BY_KEY.get(row.section);
+      const label = section ? section.label : row.section;
+      const limit = Number(known.maxByTh && known.maxByTh[hall]);
+      let group = groups.get(label);
+      if (!group) {
+        group = { label, rows: [], current: 0, max: 0, counted: 0, noMax: 0 };
+        groups.set(label, group);
+      }
+      const level = limit ? Math.min(row.level, limit) : row.level;
+      group.rows.push({ id: row.id, name: known.name || null, level, max: limit || null, copies: row.count });
+      if (!limit) { group.noMax += row.count; return; }
+      group.current += level * row.count;
+      group.max += limit * row.count;
+      group.counted += row.count;
+    });
+    const list = Array.from(groups.values())
+      .map(group => Object.assign(group, {
+        pct: group.max ? Math.round(group.current / group.max * 100) : 0,
+        rows: group.rows.sort((a, b) => String(a.name || a.id).localeCompare(String(b.name || b.id))),
+      }))
+      .sort((a, b) => a.label.localeCompare(b.label));
+    const current = list.reduce((sum, group) => sum + group.current, 0);
+    const max = list.reduce((sum, group) => sum + group.max, 0);
+    return {
+      groups: list,
+      current,
+      max,
+      pct: max ? Math.round(current / max * 100) : 0,
+      noMax: list.reduce((sum, group) => sum + group.noMax, 0),
+      hall: isInt(hall, 1, 100) ? hall : null,
+    };
+  }
+
   /* Saved shape. `importedAt` is when this browser accepted the export. */
   function toSaved(doc, now) {
     return {
@@ -423,7 +472,7 @@
 
   return {
     parseExport, readExport, summarise, toSaved, readSaved,
-    structures, progress, hallLevel, unmapped, notCounted,
+    structures, progress, upgrades, hallLevel, unmapped, notCounted,
     SECTIONS, COSMETIC_SECTIONS, STRUCTURE_CATEGORIES, MAX_ROWS, MAX_TEXT, VERSION,
   };
 });

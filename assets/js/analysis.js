@@ -358,6 +358,69 @@
     reader.readAsText(file);
   }
 
+  /* ---------------------------------------------- one file, whole account
+     The first panel takes the JSON file alone. It is saved here, the page is
+     painted from it, and the API is asked afterwards only for the parts the
+     file does not hold (name, clan, war record). If the API does not answer,
+     the file's own figures stay on screen. */
+  function villageStatus(text, kind) {
+    const node = $("#villageStatus");
+    if (!node) return;
+    node.textContent = text || "";
+    node.className = "hub-status" + (kind ? " is-" + kind : "");
+  }
+
+  function renderExportOnly() {
+    if (!state.tag || !importRecord(state.tag)) return;
+    state.player = null;
+    state.clan = null;
+    renderAll();
+    $("#analysisResult").hidden = false;
+    $("#analysisEmpty").hidden = true;
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set("tag", state.tag);
+      history.replaceState(null, "", url);
+    } catch (_) {}
+  }
+
+  function openExportText(text, source) {
+    if (!IMPORTER) return false;
+    const result = IMPORTER.parseExport(text);
+    if (!result.ok) {
+      villageStatus((source ? source + ": " : "") + result.error, "error");
+      return false;
+    }
+    const record = IMPORTER.toSaved(result.doc);
+    writeImportRecord(record);
+    state.importDoc = null;
+    state.importTag = record.tag;
+    state.tag = record.tag;
+    state.manual = manualFor(record.tag);
+    const age = ageFor(record.tag);
+    if (!age || !age.first) patchAge(record.tag, { first: new Date().toISOString() });
+    renderImport();
+    renderExportOnly();
+    villageStatus(`Read ${record.tag} from your file. The Town Hall, the levels, the skins and the sceneries come from it.`, "ok");
+    importStatus(`Saved the ${record.tag} export on this device.`, "ok");
+    lookup(record.tag);
+    return true;
+  }
+
+  function readVillageFile(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (file.size > IMPORTER.MAX_TEXT) {
+      villageStatus("That file is too large to be a village export.", "error");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => openExportText(String(reader.result || ""), file.name);
+    reader.onerror = () => villageStatus("This browser could not read that file. Paste the text in the import panel below.", "error");
+    reader.readAsText(file);
+    try { event.target.value = ""; } catch (_) {}
+  }
+
   /* --------------------------------------------------------------- items */
   function apiItem(raw, kind, category) {
     const level = Number(raw.level);
@@ -493,6 +556,51 @@
     const p = state.player || {};
     const hall = IMPORTER.hallLevel(record.rows, base, base === "builder" ? p.builderHallLevel : p.townHallLevel);
     return { record, hall, prog: IMPORTER.progress(record.rows, state.exportMap, hall, base) };
+  }
+
+  /* The hall and the troop, spell, pet and gear levels the export itself
+     reports. These fill the page when no API answer is on screen, so one JSON
+     file shows the whole account. */
+  function exportHallFor(base) {
+    if (!IMPORTER || !state.tag) return null;
+    const record = importRecord(state.tag);
+    if (!record) return null;
+    const p = state.player || {};
+    return IMPORTER.hallLevel(record.rows, base, base === "builder" ? p.builderHallLevel : p.townHallLevel);
+  }
+
+  const EXPORT_WEIGHTS = {
+    Troops: "Troops", Spells: "spells", Pets: "pets", "Siege machines": "siege",
+    Heroes: "Heroes", "Hero equipment": "equipment",
+  };
+
+  function exportLabCats(base) {
+    if (!IMPORTER || !state.exportMap || !state.tag) return [];
+    /* With a live API answer these levels are already counted there, so they
+       are not shown twice. */
+    if (state.player) return [];
+    const record = importRecord(state.tag);
+    if (!record) return [];
+    const lab = IMPORTER.upgrades(record.rows, state.exportMap, exportHallFor(base), base);
+    return lab.groups.map(group => ({
+      key: "export-" + base + "-" + slug(group.label),
+      title: group.label,
+      kind: group.label,
+      weight: EXPORT_WEIGHTS[group.label] || group.label,
+      manual: true,
+      imported: true,
+      items: group.rows.map(row => ({
+        id: "exp-" + base + "-" + row.id,
+        name: row.name || "Item " + row.id,
+        kind: group.label,
+        category: group.label,
+        level: row.level,
+        max: row.max,
+        qty: row.copies,
+        art: "",
+        source: "import",
+      })),
+    })).filter(cat => cat.items.length);
   }
 
   const copyText = count => esc(count) + (Number(count) === 1 ? " copy" : " copies");
@@ -653,27 +761,36 @@
 
   /* -------------------------------------------------------------- render */
   function renderSummary() {
-    const p = state.player;
+    const p = state.player || {};
+    const live = !!state.player;
     const cats = apiCategories();
     const homeManual = manualCategories("home");
     const imported = importedCategories("home");
+    const fromExport = exportLabCats("home");
     const api = totals(cats);
-    const combined = totals(cats.concat(homeManual, imported));
-    const shown = (homeManual.length || imported.length) ? combined : api;
-    const parts = ["API"];
+    const combined = totals(cats.concat(homeManual, imported, fromExport));
+    const shown = (homeManual.length || imported.length || fromExport.length) ? combined : api;
+    const parts = [];
+    if (live) parts.push("API");
     if (homeManual.length) parts.push("your rows");
-    if (imported.length) parts.push("game export");
+    if (imported.length || fromExport.length) parts.push("game export");
     const tier = tierFor(shown.pct);
     const league = p.leagueTier && p.leagueTier.iconUrls && p.leagueTier.iconUrls.medium;
+    const record = state.tag ? importRecord(state.tag) : null;
+    const hall = record ? exportHallFor("home") : null;
+    const title = live ? (p.name || "Chief") : "Export " + (state.tag || "");
+    const meta = live
+      ? `${esc(p.tag || "")} · Town Hall ${esc(num(p.townHallLevel))} · Level ${esc(num(p.expLevel))}${p.clan && p.clan.name ? " · " + esc(p.clan.name) : ""}`
+      : `Town Hall ${esc(hall == null ? "not stated" : hall)} from your JSON file · exported ${esc(dateText(record && record.exportedAt))}`;
 
     $("#villageHead").innerHTML = `
-      <div class="analysis-avatar" aria-hidden="true">${league ? `<img src="${esc(league)}" alt="" width="76" height="76" loading="eager" decoding="async">` : esc(initial(p.name))}</div>
+      <div class="analysis-avatar" aria-hidden="true">${league ? `<img src="${esc(league)}" alt="" width="76" height="76" loading="eager" decoding="async">` : esc(initial(title))}</div>
       <div class="analysis-summary__main">
-        <h2>${esc(p.name || "Chief")}</h2>
-        <p class="hub-meta">${esc(p.tag || "")} · Town Hall ${esc(num(p.townHallLevel))} · Level ${esc(num(p.expLevel))}${p.clan && p.clan.name ? " · " + esc(p.clan.name) : ""}</p>
+        <h2>${esc(title)}</h2>
+        <p class="hub-meta">${meta}</p>
         <div class="hub-row" style="margin-top:6px">
-          ${badge("api", "Official API")}
-          <span class="hub-badge">Updated ${esc(when())}</span>
+          ${live ? badge("api", "Official API") : badge("manual", "Your JSON file")}
+          <span class="hub-badge">${live ? "Updated " + esc(when()) : "Read in this browser"}</span>
           <span class="hub-badge">${esc(tier.label)}</span>
         </div>
       </div>
@@ -720,11 +837,17 @@
     const items = ignoreFilters ? cat.items : filteredItems(cat.items);
     if (!items.length && !ignoreFilters && (state.search || state.filter !== "all")) return "";
     const open = state.expanded.has(cat.key);
+    /* A category with no max level on file is listed, not scored, so it never
+       shows a false 0%. */
+    const listed = cat.items.reduce((sum, item) => sum + (item.level == null ? 0 : Number(item.level)), 0);
+    const meta = s.max
+      ? `${num(s.levels)} / ${num(s.max)} levels · ${num(s.remaining)} left · ${cat.items.length} item${cat.items.length === 1 ? "" : "s"}`
+      : `${num(listed)} level${listed === 1 ? "" : "s"} listed · no max level on file · ${cat.items.length} item${cat.items.length === 1 ? "" : "s"}`;
     return `<article class="cat-card" data-cat="${esc(cat.key)}">
       <button class="cat-head" type="button" data-toggle-cat="${esc(cat.key)}" aria-expanded="${open}" aria-controls="body-${esc(cat.key)}">
         <span class="cat-title">${esc(cat.title)}</span>
-        <span class="cat-pct">${s.pct}%</span>
-        <span class="cat-meta">${num(s.levels)} / ${num(s.max)} levels · ${num(s.remaining)} left · ${cat.items.length} item${cat.items.length === 1 ? "" : "s"}</span>
+        <span class="cat-pct">${s.max ? s.pct + "%" : "—"}</span>
+        <span class="cat-meta">${meta}</span>
         <span class="hub-bar" role="progressbar" aria-valuenow="${s.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(cat.title)} completion"><i style="width:${s.pct}%"></i></span>
       </button>
       <div class="cat-body" id="body-${esc(cat.key)}"${open ? "" : " hidden"}>
@@ -734,11 +857,27 @@
   }
 
   function renderHome() {
-    const cats = apiCategories();
+    const live = !!state.player;
+    /* The panel says where its numbers come from, so it cannot read as API
+       data when the file supplied them. */
+    const metaNode = $("#homeProgMeta");
+    if (metaNode) metaNode.textContent = live
+      ? "Each card counts the levels the API reports against the max for this Town Hall."
+      : "Each card counts the levels in your JSON file against the max for the Town Hall it reports.";
+    const badgeNode = $("#homeProgBadge");
+    if (badgeNode) {
+      badgeNode.textContent = live ? "Official API" : "Game export";
+      badgeNode.className = "hub-badge " + (live ? "hub-badge--api" : "hub-badge--manual");
+    }
+    const apiCats = apiCategories();
+    /* With no API answer an empty API card would only take space, so the cards
+       come from the file alone. */
+    const cats = (state.player ? apiCats : apiCats.filter(cat => cat.items.length)).concat(exportLabCats("home"));
     const html = cats.map(catCard).join("");
     $("#homeCats").innerHTML = html || `<div class="hub-empty"><b>No items to show</b><p>Clear the search or choose another filter.</p></div>`;
     const shown = cats.reduce((sum, cat) => sum + filteredItems(cat.items).length, 0);
-    $("#itemCount").textContent = `${shown} item${shown === 1 ? "" : "s"} shown across ${cats.length} categories.`;
+    $("#itemCount").textContent = `${shown} item${shown === 1 ? "" : "s"} shown across ${cats.length} categories.` +
+      (state.player ? "" : " These levels come from your JSON file, not from the live API.");
 
     const manualCats = manualCategories("home");
     $("#homeManualCats").innerHTML = manualCats.length
@@ -765,8 +904,8 @@
   }
 
   function renderBuilder() {
-    const p = state.player;
-    const api = bbApiCategories();
+    const p = state.player || {};
+    const api = bbApiCategories().concat(exportLabCats("builder"));
     const cats = manualCategories("bb");
     const imported = importedCategories("builder");
     const imp = imported.length ? importSummary("builder") : null;
@@ -774,11 +913,15 @@
        own Builder Base rows, and the Builder Base buildings from the export.
        Home Village rows never enter this total. */
     const total = totals(api.concat(cats, imported));
-    const parts = ["API"];
+    const parts = [];
+    if (state.player) parts.push("API");
+    else parts.push("game export");
     if (cats.length) parts.push("your rows");
-    if (imported.length) parts.push("game export");
+    if (imported.length && state.player) parts.push("game export");
+    /* Without an API answer the export still states the Builder Hall. */
+    const builderHall = p.builderHallLevel == null ? exportHallFor("builder") : p.builderHallLevel;
     $("#bbKpis").innerHTML = [
-      kpi("BH " + (p.builderHallLevel == null ? "—" : num(p.builderHallLevel)), "Builder Hall", true),
+      kpi("BH " + (builderHall == null ? "—" : num(builderHall)), "Builder Hall", true),
       kpi(num(p.builderBaseTrophies), "Builder trophies"),
       kpi(num(p.bestBuilderBaseTrophies), "Best builder trophies"),
       kpi(p.versusBattleWins == null ? "—" : num(p.versusBattleWins), "Versus wins"),
@@ -820,10 +963,11 @@
     const apiCats = apiCategories();
     const manualCats = manualCategories("home");
     const importCats = importedCategories("home");
+    const exportCats = exportLabCats("home");
     const api = totals(apiCats);
     const manual = totals(manualCats);
-    const imported = totals(importCats);
-    const all = totals(apiCats.concat(manualCats, importCats));
+    const imported = totals(importCats.concat(exportCats));
+    const all = totals(apiCats.concat(manualCats, importCats, exportCats));
     const tier = tierFor(all.pct);
 
     $("#overallKpis").innerHTML = [
@@ -831,15 +975,15 @@
       kpi(tier.label, "Progress tier"),
       kpi(num(all.levels) + " / " + num(all.max), "Levels"),
       kpi(num(all.remaining), "Levels left"),
-      kpi(api.pct + "%", "API items only"),
+      kpi(state.player ? api.pct + "%" : "—", "API items only"),
       kpi(manual.max ? manual.pct + "%" : "—", "Your manual rows"),
       kpi(imported.max ? imported.pct + "%" : "—", "Game export rows"),
       kpi(num(apiCats.reduce((n, c) => n + c.items.length, 0)), "API items counted"),
       kpi(num(manualCats.reduce((n, c) => n + c.items.length, 0)), "Manual rows"),
-      kpi(num(importCats.reduce((n, c) => n + c.items.length, 0)), "Imported items"),
+      kpi(num(importCats.concat(exportCats).reduce((n, c) => n + c.items.length, 0)), "Imported items"),
     ].join("");
 
-    const bars = apiCats.concat(manualCats, importCats).map(cat => {
+    const bars = (state.player ? apiCats : apiCats.filter(cat => cat.items.length)).concat(manualCats, importCats, exportCats).map(cat => {
       const s = stats(cat);
       return `<div class="hub-progress-row">
         <div class="hub-progress-row__top"><b>${esc(cat.title)}${cat.imported ? " (game export)" : cat.manual ? " (your rows)" : ""}</b><span>${s.pct}% · ${num(s.levels)}/${num(s.max)} · ${num(s.remaining)} left</span></div>
@@ -912,6 +1056,14 @@
   function renderWar() {
     const p = state.player;
     const c = state.clan;
+    if (!p) {
+      /* The export holds no war record, so nothing is guessed here. */
+      $("#warPlayer").innerHTML = kpi("—", "No war data in your file");
+      $("#warClan").innerHTML = `<div class="hub-empty"><b>The export has no war record</b><p>Your JSON file holds levels, timers and cosmetics. War stars, attack wins and the clan war log come from the official API only. Open a player tag to read them.</p></div>`;
+      $("#warChart").innerHTML = "";
+      $("#warLeague").innerHTML = "";
+      return;
+    }
     $("#warPlayer").innerHTML = [
       kpi(num(p.warStars), "War stars", true),
       kpi(num(p.attackWins), "Attack wins"),
@@ -1025,43 +1177,75 @@
     } else {
       kpis.innerHTML = [
         kpi(C.money(totals.usdTotal + passValue), "Shop value on record", true),
-        kpi(num(groups.skins.length), "Hero skins in the export"),
-        kpi(num(groups.sceneries.length), "Sceneries in the export"),
+        kpi(num(groups.skins.length), "Hero skins in the file"),
+        kpi(num(groups.sceneries.length), "Sceneries in the file"),
         kpi(num(totals.earned + totals.unknown), "Items with no cash price"),
       ].join("");
       const passNote = passes
         ? ` ${num(passes)} Gold Pass${passes === 1 ? "" : "es"} at ${C.money(C.GOLD_PASS_USD)} each.`
         : " The export has no Gold Pass history, so add that count by hand.";
-      note.textContent = `US shop prices before tax, from the cosmetics file, plus gold passes. Gems are changed at 1,200 for $9.99.${passNote} This is not a sale price: PekkaDex has no verified price list for whole accounts and does not guess one.`;
+      note.textContent = `US shop prices before tax, from the cosmetics file, plus Gold Passes. Gems are changed at 1,200 for $9.99.${passNote} This is not a sale price: PekkaDex has no verified price list for whole accounts and does not guess one.`;
     }
 
     const rows = all.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
     list.innerHTML = rows.length
       ? rows.map(item => `<li><b>${esc(item.name)}</b> — ${esc([item.hero ? heroName(item.hero) : item.kind === "scenery" ? "Scenery" : "Skin", C ? C.priceText(item.price) : ""].filter(Boolean).join(" · "))}${item.price && item.price.basis ? ` <span class="cosmetic-basis">${esc(item.price.basis)}</span>` : ""}</li>`).join("")
-      : `<li>No saved export has skin or scenery ids yet. Import a village JSON below, then open this tab again.</li>`;
+      : `<li>No saved file has skin or scenery ids yet. Open your village JSON, then come back to this tab.</li>`;
+
+    /* Everything the file says about upgrades, in one place, so one import
+       shows the whole account. */
+    const upKpis = $("#accountUpgradeKpis");
+    const upNote = $("#accountUpgradeNote");
+    if (upKpis) {
+      if (!record || !IMPORTER || !state.exportMap) {
+        upKpis.innerHTML = kpi("—", "Open your JSON file");
+        if (upNote) upNote.textContent = "Open your village JSON file first. PekkaDex then reads the Town Hall and the levels in it.";
+      } else {
+        const hall = IMPORTER.hallLevel(record.rows, "home", null);
+        const hallBb = IMPORTER.hallLevel(record.rows, "builder", null);
+        const home = IMPORTER.progress(record.rows, state.exportMap, hall, "home");
+        const bb = IMPORTER.progress(record.rows, state.exportMap, hallBb, "builder");
+        const lab = IMPORTER.upgrades(record.rows, state.exportMap, hall, "home");
+        const timers = record.rows.filter(row => row.timer !== null).length;
+        upKpis.innerHTML = [
+          kpi(hall == null ? "—" : "TH " + num(hall), "Town Hall in your file", true),
+          kpi(home.max ? home.pct + "%" : "—", "Buildings, walls and traps"),
+          kpi(hallBb == null ? "—" : "BH " + num(hallBb), "Builder Hall in your file"),
+          kpi(bb.max ? bb.pct + "%" : "—", "Builder Base structures"),
+          kpi(lab.max ? lab.pct + "%" : "—", "Troops, spells, pets and siege"),
+          kpi(num(timers), "Upgrades running in your file"),
+          kpi(num(home.current) + " / " + num(home.max), "Home levels counted"),
+          kpi(num(home.unknown), "Rows with no map entry"),
+        ].join("");
+        if (upNote) {
+          upNote.textContent = `Read from the file dated ${dateText(record.exportedAt)}. The percentage counts current levels ÷ the maximum for that hall, then × 100, so walls and every copy count. ` +
+            `${home.noMax ? num(home.noMax) + " home rows have no max level on file and are not counted. " : ""}` +
+            `${lab.noMax ? num(lab.noMax) + " troop, pet or gear rows have no max level on file; their level is listed, not counted. " : ""}` +
+            `Heroes and hero equipment have no max level in the map, so their levels are listed and not counted. Open a player tag for the live API levels.`;
+        }
+      }
+    }
 
     const ageKpis = $("#accountAgeKpis");
     const ageNote = $("#accountAgeNote");
-    const monthInput = $("#accountMonth");
-    const age = ageFor(state.tag);
+    const tag = state.tag || (record && record.tag) || "";
+    const age = ageFor(tag);
     const first = (age && age.first) || "";
     const manual = (age && age.manual) || "";
-    if (monthInput) monthInput.value = manual;
+    const exported = record && record.exportedAt;
     if (ageKpis) {
-      const shown = manual ? ageText(manual) : first ? "Tracked for " + ageText(first) : "No date yet";
       ageKpis.innerHTML = [
-        kpi(shown || "—", manual ? "From your start month" : "Time tracked", true),
-        kpi(first ? ageDate(first) : "Not recorded", "First seen by PekkaDex"),
-        kpi(manual ? ageDate(manual) : "Not entered", "Your start month"),
-        kpi(manual ? "Self-reported" : first ? "First seen here" : "No evidence", "Confidence"),
+        kpi(exported ? dateText(exported) : "No file yet", "Your file is dated", true),
+        kpi(first ? ageDate(first) : "Not recorded", "First opened on PekkaDex"),
+        kpi("Not in the file", "Account age"),
+        kpi(manual ? ageText(manual) : "No join date", manual ? "Your saved start month" : "Confidence"),
       ].join("");
     }
     if (ageNote) {
-      ageNote.textContent = manual
-        ? `Your account shows the age from the start month you entered (${ageDate(manual)}). Supercell does not publish a creation date, so this figure is your own.`
-        : first
-          ? `PekkaDex first saw ${state.tag || "this tag"} on ${ageDate(first)}. That is how long this site has tracked the tag, not the account age, which can be years longer. Enter your real start month to show it.`
-          : "Supercell does not publish an account creation date. Enter your real start month, or load the village so PekkaDex can record the first date it saw the tag.";
+      ageNote.textContent = "The export has no account creation date. It holds your tag, a timestamp, every level and timer, and your skins and sceneries. Supercell does not put a join date in the file, and PekkaDex will not guess one. " +
+        (exported ? `The file proves the account existed on ${dateText(exported)}. ` : "") +
+        (first ? `PekkaDex first opened this tag on ${ageDate(first)}; that is not the account age either. ` : "") +
+        (manual ? `The start month you saved on the Account Age page (${ageDate(manual)}) is shown, and it is your own figure.` : "If you want the exact age, add your real start month on the Account Age page; it is the only date anyone can know for sure.");
     }
   }
 
@@ -1076,7 +1260,7 @@
 
   /* -------------------------------------------------------------- detail */
   function findItem(id) {
-    const cats = apiCategories().concat(bbApiCategories(), manualCategories("home"), manualCategories("bb"), importedCategories("home"), importedCategories("builder"));
+    const cats = apiCategories().concat(bbApiCategories(), manualCategories("home"), manualCategories("bb"), importedCategories("home"), importedCategories("builder"), exportLabCats("home"), exportLabCats("builder"));
     for (const cat of cats) {
       const item = cat.items.find(x => x.id === id);
       if (item) return { item, cat };
@@ -1213,10 +1397,17 @@
       else { state.clan = null; renderWar(); }
     } catch (error) {
       state.player = null;
-      $("#analysisResult").hidden = true;
-      $("#analysisEmpty").innerHTML = `<div class="hub-empty"><b>Could not load that village</b><p>${esc(error.message)}</p></div>`;
-      $("#analysisEmpty").hidden = false;
-      status(error.message, "error");
+      /* A saved file is enough to show the account, so an API failure never
+         empties the page. */
+      if (importRecord(tag)) {
+        renderExportOnly();
+        status("The API did not answer (" + error.message + "). Every figure below comes from your JSON file.", "ok");
+      } else {
+        $("#analysisResult").hidden = true;
+        $("#analysisEmpty").innerHTML = `<div class="hub-empty"><b>Could not load that village</b><p>${esc(error.message)}</p></div>`;
+        $("#analysisEmpty").hidden = false;
+        status(error.message, "error");
+      }
     } finally {
       state.busy = false;
       $("#analysisGo").disabled = false;
@@ -1291,6 +1482,19 @@
     $("#analysisForm").addEventListener("submit", event => {
       event.preventDefault();
       lookup($("#analysisTag").value);
+    });
+
+    const villageFile = $("#villageFile");
+    if (villageFile) villageFile.addEventListener("change", readVillageFile);
+    const villageForm = $("#villageForm");
+    if (villageForm) villageForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!villageFile || !villageFile.files || !villageFile.files[0]) {
+        villageStatus("Choose your village JSON file first.", "error");
+        if (villageFile) villageFile.focus();
+        return;
+      }
+      readVillageFile({ target: villageFile });
     });
 
     $$("[data-atab]").forEach(btn => {
@@ -1398,10 +1602,10 @@
 
     const importBtn = $("#accountImportBtn");
     if (importBtn) importBtn.addEventListener("click", () => {
-      const panel = $("#importPanel");
+      const panel = $("#villageForm");
       if (!panel) return;
       panel.scrollIntoView({ block: "start", behavior: "smooth" });
-      const box = $("#importText");
+      const box = $("#villageFile");
       if (box) box.focus({ preventScroll: true });
     });
 
@@ -1454,7 +1658,7 @@
         $("#analysisTag").value = normTag(tag);
         lookup(tag);
       } else {
-        $("#analysisEmpty").innerHTML = `<div class="hub-empty"><b>Load a village to start</b><p>Enter a player tag above. PekkaDex reads the live API and keeps your manual rows per tag.</p></div>`;
+        $("#analysisEmpty").innerHTML = `<div class="hub-empty"><b>Open your village file to start</b><p>Choose the JSON file from Data Export above. PekkaDex reads it here and keeps it on this device. A player tag is optional and only adds the live API parts, such as the name and the war record.</p></div>`;
         $("#analysisEmpty").hidden = false;
       }
     });

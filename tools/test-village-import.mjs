@@ -250,6 +250,26 @@ test("a saved record keeps the village of each row", () => {
   assert.equal(read.rows.find(row => row.id === 1000019).base, "home");
 });
 
+test("upgrades reads troop, spell and hero levels from the export", () => {
+  const labMap = { items: {
+    "4000000": { name: "Barbarian", base: "home", category: "troop", maxByTh: { 10: 7 } },
+    "26000000": { name: "Lightning Spell", base: "home", category: "spell", maxByTh: { 10: 7 } },
+    "28000000": { name: "Barbarian King", base: "home", category: "hero", maxByTh: {} },
+  } };
+  const labRows = [
+    { id: 4000000, level: 5, count: 1, timer: null, section: "units", counted: false, base: "home" },
+    { id: 26000000, level: 9, count: 1, timer: null, section: "spells", counted: false, base: "home" },
+    { id: 28000000, level: 50, count: 1, timer: null, section: "heroes", counted: false, base: "home" },
+  ];
+  const lab = I.upgrades(labRows, labMap, 10, "home");
+  /* A level above the map max counts as maxed, so 100% is the ceiling. */
+  assert.equal(lab.current, 12);
+  assert.equal(lab.max, 14);
+  assert.equal(lab.pct, 86);
+  assert.equal(lab.noMax, 1);
+  assert.deepEqual(lab.groups.map(group => group.label), ["Heroes", "Spells", "Troops"]);
+});
+
 test("a hall with no max levels counts nothing and says so", () => {
   const result = I.progress(rows, map, 99, "home");
   assert.equal(result.max, 0);

@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-13 — One village JSON file shows the whole account
+
+- **The village JSON file is now the first input.** The top of Village Analysis
+  asks for the file, not a player tag. One file paints the Town Hall, the
+  structures, the Builder Base, the troops, spells, pets and siege machines,
+  the running timers, every skin, every scenery and the account value. A
+  player tag is optional and sits in a fold-out, because the file has no player
+  name, clan or war record.
+- **The page stays when the API does not answer.** A saved file is enough to
+  render the account, so a failed tag lookup now shows the file's figures with
+  a plain note instead of an empty page.
+- **Troop, spell, pet and siege levels are counted from the file.** A new
+  `upgrades` function in `village-import.js` joins those rows to the export map
+  and counts them against the Town Hall maximum. Rows with no max level on
+  file, such as heroes and hero equipment, are listed by level and not counted.
+- **Account age no longer asks for a start month.** The export carries the tag,
+  a timestamp, levels and cosmetics, and no account creation date; Supercell
+  does not put one in the file. The tab now says that, shows the date the file
+  proves, and links to the Account Age page for anyone who knows the month.
+- **New "Upgrades from your file" panel** in the Account tab: Town Hall,
+  Builder Hall, structure percentages, troop percentage and running timers.
+- Cache bumped to `pekkadex-v106`.
+
 ## 2026-12-13 — Account tab in Village Analysis, and a shorter Collection
 
 - **New Account tab in Village Analysis.** It reads the saved game export for

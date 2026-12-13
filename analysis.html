@@ -39,19 +39,32 @@
     <section class="hub-hero">
       <p class="eyebrow">READ YOUR VILLAGE</p>
       <h1>Village Analysis</h1>
-      <p>Load a player tag. PekkaDex reads the official Clash of Clans API, counts every troop, hero, spell, pet and piece of gear against its Town Hall maximum, and shows the categories, the gaps and the next upgrades. Buildings, walls, traps and the rest of Builder Base are tracked by you, because the API does not send their levels.</p>
+      <p>Open one JSON file from the game. PekkaDex reads it in this browser and shows the Town Hall, the overall upgrade progress, the running timers, your skins, your sceneries and the account value. No login and no player tag are needed. A player tag is optional and only adds the live API parts, such as the name, the clan and the war record.</p>
       <span class="hub-stamp">API data and your notes are marked separately</span>
     </section>
 
     <section class="hub-panel" aria-labelledby="analysisTitle">
-      <h2 id="analysisTitle">Load a village</h2>
-      <form class="hub-form" id="analysisForm" novalidate>
-        <label class="pdx-field" for="analysisTag">
-          <span>Player tag</span>
-          <input class="pdx-input" id="analysisTag" type="text" maxlength="15" placeholder="#2PP8YQ" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <h2 id="analysisTitle">Open your village file</h2>
+      <p class="hub-note">One file shows the whole account: Town Hall, buildings, walls and traps, Builder Base, troops and gear, the upgrades that are running, every skin, every scenery and the shop value. In Clash of Clans open Settings, then More Settings, then Data Export and tap Copy. Save that text as a .json file, or paste it in the import panel at the bottom of this page.</p>
+      <form class="hub-form" id="villageForm" novalidate>
+        <label class="pdx-field" for="villageFile">
+          <span>Village JSON file</span>
+          <input class="pdx-input" id="villageFile" type="file" accept=".json,application/json,text/plain">
         </label>
-        <button class="pdx-btn" type="submit" id="analysisGo">Analyse</button>
+        <button class="pdx-btn" type="submit" id="villageGo">Read this file</button>
       </form>
+      <p class="hub-status" id="villageStatus" role="status" aria-live="polite"></p>
+      <details style="margin-top:10px">
+        <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Optional: add the live API with a player tag</summary>
+        <p class="hub-note">The file has no player name, clan or war record. Type the tag to read those from the official API. Everything from the file stays on screen if the API does not answer.</p>
+        <form class="hub-form" id="analysisForm" novalidate>
+          <label class="pdx-field" for="analysisTag">
+            <span>Player tag</span>
+            <input class="pdx-input" id="analysisTag" type="text" maxlength="15" placeholder="#2PP8YQ" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </label>
+          <button class="pdx-btn" type="submit" id="analysisGo">Analyse</button>
+        </form>
+      </details>
       <p class="hub-status" id="analysisStatus" role="status" aria-live="polite"></p>
       <div id="analysisEmpty" hidden></div>
     </section>
@@ -75,9 +88,9 @@
           <div class="hub-head">
             <div>
               <h2>Home Village progression</h2>
-              <p class="hub-meta">Each card counts the levels the API reports against the max for this Town Hall.</p>
+              <p class="hub-meta" id="homeProgMeta">Each card counts the levels the API reports against the max for this Town Hall.</p>
             </div>
-            <span class="hub-badge hub-badge--api">Official API</span>
+            <span class="hub-badge hub-badge--api" id="homeProgBadge">Official API</span>
           </div>
 
           <div class="hub-filters">
@@ -324,12 +337,12 @@
       </section>
 
       <!-- ACCOUNT -->
-      <section id="tabAccount" role="tabpanel" aria-label="Account value and age" hidden>
+      <section id="tabAccount" role="tabpanel" aria-label="Account value, upgrades and age" hidden>
         <section class="hub-panel">
           <div class="hub-head">
             <div>
               <h2>Account value</h2>
-              <p class="hub-meta">Shop prices on record for the skins and sceneries in your saved export, plus the Gold Pass seasons you enter.</p>
+              <p class="hub-meta">Shop prices on record for the skins and sceneries in your file, plus the Gold Pass seasons you enter.</p>
             </div>
             <span class="hub-badge hub-badge--manual">Your counts</span>
           </div>
@@ -339,44 +352,48 @@
               <span>Gold Pass seasons you bought</span>
               <input class="pdx-input" id="accountPasses" type="number" min="0" max="500" step="1" inputmode="numeric" value="0">
             </label>
-            <button class="pdx-btn pdx-btn--ghost pdx-btn--sm" type="button" id="accountImportBtn">Import village JSON</button>
+            <button class="pdx-btn pdx-btn--ghost pdx-btn--sm" type="button" id="accountImportBtn">Open a village JSON</button>
           </div>
           <p class="hub-status" id="accountStatus" role="status" aria-live="polite"></p>
           <p class="hub-note" id="accountValueNote"></p>
           <details>
-            <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Every skin and scenery in this export</summary>
+            <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Every skin and scenery in your file</summary>
             <ul class="analysis-note-list cosmetic-list" id="accountCosmetics"></ul>
           </details>
+        </section>
+
+        <section class="hub-panel" aria-labelledby="accountUpgradeTitle">
+          <div class="hub-head">
+            <div>
+              <h2 id="accountUpgradeTitle">Upgrades from your file</h2>
+              <p class="hub-meta">Town Hall, structures, Builder Base, troops and the timers that are running, all from the same file.</p>
+            </div>
+            <span class="hub-badge hub-badge--manual">Game export</span>
+          </div>
+          <div class="hub-grid hub-grid--4" id="accountUpgradeKpis"></div>
+          <p class="hub-note" id="accountUpgradeNote"></p>
         </section>
 
         <section class="hub-panel" aria-labelledby="accountAgeTitle">
           <div class="hub-head">
             <div>
               <h2 id="accountAgeTitle">Account age</h2>
-              <p class="hub-meta">The same age check as Account Age, inside Village Analysis.</p>
+              <p class="hub-meta">What the file proves, and what it cannot.</p>
             </div>
-            <span class="hub-badge hub-badge--warn">Evidence only</span>
+            <span class="hub-badge hub-badge--warn">File evidence</span>
           </div>
           <div class="hub-grid hub-grid--4" id="accountAgeKpis"></div>
           <p class="hub-note" id="accountAgeNote"></p>
-          <form class="hub-form" id="accountAgeForm" novalidate>
-            <label class="pdx-field" for="accountMonth">
-              <span>Your real start month (you remember it)</span>
-              <input class="pdx-input" type="month" id="accountMonth" max="2026-12">
-            </label>
-            <button class="pdx-btn" type="submit">Save my month</button>
-          </form>
-          <p class="hub-status" id="accountAgeStatus" role="status" aria-live="polite"></p>
+          <p class="hub-row"><a class="pdx-btn pdx-btn--ghost pdx-btn--sm" href="./age-checker.html">Open Account Age</a></p>
         </section>
 
         <section class="hub-panel">
           <h2>Where these numbers come from</h2>
           <ul class="analysis-note-list">
-            <li>The game export lists your skins, sceneries and building levels. PekkaDex reads them in this browser.</li>
-            <li>The export has no Gold Pass purchase history, so you type that count yourself.</li>
+            <li>The game export lists your building, trap and wall levels, your troop, hero, pet and gear levels, the running timers, and your skins and sceneries. PekkaDex reads it in this browser and does not upload it.</li>
+            <li>The export has no Gold Pass history and no account start date, so those two are the only figures you enter yourself.</li>
             <li>Shop values use the prices on record in the cosmetics file, before tax. Gems are changed at 1,200 gems for $9.99.</li>
             <li>PekkaDex does not estimate a sale price for an account. There is no public price list for whole accounts, and a guessed figure would be false. The value here is what the items cost in the shop, not what a buyer would pay.</li>
-            <li>Supercell does not publish an account creation date. The age is your own start month, or the date PekkaDex first saw the tag.</li>
           </ul>
         </section>
       </section>
@@ -385,8 +402,8 @@
     <section class="hub-panel" id="importPanel" aria-labelledby="importTitle">
       <div class="hub-head">
         <div>
-          <h2 id="importTitle">Import village data</h2>
-          <p class="hub-meta">Buildings, walls, traps and upgrade timers from the game itself. The text is read in this browser and is not uploaded.</p>
+          <h2 id="importTitle">Paste the export text instead</h2>
+          <p class="hub-meta">The same file as text, with a preview before it is saved. The text is read in this browser and is not uploaded.</p>
         </div>
         <span class="hub-badge hub-badge--manual">Game export</span>
       </div>
@@ -449,8 +466,8 @@
   <script src="./assets/js/coc-client.js?v=93f23d95"></script>
   <script src="./assets/js/progression-core.js?v=be4493b6"></script>
   <script src="./assets/js/cosmetics.js?v=02849213"></script>
-  <script src="./assets/js/village-import.js?v=eeb4c65f"></script>
-  <script src="./assets/js/analysis.js?v=090a7438"></script>
+  <script src="./assets/js/village-import.js?v=140c4f66"></script>
+  <script src="./assets/js/analysis.js?v=7aa3f9f3"></script>
   <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
 </body>
 </html>
