@@ -425,6 +425,36 @@
   letter-spacing: .01em;
 }
 
+/* The Collection holds many skins, so its cards are smaller than the shared
+   card size. Three or more fit on a phone, and the page is much shorter. */
+[data-page="collection"] .hub-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 104px), 1fr));
+  gap: 8px;
+}
+[data-page="collection"] .hub-card { border-radius: 14px; }
+[data-page="collection"] .hub-card__media { aspect-ratio: auto; height: 96px; }
+[data-page="collection"] .hub-card__media img { padding: 4px; }
+[data-page="collection"] .hub-card__silhouette { font-size: 30px; }
+[data-page="collection"] .hub-card__flag { top: 4px; left: 4px; padding: 1px 5px; font-size: 8.5px; }
+[data-page="collection"] .hub-card__body { padding: 6px 7px 8px; }
+[data-page="collection"] .hub-card__title { font-size: 12px; line-height: 1.15; }
+[data-page="collection"] .hub-card__sub { font-size: 10.5px; }
+[data-page="collection"] .hub-card__price { font-size: 11px; margin-top: 1px; }
+[data-page="collection"] .hub-card__toggle { min-height: 30px; margin-top: 5px; font-size: 11px; }
+
+@media (max-width: 720px) {
+  [data-page="collection"] .hub-cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 86px), 1fr));
+    gap: 6px;
+  }
+  [data-page="collection"] .hub-card__media { height: 78px; }
+  [data-page="collection"] .hub-card__body { padding: 4px 5px 6px; gap: 1px; }
+  [data-page="collection"] .hub-card__title { font-size: 10.5px; }
+  [data-page="collection"] .hub-card__sub { display: none; }
+  [data-page="collection"] .hub-card__price { font-size: 9.5px; }
+  [data-page="collection"] .hub-card__toggle { min-height: 24px; margin-top: 3px; font-size: 9.5px; }
+}
+
 /* Value panel (Collection) and cosmetic lists (Analysis). */
 .value-tools {
   display: flex;
@@ -698,7 +728,9 @@
   top: 0;
   z-index: 30;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Five tabs now, so the row fits whatever the width allows instead of
+     leaving one tab alone on a second row. */
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   gap: 6px;
   margin: 14px 0 0;
   padding: 8px 0;

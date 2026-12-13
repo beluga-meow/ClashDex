@@ -14,7 +14,7 @@
   if (window.__pdxAnalysis) return;
   window.__pdxAnalysis = true;
 
-  const { esc, num, normTag, validTag } = window.PDXCoC;
+  const { esc, num, normTag, validTag, readJSON, writeJSON } = window.PDXCoC;
   const P = window.PDXProgression;
   if (!P) {
     console.error("Village Analysis needs progression-core.js before analysis.js.");
@@ -959,12 +959,119 @@
     </div>`;
   }
 
+  /* ------------------------------------------------------------- account
+     The Account tab combines the cosmetics in the saved game export with the
+     Gold Pass count the owner enters. Prices come only from the cosmetics
+     file; a figure with no source is left out, never guessed. */
+  function ageStore() {
+    const raw = readJSON(window.PDXStore.KEYS.age, null);
+    return raw && typeof raw === "object" && raw.records && typeof raw.records === "object" ? raw : { v: 1, records: {} };
+  }
+  function ageFor(tag) { return ageStore().records[tag] || null; }
+  function patchAge(tag, patch) {
+    const all = ageStore();
+    all.records[tag] = Object.assign({}, all.records[tag], patch);
+    writeJSON(window.PDXStore.KEYS.age, { v: 1, records: all.records });
+    return all.records[tag];
+  }
+  function ageText(fromText) {
+    if (!fromText) return "";
+    const monthOnly = fromText.length === 7;
+    const from = new Date(monthOnly ? fromText + "-01T00:00:00Z" : fromText);
+    if (Number.isNaN(from.getTime())) return "";
+    const now = new Date();
+    if (from.getTime() > now.getTime()) return "";
+    let years = now.getUTCFullYear() - from.getUTCFullYear();
+    let months = now.getUTCMonth() - from.getUTCMonth();
+    let days = now.getUTCDate() - from.getUTCDate();
+    if (days < 0) {
+      months -= 1;
+      days += new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0)).getUTCDate();
+    }
+    if (months < 0) { years -= 1; months += 12; }
+    const parts = [];
+    if (years) parts.push(years + (years === 1 ? " year" : " years"));
+    if (months) parts.push(months + (months === 1 ? " month" : " months"));
+    if (!monthOnly && days) parts.push(days + (days === 1 ? " day" : " days"));
+    return parts.length ? parts.join(" ") : "less than a month";
+  }
+  function ageDate(value) {
+    if (!value) return "Not recorded";
+    const date = new Date(value.length === 7 ? value + "-01T00:00:00Z" : value);
+    if (Number.isNaN(date.getTime())) return value;
+    return date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: value.length === 7 ? undefined : "numeric", timeZone: "UTC" });
+  }
+
+  function paintAccount() {
+    const C = window.PDXCosmetics;
+    const kpis = $("#accountKpis");
+    const note = $("#accountValueNote");
+    const list = $("#accountCosmetics");
+    const passInput = $("#accountPasses");
+    if (!kpis || !note || !list) return;
+
+    const collection = window.PDXStore.collection();
+    const passes = collection.goldPasses || 0;
+    if (passInput) passInput.value = String(passes);
+    const record = (state.tag && importRecord(state.tag)) || latestImport();
+    const groups = record ? cosmeticGroups(record) : { skins: [], sceneries: [] };
+    const all = groups.skins.concat(groups.sceneries);
+    const totals = C && C.ready() ? C.totals(all) : null;
+    const passValue = C ? passes * C.GOLD_PASS_USD : 0;
+
+    if (!totals) {
+      kpis.innerHTML = kpi("—", "Prices did not load");
+      note.textContent = "The cosmetics price file did not load, so this tab shows counts only.";
+    } else {
+      kpis.innerHTML = [
+        kpi(C.money(totals.usdTotal + passValue), "Shop value on record", true),
+        kpi(num(groups.skins.length), "Hero skins in the export"),
+        kpi(num(groups.sceneries.length), "Sceneries in the export"),
+        kpi(num(totals.earned + totals.unknown), "Items with no cash price"),
+      ].join("");
+      const passNote = passes
+        ? ` ${num(passes)} Gold Pass${passes === 1 ? "" : "es"} at ${C.money(C.GOLD_PASS_USD)} each.`
+        : " The export has no Gold Pass history, so add that count by hand.";
+      note.textContent = `US shop prices before tax, from the cosmetics file, plus gold passes. Gems are changed at 1,200 for $9.99.${passNote} This is not a sale price: PekkaDex has no verified price list for whole accounts and does not guess one.`;
+    }
+
+    const rows = all.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    list.innerHTML = rows.length
+      ? rows.map(item => `<li><b>${esc(item.name)}</b> — ${esc([item.hero ? heroName(item.hero) : item.kind === "scenery" ? "Scenery" : "Skin", C ? C.priceText(item.price) : ""].filter(Boolean).join(" · "))}${item.price && item.price.basis ? ` <span class="cosmetic-basis">${esc(item.price.basis)}</span>` : ""}</li>`).join("")
+      : `<li>No saved export has skin or scenery ids yet. Import a village JSON below, then open this tab again.</li>`;
+
+    const ageKpis = $("#accountAgeKpis");
+    const ageNote = $("#accountAgeNote");
+    const monthInput = $("#accountMonth");
+    const age = ageFor(state.tag);
+    const first = (age && age.first) || "";
+    const manual = (age && age.manual) || "";
+    if (monthInput) monthInput.value = manual;
+    if (ageKpis) {
+      const shown = manual ? ageText(manual) : first ? "Tracked for " + ageText(first) : "No date yet";
+      ageKpis.innerHTML = [
+        kpi(shown || "—", manual ? "From your start month" : "Time tracked", true),
+        kpi(first ? ageDate(first) : "Not recorded", "First seen by PekkaDex"),
+        kpi(manual ? ageDate(manual) : "Not entered", "Your start month"),
+        kpi(manual ? "Self-reported" : first ? "First seen here" : "No evidence", "Confidence"),
+      ].join("");
+    }
+    if (ageNote) {
+      ageNote.textContent = manual
+        ? `Your account shows the age from the start month you entered (${ageDate(manual)}). Supercell does not publish a creation date, so this figure is your own.`
+        : first
+          ? `PekkaDex first saw ${state.tag || "this tag"} on ${ageDate(first)}. That is how long this site has tracked the tag, not the account age, which can be years longer. Enter your real start month to show it.`
+          : "Supercell does not publish an account creation date. Enter your real start month, or load the village so PekkaDex can record the first date it saw the tag.";
+    }
+  }
+
   function renderAll() {
     renderSummary();
     renderHome();
     renderBuilder();
     renderProgress();
     renderWar();
+    paintAccount();
   }
 
   /* -------------------------------------------------------------- detail */
@@ -1087,6 +1194,11 @@
       state.clan = null;
       state.manual = manualFor(tag);
       state.importTag = tag;
+      /* Record the first date PekkaDex saw this tag, so the Account tab can
+         show the same evidence as the Account Age page. An existing date is
+         never overwritten. */
+      const age = ageFor(tag);
+      if (!age || !age.first) patchAge(tag, { first: new Date().toISOString() });
       renderAll();
       if (!state.importDoc) renderImport();
       $("#analysisResult").hidden = false;
@@ -1122,7 +1234,7 @@
 
   /* ---------------------------------------------------------------- tabs */
   function setTab(tab) {
-    const allowed = ["home", "builder", "progress", "war"];
+    const allowed = ["home", "builder", "progress", "war", "account"];
     state.tab = allowed.includes(tab) ? tab : "home";
     $$("[data-atab]").forEach(btn => {
       const on = btn.dataset.atab === state.tab;
@@ -1133,6 +1245,8 @@
     $("#tabBuilder").hidden = state.tab !== "builder";
     $("#tabProgress").hidden = state.tab !== "progress";
     $("#tabWar").hidden = state.tab !== "war";
+    $("#tabAccount").hidden = state.tab !== "account";
+    if (state.tab === "account") paintAccount();
     try {
       const url = new URL(location.href);
       url.hash = state.tab === "home" ? "" : state.tab;
@@ -1247,6 +1361,50 @@
     $("#homeManualForm").addEventListener("submit", event => { event.preventDefault(); addManual("home"); });
     $("#bbManualForm").addEventListener("submit", event => { event.preventDefault(); addManual("bb"); });
 
+    const passInput = $("#accountPasses");
+    if (passInput) passInput.addEventListener("change", () => {
+      const count = Math.max(0, Math.min(500, parseInt(passInput.value, 10) || 0));
+      passInput.value = String(count);
+      const data = window.PDXStore.collection();
+      data.goldPasses = count;
+      window.PDXStore.saveCollection(data);
+      $("#accountStatus").className = "hub-status is-ok";
+      $("#accountStatus").textContent = count
+        ? `${count} Gold Pass season${count === 1 ? "" : "s"} saved on this device.`
+        : "Gold Pass count cleared. The export has no purchase history, so this count is yours.";
+      paintAccount();
+    });
+
+    const ageForm = $("#accountAgeForm");
+    if (ageForm) ageForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const value = $("#accountMonth").value;
+      const out = $("#accountAgeStatus");
+      if (!value) {
+        out.className = "hub-status is-error";
+        out.textContent = "Choose your start month first.";
+        return;
+      }
+      if (!state.tag) {
+        out.className = "hub-status is-error";
+        out.textContent = "Load the village first, so the month is saved to its tag.";
+        return;
+      }
+      patchAge(state.tag, { manual: value });
+      out.className = "hub-status is-ok";
+      out.textContent = `Your start month is saved for ${state.tag}.`;
+      paintAccount();
+    });
+
+    const importBtn = $("#accountImportBtn");
+    if (importBtn) importBtn.addEventListener("click", () => {
+      const panel = $("#importPanel");
+      if (!panel) return;
+      panel.scrollIntoView({ block: "start", behavior: "smooth" });
+      const box = $("#importText");
+      if (box) box.focus({ preventScroll: true });
+    });
+
     $("#itemViewClose").addEventListener("click", closeDetail);
     $("#itemView").addEventListener("click", event => { if (event.target === $("#itemView")) closeDetail(); });
     document.addEventListener("keydown", event => { if (event.key === "Escape" && !$("#itemView").hidden) closeDetail(); });
@@ -1286,7 +1444,7 @@
       if (identity && identity.tag) tag = identity.tag;
     }
     const hash = (location.hash || "").replace("#", "");
-    if (["home", "builder", "progress", "war"].includes(hash)) state.tab = hash;
+    if (["home", "builder", "progress", "war", "account"].includes(hash)) state.tab = hash;
     setTab(state.tab);
     loadProgression().then(() => {
       /* The first render can run before the id map and the cosmetics file

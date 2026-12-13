@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
   <link rel="stylesheet" href="./assets/css/components.css?v=fd4ddbd0">
   <link rel="stylesheet" href="./assets/css/chrome.css?v=c319af12">
-  <link rel="stylesheet" href="./assets/css/hub.css?v=4c3b3425">
+  <link rel="stylesheet" href="./assets/css/hub.css?v=f9df115a">
   <link rel="stylesheet" href="./assets/css/motion.css?v=bb5a80fc">
   <script src="./assets/js/media.js?v=feb69344" defer></script>
 </head>
@@ -66,6 +66,7 @@
         <button type="button" role="tab" data-atab="builder" aria-selected="false" aria-controls="tabBuilder" tabindex="-1">Builder Base</button>
         <button type="button" role="tab" data-atab="progress" aria-selected="false" aria-controls="tabProgress" tabindex="-1">Progress</button>
         <button type="button" role="tab" data-atab="war" aria-selected="false" aria-controls="tabWar" tabindex="-1">War &amp; CWL</button>
+        <button type="button" role="tab" data-atab="account" aria-selected="false" aria-controls="tabAccount" tabindex="-1">Account</button>
       </nav>
 
       <!-- HOME VILLAGE -->
@@ -321,6 +322,64 @@
           </ul>
         </section>
       </section>
+
+      <!-- ACCOUNT -->
+      <section id="tabAccount" role="tabpanel" aria-label="Account value and age" hidden>
+        <section class="hub-panel">
+          <div class="hub-head">
+            <div>
+              <h2>Account value</h2>
+              <p class="hub-meta">Shop prices on record for the skins and sceneries in your saved export, plus the Gold Pass seasons you enter.</p>
+            </div>
+            <span class="hub-badge hub-badge--manual">Your counts</span>
+          </div>
+          <div class="hub-grid hub-grid--4" id="accountKpis"></div>
+          <div class="value-tools">
+            <label class="pdx-field" for="accountPasses">
+              <span>Gold Pass seasons you bought</span>
+              <input class="pdx-input" id="accountPasses" type="number" min="0" max="500" step="1" inputmode="numeric" value="0">
+            </label>
+            <button class="pdx-btn pdx-btn--ghost pdx-btn--sm" type="button" id="accountImportBtn">Import village JSON</button>
+          </div>
+          <p class="hub-status" id="accountStatus" role="status" aria-live="polite"></p>
+          <p class="hub-note" id="accountValueNote"></p>
+          <details>
+            <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Every skin and scenery in this export</summary>
+            <ul class="analysis-note-list cosmetic-list" id="accountCosmetics"></ul>
+          </details>
+        </section>
+
+        <section class="hub-panel" aria-labelledby="accountAgeTitle">
+          <div class="hub-head">
+            <div>
+              <h2 id="accountAgeTitle">Account age</h2>
+              <p class="hub-meta">The same age check as Account Age, inside Village Analysis.</p>
+            </div>
+            <span class="hub-badge hub-badge--warn">Evidence only</span>
+          </div>
+          <div class="hub-grid hub-grid--4" id="accountAgeKpis"></div>
+          <p class="hub-note" id="accountAgeNote"></p>
+          <form class="hub-form" id="accountAgeForm" novalidate>
+            <label class="pdx-field" for="accountMonth">
+              <span>Your real start month (you remember it)</span>
+              <input class="pdx-input" type="month" id="accountMonth" max="2026-12">
+            </label>
+            <button class="pdx-btn" type="submit">Save my month</button>
+          </form>
+          <p class="hub-status" id="accountAgeStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="hub-panel">
+          <h2>Where these numbers come from</h2>
+          <ul class="analysis-note-list">
+            <li>The game export lists your skins, sceneries and building levels. PekkaDex reads them in this browser.</li>
+            <li>The export has no Gold Pass purchase history, so you type that count yourself.</li>
+            <li>Shop values use the prices on record in the cosmetics file, before tax. Gems are changed at 1,200 gems for $9.99.</li>
+            <li>PekkaDex does not estimate a sale price for an account. There is no public price list for whole accounts, and a guessed figure would be false. The value here is what the items cost in the shop, not what a buyer would pay.</li>
+            <li>Supercell does not publish an account creation date. The age is your own start month, or the date PekkaDex first saw the tag.</li>
+          </ul>
+        </section>
+      </section>
     </div>
 
     <section class="hub-panel" id="importPanel" aria-labelledby="importTitle">
@@ -391,7 +450,7 @@
   <script src="./assets/js/progression-core.js?v=be4493b6"></script>
   <script src="./assets/js/cosmetics.js?v=02849213"></script>
   <script src="./assets/js/village-import.js?v=eeb4c65f"></script>
-  <script src="./assets/js/analysis.js?v=adc7a383"></script>
+  <script src="./assets/js/analysis.js?v=090a7438"></script>
   <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
 </body>
 </html>

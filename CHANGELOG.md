@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-13 — Account tab in Village Analysis, and a shorter Collection
+
+- **New Account tab in Village Analysis.** It reads the saved game export for
+  the loaded tag and shows the hero skins and sceneries it lists, their shop
+  prices on record, and the Gold Pass count you enter. The tab also holds the
+  account age check: the first date PekkaDex saw the tag, plus your own start
+  month. Loading a village now records that first-seen date, so the age works
+  without opening the separate Account Age page.
+- **The value is a shop value, not a sale price.** It adds the prices on record
+  for the owned cosmetics and the Gold Pass count at $6.99 each. PekkaDex has
+  no verified price list for whole accounts, so it does not guess a sale price.
+- **Collection cards are smaller.** On a phone the grid is three columns and
+  each card is about 96 × 188px, so the skins list is about half as long. The
+  desktop grid fits eight cards per row.
+- **The Analysis tab row fits five tabs** instead of leaving Account alone on
+  a second row.
+- Cache bumped to `pekkadex-v105`.
+
 ## 2026-12-13 — One skin on the card, and a tracked-age label that cannot mislead
 
 - **The home hero card no longer shows two skins at once.** The card used a
