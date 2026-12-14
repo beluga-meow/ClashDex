@@ -118,6 +118,11 @@
   margin-bottom: 10px;
 }
 
+/* A long title or note must shrink, so the badge keeps its place on the first
+   line instead of dropping to a line of its own. */
+.hub-head > div { flex: 1 1 0; min-width: 0; }
+.hub-head > .hub-badge, .hub-head > span { flex: 0 0 auto; }
+
 .hub-meta { margin: 0; color: #9fb0bf; font-size: 12.5px; }
 .hub-note { margin: 8px 0 0; color: #9fb0bf; font-size: 12.5px; line-height: 1.5; }
 .hub-note b { color: #d8e4ef; }
@@ -162,6 +167,42 @@
 .hub-page .pdx-btn { box-shadow: 0 3px 0 #070b0f; }
 .hub-page .pdx-input, .hub-page .pdx-select, .hub-page input, .hub-page select, .hub-page textarea { box-sizing: border-box; width: 100%; }
 .hub-page .hub-form .pdx-btn, .hub-page .manual-form .pdx-btn { width: auto; }
+
+/* The file picker keeps the panel look: a gold button inside a dark field,
+   instead of the grey browser default. */
+.hub-page input[type="file"].pdx-file { padding: 5px 6px; cursor: pointer; }
+
+/* On a phone the file name needs the whole row, so the button goes under it. */
+@media (max-width: 620px) {
+  #villageForm { grid-template-columns: 1fr; }
+  #villageForm .pdx-btn { width: 100%; }
+}
+.hub-page input[type="file"].pdx-file::file-selector-button {
+  min-height: 34px;
+  margin: 0 10px 0 0;
+  padding: 6px 14px;
+  border: 2px solid #6b4708;
+  border-radius: var(--r-sm);
+  background: linear-gradient(#ffe778, var(--c-gold-500));
+  color: #4a2c12;
+  font: 800 13px/1 var(--font-body);
+  cursor: pointer;
+}
+.hub-page input[type="file"].pdx-file::file-selector-button:hover { filter: brightness(1.06); }
+
+/* Fold-out extra options under a form. */
+.hub-more { margin-top: 12px; }
+.hub-panel > .hub-note + .hub-form { margin-top: 12px; }
+.hub-more > summary {
+  cursor: pointer;
+  padding: 4px 0;
+  color: #ffe9a8;
+  font-weight: 800;
+  font-size: 13.5px;
+}
+.hub-more > summary:focus-visible { outline: 3px solid var(--c-gold-300); outline-offset: 2px; }
+.hub-more .pdx-field { margin-top: 8px; }
+.hub-more .hub-row { margin-top: 10px; }
 
 .hub-page .pdx-tab[aria-selected="true"] { color: #4a2c12; text-shadow: none; }
 
@@ -266,6 +307,9 @@
   font-size: 13px;
 }
 
+/* An empty message must not leave a gap between the form and the next block. */
+.hub-status:empty { min-height: 0; margin: 0; }
+
 .hub-status.is-error { color: #ffb08a; }
 .hub-status.is-ok { color: #9ee0a8; }
 
@@ -307,6 +351,10 @@
 
 .hub-kpi span { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 800; color: #9fb0bf; letter-spacing: .02em; }
 .hub-kpi--gold { border-color: #8a6012; background: linear-gradient(160deg, #2b210c, #191408); }
+
+/* A written date is longer than a number, so it gets a smaller face and wraps
+   inside its card instead of overflowing. */
+#accountAgeKpis .hub-kpi b { font: 400 clamp(15px, 2vw, 19px)/1.25 var(--font-display); }
 
 /* ---------------------------------------------------------------- chips */
 .hub-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
@@ -463,8 +511,9 @@
   align-items: end;
   margin-top: 10px;
 }
+.hub-panel > details { margin-top: 12px; }
 .value-tools .pdx-field { flex: 1 1 200px; max-width: 260px; }
-.value-tools .pdx-btn { min-height: 44px; }
+.value-tools .pdx-btn { min-height: 46px; }
 .cosmetic-list { max-height: 340px; overflow: auto; }
 .cosmetic-list li { line-height: 1.5; }
 .cosmetic-basis { color: #93a5b5; font-size: 12px; }

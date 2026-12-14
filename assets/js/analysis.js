@@ -191,7 +191,7 @@
       ? `${list.length} saved export${list.length === 1 ? "" : "s"}. Each one keeps its tag and dates, and syncs to your account when you sign in.`
       : "Saved exports stay in this browser and in your account when you sign in.";
     if (!list.length) {
-      box.innerHTML = `<div class="hub-empty" style="margin-top:8px"><b>No saved export yet</b><p>Preview an export above, then save it. You can keep one export for each player tag.</p></div>`;
+      box.innerHTML = `<div class="hub-empty" style="margin-top:8px"><b>No saved export yet</b><p>Open a village file at the top of this page. You can keep one export for each player tag.</p></div>`;
       return;
     }
     box.innerHTML = `<ul class="saved-list">${list.map(rec => {
@@ -280,19 +280,12 @@
     return best;
   }
 
+  /* This panel only reads and removes saved exports. A new export always comes
+     from the file at the top of the page, so there is one import path. */
   function renderImport() {
     const holder = $("#importPreview");
-    const saveButton = $("#importSave");
-    const clearButton = $("#importClear");
     if (!holder || !IMPORTER) return;
     renderSaved();
-
-    if (state.importDoc) {
-      holder.innerHTML = importMarkup(state.importDoc, state.importDoc.tag, false);
-      saveButton.disabled = false;
-      clearButton.disabled = !importRecord(state.importDoc.tag);
-      return;
-    }
 
     const tag = state.importTag || state.tag;
     let saved = importRecord(tag);
@@ -301,61 +294,27 @@
     if (!saved) saved = latestImport();
     if (saved) {
       state.importTag = saved.tag;
-      holder.innerHTML = importMarkup(saved, saved.tag, true);
-      saveButton.disabled = true;
-      clearButton.disabled = false;
+      /* Folded away: the analysis above already shows these figures, and this
+         copy is here for the stored record and its Collection button. */
+      holder.innerHTML = `<details class="hub-more"><summary>Last saved record for ${esc(saved.tag)}</summary>${importMarkup(saved, saved.tag, true)}</details>`;
       return;
     }
 
-    holder.innerHTML = `<p class="hub-note">No import is saved on this device yet. Paste an export above to check it.</p>`;
-    saveButton.disabled = true;
-    clearButton.disabled = true;
+    holder.innerHTML = `<p class="hub-note">No export is saved on this device yet. Open a village file at the top of this page.</p>`;
   }
 
-  function previewImport() {
-    const result = IMPORTER.parseExport($("#importText").value);
-    if (!result.ok) {
-      state.importDoc = null;
-      importStatus(result.error, "error");
-      renderImport();
+  /* The paste box is the same path as the file: the text is read, saved and
+     painted exactly like a file. */
+  function readPastedText() {
+    const box = $("#importText");
+    if (!box) return;
+    const text = box.value;
+    if (!text.trim()) {
+      importStatus("Paste the export text first.", "error");
+      box.focus();
       return;
     }
-    state.importDoc = result.doc;
-    state.importTag = result.doc.tag;
-    importStatus(`Read ${result.doc.rows.length} rows for ${result.doc.tag}. Check the preview, then save.`, "ok");
-    renderImport();
-  }
-
-  function saveImport() {
-    if (!state.importDoc) return;
-    const record = IMPORTER.toSaved(state.importDoc);
-    writeImportRecord(record);
-    state.importDoc = null;
-    state.importTag = record.tag;
-    importStatus(`Saved the ${record.tag} export on this device. It stays apart from the API values.`, "ok");
-    renderImport();
-  }
-
-  function clearImport() {
-    const tag = state.importTag || state.tag;
-    if (!tag || !importRecord(tag)) return;
-    if (!window.confirm("Remove the saved import for " + tag + "?")) return;
-    deleteImportRecord(tag);
-    state.importTag = state.tag;
-    importStatus("Saved import removed.", "ok");
-    renderImport();
-  }
-
-  function readImportFile(event) {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      $("#importText").value = String(reader.result || "");
-      previewImport();
-    };
-    reader.onerror = () => importStatus("This browser could not read that file. Paste the text instead.", "error");
-    reader.readAsText(file);
+    if (openExportText(text, "Pasted text")) box.value = "";
   }
 
   /* ---------------------------------------------- one file, whole account
@@ -674,6 +633,14 @@
     };
   }
 
+  /* The price record carries its own source line, such as
+     "Shop price 1,500 gems". Show that once instead of the same figure twice. */
+  function cosmeticPriceText(item) {
+    const C = window.PDXCosmetics;
+    if (!C || !item || !item.price) return "";
+    return item.price.basis || C.priceText(item.price);
+  }
+
   function cosmeticsMarkup(record) {
     const C = window.PDXCosmetics;
     const groups = cosmeticGroups(record);
@@ -686,8 +653,8 @@
     }
     const totals = C ? C.totals(all) : null;
     const row = item => {
-      const meta = [item.hero ? heroName(item.hero) : item.kind === "scenery" ? "Scenery" : "Skin", item.released ? item.released : "", item.known ? (C ? C.priceText(item.price) : "") : "Not in the price file"].filter(Boolean).join(" · ");
-      return `<li><b>${esc(item.name)}</b> — ${esc(meta)}${item.price && item.price.basis ? ` <span class="cosmetic-basis">${esc(item.price.basis)}</span>` : ""}</li>`;
+      const meta = [item.hero ? heroName(item.hero) : item.kind === "scenery" ? "Scenery" : "Skin", item.released ? item.released : "", item.known ? cosmeticPriceText(item) : "Not in the price file"].filter(Boolean).join(" · ");
+      return `<li><b>${esc(item.name)}</b> — ${esc(meta)}</li>`;
     };
     const list = all.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
     const valueLine = totals
@@ -1189,7 +1156,7 @@
 
     const rows = all.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
     list.innerHTML = rows.length
-      ? rows.map(item => `<li><b>${esc(item.name)}</b> — ${esc([item.hero ? heroName(item.hero) : item.kind === "scenery" ? "Scenery" : "Skin", C ? C.priceText(item.price) : ""].filter(Boolean).join(" · "))}${item.price && item.price.basis ? ` <span class="cosmetic-basis">${esc(item.price.basis)}</span>` : ""}</li>`).join("")
+      ? rows.map(item => `<li><b>${esc(item.name)}</b> — ${esc([item.hero ? heroName(item.hero) : item.kind === "scenery" ? "Scenery" : "Skin", cosmeticPriceText(item) || "Not in the price file"].filter(Boolean).join(" · "))}</li>`).join("")
       : `<li>No saved file has skin or scenery ids yet. Open your village JSON, then come back to this tab.</li>`;
 
     /* Everything the file says about upgrades, in one place, so one import
@@ -1532,10 +1499,8 @@
     });
 
     if (IMPORTER) {
-      $("#importPreviewBtn").addEventListener("click", previewImport);
-      $("#importSave").addEventListener("click", saveImport);
-      $("#importClear").addEventListener("click", clearImport);
-      $("#importFile").addEventListener("change", readImportFile);
+      const readTextBtn = $("#importReadBtn");
+      if (readTextBtn) readTextBtn.addEventListener("click", readPastedText);
       $("#importPreview").addEventListener("click", event => {
         const add = event.target.closest("[data-cosmetics-add]");
         if (add) addCosmeticsToCollection(add.dataset.cosmeticsAdd, add);
@@ -1555,10 +1520,6 @@
         importStatus("Saved export for " + tag + " removed.", "ok");
         renderImport();
         renderAll();
-      });
-      $("#importText").addEventListener("input", () => {
-        state.importDoc = null;
-        $("#importSave").disabled = true;
       });
     }
 

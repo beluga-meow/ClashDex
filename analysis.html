@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
   <link rel="stylesheet" href="./assets/css/components.css?v=fd4ddbd0">
   <link rel="stylesheet" href="./assets/css/chrome.css?v=c319af12">
-  <link rel="stylesheet" href="./assets/css/hub.css?v=f9df115a">
+  <link rel="stylesheet" href="./assets/css/hub.css?v=9a494cbc">
   <link rel="stylesheet" href="./assets/css/motion.css?v=bb5a80fc">
   <script src="./assets/js/media.js?v=feb69344" defer></script>
 </head>
@@ -45,17 +45,26 @@
 
     <section class="hub-panel" aria-labelledby="analysisTitle">
       <h2 id="analysisTitle">Open your village file</h2>
-      <p class="hub-note">One file shows the whole account: Town Hall, buildings, walls and traps, Builder Base, troops and gear, the upgrades that are running, every skin, every scenery and the shop value. In Clash of Clans open Settings, then More Settings, then Data Export and tap Copy. Save that text as a .json file, or paste it in the import panel at the bottom of this page.</p>
+      <p class="hub-note">One file shows the whole account: Town Hall, buildings, walls and traps, Builder Base, troops and gear, the upgrades that are running, every skin, every scenery and the shop value. In Clash of Clans open Settings, then More Settings, then Data Export and tap Copy. Save that text as a .json file and open it here.</p>
       <form class="hub-form" id="villageForm" novalidate>
         <label class="pdx-field" for="villageFile">
           <span>Village JSON file</span>
-          <input class="pdx-input" id="villageFile" type="file" accept=".json,application/json,text/plain">
+          <input class="pdx-input pdx-file" id="villageFile" type="file" accept=".json,application/json,text/plain">
         </label>
         <button class="pdx-btn" type="submit" id="villageGo">Read this file</button>
       </form>
       <p class="hub-status" id="villageStatus" role="status" aria-live="polite"></p>
-      <details style="margin-top:10px">
-        <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Optional: add the live API with a player tag</summary>
+      <details class="hub-more">
+        <summary>No saved file? Paste the export text</summary>
+        <p class="hub-note">Copy the text in the game, then paste it here. PekkaDex reads it in this browser and saves it on this device, the same way as a file.</p>
+        <label class="pdx-field" for="importText">
+          <span>Export text (JSON)</span>
+          <textarea class="pdx-input" id="importText" rows="5" spellcheck="false" autocomplete="off" placeholder='{"tag":"#TAG","timestamp":0,"buildings":[],"buildings2":[]}'></textarea>
+        </label>
+        <p class="hub-row hub-row--gap"><button class="pdx-btn" type="button" id="importReadBtn">Read this text</button></p>
+      </details>
+      <details class="hub-more">
+        <summary>Optional: add the live API with a player tag</summary>
         <p class="hub-note">The file has no player name, clan or war record. Type the tag to read those from the official API. Everything from the file stays on screen if the API does not answer.</p>
         <form class="hub-form" id="analysisForm" novalidate>
           <label class="pdx-field" for="analysisTag">
@@ -402,35 +411,15 @@
     <section class="hub-panel" id="importPanel" aria-labelledby="importTitle">
       <div class="hub-head">
         <div>
-          <h2 id="importTitle">Paste the export text instead</h2>
-          <p class="hub-meta">The same file as text, with a preview before it is saved. The text is read in this browser and is not uploaded.</p>
+          <h2 id="importTitle">Saved exports on this device</h2>
+          <p class="hub-meta">One entry for each player tag you opened. A saved copy is read again here, so the account stays available without the file. To add an account, open its file at the top of this page.</p>
         </div>
         <span class="hub-badge hub-badge--manual">Game export</span>
       </div>
-      <ol class="analysis-note-list">
-        <li>Open Clash of Clans, then Settings, then More Settings.</li>
-        <li>Find Data Export and tap Copy next to "Export village data in JSON format".</li>
-        <li>Paste the copied text below, or open the file if you saved it.</li>
-        <li>Check the preview, then save it to this device.</li>
-      </ol>
-      <label class="pdx-field" for="importText">
-        <span>Export text (JSON)</span>
-        <textarea class="pdx-input" id="importText" rows="5" spellcheck="false" autocomplete="off" placeholder='{"tag":"#TAG","timestamp":0,"buildings":[],"buildings2":[]}'></textarea>
-      </label>
-      <label class="pdx-field" for="importFile">
-        <span>Or open a saved export file</span>
-        <input class="pdx-input" id="importFile" type="file" accept=".json,application/json,text/plain">
-      </label>
-      <div class="hub-row">
-        <button class="pdx-btn" type="button" id="importPreviewBtn">Preview import</button>
-        <button class="pdx-btn pdx-btn--ghost" type="button" id="importSave" disabled>Save to this device</button>
-        <button class="pdx-btn pdx-btn--danger" type="button" id="importClear" disabled>Remove saved import</button>
-      </div>
       <p class="hub-status" id="importStatus" role="status" aria-live="polite"></p>
-      <div id="importPreview"></div>
-      <h3>Saved exports on this device</h3>
       <p class="hub-note" id="savedMeta"></p>
       <div id="savedImports"></div>
+      <div id="importPreview"></div>
     </section>
 
     <p class="hub-disclaimer">
@@ -467,7 +456,7 @@
   <script src="./assets/js/progression-core.js?v=be4493b6"></script>
   <script src="./assets/js/cosmetics.js?v=02849213"></script>
   <script src="./assets/js/village-import.js?v=140c4f66"></script>
-  <script src="./assets/js/analysis.js?v=7aa3f9f3"></script>
+  <script src="./assets/js/analysis.js?v=72cbb14b"></script>
   <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
 </body>
 </html>

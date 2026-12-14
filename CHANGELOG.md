@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-13 — One import path, and a cleaner file panel on desktop
+
+- **One way to add a village.** The page had a file picker at the top and a
+  second file picker with a paste box at the bottom. The paste box now sits in
+  the same top panel as the file, under "No saved file? Paste the export text".
+  Both read, save and paint the export the same way.
+- **The bottom panel is a saved list, not a second import.** It is now "Saved
+  exports on this device": open or remove a stored tag, and see its last saved
+  preview. The duplicate file input, the Preview / Save / Remove buttons and
+  the repeated steps are gone.
+- **Layout fixes.** The file label no longer touches the paragraph above it,
+  the browser's grey file button is now the site's gold button, an empty status
+  line no longer leaves a gap, the panel badge stays on the header line, and
+  the long dates in the Account age cards wrap inside their card instead of
+  overflowing. On a phone the file name gets the whole row, with the button
+  under it.
+- **Each cosmetic shows its price once.** The name line no longer repeats
+  "1,500 gems" next to "Shop price 1,500 gems".
+- Cache bumped to `pekkadex-v107`.
+
 ## 2026-12-13 — One village JSON file shows the whole account
 
 - **The village JSON file is now the first input.** The top of Village Analysis
