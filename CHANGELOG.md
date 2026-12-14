@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-14 — Account Age reads your data export, not a typed tag
+
+- **Paste the export in the Age Checker.** A player check now starts from the
+  same Data Export text that Village Analysis takes. PekkaDex reads the player
+  tag from the JSON, so you do not type a tag.
+- **Export first, API after.** The Town Hall from the export and the age
+  evidence show at once, marked "From your export". The official API then fills
+  in the name, experience, trophies and clan. If the API does not answer, the
+  export facts stay on screen and the page says so.
+- **Same reader, same rules.** The Age Checker loads the shared export module,
+  so a text that is not an export is refused with the same words on both pages.
+  A clan check keeps the clan tag field, because a clan has no export.
+- Cache bumped to `pekkadex-v110`.
+
 ## 2026-12-14 — Paste the export, no file picker
 
 - **One import control, and it is a text box.** The "Choose File" button and

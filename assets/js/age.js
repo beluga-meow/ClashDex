@@ -104,20 +104,33 @@
     $("#agePick").hidden = true;
     $("#ageFormWrap").hidden = false;
     $("#ageTitle").textContent = isPlayer ? "Check a player account" : "Check a clan";
-    $("#ageLabel").textContent = isPlayer ? "Player tag" : "Clan tag";
     $("#ageModeBadge").textContent = isPlayer ? "Player account" : "Clan";
+    /* A player check starts from the Data Export text. A clan has no export,
+       so that mode keeps the tag field. */
+    $("#ageExportWrap").hidden = !isPlayer;
+    $("#ageTagWrap").hidden = isPlayer;
+    $("#ageGo").textContent = isPlayer ? "Check my account" : "Check clan";
+    $("#ageExport").value = "";
     $("#ageTag").value = "";
     $("#ageResult").hidden = true;
     $("#ageEmpty").hidden = false;
     $("#ageEmpty").innerHTML = emptyCopy();
-    $("#ageTag").focus();
+    (isPlayer ? $("#ageExport") : $("#ageTag")).focus();
   }
 
   function emptyCopy() {
+    if (state.mode === "player") {
+      return `<div class="hub-empty">
+        <b>Check a player account</b>
+        <p>Paste your data export. PekkaDex reads your player tag from the text, then shows the village
+        and the age evidence it can prove. Supercell does not publish a creation date, so this tool
+        never prints a made-up one.</p>
+      </div>`;
+    }
     return `<div class="hub-empty">
-      <b>${state.mode === "player" ? "Check a player account" : "Check a clan"}</b>
-      <p>Enter a tag. PekkaDex shows the live village or clan and the age evidence it can prove.
-      Supercell does not publish a creation date, so this tool never prints a made-up one.</p>
+      <b>Check a clan</b>
+      <p>Enter a clan tag. PekkaDex shows the clan and the age evidence it can prove.
+      Supercell does not publish a founding date, so this tool never prints a made-up one.</p>
     </div>`;
   }
 
@@ -130,20 +143,22 @@
     $("#ageEmpty").hidden = true;
     $("#ageResult").hidden = false;
 
-    const name = data.name || (isPlayer ? "Chief" : "Clan");
+    const fromExport = !!(isPlayer && data.fromExport);
+    const missing = "Not in your export";
+    const name = data.name || (isPlayer ? (fromExport ? "Your village" : "Chief") : "Clan");
     const rec = recordFor(tag) || {};
     const first = rec.first || "";
     const manual = isPlayer ? rec.manual : rec.founded;
 
     const facts = isPlayer
       ? [
-        ["Player", name],
+        ["Player", fromExport ? missing : name],
         ["Tag", tag],
         ["Town Hall", num(data.townHallLevel)],
-        ["Experience", "Level " + num(data.expLevel)],
-        ["Trophies", num(data.trophies)],
-        ["War stars", num(data.warStars)],
-        ["Clan", data.clan && data.clan.name ? data.clan.name + " · " + (data.clan.tag || "") : "Not in a clan"],
+        ["Experience", fromExport ? missing : "Level " + num(data.expLevel)],
+        ["Trophies", fromExport ? missing : num(data.trophies)],
+        ["War stars", fromExport ? missing : num(data.warStars)],
+        ["Clan", fromExport ? missing : (data.clan && data.clan.name ? data.clan.name + " · " + (data.clan.tag || "") : "Not in a clan")],
       ]
       : [
         ["Clan", name],
@@ -159,7 +174,7 @@
       <div style="flex:1 1 240px;min-width:0">
         <h2 style="margin:0">${esc(name)}</h2>
         <p class="hub-meta">${esc(tag)} · ${isPlayer ? "Town Hall " + esc(num(data.townHallLevel)) : "Level " + esc(num(data.clanLevel))}</p>
-        <div class="hub-row" style="margin-top:6px">${badge("api", "Official API")}<span class="hub-badge">Read ${esc(new Date().toLocaleDateString())}</span></div>
+        <div class="hub-row" style="margin-top:6px">${fromExport ? '<span class="hub-badge">From your export</span>' : badge("api", "Official API")}<span class="hub-badge">Read ${esc(new Date().toLocaleDateString())}</span></div>
       </div>`;
 
     $("#ageFacts").innerHTML = `<dl class="hub-facts">${facts.map(([k, v]) =>
@@ -280,6 +295,65 @@
     };
   }
 
+  /* ----------------------------------------------------------- export
+     A player check starts from the Data Export text, the same text that the
+     Village Analysis page takes. The reader is the one shared module, so both
+     pages accept and refuse the same text. The tag comes out of the JSON, so
+     nobody types a tag. */
+  function readExport(text) {
+    if (!text) return { error: "Paste your data export first." };
+    const importer = window.PDXImport;
+    if (!importer) return { error: "The export reader did not load. Reload the page and try again." };
+    const result = importer.parseExport(text);
+    if (!result || !result.ok) return { error: (result && result.error) || "This text is not a village export." };
+    const doc = result.doc;
+    /* The home Town Hall gives its level even when the API does not answer. */
+    const hall = importer.hallLevel(doc.rows, "home", null);
+    return { tag: doc.tag, hall };
+  }
+
+  /* The first date PekkaDex saw a tag is the one piece of real evidence here.
+     Returns true when the date was recorded just now. */
+  function noteFirstSeen(tag) {
+    const rec = recordFor(tag);
+    if (rec && rec.first) return false;
+    patchRecord(tag, { first: new Date().toISOString() });
+    return true;
+  }
+
+  async function checkExport() {
+    const box = $("#ageExport");
+    if (state.busy) return;
+    const result = readExport(box.value.trim());
+    if (result.error) {
+      status(result.error, "error");
+      box.focus();
+      return;
+    }
+    state.tag = result.tag;
+    state.clan = null;
+    /* The export already proves the village exists, so its facts show first.
+       The API call adds the name, experience and clan when it answers. */
+    state.player = { tag: result.tag, townHallLevel: result.hall, fromExport: true };
+    const fresh = noteFirstSeen(result.tag);
+    paint();
+    state.busy = true;
+    $("#ageGo").disabled = true;
+    status("Read " + result.tag + " from your export." + (fresh ? " This is the first time PekkaDex has seen this tag, so that date is now recorded as evidence." : " Asking the official API for the live village…"), "ok");
+    try {
+      const player = await window.PDXCoC.player(result.tag);
+      if (state.tag !== result.tag) return;
+      state.player = player;
+      paint();
+      status(fresh ? "Loaded. This is the first time PekkaDex has seen this tag, so that date is now recorded as evidence." : "Loaded from the official API.", "ok");
+    } catch (error) {
+      status("Your export is shown below. The live lookup did not answer: " + error.message, "error");
+    } finally {
+      state.busy = false;
+      $("#ageGo").disabled = false;
+    }
+  }
+
   /* -------------------------------------------------------------- lookup */
   async function lookup(rawTag) {
     const tag = normTag(rawTag);
@@ -327,7 +401,8 @@
     $("#ageModeChange").addEventListener("click", showPick);
     $("#ageForm").addEventListener("submit", event => {
       event.preventDefault();
-      lookup($("#ageTag").value);
+      if (state.mode === "player") checkExport();
+      else lookup($("#ageTag").value);
     });
     $("#ageDownload").addEventListener("click", async () => {
       try {
