@@ -33,6 +33,59 @@
     return all.records[tag];
   }
 
+  /* ---------------------------------------------------- saved exports
+     Village Analysis keeps every export it reads in this browser as a record,
+     not as text. A player check starts from the newest record, so the same
+     village does not have to be pasted twice. The paste box stays for an
+     export this device has not seen. */
+  function dateText(iso) {
+    if (!iso) return "no date in this export";
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return "a date that could not be read";
+    return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function savedExports() {
+    if (!window.PDXStore || !window.PDXImport) return [];
+    const all = window.PDXStore.analysis();
+    return Object.keys(all.byTag || {})
+      .map(tag => {
+        const rec = all.byTag[tag] && all.byTag[tag].import;
+        const doc = rec ? window.PDXImport.readSaved(rec) : null;
+        if (!doc) return null;
+        return {
+          tag: doc.tag,
+          importedAt: doc.importedAt,
+          hall: window.PDXImport.hallLevel(doc.rows, "home", null),
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => String(b.importedAt).localeCompare(String(a.importedAt)));
+  }
+
+  function renderSaved() {
+    const wrap = $("#ageSavedWrap");
+    const box = $("#ageSaved");
+    if (!wrap || !box) return [];
+    const list = savedExports();
+    wrap.hidden = !list.length;
+    const pasteLabel = $("#agePasteLabel");
+    if (pasteLabel) pasteLabel.textContent = list.length ? "Or paste a new export" : "Your village data export";
+    box.innerHTML = list.length
+      ? `<ul class="saved-list">${list.map((rec, i) => `
+        <li class="saved-row">
+          <span class="saved-row__text">
+            <b>${esc(rec.tag)}</b>
+            <small>${i === 0 ? "Newest · " : ""}saved ${esc(dateText(rec.importedAt))}${rec.hall ? " · Town Hall " + esc(rec.hall) : ""}</small>
+          </span>
+          <span class="hub-row">
+            <button class="pdx-btn pdx-btn--sm" type="button" data-age-saved="${esc(rec.tag)}">Check this export</button>
+          </span>
+        </li>`).join("")}</ul>`
+      : "";
+    return list;
+  }
+
   /* "2 years 3 months" from an ISO date, or "2 years 3 months 4 days" from a
      full timestamp. A month alone has no day, so it never prints one: a made-up
      day count would look more exact than the evidence is. */
@@ -115,16 +168,26 @@
     $("#ageResult").hidden = true;
     $("#ageEmpty").hidden = false;
     $("#ageEmpty").innerHTML = emptyCopy();
-    (isPlayer ? $("#ageExport") : $("#ageTag")).focus();
+    if (!isPlayer) {
+      $("#ageTag").focus();
+      return;
+    }
+    /* A saved export means no paste is needed: the newest one is checked at
+       once. The box below still takes a new export. */
+    const saved = renderSaved();
+    if (saved.length) checkSaved(saved[0].tag);
+    else $("#ageExport").focus();
   }
 
   function emptyCopy() {
     if (state.mode === "player") {
+      const saved = savedExports().length > 0;
       return `<div class="hub-empty">
         <b>Check a player account</b>
-        <p>Paste your data export. PekkaDex reads your player tag from the text, then shows the village
-        and the age evidence it can prove. Supercell does not publish a creation date, so this tool
-        never prints a made-up one.</p>
+        <p>${saved
+          ? "PekkaDex starts from the export already saved on this device. Paste a new export in the box above to check another village."
+          : "Paste your data export. PekkaDex reads your player tag from the text, then shows the village and the age evidence it can prove."}
+        Supercell does not publish a creation date, so this tool never prints a made-up one.</p>
       </div>`;
     }
     return `<div class="hub-empty">
@@ -321,7 +384,38 @@
     return true;
   }
 
-  async function checkExport() {
+  /* One check, two ways in: a saved export on this device, or text just pasted.
+     Both give the same facts, so the rest of the check is shared. */
+  async function runCheck(facts, source) {
+    if (state.busy) return;
+    state.tag = facts.tag;
+    state.clan = null;
+    /* The export already proves the village exists, so its facts show first.
+       The API call adds the name, experience and clan when it answers. */
+    state.player = { tag: facts.tag, townHallLevel: facts.hall, fromExport: true };
+    const fresh = noteFirstSeen(facts.tag);
+    paint();
+    state.busy = true;
+    $("#ageGo").disabled = true;
+    const start = source === "saved"
+      ? "Using the export saved on this device for " + facts.tag + "."
+      : "Read " + facts.tag + " from your export.";
+    status(start + (fresh ? " This is the first time PekkaDex has seen this tag, so that date is now recorded as evidence." : " Asking the official API for the live village…"), "ok");
+    try {
+      const player = await window.PDXCoC.player(facts.tag);
+      if (state.tag !== facts.tag) return;
+      state.player = player;
+      paint();
+      status(fresh ? "Loaded. This is the first time PekkaDex has seen this tag, so that date is now recorded as evidence." : "Loaded from the official API.", "ok");
+    } catch (error) {
+      status((source === "saved" ? "The export saved on this device is shown below." : "Your export is shown below.") + " The live lookup did not answer: " + error.message, "error");
+    } finally {
+      state.busy = false;
+      $("#ageGo").disabled = false;
+    }
+  }
+
+  function checkExport() {
     const box = $("#ageExport");
     if (state.busy) return;
     const result = readExport(box.value.trim());
@@ -330,28 +424,17 @@
       box.focus();
       return;
     }
-    state.tag = result.tag;
-    state.clan = null;
-    /* The export already proves the village exists, so its facts show first.
-       The API call adds the name, experience and clan when it answers. */
-    state.player = { tag: result.tag, townHallLevel: result.hall, fromExport: true };
-    const fresh = noteFirstSeen(result.tag);
-    paint();
-    state.busy = true;
-    $("#ageGo").disabled = true;
-    status("Read " + result.tag + " from your export." + (fresh ? " This is the first time PekkaDex has seen this tag, so that date is now recorded as evidence." : " Asking the official API for the live village…"), "ok");
-    try {
-      const player = await window.PDXCoC.player(result.tag);
-      if (state.tag !== result.tag) return;
-      state.player = player;
-      paint();
-      status(fresh ? "Loaded. This is the first time PekkaDex has seen this tag, so that date is now recorded as evidence." : "Loaded from the official API.", "ok");
-    } catch (error) {
-      status("Your export is shown below. The live lookup did not answer: " + error.message, "error");
-    } finally {
-      state.busy = false;
-      $("#ageGo").disabled = false;
+    runCheck(result, "paste");
+  }
+
+  function checkSaved(tag) {
+    const rec = savedExports().find(item => item.tag === tag);
+    if (!rec) {
+      status("That saved export is no longer on this device. Paste a new export in the box above.", "error");
+      renderSaved();
+      return;
     }
+    runCheck(rec, "saved");
   }
 
   /* -------------------------------------------------------------- lookup */
@@ -399,6 +482,14 @@
       btn.addEventListener("click", () => setMode(btn.dataset.ageMode));
     });
     $("#ageModeChange").addEventListener("click", showPick);
+    const savedBox = $("#ageSaved");
+    if (savedBox) {
+      savedBox.addEventListener("click", event => {
+        const btn = event.target.closest("[data-age-saved]");
+        if (!btn || state.busy) return;
+        checkSaved(btn.dataset.ageSaved);
+      });
+    }
     $("#ageForm").addEventListener("submit", event => {
       event.preventDefault();
       if (state.mode === "player") checkExport();

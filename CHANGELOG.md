@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-14 — The Age Checker reuses your saved export
+
+- **No second paste.** A player check now starts from the village export that
+  Village Analysis already saved in this browser. The newest saved export is
+  checked at once, with the same "From your export" facts and the same API
+  follow-up.
+- **More than one village.** Each saved export gets its own "Check this
+  export" button, so a second account is one tap away.
+- **The paste box still works.** It is labelled "Or paste a new export" when a
+  saved export exists, so a new export can be checked at any time.
+- Cache bumped to `pekkadex-v111`.
+
 ## 2026-12-14 — Account Age reads your data export, not a typed tag
 
 - **Paste the export in the Age Checker.** A player check now starts from the

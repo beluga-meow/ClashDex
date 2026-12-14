@@ -39,7 +39,7 @@
     <section class="hub-hero">
       <p class="eyebrow">HOW OLD IS THE VILLAGE?</p>
       <h1>Account Age Checker</h1>
-      <p>Paste your village data export, or look up a clan. PekkaDex reads your player tag from the export, so you do not type it. Supercell does not publish an account creation date or a clan founding date, so PekkaDex shows the live facts and only the age evidence it can prove. It never prints a made-up date.</p>
+      <p>PekkaDex uses the village export already saved on this device, or you can paste a new one. It reads your player tag from the export, so you do not type it. Supercell does not publish an account creation date or a clan founding date, so PekkaDex shows the live facts and only the age evidence it can prove. It never prints a made-up date.</p>
       <span class="hub-stamp">No reliable date? It says so.</span>
     </section>
 
@@ -48,7 +48,7 @@
       <div class="age-pick" id="agePick" role="group" aria-label="Player or clan">
         <button class="age-pick__card" type="button" data-age-mode="player">
           <span class="age-pick__mark" aria-hidden="true">P</span>
-          <span class="age-pick__text"><b>Player account</b><small>Paste your data export. PekkaDex reads the tag from it, then shows the village and the age evidence.</small></span>
+          <span class="age-pick__text"><b>Player account</b><small>PekkaDex uses your saved export, or a new one you paste. It reads the tag from it, then shows the village and the age evidence.</small></span>
           <span class="age-pick__go">Choose →</span>
         </button>
         <button class="age-pick__card" type="button" data-age-mode="clan">
@@ -64,8 +64,13 @@
         </div>
         <form class="hub-form hub-form--stack" id="ageForm" novalidate>
           <div id="ageExportWrap">
+            <div id="ageSavedWrap" hidden>
+              <h3 style="margin:0 0 4px;font-size:16px">Your saved export</h3>
+              <p class="hub-note" style="margin-top:0">PekkaDex keeps the export you read in Village Analysis. A player check starts from the newest one, so you do not paste it again.</p>
+              <div id="ageSaved"></div>
+            </div>
             <label class="pdx-field" for="ageExport">
-              <span>Your village data export</span>
+              <span id="agePasteLabel">Your village data export</span>
               <textarea class="pdx-input pdx-json" id="ageExport" rows="7" placeholder="{ &quot;tag&quot;: &quot;#2PP8YQ&quot;, ... }" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
             </label>
             <p class="hub-note">In the game, open Settings → More Settings → Data Export. Copy all the text and paste it here. The tag comes from the text.</p>
@@ -113,7 +118,7 @@
     <section class="hub-panel" aria-labelledby="methodTitle">
       <h2 id="methodTitle">How the answer is made</h2>
       <dl class="hub-facts" style="margin-top:10px">
-        <div><dt>Your export</dt><dd>A player check starts from the Data Export text. PekkaDex reads the tag and the Town Hall from it, then asks the official API for the rest. If the API does not answer, the export figures stay on screen.</dd></div>
+        <div><dt>Your export</dt><dd>A player check starts from the Data Export. PekkaDex uses the export already saved on this device by Village Analysis, or one you paste in. It reads the tag and the Town Hall from that export, then asks the official API for the rest. If the API does not answer, the export figures stay on screen.</dd></div>
         <div><dt>Creation date</dt><dd>Not published by the official Clash of Clans API. A player object has no creation field, and a clan object has no founding field.</dd></div>
         <div><dt>First seen</dt><dd>On the first check, PekkaDex records the date it saw the tag. That proves the account existed on that date. It may be older.</dd></div>
         <div><dt>Your date</dt><dd>If you remember the start month, you can type it. The answer then says "Self-reported" and never claims Supercell verified it.</dd></div>
@@ -139,7 +144,7 @@
   <script src="./assets/js/coc-client.js?v=93f23d95"></script>
   <script src="./assets/js/card-studio.js?v=e42638a0"></script>
   <script src="./assets/js/village-import.js?v=140c4f66"></script>
-  <script src="./assets/js/age.js?v=47ad936f"></script>
+  <script src="./assets/js/age.js?v=d7128dbc"></script>
   <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
 </body>
 </html>
