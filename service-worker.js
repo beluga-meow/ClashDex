@@ -1,6 +1,6 @@
 /* Network-first navigations, cache-first static assets, full offline fallback.
    Cache versioning preserved: bump CACHE on every deploy. */
-const CACHE = "pekkadex-v107";
+const CACHE = "pekkadex-v109";
 const PRECACHE = [
   "./armies.html",
   "./compare.html",
@@ -78,7 +78,7 @@ const PRECACHE = [
   "./assets/css/heroes-extras.css?v=596e10d4",
   "./assets/css/heroes.css?v=e52ac9ce",
   "./assets/css/home.css?v=13dab729",
-  "./assets/css/hub.css?v=9a494cbc",
+  "./assets/css/hub.css?v=2accb199",
   "./assets/css/library.css?v=76a6ede4",
   "./assets/css/memes.css?v=ffedb755",
   "./assets/css/profile.css?v=91cd474b",
@@ -160,7 +160,7 @@ const PRECACHE = [
   "./assets/js/collection.js?v=f6f20acd",
   "./assets/js/progression-core.js?v=be4493b6",
   "./assets/js/village-import.js?v=140c4f66",
-  "./assets/js/analysis.js?v=72cbb14b",
+  "./assets/js/analysis.js?v=34dc1296",
   "./assets/js/card-studio.js?v=e42638a0",
   "./assets/js/age.js?v=0100a29c",
   "./assets/js/profile-tools.js?v=197cea1b",

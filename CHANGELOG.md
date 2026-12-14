@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-12-14 — Paste the export, no file picker
+
+- **One import control, and it is a text box.** The "Choose File" button and
+  "Read this file" are gone. Village Analysis now has one box that takes the
+  copied JSON text and one "Read this text" button. The fold-out paste box and
+  the saved-exports panel below stay as they were.
+- **Clear steps.** The panel says to copy the text in Data Export, paste it in
+  the box and tap Read this text. The hero, the optional player tag note and the
+  empty state use the same words.
+- Cache bumped to `pekkadex-v109`.
+
+## 2026-12-14 — Village Analysis and Collection wear the Home page style
+
+- **Both pages now look like the Home page.** The sky-blue background, the wood
+  signboard, the parchment panels with thick wood borders, the gold buttons and
+  the red label pill are the same colours and shapes the Home page uses. The old
+  dark night-blue surface is gone.
+- **The layout did not move.** Panel order, grids, tab bar, the one import path
+  and every card size are unchanged. The new skin only changes colours, borders
+  and shadows, and it applies to Village Analysis and Collection only. Card
+  Studio and Account Age keep the older surface.
+- **Readable on the parchment.** Titles, notes, prices, progress bars, item
+  tiles, cards, the preview window and the foot now use the dark ink and the
+  wood tones, so nothing stays light-on-light. The pale link button on the
+  Collection hero now has a dark label again.
+- **Two small layout fixes.** A panel title with a note beside it no longer
+  wraps into a two-word column on a phone, and the progress bars show their
+  track, so a short fill is easy to see.
+- Cache bumped to `pekkadex-v108`.
+
 ## 2026-12-13 — One import path, and a cleaner file panel on desktop
 
 - **One way to add a village.** The page had a file picker at the top and a

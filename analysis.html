@@ -23,11 +23,11 @@
   <link rel="stylesheet" href="./assets/css/tokens.css?v=8f85206a">
   <link rel="stylesheet" href="./assets/css/components.css?v=fd4ddbd0">
   <link rel="stylesheet" href="./assets/css/chrome.css?v=c319af12">
-  <link rel="stylesheet" href="./assets/css/hub.css?v=9a494cbc">
+  <link rel="stylesheet" href="./assets/css/hub.css?v=2accb199">
   <link rel="stylesheet" href="./assets/css/motion.css?v=bb5a80fc">
   <script src="./assets/js/media.js?v=feb69344" defer></script>
 </head>
-<body class="hub-page" data-page="analysis">
+<body class="hub-page hub-cartoon" data-page="analysis">
   <a class="pdx-skip" href="#main">Skip to content</a>
   <header class="site-header" data-chrome-header>
     <noscript><nav class="main-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./bases.html">Bases</a><a href="./armies.html">Armies</a><a href="./heroes.html">Heroes</a><a href="./upgrades.html">Tools</a></nav></noscript>
@@ -39,33 +39,24 @@
     <section class="hub-hero">
       <p class="eyebrow">READ YOUR VILLAGE</p>
       <h1>Village Analysis</h1>
-      <p>Open one JSON file from the game. PekkaDex reads it in this browser and shows the Town Hall, the overall upgrade progress, the running timers, your skins, your sceneries and the account value. No login and no player tag are needed. A player tag is optional and only adds the live API parts, such as the name, the clan and the war record.</p>
+      <p>Paste the JSON text from the game Data Export. PekkaDex reads it in this browser and shows the Town Hall, the overall upgrade progress, the running timers, your skins, your sceneries and the account value. No login and no player tag are needed. A player tag is optional and only adds the live API parts, such as the name, the clan and the war record.</p>
       <span class="hub-stamp">API data and your notes are marked separately</span>
     </section>
 
     <section class="hub-panel" aria-labelledby="analysisTitle">
-      <h2 id="analysisTitle">Open your village file</h2>
-      <p class="hub-note">One file shows the whole account: Town Hall, buildings, walls and traps, Builder Base, troops and gear, the upgrades that are running, every skin, every scenery and the shop value. In Clash of Clans open Settings, then More Settings, then Data Export and tap Copy. Save that text as a .json file and open it here.</p>
+      <h2 id="analysisTitle">Paste your village data</h2>
+      <p class="hub-note">One export shows the whole account: Town Hall, buildings, walls and traps, Builder Base, troops and gear, the upgrades that are running, every skin, every scenery and the shop value. In Clash of Clans open Settings, then More Settings, then Data Export and tap Copy. Paste all of the copied JSON below and tap Read this text. Nothing is uploaded; it stays in this browser and is saved on this device.</p>
       <form class="hub-form" id="villageForm" novalidate>
-        <label class="pdx-field" for="villageFile">
-          <span>Village JSON file</span>
-          <input class="pdx-input pdx-file" id="villageFile" type="file" accept=".json,application/json,text/plain">
+        <label class="pdx-field" for="importText">
+          <span>Village JSON (paste it here)</span>
+          <textarea class="pdx-input pdx-json" id="importText" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='{"tag":"#TAG","timestamp":0,"buildings":[],"buildings2":[]}'></textarea>
         </label>
-        <button class="pdx-btn" type="submit" id="villageGo">Read this file</button>
+        <button class="pdx-btn" type="submit" id="villageGo">Read this text</button>
       </form>
       <p class="hub-status" id="villageStatus" role="status" aria-live="polite"></p>
       <details class="hub-more">
-        <summary>No saved file? Paste the export text</summary>
-        <p class="hub-note">Copy the text in the game, then paste it here. PekkaDex reads it in this browser and saves it on this device, the same way as a file.</p>
-        <label class="pdx-field" for="importText">
-          <span>Export text (JSON)</span>
-          <textarea class="pdx-input" id="importText" rows="5" spellcheck="false" autocomplete="off" placeholder='{"tag":"#TAG","timestamp":0,"buildings":[],"buildings2":[]}'></textarea>
-        </label>
-        <p class="hub-row hub-row--gap"><button class="pdx-btn" type="button" id="importReadBtn">Read this text</button></p>
-      </details>
-      <details class="hub-more">
         <summary>Optional: add the live API with a player tag</summary>
-        <p class="hub-note">The file has no player name, clan or war record. Type the tag to read those from the official API. Everything from the file stays on screen if the API does not answer.</p>
+        <p class="hub-note">The export has no player name, clan or war record. Type the tag to read those from the official API. Everything from the export stays on screen if the API does not answer.</p>
         <form class="hub-form" id="analysisForm" novalidate>
           <label class="pdx-field" for="analysisTag">
             <span>Player tag</span>
@@ -277,7 +268,7 @@
           <div class="hub-grid hub-grid--4" id="overallKpis"></div>
           <div id="progressBars" style="margin-top:14px"></div>
           <details style="margin-top:10px">
-            <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">How the percentage and tier are calculated</summary>
+            <summary class="hub-details-summary">How the percentage and tier are calculated</summary>
             <div class="hub-note" id="formulaNote"></div>
           </details>
         </section>
@@ -366,7 +357,7 @@
           <p class="hub-status" id="accountStatus" role="status" aria-live="polite"></p>
           <p class="hub-note" id="accountValueNote"></p>
           <details>
-            <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Every skin and scenery in your file</summary>
+            <summary class="hub-details-summary">Every skin and scenery in your file</summary>
             <ul class="analysis-note-list cosmetic-list" id="accountCosmetics"></ul>
           </details>
         </section>
@@ -412,7 +403,7 @@
       <div class="hub-head">
         <div>
           <h2 id="importTitle">Saved exports on this device</h2>
-          <p class="hub-meta">One entry for each player tag you opened. A saved copy is read again here, so the account stays available without the file. To add an account, open its file at the top of this page.</p>
+          <p class="hub-meta">One entry for each player tag you opened. A saved copy is read again here, so the account stays available without the export text. To add an account, paste its export at the top of this page.</p>
         </div>
         <span class="hub-badge hub-badge--manual">Game export</span>
       </div>
@@ -456,7 +447,7 @@
   <script src="./assets/js/progression-core.js?v=be4493b6"></script>
   <script src="./assets/js/cosmetics.js?v=02849213"></script>
   <script src="./assets/js/village-import.js?v=140c4f66"></script>
-  <script src="./assets/js/analysis.js?v=72cbb14b"></script>
+  <script src="./assets/js/analysis.js?v=34dc1296"></script>
   <script src="./assets/js/motion.js?v=7ebdd7cf" defer></script>
 </body>
 </html>

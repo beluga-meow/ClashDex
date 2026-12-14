@@ -242,7 +242,7 @@
     const unknownAll = summary.items.reduce((sum, item) => (map && map.items && map.items[String(item.id)]) ? sum : sum + item.copies, 0);
     const skipped = saved ? record.problems : (record.problems || []).length;
     const skippedList = !saved && (record.problems || []).length
-      ? `<details><summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Rows that were skipped (${record.problems.length})</summary><ul class="analysis-note-list">${record.problems.map(text => `<li>${esc(text)}</li>`).join("")}</ul></details>`
+      ? `<details><summary class="hub-details-summary">Rows that were skipped (${record.problems.length})</summary><ul class="analysis-note-list">${record.problems.map(text => `<li>${esc(text)}</li>`).join("")}</ul></details>`
       : "";
     return `
       <div class="hub-head">
@@ -263,7 +263,7 @@
       ${cosmeticsMarkup(record)}
       ${otherMarkup(prog.others, record)}
       <details${summary.itemCount <= 20 ? " open" : ""}>
-        <summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Items in this export (${summary.itemCount})</summary>
+        <summary class="hub-details-summary">Items in this export (${summary.itemCount})</summary>
         <ul class="analysis-note-list">${items}</ul>
       </details>
       ${skippedList}`;
@@ -300,28 +300,28 @@
       return;
     }
 
-    holder.innerHTML = `<p class="hub-note">No export is saved on this device yet. Open a village file at the top of this page.</p>`;
+    holder.innerHTML = `<p class="hub-note">No export is saved on this device yet. Paste an export at the top of this page.</p>`;
   }
 
-  /* The paste box is the same path as the file: the text is read, saved and
-     painted exactly like a file. */
+  /* The paste box is the only import path. The text is read, saved and painted
+     in one step. */
   function readPastedText() {
     const box = $("#importText");
     if (!box) return;
     const text = box.value;
     if (!text.trim()) {
-      importStatus("Paste the export text first.", "error");
+      villageStatus("Paste the export text first.", "error");
       box.focus();
       return;
     }
     if (openExportText(text, "Pasted text")) box.value = "";
   }
 
-  /* ---------------------------------------------- one file, whole account
-     The first panel takes the JSON file alone. It is saved here, the page is
+  /* --------------------------------------------- one paste, whole account
+     The first panel takes the pasted JSON alone. It is saved here, the page is
      painted from it, and the API is asked afterwards only for the parts the
-     file does not hold (name, clan, war record). If the API does not answer,
-     the file's own figures stay on screen. */
+     export does not hold (name, clan, war record). If the API does not answer,
+     the export's own figures stay on screen. */
   function villageStatus(text, kind) {
     const node = $("#villageStatus");
     if (!node) return;
@@ -360,24 +360,10 @@
     if (!age || !age.first) patchAge(record.tag, { first: new Date().toISOString() });
     renderImport();
     renderExportOnly();
-    villageStatus(`Read ${record.tag} from your file. The Town Hall, the levels, the skins and the sceneries come from it.`, "ok");
+    villageStatus(`Read ${record.tag} from your export. The Town Hall, the levels, the skins and the sceneries come from it.`, "ok");
     importStatus(`Saved the ${record.tag} export on this device.`, "ok");
     lookup(record.tag);
     return true;
-  }
-
-  function readVillageFile(event) {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-    if (file.size > IMPORTER.MAX_TEXT) {
-      villageStatus("That file is too large to be a village export.", "error");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => openExportText(String(reader.result || ""), file.name);
-    reader.onerror = () => villageStatus("This browser could not read that file. Paste the text in the import panel below.", "error");
-    reader.readAsText(file);
-    try { event.target.value = ""; } catch (_) {}
   }
 
   /* --------------------------------------------------------------- items */
@@ -573,7 +559,7 @@
       const village = row.village === "builder" ? "Builder Base" : row.village === "home" ? "Home Village" : "village not stated in this export, so it is listed on both tabs";
       return `<li>Item ${esc(row.id)} · ${esc(row.copies)} ${row.copies === 1 ? "copy" : "copies"} · level${row.levels.length > 1 ? "s" : ""} ${esc(levels)} — ${esc(village)}; not counted, because the map has no name or max level for this id.</li>`;
     }).join("");
-    return `<details><summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Rows with no map entry (${list.length})</summary><ul class="analysis-note-list">${rows}</ul></details>`;
+    return `<details><summary class="hub-details-summary">Rows with no map entry (${list.length})</summary><ul class="analysis-note-list">${rows}</ul></details>`;
   }
 
   /* Sections the game writes that PekkaDex reads but does not count: troops,
@@ -606,7 +592,7 @@
     const title = sections.length
       ? `Read but not counted (${sections.length} section${sections.length === 1 ? "" : "s"})`
       : "Read but not counted";
-    return `<details><summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">${title}</summary><ul class="analysis-note-list">${lines.join("")}</ul></details>`;
+    return `<details><summary class="hub-details-summary">${title}</summary><ul class="analysis-note-list">${lines.join("")}</ul></details>`;
   }
 
   /* ------------------------------------------------------------ cosmetics
@@ -667,7 +653,7 @@
       : "";
     return `<h3>Cosmetics you own</h3>
       <p class="hub-note">${esc(groups.skins.length)} hero skin${groups.skins.length === 1 ? "" : "s"} and ${esc(groups.sceneries.length)} scener${groups.sceneries.length === 1 ? "y" : "ies"} come from the export ids. Game ids come from the export; names and shop prices come from clashdorm.com and are shown only where that source states them, not what you paid.${valueLine ? " " + esc(valueLine) + "." : ""}</p>
-      <details${all.length <= 24 ? " open" : ""}><summary style="cursor:pointer;color:#ffe9a8;font-weight:800;font-size:13.5px">Every cosmetic in this export (${all.length})</summary><ul class="analysis-note-list cosmetic-list">${list.map(row).join("")}</ul></details>
+      <details${all.length <= 24 ? " open" : ""}><summary class="hub-details-summary">Every cosmetic in this export (${all.length})</summary><ul class="analysis-note-list cosmetic-list">${list.map(row).join("")}</ul></details>
       <div class="hub-row" style="margin-top:8px">
         <button class="pdx-btn pdx-btn--sm" type="button" data-cosmetics-add="${esc(record.tag)}">Add these to my Collection</button>
       </div>`;
@@ -1451,17 +1437,10 @@
       lookup($("#analysisTag").value);
     });
 
-    const villageFile = $("#villageFile");
-    if (villageFile) villageFile.addEventListener("change", readVillageFile);
     const villageForm = $("#villageForm");
     if (villageForm) villageForm.addEventListener("submit", event => {
       event.preventDefault();
-      if (!villageFile || !villageFile.files || !villageFile.files[0]) {
-        villageStatus("Choose your village JSON file first.", "error");
-        if (villageFile) villageFile.focus();
-        return;
-      }
-      readVillageFile({ target: villageFile });
+      readPastedText();
     });
 
     $$("[data-atab]").forEach(btn => {
@@ -1499,8 +1478,6 @@
     });
 
     if (IMPORTER) {
-      const readTextBtn = $("#importReadBtn");
-      if (readTextBtn) readTextBtn.addEventListener("click", readPastedText);
       $("#importPreview").addEventListener("click", event => {
         const add = event.target.closest("[data-cosmetics-add]");
         if (add) addCosmeticsToCollection(add.dataset.cosmeticsAdd, add);
@@ -1566,7 +1543,7 @@
       const panel = $("#villageForm");
       if (!panel) return;
       panel.scrollIntoView({ block: "start", behavior: "smooth" });
-      const box = $("#villageFile");
+      const box = $("#importText");
       if (box) box.focus({ preventScroll: true });
     });
 
@@ -1619,7 +1596,7 @@
         $("#analysisTag").value = normTag(tag);
         lookup(tag);
       } else {
-        $("#analysisEmpty").innerHTML = `<div class="hub-empty"><b>Open your village file to start</b><p>Choose the JSON file from Data Export above. PekkaDex reads it here and keeps it on this device. A player tag is optional and only adds the live API parts, such as the name and the war record.</p></div>`;
+        $("#analysisEmpty").innerHTML = `<div class="hub-empty"><b>Paste your village export to start</b><p>Copy the JSON text from Data Export in the game and paste it in the box above. PekkaDex reads it here and keeps it on this device. A player tag is optional and only adds the live API parts, such as the name and the war record.</p></div>`;
         $("#analysisEmpty").hidden = false;
       }
     });
